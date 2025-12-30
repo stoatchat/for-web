@@ -15,6 +15,7 @@ import pkg from "../../../../../../package.json";
 
 import { SettingsConfiguration } from ".";
 import { AccountCard, BackCard, UpdateCard } from "./user/_AccountCard";
+import Accessibility from "./user/Accessibility";
 import { MyAccount } from "./user/Account";
 import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
@@ -66,6 +67,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <AppearanceMenu />;
       case "advanced":
         return <AdvancedSettings />;
+      case "accessibility":
+        return <Accessibility />;
       case "profile":
         return <EditProfile />;
       case "sessions":
@@ -257,11 +260,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <Symbol size={20}>palette</Symbol>,
               title: <Trans>Appearance</Trans>,
             },
-            // {
-            //   id: "accessibility",
-            //   icon: <Symbol size={20}>accessibility</Symbol>,
-            //   title: t("app.settings.pages.accessibility.title"),
-            // },
+            {
+              id: "accessibility",
+              icon: <Symbol size={20}>accessibility</Symbol>,
+              title: <Trans>Accessibility</Trans>,
+            },
             // {
             //   id: "plugins",
             //   icon: <Symbol size={20}>extension</Symbol>,
