@@ -66,6 +66,36 @@ export default function Accessibility() {
           <Trans>Show unread conversations in server list</Trans>
         </CategoryButton>
       </Column>
+      <Column>
+        <Text class="title" size="small">
+          <Trans>Reduced Motion</Trans>
+        </Text>
+
+        <CategoryButton
+          icon={<Symbol>gif_box</Symbol>}
+          action={
+            <Checkbox
+              checked={state.settings.getValue(
+                "accessibility:autoplay_gif_on_hover",
+              )}
+            />
+          }
+          description={
+            <Trans>
+              Embedded GIFs will only play when the mouse hovers over them or in
+              the image modal.
+            </Trans>
+          }
+          onClick={() =>
+            state.settings.setValue(
+              "accessibility:autoplay_gif_on_hover",
+              !state.settings.getValue("accessibility:autoplay_gif_on_hover"),
+            )
+          }
+        >
+          <Trans>Don't play GIFs automatically</Trans>
+        </CategoryButton>
+      </Column>
       {/* <CategoryButtonGroup>
         <FormGroup>
           <CategoryButton
