@@ -24,6 +24,9 @@ export default class Instance {
   /** Gifbox API key; when unset, the Stoat picker API is used */
   readonly gifboxApiKey: string | undefined;
 
+  /** Wordmark SVG content */
+  wordmark!: string;
+
   #cli;
   #setCli;
   #firstInit = true;
