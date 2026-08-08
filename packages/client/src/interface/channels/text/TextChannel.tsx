@@ -32,7 +32,6 @@ import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
 
 import { Channel } from "@stoat/lib";
-import { MessageComposition } from "./Composition";
 import { isLargeServer } from "./largeServer";
 import { MemberSidebar } from "./MemberSidebar";
 import { TextSearchSidebar } from "./TextSearchSidebar";
@@ -251,11 +250,6 @@ export function TextChannel(props: ChannelPageProps) {
               atEndFor={[atEndFor, setAtEndFor]}
             />
           </Show>
-
-          <MessageComposition
-            channel={props.channel}
-            onMessageSend={() => jumpToBottomRef?.()}
-          />
         </main>
         <Show
           when={
