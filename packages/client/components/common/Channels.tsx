@@ -39,7 +39,13 @@ export function ChannelIcon(props: { channel: Channel }) {
           <Icon
             channel={props.channel}
             symbol={getChannelIcon(props.channel)}
-            special={props.channel.mature ? "warning" : undefined}
+            special={
+              props.channel.e2e
+                ? "lock"
+                : props.channel.mature
+                  ? "warning"
+                  : undefined
+            }
             color={
               inCall()
                 ? props.channel.active

@@ -1,7 +1,7 @@
 import { createMemo, Match, Switch } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { API } from "@stoat/lib";
+import { API, EncryptError } from "@stoat/lib";
 
 import { AuthError } from "@revolt/state/stores/Auth";
 
@@ -25,6 +25,7 @@ function cleanError(error: unknown) {
 type KnownError =
   | API.Error
   | AuthError
+  | EncryptError
   | { type: "SocketError" }
   | { type: "ViewingAsRole" };
 
@@ -171,6 +172,15 @@ export function useError() {
               return t`The item was removed by moderators, and as such future applications are prohibited. Contact support for more information.`;
             default:
               return t`Your request failed. Please contact support.`;
+          }
+        case "EncryptError":
+          switch (err.name) {
+            case "bad_version":
+              return t`Invalid e2ee protocol version.`;
+            case "no_key":
+              return t`No encryption key!`;
+            default:
+              return `EncryptionError: ${err.name}`;
           }
 
         // unreachable errors (in theory)
