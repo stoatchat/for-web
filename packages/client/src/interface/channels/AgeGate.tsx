@@ -1,8 +1,8 @@
 import { createSignal, JSXElement, Match, Suspense, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { Channel } from "@stoat/lib";
 import { useQuery } from "@tanstack/solid-query";
-import { Channel } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useState } from "@revolt/state";
