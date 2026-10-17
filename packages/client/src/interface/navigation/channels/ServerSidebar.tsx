@@ -13,7 +13,7 @@ import { useLingui } from "@lingui/solid/macro";
 import type { Channel, Server, ServerFlags } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
-import { getChannelIcon, useDevice } from "@revolt/common";
+import { useDevice } from "@revolt/common";
 import { KeybindAction, createKeybind } from "@revolt/keybinds";
 import { TextWithEmoji } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
@@ -590,17 +590,21 @@ function Entry(
         attention={attentionState()}
         icon={
           <>
-            <Symbol
-              color={
-                inCall()
-                  ? props.active
-                    ? "var(--md-sys-color-on-primary-container)"
-                    : "var(--md-sys-color-primary)"
-                  : undefined
-              }
-            >
-              {getChannelIcon(props.channel)}
-            </Symbol>
+            <Switch fallback={<Symbol>grid_3x3</Symbol>}>
+              <Match when={props.channel.isVoice}>
+                <Symbol
+                  color={
+                    inCall()
+                      ? props.active
+                        ? "var(--md-sys-color-on-primary-container)"
+                        : "var(--md-sys-color-primary)"
+                      : undefined
+                  }
+                >
+                  headset_mic
+                </Symbol>
+              </Match>
+            </Switch>
             <Show when={props.channel.icon}>
               <ChannelIcon
                 src={props.channel.iconURL}
