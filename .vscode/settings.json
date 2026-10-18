@@ -25,5 +25,10 @@
   },
   "[html]": {
     "editor.defaultFormatter": "vscode.html-language-features"
-  }
+  },
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer"
+  },
+  "rust-analyzer.initializeStopped": true,
+  "rust-analyzer.linkedProjects": ["packages/client/wasm/Cargo.toml"]
 }
