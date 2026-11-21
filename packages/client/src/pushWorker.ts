@@ -29,6 +29,8 @@ const scope = new URL(self.registration.scope),
   root = scope.origin,
   userId = scope.pathname.slice(scope.pathname.lastIndexOf("@") + 1, -1);
 
+self.addEventListener("install", () => self.skipWaiting());
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   if (typeof event.notification.data === "string") {
