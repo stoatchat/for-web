@@ -1,7 +1,9 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 import {
+  Accessor,
   For,
   Match,
+  Setter,
   Show,
   Switch,
   createEffect,
@@ -10,7 +12,7 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Server } from "@stoat/lib";
+import { PublicBot, Server, isDangerousPermission } from "@stoat/lib";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime } from "ulid";
@@ -25,6 +27,7 @@ import {
   Dialog,
   DialogProps,
   Form2,
+  Notice,
   Ripple,
   Symbol,
   Text,
@@ -35,25 +38,6 @@ import {
 
 import { useModals } from "..";
 import { Modals } from "../types";
-
-/**
- * Permission keys that deserve a warning flag.
- */
-const DANGEROUS_PERMISSIONS = new Set([
-  "ManageServer",
-  "ManageRole",
-  "ManagePermissions",
-  "ManageChannel",
-  "ManageWebhooks",
-  "ManageMessages",
-  "KickMembers",
-  "BanMembers",
-  "TimeoutMembers",
-  "AssignRoles",
-  "MentionEveryone",
-]);
-
-const isDangerous = (key: string) => DANGEROUS_PERMISSIONS.has(key);
 
 /**
  * Modal to add a bot to a server / group
@@ -125,33 +109,33 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
   /** Whether the permissions step is worth showing at all */
   const needsPermissionStep = () => requested() !== 0n && mode() === "ok";
 
+  /**
+   * Every permission the picker can show a checkbox for
+   */
+  const knownPermissions = entries.reduce((mask, e) => mask | e.value, 0n);
+
   const grantable = createMemo(() => {
     const server = selectedServer();
     if (!server || !canGrant()) return 0n;
-    return requested() & BigInt(server.permission);
+    return requested() & BigInt(server.permission) & knownPermissions;
   });
 
   const [granted, setGranted] = createSignal(0n);
-  createEffect(() => setGranted(grantable())); // reset on server change
 
-  const requestedEntries = () =>
-    entries
-      .filter((e) => (requested() & e.value) === e.value)
-      .toSorted(
-        (a, b) => Number(isDangerous(b.key)) - Number(isDangerous(a.key)),
-      );
-
-  const hasDangerous = () =>
-    requestedEntries().some(
-      (e) => isDangerous(e.key) && (granted() & e.value) === e.value,
-    );
-
-  const dropped = () => requested() & ~grantable();
-
-  const isAllowed = (value: bigint) => {
+  // pre-select everything when the server changes, but afterwards only
+  // narrow the user's choice so cleared permissions never come back
+  let lastServer: Server | undefined;
+  createEffect(() => {
     const server = selectedServer();
-    return !!server && (BigInt(server.permission) & value) === value;
-  };
+    const allowed = grantable();
+
+    if (server !== lastServer) {
+      lastServer = server;
+      setGranted(allowed);
+    } else {
+      setGranted((current) => current & allowed);
+    }
+  });
 
   const [pending, setPending] = createSignal(false);
 
@@ -180,7 +164,18 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
     }
   }
 
-  const submit = Form2.useSubmitHandler(group, onSubmit);
+  /**
+   * Continue from the selection step, never skipping permission review
+   */
+  function onSelect() {
+    if (needsPermissionStep()) {
+      setStep("permissions");
+    } else {
+      onSubmit();
+    }
+  }
+
+  const submit = Form2.useSubmitHandler(group, onSelect);
 
   const actions = () =>
     step() === "select"
@@ -190,7 +185,7 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
             ? {
                 text: <Trans>Next</Trans>,
                 onClick: () => {
-                  setStep("permissions");
+                  onSelect();
                   return false; // keep the dialog open
                 },
                 isDisabled: !Form2.canSubmit(group),
@@ -198,7 +193,7 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
             : {
                 text: <Trans>Add</Trans>,
                 onClick: () => {
-                  onSubmit();
+                  onSelect();
                   return false;
                 },
                 isDisabled: !Form2.canSubmit(group) || pending(),
@@ -328,105 +323,187 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
           </form>
         </Match>
 
-        <Match when={step() === "permissions"}>
-          <Column>
-            <Column align>
-              <Avatar
-                size={64}
-                src={props.invite.avatar?.originalUrl}
-                fallback={props.invite.username}
-              />
-              <Text class="title">
-                <Trans>
-                  Add {props.invite.username} to {selectedItem()?.name}
-                </Trans>
-              </Text>
-              <Text class="label">
-                <Trans>This bot is requesting the following permissions</Trans>
-              </Text>
-            </Column>
-
-            <Show when={hasDangerous()}>
-              <Warning role="alert">
-                <Symbol size={24}>warning</Symbol>
-                <Text class="label" size="small">
-                  <Trans>
-                    This bot is requesting powerful permissions. Only grant them
-                    if you trust it.
-                  </Trans>
-                </Text>
-              </Warning>
-            </Show>
-
-            <div use:scrollable={{ class: permissionList() }}>
-              <For each={requestedEntries()}>
-                {(entry) => (
-                  <Checkbox
-                    name={entry.key}
-                    checked={(granted() & entry.value) === entry.value}
-                    disabled={!isAllowed(entry.value)}
-                    onChange={(e) =>
-                      setGranted((v) =>
-                        e.currentTarget.checked
-                          ? v | entry.value
-                          : v & ~entry.value,
-                      )
-                    }
-                  >
-                    <Column gap="none">
-                      <Row>
-                        <Text class="title" size="small">
-                          {entry.title}
-                        </Text>
-                        <Show when={isDangerous(entry.key)}>
-                          <Tooltip
-                            placement="top"
-                            content={<Trans>Dangerous permission</Trans>}
-                            aria={t`Dangerous permission`}
-                          >
-                            <DangerIcon>
-                              <Symbol size={18}>warning</Symbol>
-                            </DangerIcon>
-                          </Tooltip>
-                        </Show>
-                      </Row>
-                      <Text class="label" size="small">
-                        {entry.description.Server ?? entry.description.Any}
-                      </Text>
-                    </Column>
-                  </Checkbox>
-                )}
-              </For>
-            </div>
-
-            <Column gap="sm" align>
-              <Show when={dropped() !== 0n}>
-                <Text class="label" size="small">
-                  <Trans>
-                    Some requested permissions can't be granted because you
-                    don't have them.
-                  </Trans>
-                </Text>
-              </Show>
-              <Text class="label" size="small">
-                <Show
-                  when={granted() !== 0n}
-                  fallback={
-                    <Trans>The bot will not be granted any permissions.</Trans>
-                  }
-                >
-                  <Trans>
-                    The bot will be granted the selected permissions.
-                  </Trans>
-                </Show>
-              </Text>
-            </Column>
-          </Column>
+        <Match when={step() === "permissions" && selectedServer()}>
+          {(server) => (
+            <AddBotPermissions
+              bot={props.invite}
+              server={server()}
+              requested={requested()}
+              grantable={grantable()}
+              granted={granted}
+              setGranted={setGranted}
+            />
+          )}
         </Match>
       </Switch>
     </Dialog>
   );
 }
+
+interface AddBotPermissionsProps {
+  /** Bot being added */
+  bot: PublicBot;
+  /** Server the bot is being added to */
+  server: Server;
+  /** Permissions the bot asks for */
+  requested: bigint;
+  /** Permissions the inviter is able to grant */
+  grantable: bigint;
+  /** Permissions currently selected */
+  granted: Accessor<bigint>;
+  setGranted: Setter<bigint>;
+}
+
+/**
+ * Permission picker step of the add bot modal
+ */
+function AddBotPermissions(props: AddBotPermissionsProps) {
+  const { t } = useLingui();
+  const entries = usePermissionEntries();
+
+  const isAllowed = (value: bigint) =>
+    (BigInt(props.server.permission) & value) === value;
+
+  const requestedEntries = createMemo(() => {
+    const requested = props.requested;
+    const permission = BigInt(props.server.permission);
+    const allowed = (value: bigint) => (permission & value) === value;
+
+    return entries
+      .filter((e) => (requested & e.value) === e.value)
+      .toSorted(
+        (a, b) =>
+          Number(allowed(b.value)) - Number(allowed(a.value)) ||
+          Number(isDangerousPermission(b.key)) -
+            Number(isDangerousPermission(a.key)),
+      );
+  });
+
+  const hasDangerous = () =>
+    requestedEntries().some(
+      (e) =>
+        isDangerousPermission(e.key) && (props.granted() & e.value) === e.value,
+    );
+
+  const dropped = () => props.requested & ~props.grantable;
+
+  return (
+    <Column>
+      <Column align>
+        <Avatar
+          size={64}
+          src={props.bot.avatar?.originalUrl}
+          fallback={props.bot.username}
+        />
+        <Text class="title">
+          <Trans>
+            Add {props.bot.username} to {props.server.name}
+          </Trans>
+        </Text>
+        <Text class="label">
+          <Trans>This bot is requesting the following permissions</Trans>
+        </Text>
+      </Column>
+
+      <Show when={hasDangerous()}>
+        <Notice>
+          <Trans>
+            This bot is requesting powerful permissions. Only grant them if you
+            trust it.
+          </Trans>
+        </Notice>
+      </Show>
+
+      <div use:scrollable={{ class: permissionList() }}>
+        <For each={requestedEntries()}>
+          {(entry) => (
+            <Checkbox
+              name={entry.key}
+              checked={(props.granted() & entry.value) === entry.value}
+              disabled={!isAllowed(entry.value)}
+              onChange={(e) =>
+                props.setGranted((v) =>
+                  e.currentTarget.checked ? v | entry.value : v & ~entry.value,
+                )
+              }
+            >
+              <Column gap="none">
+                <Row>
+                  <Text class="title" size="small">
+                    {entry.title}
+                  </Text>
+                  <Show when={isDangerousPermission(entry.key)}>
+                    <Tooltip
+                      placement="top"
+                      content={<Trans>Dangerous permission</Trans>}
+                      aria={t`Dangerous permission`}
+                    >
+                      <DangerIcon>
+                        <Symbol size={18}>warning</Symbol>
+                      </DangerIcon>
+                    </Tooltip>
+                  </Show>
+                </Row>
+                <Text class="label" size="small">
+                  {entry.description.Server ?? entry.description.Any}
+                </Text>
+              </Column>
+            </Checkbox>
+          )}
+        </For>
+      </div>
+
+      <Column gap="sm" align>
+        <Show when={dropped() !== 0n}>
+          <Text class="label" size="small">
+            <Trans>
+              Some requested permissions can't be granted because you don't have
+              them.
+            </Trans>
+          </Text>
+        </Show>
+        <Text class="label" size="small">
+          <Show
+            when={props.granted() !== 0n}
+            fallback={
+              <Trans>The bot will not be granted any permissions.</Trans>
+            }
+          >
+            <Trans>The bot will be granted the selected permissions.</Trans>
+          </Show>
+        </Text>
+      </Column>
+    </Column>
+  );
+}
+
+const permissionList = cva({
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--gap-md)",
+    maxHeight: "320px",
+    padding: "var(--gap-md)",
+    borderRadius: "var(--borderRadius-lg)",
+  },
+});
+
+const Row = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "var(--gap-sm)",
+  },
+});
+
+const DangerIcon = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexShrink: 0,
+    color: "var(--md-sys-color-error)",
+  },
+});
 
 const description = cva({
   base: {
@@ -478,42 +555,5 @@ const Item = styled("div", {
         background: "var(--md-sys-color-primary)",
       },
     },
-  },
-});
-
-const permissionList = cva({
-  base: {
-    maxHeight: "320px",
-    padding: "var(--gap-md)",
-    borderRadius: "var(--borderRadius-lg)",
-  },
-});
-
-const Row = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "var(--gap-sm)",
-  },
-});
-
-const DangerIcon = styled("span", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    flexShrink: 0,
-    color: "var(--md-sys-color-error)",
-  },
-});
-
-const Warning = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "var(--gap-md)",
-    padding: "var(--gap-md) var(--gap-lg)",
-    borderRadius: "var(--borderRadius-lg)",
-    color: "var(--md-sys-color-on-error-container)",
-    background: "var(--md-sys-color-error-container)",
   },
 });

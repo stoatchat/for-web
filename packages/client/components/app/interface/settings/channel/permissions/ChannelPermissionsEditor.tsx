@@ -87,6 +87,14 @@ export function usePermissionEntries() {
       },
     },
     {
+      key: "ViewAuditLogs",
+      value: 2n ** 40n,
+      title: t`View Audit Logs`,
+      description: {
+        Server: t`View the server's audit log`,
+      },
+    },
+    {
       heading: t`Members`,
       key: "KickMembers",
       value: 2n ** 6n,
