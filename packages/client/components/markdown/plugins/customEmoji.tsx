@@ -79,7 +79,7 @@ export function RenderCustomEmoji(props: { id: string }) {
                           </Match>
                         </Switch>
                         <span>
-                          <Trans>Alt+Click to yoink</Trans>
+                          <Trans>Alt+Click to favourite</Trans>
                         </span>
                       </Column>
                     </Match>
