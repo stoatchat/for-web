@@ -409,13 +409,13 @@ const ScrollContent = styled("div", {
 const Content = styled("div", {
   base: {
     color: "var(--md-sys-color-on-surface-variant)",
+    flex: 1,
   },
   variants: {
     fullscreen: {
       true: {
         marginTop: "1.5rem",
         marginInline: "1.5rem",
-        flex: 1,
       },
     },
   },
