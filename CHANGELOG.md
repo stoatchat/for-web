@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.2](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.1...stoat-for-web-v0.18.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* Yoink was a dev string ([#1843](https://github.com/stoatchat/for-web/issues/1843)) ([dc5650e](https://github.com/stoatchat/for-web/commit/dc5650e562ea4c5f5b01688e0675d5afcd904c86))
+
 ## [0.18.1](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.0...stoat-for-web-v0.18.1) (2026-11-29)
 
 
