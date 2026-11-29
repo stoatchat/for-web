@@ -48,9 +48,6 @@ msgstr "(dəyişikliklər saxlanılır…)"
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, one {# bloklanmış mesaj} other {# bloklanmış mesaj}}"
 
-#~ msgid "{0, plural, one {# Member} other {# Members}}"
-#~ msgstr ""
-
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
 msgid "{0, plural, one {# new mention} other {# new mentions}}"
@@ -90,7 +87,9 @@ msgstr "{0} emoji yeri qalıb"
 
 #. placeholder {0}: rejectedFiles.length
 #: src/interface/channels/text/Composition.tsx
-msgid "{0} files exceed the maximum size limit of {maxSizeFormatted} and were not uploaded."
+msgid ""
+"{0} files exceed the maximum size limit of {maxSizeFormatted} and were not "
+"uploaded."
 msgstr "{0} fayl {maxSizeFormatted} maksimum ölçü limitini aşır və yüklənmədi."
 
 #. placeholder {0}: name(id)
@@ -183,7 +182,8 @@ msgstr "{0} {1} tərəfindən çıxarıldı"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/TimeoutMember.tsx
-msgid "{0} will not be able to interact with the server until the timeout expires."
+msgid ""
+"{0} will not be able to interact with the server until the timeout expires."
 msgstr ""
 
 #. placeholder {0}: page() * itemsPerPage() + 1
@@ -202,17 +202,10 @@ msgstr "{0}-in rolları"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/RemoveTimeout.tsx
-msgid "{0}'s timeout will be removed and they will be able to interact with the server again."
+msgid ""
+"{0}'s timeout will be removed and they will be able to interact with the "
+"server again."
 msgstr ""
-
-#~ msgid "{h} hours"
-#~ msgstr ""
-
-#~ msgid "{m} minutes"
-#~ msgstr ""
-
-#~ msgid "{sec} seconds"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "{unknown} reacted"
@@ -288,62 +281,21 @@ msgid "<0/> updated the group name to <1>{0}</1>"
 msgstr ""
 
 #: components/modal/modals/LinkWarning.tsx
-msgid "<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
+msgid ""
+"<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
 msgstr ""
-
-#~ msgid "1 day"
-#~ msgstr ""
-
-#~ msgid "1 hour"
-#~ msgstr ""
-
-#~ msgid "1 minute"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "1 person reacted"
 msgstr "1 nəfər reaksiya verdi"
 
-#~ msgid "1 second"
-#~ msgstr ""
-
-#~ msgid "10 minutes"
-#~ msgstr ""
-
-#~ msgid "10 seconds"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "12 hours"
 msgstr ""
 
-#~ msgid "2 hours"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr ""
-
-#~ msgid "3 days"
-#~ msgstr ""
-
-#~ msgid "30 minutes"
-#~ msgstr ""
-
-#~ msgid "30 seconds"
-#~ msgstr ""
-
-#~ msgid "5 minutes"
-#~ msgstr ""
-
-#~ msgid "5 seconds"
-#~ msgstr ""
-
-#~ msgid "6 hours"
-#~ msgstr ""
-
-#~ msgid "7 days"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to access channels on this server"
@@ -356,9 +308,6 @@ msgstr ""
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr ""
-
-#~ msgid "About"
-#~ msgstr "Haqqında"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -377,8 +326,7 @@ msgstr ""
 msgid "Add"
 msgstr "Əlavə et"
 
-#: components/modal/modals/AddFriend.tsx
-#: src/interface/Friends.tsx
+#: components/modal/modals/AddFriend.tsx src/interface/Friends.tsx
 msgid "Add a new friend"
 msgstr "Yeni dost əlavə et"
 
@@ -429,9 +377,6 @@ msgstr ""
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Advanced"
 msgstr "Təkmil"
-
-#~ msgid "Affects all roles and users"
-#~ msgstr ""
 
 #: src/interface/Friends.tsx
 msgid "All"
@@ -515,9 +460,6 @@ msgstr ""
 msgid "Are you sure you want to go to "
 msgstr ""
 
-#~ msgid "Are you sure you want to go to <0>{0}</0>?"
-#~ msgstr ""
-
 #: components/modal/modals/PinMessage.tsx
 msgid "Are you sure you want to pin this message?"
 msgstr ""
@@ -564,8 +506,7 @@ msgstr "Profil"
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/auth/src/flows/FlowCheck.tsx
-#: components/auth/src/flows/FlowCreate.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowCreate.tsx components/modal/modals/MFAFlow.tsx
 #: src/interface/channels/AgeGate.tsx
 msgid "Back"
 msgstr ""
@@ -640,9 +581,6 @@ msgstr ""
 msgid "Browser Echo Cancellation"
 msgstr ""
 
-#~ msgid "Browser Noise Supression"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Feedback.tsx
 msgid "Bug Tracker"
 msgstr "Xəta izləyicisi"
@@ -653,15 +591,9 @@ msgstr "Xəta izləyicisi"
 msgid "Busy"
 msgstr ""
 
-#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr ""
-
 #: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
 msgstr ""
-
-#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr ""
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
@@ -676,15 +608,16 @@ msgid "Bypasses slowmode in channels"
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Can't find the perfect GIF? Head to Gifbox and upload your own for everyone to use."
+msgid ""
+"Can't find the perfect GIF? Head to Gifbox and upload your own for everyone "
+"to use."
 msgstr ""
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Can't get discover request status right now"
 msgstr ""
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/AddBot.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/AddBot.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/CropProcess.tsx
@@ -697,12 +630,10 @@ msgstr ""
 #: components/modal/modals/DeleteServer.tsx
 #: components/modal/modals/EditCategory.tsx
 #: components/modal/modals/EditServerFolder.tsx
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/KickMember.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/KickMember.tsx
 #: components/modal/modals/LeaveServer.tsx
 #: components/modal/modals/MFAEnableTOTP.tsx
-#: components/modal/modals/MFAFlow.tsx
-#: components/modal/modals/Onboarding.tsx
+#: components/modal/modals/MFAFlow.tsx components/modal/modals/Onboarding.tsx
 #: components/modal/modals/PinMessage.tsx
 #: components/modal/modals/RemoveMember.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -715,6 +646,7 @@ msgstr ""
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/AvatarRadius.tsx
 msgid "Cancel"
 msgstr "Ləğv et"
 
@@ -807,9 +739,6 @@ msgstr "İstifadəçi Adını Dəyişdir"
 msgid "Change your profile per-server"
 msgstr "Profilinizi server üçün ayrıca dəyişdirin"
 
-#~ msgid "Changelog"
-#~ msgstr ""
-
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Channel Description"
 msgstr "Kanal Təsviri"
@@ -852,9 +781,6 @@ msgstr ""
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "Check your email"
 msgstr "E-poçtunuzu yoxlayın"
-
-#~ msgid "Check your mail!"
-#~ msgstr "Poçtunuzu yoxlayın!"
 
 #: components/auth/src/flows/FlowConfirmReset.tsx
 msgid "Choose a new password for your Stoat account."
@@ -913,16 +839,14 @@ msgstr "Müştəri parametrləri"
 #: components/modal/modals/CustomStatus.tsx
 #: components/modal/modals/DeleteChannel.tsx
 #: components/modal/modals/EditBotUsername.tsx
-#: components/modal/modals/EditEmail.tsx
-#: components/modal/modals/EditEmoji.tsx
+#: components/modal/modals/EditEmail.tsx components/modal/modals/EditEmoji.tsx
 #: components/modal/modals/EditPassword.tsx
 #: components/modal/modals/EditUsername.tsx
 #: components/modal/modals/EmojiPreview.tsx
 #: components/modal/modals/JoinServer.tsx
 #: components/modal/modals/LinkWarning.tsx
 #: components/modal/modals/PolicyChange.tsx
-#: components/modal/modals/ServerInfo.tsx
-#: components/modal/modals/SwapUser.tsx
+#: components/modal/modals/ServerInfo.tsx components/modal/modals/SwapUser.tsx
 #: components/modal/modals/UserProfileMutualFriends.tsx
 #: components/modal/modals/UserProfileMutualGroups.tsx
 #: components/modal/modals/UserProfileRoles.tsx
@@ -960,8 +884,7 @@ msgstr "2FA itirildikdə hesabınıza yenidən daxil olmaq üçün üsul təyin 
 msgid "Configure one-time password authentication"
 msgstr "Birdəfəlik parol ilə autentifikasiyanı təyin edin"
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/MFAFlow.tsx
 #: components/modal/modals/TransferGroup.tsx
 msgid "Confirm"
 msgstr ""
@@ -1035,9 +958,6 @@ msgstr "Kanal kimliyini kopyalayın"
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy file"
 msgstr ""
-
-#~ msgid "Copy file link"
-#~ msgstr ""
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Copy ID"
@@ -1125,9 +1045,6 @@ msgstr "Yaradın"
 msgid "Create a channel before inviting others!"
 msgstr ""
 
-#~ msgid "Create a group"
-#~ msgstr "Qrup yaradın"
-
 #: src/interface/Home.tsx
 msgid "Create a group or server"
 msgstr "Qrup və ya server yarat"
@@ -1145,20 +1062,13 @@ msgstr "Yeni kateqoriya yarat"
 msgid "Create a new group"
 msgstr "Yeni qrup yarat"
 
-#~ msgid "Create a new role"
-#~ msgstr "Yeni bir rol yaradın"
-
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr ""
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowCreate.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr ""
-
-#~ msgid "Create an account"
-#~ msgstr "Hesab yarat"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1315,14 +1225,9 @@ msgstr ""
 
 #: components/app/menus/shared/NotificationContextMenu.tsx
 #: components/ui/components/design/ColourPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "Defolt"
-
-#~ msgid "Default Permissions"
-#~ msgstr ""
-
-#~ msgid "Defean"
-#~ msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "Degraded Performance"
@@ -1413,7 +1318,8 @@ msgid "Delete session"
 msgstr ""
 
 #: components/modal/modals/DeleteEmoji.tsx
-msgid "Deleting this emoji will disallow future use. All past uses will remain."
+msgid ""
+"Deleting this emoji will disallow future use. All past uses will remain."
 msgstr ""
 
 #. placeholder {0}: props.invite.username
@@ -1482,9 +1388,6 @@ msgstr ""
 #: components/modal/modals/LinkWarning.tsx
 msgid "Don't ask me again for "
 msgstr ""
-
-#~ msgid "Don't ask me again for <0>{0}</0>"
-#~ msgstr ""
 
 #: components/modal/modals/BanMember.tsx
 msgid "Don't delete messages"
@@ -1594,8 +1497,7 @@ msgid "Effective <0/> (<1/>)"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditEmail.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditEmail.tsx
 msgid "Email"
 msgstr "E-poçt"
 
@@ -1656,8 +1558,7 @@ msgstr ""
 msgid "Enter a new name for this session"
 msgstr "Bu sessiya üçün yeni ad daxil edin"
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "Enter a new password."
 msgstr "Yeni şifrənizi daxil edin."
 
@@ -1711,7 +1612,8 @@ msgid "Extreme violence, gore or animal cruelty"
 msgstr ""
 
 #: components/client/NotificationsController.ts
-msgid "Failed to enable notifications. Stoat does not have notification permission."
+msgid ""
+"Failed to enable notifications. Stoat does not have notification permission."
 msgstr ""
 "Bildirişləri aktivləşdirmək mümkün olmadı. Stoat-ın bildiriş icazəsi yoxdur."
 
@@ -1744,9 +1646,6 @@ msgstr ""
 #: src/interface/Home.tsx
 msgid "Find a community based on your hobbies or interests."
 msgstr "Hobbinizə və ya maraqlarınıza əsaslanan bir cəmiyyət tapın."
-
-#~ msgid "Find your com<0/>munity,<1/>connect with the world."
-#~ msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
@@ -1792,8 +1691,7 @@ msgstr ""
 msgid "Forgot password?"
 msgstr ""
 
-#: src/interface/Friends.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Friends.tsx src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Friends"
 msgstr "Dostlar"
 
@@ -1825,8 +1723,7 @@ msgstr "Yeni bərpa kodları dəsti əldə edin"
 msgid "Get active recovery codes"
 msgstr ""
 
-#: components/auth/src/AppUpsell.tsx
-#: src/AndroidNag.tsx
+#: components/auth/src/AppUpsell.tsx src/AndroidNag.tsx
 msgid "Get it on Google Play"
 msgstr ""
 
@@ -1837,13 +1734,17 @@ msgstr ""
 "yükləyin."
 
 #: components/auth/src/AppUpsell.tsx
-msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
+msgid ""
+"Get the desktop app for Windows, macOS and Linux and keep your conversations "
+"one click away."
 msgstr ""
 "Windows, macOS və Linux üçün masaüstü tətbiqini əldə edin və söhbətlərinizi "
 "bir kliklə əlçatan saxlayın."
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
+msgid ""
+"Gifbox is our own GIF service, so you can keep sharing GIFs right here on "
+"Stoat."
 msgstr ""
 "Gifbox bizim öz GIF xidmətimizdir, beləliklə GIF-ləri birbaşa Stoat-da "
 "paylaşmağa davam edə bilərsiniz."
@@ -1876,13 +1777,9 @@ msgstr "Giriş səyfəsinə geri qayıt"
 msgid "Go to account settings to edit your username"
 msgstr "İstifadəçi adınızı redaktə etmək üçün hesab parametrlərinə keçin"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "Stoat Lounge-a keçin"
-
-#~ msgid "Go to the testers server"
-#~ msgstr "Testerlər serverinə get"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -1922,9 +1819,6 @@ msgstr ""
 msgid "Hear other people and see their video"
 msgstr ""
 
-#~ msgid "Hello!"
-#~ msgstr "Salam!"
-
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr ""
@@ -1954,8 +1848,7 @@ msgstr ""
 msgid "Hoist Role"
 msgstr ""
 
-#: src/interface/Home.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Home.tsx src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Home"
 msgstr "Ana səhifə"
@@ -1983,15 +1876,14 @@ msgstr "Boş"
 msgid "Illegal hacking or cracking"
 msgstr ""
 
-#~ msgid "Image by @fakurian"
-#~ msgstr ""
-
 #: components/modal/modals/ReportContent.tsx
 msgid "Impersonation"
 msgstr ""
 
 #: src/AndroidNag.tsx
-msgid "In the meantime, install Stoat from Google Play for a faster, smoother experience designed for Android."
+msgid ""
+"In the meantime, install Stoat from Google Play for a faster, smoother "
+"experience designed for Android."
 msgstr ""
 "Bu vaxt, Android üçün hazırlanmış daha sürətli və rahat təcrübə üçün Stoat-ı "
 "Google Play-dən quraşdırın."
@@ -2059,8 +1951,7 @@ msgstr ""
 msgid "ISO Standard (YYYY-MM-DD)"
 msgstr ""
 
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/JoinServer.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/JoinServer.tsx
 msgid "Join"
 msgstr ""
 
@@ -2068,15 +1959,11 @@ msgstr ""
 msgid "Join a server"
 msgstr ""
 
-#~ msgid "Join call"
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Join Stoat"
 msgstr "Stoat-a qoşulun"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Join the Stoat Lounge"
 msgstr "Stoat Lounge-a qoşulun"
 
@@ -2173,7 +2060,8 @@ msgstr "Stoat-a öz xüsusi başlıq çubuğunu istifadə etməyə icazə verin.
 
 #: src/interface/Home.tsx
 msgid "Let us know how we can improve our app by giving us feedback."
-msgstr "Rəy bildirərək tətbiqimizi necə inkişaf etdirə biləcəyimizi bizə bildirin."
+msgstr ""
+"Rəy bildirərək tətbiqimizi necə inkişaf etdirə biləcəyimizi bizə bildirin."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
@@ -2189,16 +2077,9 @@ msgstr ""
 msgid "Load file ({0})"
 msgstr ""
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowLogin.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr ""
-
-#~ msgid "Log In"
-#~ msgstr ""
-
-#~ msgid "Log in again"
-#~ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2220,9 +2101,6 @@ msgstr "Digər sessiyalardan çıxış edin"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr ""
-
-#~ msgid "Login"
-#~ msgstr "Daxil ol"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2494,8 +2372,7 @@ msgstr "{0} tarixindən bəri yeni mesajlar"
 msgid "New name"
 msgstr "Yeni ad"
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "New Password"
 msgstr "Yeni Şifrə"
 
@@ -2572,8 +2449,7 @@ msgstr "Rəsmi Server"
 msgid "Offline"
 msgstr "Oflayn"
 
-#: components/modal/modals/CreateInvite.tsx
-#: components/modal/modals/Error2.tsx
+#: components/modal/modals/CreateInvite.tsx components/modal/modals/Error2.tsx
 #: components/modal/modals/SignedOut.tsx
 msgid "OK"
 msgstr "Tamam"
@@ -2603,8 +2479,7 @@ msgid "Ongoing Maintenance"
 msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
-#: src/interface/channels/text/MemberSidebar.tsx
-#: src/interface/Friends.tsx
+#: src/interface/channels/text/MemberSidebar.tsx src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Online"
@@ -2613,9 +2488,6 @@ msgstr "Onlayn"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions will notify you"
 msgstr ""
-
-#~ msgid "Oops, something went wrong! {e}"
-#~ msgstr ""
 
 #: components/modal/modals/Invite.tsx
 msgid "Open"
@@ -2672,8 +2544,7 @@ msgid "Partial Outage"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/MFAFlow.tsx
 msgid "Password"
 msgstr "Şifrə"
 
@@ -2702,8 +2573,12 @@ msgid "Pick a Screen to Share"
 msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
-msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
-msgstr "İnsanların sizi tapa bilməsini istədiyiniz bir istifadəçi adı seçin, bu daha sonra ayarlarda dəyişdirilə bilər."
+msgid ""
+"Pick a username that you want people to be able to find you by. This can be "
+"changed later in your user settings."
+msgstr ""
+"İnsanların sizi tapa bilməsini istədiyiniz bir istifadəçi adı seçin, bu daha "
+"sonra ayarlarda dəyişdirilə bilər."
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Pin"
@@ -2730,16 +2605,15 @@ msgstr "Lütfən, seçilmiş metoddan istifadə edərək təsdiqləyin."
 msgid "Please enter your email."
 msgstr "E-poçtunuzu daxil edin."
 
-#~ msgid "Please log in again."
-#~ msgstr ""
-
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
 msgstr "Lütfən, bunları təhlükəsiz yerdə saxlayın."
 
 #: components/modal/modals/MFAEnableTOTP.tsx
 msgid "Please scan or use the token below in your authenticator app."
-msgstr "Lütfən, autentifikasiya tətbiqinizdə aşağıdakı nişanı skan edin və ya istifadə edin."
+msgstr ""
+"Lütfən, autentifikasiya tətbiqinizdə aşağıdakı nişanı skan edin və ya "
+"istifadə edin."
 
 #: components/modal/modals/MFAFlow.tsx
 msgid "Please select a method to authenticate your request."
@@ -2765,9 +2639,6 @@ msgstr "Məxfilik"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr "Məxfilik siyasəti"
-
-#~ msgid "Privacy Policy"
-#~ msgstr "Gizlilik Siyasəti"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -2812,9 +2683,6 @@ msgstr "Mesajlara emoji ilə reaksiya ver"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read Message History"
 msgstr "Mesaj tarixçəsini oxu"
-
-#~ msgid "Read More"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read past messages sent in channel"
@@ -2872,9 +2740,6 @@ msgstr "Bərpa Kodları"
 #, fuzzy
 msgid "Reduced"
 msgstr "Azaldılmış"
-
-#~ msgid "Register"
-#~ msgstr "Qeydiyyatdan keçin"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -3046,9 +2911,6 @@ msgstr ""
 msgid "Review policy changes"
 msgstr ""
 
-#~ msgid "Roadmap"
-#~ msgstr ""
-
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Role Colour"
 msgstr "Rol Rəngi"
@@ -3100,6 +2962,7 @@ msgstr "Qeydlərinizə yazın"
 
 #: src/interface/channels/ChannelHeader.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
+#: components/modal/modals/QuickSwitch.tsx
 msgid "Saved Notes"
 msgstr "Saxlanılan qeydlər"
 
@@ -3136,9 +2999,6 @@ msgstr ""
 #: components/modal/modals/CreateGroup.tsx
 msgid "Search for users..."
 msgstr ""
-
-#~ msgid "See what we're currently working on."
-#~ msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio input"
@@ -3323,12 +3183,6 @@ msgstr ""
 msgid "Show send message button"
 msgstr ""
 
-#~ msgid "Sign into Stoat"
-#~ msgstr ""
-
-#~ msgid "Sign Up"
-#~ msgstr ""
-
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
 msgstr ""
@@ -3365,9 +3219,6 @@ msgstr ""
 #: components/i18n/errors.tsx
 msgid "Something went wrong! {error}"
 msgstr ""
-
-#~ msgid "Something went wrong! Try again later."
-#~ msgstr ""
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Sounds"
@@ -3417,9 +3268,6 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#~ msgid "Stoat Desktop"
-#~ msgstr ""
-
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Developer"
 msgstr ""
@@ -3431,9 +3279,6 @@ msgstr "Masaüstü üçün Stoat"
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Founder"
 msgstr ""
-
-#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
-#~ msgstr ""
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
@@ -3544,9 +3389,6 @@ msgstr ""
 msgid "Terms"
 msgstr "Şərtlər"
 
-#~ msgid "Terms of Service"
-#~ msgstr "Xidmət Şərtləri"
-
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
 msgstr "Mətn Kanalı"
@@ -3556,28 +3398,40 @@ msgid "That action had no effect."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The bot has been removed from discover by moderators, the user must contact support."
+msgid ""
+"The bot has been removed from discover by moderators, the user must contact "
+"support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The bot is already on discover, the user must contact support to have it removed"
+msgid ""
+"The bot is already on discover, the user must contact support to have it "
+"removed"
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The Discover request is approved or the item has been removed from discover. In either case, the user must contact support."
+msgid ""
+"The Discover request is approved or the item has been removed from discover. "
+"In either case, the user must contact support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The Discover request was declined. Declined requests cannot be removed, but the user may submit again."
+msgid ""
+"The Discover request was declined. Declined requests cannot be removed, but "
+"the user may submit again."
 msgstr ""
 
 #. placeholder {0}: file.name
 #: src/interface/channels/text/Composition.tsx
-msgid "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSizeFormatted}."
+msgid ""
+"The file \"{0}\" ({fileSize}) exceeds the maximum size limit of "
+"{maxSizeFormatted}."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
+msgid ""
+"The item was removed by moderators, and as such future applications are "
+"prohibited. Contact support for more information."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3585,11 +3439,15 @@ msgid "The password is too short."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The server has been removed from discover by moderators, the user must contact support."
+msgid ""
+"The server has been removed from discover by moderators, the user must "
+"contact support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The server is already on discover, the user must contact support to have it removed."
+msgid ""
+"The server is already on discover, the user must contact support to have it "
+"removed."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3610,7 +3468,9 @@ msgid "This account is disabled."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "This account is not activated! Please check your account's inbox and try again."
+msgid ""
+"This account is not activated! Please check your account's inbox and try "
+"again."
 msgstr ""
 "Bu hesab aktivləşdirilməyib! Hesabınızın poçt qutusunu yoxlayın və yenidən "
 "cəhd edin."
@@ -3628,7 +3488,9 @@ msgid "This channel is marked as mature."
 msgstr ""
 
 #: src/interface/channels/AgeGate.tsx
-msgid "This channel is not available in your region while we review options on legal compliance."
+msgid ""
+"This channel is not available in your region while we review options on "
+"legal compliance."
 msgstr ""
 
 #: src/interface/channels/AgeGate.tsx
@@ -3673,7 +3535,9 @@ msgid "This message is empty and has not been sent."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "This password has previously appeared in security leaks, please use another password."
+msgid ""
+"This password has previously appeared in security leaks, please use another "
+"password."
 msgstr ""
 
 #: components/app/interface/settings/server/Overview.tsx
@@ -3701,7 +3565,9 @@ msgid "This username is not allowed."
 msgstr ""
 
 #: components/modal/modals/ResetBotToken.tsx
-msgid "This will invalidate the current token and stop any existing instances of the bot from running."
+msgid ""
+"This will invalidate the current token and stop any existing instances of "
+"the bot from running."
 msgstr ""
 
 #: components/app/interface/settings/user/Language.tsx
@@ -3912,8 +3778,7 @@ msgid "User's profile has inappropriate content"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/AddFriend.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/AddFriend.tsx
 #: components/modal/modals/CreateBot.tsx
 #: components/modal/modals/EditBotUsername.tsx
 #: components/modal/modals/EditUsername.tsx
@@ -3934,14 +3799,10 @@ msgid "Users will be asked to confirm their age before opening this channel."
 msgstr ""
 
 #: components/modal/modals/ChannelToggleMature.tsx
-msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
+msgid ""
+"Users will no longer be asked to confirm their age before joining this "
+"channel.<0/> Please ensure the content is appropriate for all ages."
 msgstr ""
-
-#~ msgid "Using default microphone"
-#~ msgstr ""
-
-#~ msgid "Using default speaker"
-#~ msgstr ""
 
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Verified"
@@ -3971,9 +3832,6 @@ msgstr "Hazırda aktiv bug reportlarına burada baxın."
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View members"
 msgstr ""
-
-#~ msgid "View older updates"
-#~ msgstr "Köhnə yeniləmələrə baxın"
 
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
@@ -4020,11 +3878,10 @@ msgstr ""
 msgid "We are working hard on optimising our web app for mobile."
 msgstr ""
 
-#~ msgid "We couldn't finish logging you in. Try again, and if it keeps happening, check Stoat's status."
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
-msgid "We only use it to verify your account and help you get back in if you're ever locked out. We'll never sell it or send you spam."
+msgid ""
+"We only use it to verify your account and help you get back in if you're "
+"ever locked out. We'll never sell it or send you spam."
 msgstr ""
 "Bunu yalnız hesabınızı doğrulamaq və kilidləndiyiniz halda yenidən daxil "
 "olmanıza kömək etmək üçün istifadə edirik. Onu heç vaxt satmayacağıq və ya "
@@ -4035,8 +3892,11 @@ msgid "We'll email you a secure link to choose a new password."
 msgstr "Yeni parol seçmək üçün sizə təhlükəsiz link göndərəcəyik."
 
 #: components/auth/src/flows/FlowCheck.tsx
-msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
-msgstr "Sizə Təsdiq e-poçtu göndərdik. Zəhmət olmasa 10 dəqiqəyə qədər gözləyin."
+msgid ""
+"We've sent you a verification email. Please allow up to 10 minutes for it to "
+"arrive."
+msgstr ""
+"Sizə Təsdiq e-poçtu göndərdik. Zəhmət olmasa 10 dəqiqəyə qədər gözləyin."
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Webhook"
@@ -4059,12 +3919,6 @@ msgstr ""
 msgid "Welcome back"
 msgstr ""
 
-#~ msgid "Welcome to"
-#~ msgstr "Xoş gəlmisiniz"
-
-#~ msgid "Welcome!"
-#~ msgstr "Xoşgəldiniz!"
-
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr "Yeniliklər"
@@ -4085,9 +3939,6 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0}"
 msgstr ""
-
-#~ msgid "With {0}"
-#~ msgstr ""
 
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
@@ -4131,15 +3982,11 @@ msgstr ""
 msgid "You can also click the gear icon in the bottom left."
 msgstr "Həmçinin sol aşağı küncdəki dişli ikonuna klikləyə bilərsiniz."
 
-#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
-#~ msgstr "Siz həmçinin yuxarı sol küncdəki istifadəçi ikonasına sağ klikləyə və ya artıq evdəsinizsə, sol klikləyə bilərsiniz."
-
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "Daha sonra yenidən aça bilərsiniz, lakin hər iki tərəfdə yox olacaq."
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "You can report issues and discuss improvements with us directly here."
 msgstr ""
 "Burada birbaşa problemləri bildirə və təkmilləşdirmələr barədə bizimlə "
@@ -4211,7 +4058,9 @@ msgid "You have {0} pending friend requests."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
+msgid ""
+"You have been locked out for entering a wrong password multiple times. "
+"Please wait a couple minutes and try again."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -4230,16 +4079,17 @@ msgstr ""
 msgid "You muted this user."
 msgstr ""
 
-#~ msgid "You were logged out!"
-#~ msgstr ""
-
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "You won't be able to access your account unless you contact support - however, your data will not be deleted."
-msgstr "Dəstək xidməti ilə əlaqə saxlamadığınız halda hesabınıza giriş edə bilməyəcəksiniz - lakin məlumatlarınız silinməyəcək."
+msgid ""
+"You won't be able to access your account unless you contact support - "
+"however, your data will not be deleted."
+msgstr ""
+"Dəstək xidməti ilə əlaqə saxlamadığınız halda hesabınıza giriş edə "
+"bilməyəcəksiniz - lakin məlumatlarınız silinməyəcək."
 
 #: components/modal/modals/DeleteChannel.tsx
 #: components/modal/modals/LeaveServer.tsx
@@ -4250,8 +4100,7 @@ msgstr "Yenidən dəvət edilmədikdə yenidən qoşula bilməyəcəksiniz."
 msgid "You're already part of this group."
 msgstr ""
 
-#: components/i18n/errors.tsx
-#: components/modal/modals/Invite.tsx
+#: components/i18n/errors.tsx components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr ""
 
@@ -4286,7 +4135,10 @@ msgid "Your {0} is under review"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
+msgid ""
+"Your account and all of your data (including your messages and friends list) "
+"will be queued for deletion. A confirmation email will be sent - you can "
+"cancel this within 7 days by contacting support."
 msgstr ""
 "Hesabınız və bütün məlumatlarınız (mesajlarınız və dostlar siyahısı daxil "
 "olmaqla) silinmək üçün növbəyə alınacaq. Təsdiq e-poçtu göndəriləcək - "
@@ -4329,9 +4181,231 @@ msgid "Your role ranking is too low to take this action."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
+msgid ""
+"Your session ended, possibly because you logged out on another device. Log "
+"in again to continue."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "Your user has already been created? Try logging in again or refreshing the app."
+msgid ""
+"Your user has already been created? Try logging in again or refreshing the "
+"app."
 msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in category {category}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to yoink"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Click the star on GIFs to stash them here."
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid ""
+"Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Favourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Favourite GIF"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Favourites"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Frequently Used"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
+#: components/app/menus/ServerFolderContextMenu.tsx
+msgid "Mark folder as read"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No recent channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No results"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Pro tip:"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Search channels"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Search for emojis..."
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Search for GIFs..."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Server: {name}"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid ""
+"Start searches with <0>@</0> <1>#</1> <2>!</2> <3>*</3> to narrow results."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Unfavourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Unfavourite GIF"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Where would you like to go?"
+msgstr ""
+
+#~ msgid "About"
+#~ msgstr "Haqqında"
+
+#~ msgid "Check your mail!"
+#~ msgstr "Poçtunuzu yoxlayın!"
+
+#~ msgid "Create a group"
+#~ msgstr "Qrup yaradın"
+
+#~ msgid "Create a new role"
+#~ msgstr "Yeni bir rol yaradın"
+
+#~ msgid "Create an account"
+#~ msgstr "Hesab yarat"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "Testerlər serverinə get"
+
+#~ msgid "Hello!"
+#~ msgstr "Salam!"
+
+#~ msgid "Login"
+#~ msgstr "Daxil ol"
+
+#~ msgid "Privacy Policy"
+#~ msgstr "Gizlilik Siyasəti"
+
+#~ msgid "Register"
+#~ msgstr "Qeydiyyatdan keçin"
+
+#~ msgid "Terms of Service"
+#~ msgstr "Xidmət Şərtləri"
+
+#~ msgid "View older updates"
+#~ msgstr "Köhnə yeniləmələrə baxın"
+
+#~ msgid "Welcome to"
+#~ msgstr "Xoş gəlmisiniz"
+
+#~ msgid "Welcome!"
+#~ msgstr "Xoşgəldiniz!"
+
+#~ msgid ""
+#~ "You can also right-click the user icon in the top left, or left click it "
+#~ "if you're already home."
+#~ msgstr ""
+#~ "Siz həmçinin yuxarı sol küncdəki istifadəçi ikonasına sağ klikləyə və ya "
+#~ "artıq evdəsinizsə, sol klikləyə bilərsiniz."
