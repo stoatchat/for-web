@@ -108,11 +108,23 @@ export function EmojiPicker(props: { channel?: Channel }) {
   );
 
   // emoji from other servers need permission
-  const servers = createMemo(() =>
-    props.channel?.server && !props.channel.havePermission("UseExternalEmojis")
-      ? [props.channel.server]
-      : ordering.orderedServers(client()),
-  );
+  const servers = createMemo(() => {
+    if (
+      props.channel?.server &&
+      !props.channel.havePermission("UseExternalEmojis")
+    ) {
+      return [props.channel.server];
+    }
+
+    const ordered = ordering.orderedServers(client());
+    if (props.channel?.server) {
+      return [
+        props.channel.server,
+        ...ordered.filter((server) => server.id !== props.channel!.server?.id),
+      ];
+    }
+    return ordered;
+  });
 
   const favouriteEmojis = () =>
     favourites.emojis().filter((id) => {
