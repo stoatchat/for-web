@@ -1,7 +1,7 @@
 import { Match, Switch } from "solid-js";
 import { styled } from "styled-system/jsx";
 
-import { VoiceStatus as APIVoiceStatus } from "stoat.js";
+import { VoiceStatus as APIVoiceStatus } from "@stoat/lib";
 
 import { Symbol } from "../utils";
 

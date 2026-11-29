@@ -3,7 +3,7 @@ import { useNavigate } from "@solidjs/router";
 import { detect } from "detect-browser";
 import { Accessor, Setter, createMemo, createSignal } from "solid-js";
 
-import { API, Client, ConnectionState, ProtocolV1 } from "stoat.js";
+import { API, Client, ConnectionState, ProtocolV1 } from "@stoat/lib";
 
 import { useError } from "@revolt/i18n";
 import { ModalControllerExtended } from "@revolt/modal";

@@ -15,7 +15,7 @@ import { createResizeObserver } from "@solid-primitives/resize-observer";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import type { Channel, Emoji, Server } from "stoat.js";
+import type { Channel, Emoji, Server } from "@stoat/lib";
 
 import { EmojiContextMenu } from "@revolt/app/menus/EmojiContextMenu";
 import { useClient } from "@revolt/client";

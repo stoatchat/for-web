@@ -2,8 +2,8 @@ import { Match, Show, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
+import { ServerPublicInvite } from "@stoat/lib";
 import { useMutation } from "@tanstack/solid-query";
-import { ServerPublicInvite } from "stoat.js";
 
 import { Avatar, Dialog, DialogProps, Row } from "@revolt/ui";
 

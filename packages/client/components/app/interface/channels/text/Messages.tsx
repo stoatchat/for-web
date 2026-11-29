@@ -16,8 +16,8 @@ import {
   splitProps,
 } from "solid-js";
 
+import { Channel, Message as MessageInterface } from "@stoat/lib";
 import isEqual from "lodash.isequal";
-import { Channel, Message as MessageInterface } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useClientLifecycle } from "@revolt/client";

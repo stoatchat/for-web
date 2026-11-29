@@ -1,5 +1,5 @@
 import { CONFIGURATION } from "@revolt/common";
-import { User } from "stoat.js";
+import { User } from "@stoat/lib";
 
 import { AbstractStore } from ".";
 import { State } from "..";

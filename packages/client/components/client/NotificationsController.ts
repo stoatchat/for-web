@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/solid/macro";
 
-import { Client } from "stoat.js";
+import { Client } from "@stoat/lib";
 
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";

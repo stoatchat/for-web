@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
+import type { Channel, Server } from "@stoat/lib";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
-import type { Channel, Server } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
