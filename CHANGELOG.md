@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.0...stoat-for-web-v0.18.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* dialog content not using full width ([#1839](https://github.com/stoatchat/for-web/issues/1839)) ([47541af](https://github.com/stoatchat/for-web/commit/47541af47a55f2c054267fe80061c33d76920d64))
+
 ## [0.18.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.17.0...stoat-for-web-v0.18.0) (2026-11-28)
 
 
