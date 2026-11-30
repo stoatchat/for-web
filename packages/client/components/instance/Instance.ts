@@ -3,7 +3,7 @@ import { Accessor, createMemo, createSignal } from "solid-js";
 
 import { CONFIGURATION } from "@revolt/common";
 import { AppConfig, STOAT_HOST } from "@revolt/common/lib/env";
-import { Client, UserLimits } from "stoat.js";
+import { Client, UserLimits } from "@stoat/lib";
 
 import { DefaultHost } from ".";
 
@@ -107,10 +107,7 @@ export default class Instance {
       return this.client;
     }
 
-    //TODO Client.dispose() method
-    this.client.events.removeAllListeners();
-    this.client.removeAllListeners();
-    this.client.events.disconnect();
+    this.client.dispose();
 
     this.#setCli(_newClient(this.apiUrl));
     return this.client;

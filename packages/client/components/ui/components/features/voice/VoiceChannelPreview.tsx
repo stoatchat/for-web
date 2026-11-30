@@ -7,8 +7,8 @@ import {
   useTracks,
 } from "solid-livekit-components";
 
+import { Channel, VoiceParticipant } from "@stoat/lib";
 import { Track } from "livekit-client";
-import { Channel, VoiceParticipant } from "stoat.js";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 

@@ -39,9 +39,6 @@ mise install:frozen
 # build deps:
 mise build:deps
 
-# or build a specific dep (e.g. stoat.js updates):
-# pnpm --filter stoat.js run build
-
 # customise the .env
 cp packages/client/.env.example packages/client/.env
 

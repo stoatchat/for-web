@@ -48,7 +48,7 @@ export default defineConfig({
     }),
     VitePWA({
       srcDir: "src",
-      registerType: "autoUpdate",
+      registerType: "prompt",
       filename: "serviceWorker.ts",
       strategies: "injectManifest",
       injectManifest: {
@@ -134,6 +134,7 @@ export default defineConfig({
         }),
         {},
       ),
+      "@stoat/lib": resolve(__dirname, "src/lib"),
     },
   },
 });
