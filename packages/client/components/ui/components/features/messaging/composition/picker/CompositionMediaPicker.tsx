@@ -15,7 +15,7 @@ import { Portal } from "solid-js/web";
 import { Motion, Presence } from "solid-motionone";
 
 import { flip, offset, shift } from "@floating-ui/dom";
-import type { Channel } from "stoat.js";
+import type { Channel } from "@stoat/lib";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 

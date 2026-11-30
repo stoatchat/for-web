@@ -16,6 +16,7 @@ import { Portal } from "solid-js/web";
 
 import { AutoSizer } from "@dschz/solid-auto-sizer";
 import { autoUpdate, flip, shift } from "@floating-ui/dom";
+import { Channel, ServerMember, ServerRole, User } from "@stoat/lib";
 import autocomplete, {
   ActionKind,
   closeAutocomplete,
@@ -34,7 +35,6 @@ import { keymap } from "prosemirror-keymap";
 import { Node } from "prosemirror-model";
 import { EditorState, EditorStateConfig, Selection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
-import { Channel, ServerMember, ServerRole, User } from "stoat.js";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 

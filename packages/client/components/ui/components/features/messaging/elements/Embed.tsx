@@ -6,7 +6,7 @@ import {
   TextEmbed as TextEmbedClass,
   VideoEmbed,
   WebsiteEmbed,
-} from "stoat.js";
+} from "@stoat/lib";
 import { css } from "styled-system/css";
 
 import { isGif as isGifLib } from "@revolt/common/lib/gifs";

@@ -1,8 +1,8 @@
 import { For, createMemo } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { API, Server, ServerRole } from "@stoat/lib";
 import { createFormControl, createFormGroup } from "solid-forms";
-import { API, Server, ServerRole } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

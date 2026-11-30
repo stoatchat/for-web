@@ -2,8 +2,8 @@ import { createFormControl, createFormGroup, IFormGroup } from "solid-forms";
 import { createEffect, createSignal, JSX, on, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { API, User, UserProfile } from "@stoat/lib";
 import { useQueryClient } from "@tanstack/solid-query";
-import { API, User, UserProfile } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";

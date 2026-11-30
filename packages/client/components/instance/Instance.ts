@@ -3,7 +3,7 @@ import { Accessor, createMemo, createSignal } from "solid-js";
 
 import { CONFIGURATION } from "@revolt/common";
 import { AppConfig, STOAT_HOST } from "@revolt/common/lib/env";
-import { Client, UserLimits } from "stoat.js";
+import { Client, UserLimits } from "@stoat/lib";
 
 import { DefaultHost } from ".";
 

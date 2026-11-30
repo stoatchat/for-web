@@ -134,6 +134,7 @@ export default defineConfig({
         }),
         {},
       ),
+      "@stoat/lib": resolve(__dirname, "src/lib"),
     },
   },
 });

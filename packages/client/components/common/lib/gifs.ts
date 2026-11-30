@@ -1,4 +1,4 @@
-import { MessageEmbed, WebsiteEmbed } from "stoat.js";
+import { MessageEmbed, WebsiteEmbed } from "@stoat/lib";
 
 /**
  * Full origins of gif providers allowed to embed.

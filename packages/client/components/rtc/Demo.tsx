@@ -11,8 +11,8 @@ import {
   useTracks,
 } from "solid-livekit-components";
 
+import { Channel } from "@stoat/lib";
 import { Track } from "livekit-client";
-import { Channel } from "stoat.js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
