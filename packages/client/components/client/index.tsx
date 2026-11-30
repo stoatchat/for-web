@@ -74,7 +74,7 @@ export function ClientContext(props: {
   });
 
   createEffect(() => {
-    if (!device.isPWA && !window.native) {
+    if (!device.isPWA) {
       const badgeVal = instance.client.ready()
         ? //Friend requests
           instance.client.users.filter(
@@ -108,8 +108,13 @@ export function ClientContext(props: {
 let origIcon: string,
   lastVal = 0;
 
-/** Set the favicon notification badge */
+/** Set the notification badge */
 async function setBadge(value: number) {
+  if (window.native?.setBadgeCount) {
+    window.native.setBadgeCount(value);
+    return;
+  }
+
   const icon = document.querySelector(
       'link[rel="shortcut icon"]',
     ) as HTMLLinkElement,

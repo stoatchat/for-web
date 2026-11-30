@@ -40,6 +40,7 @@ declare global {
           }[],
         ) => void,
       ): void;
+      setBadgeCount?(count: number): void;
       screenPickerCallback(idx: number, audio: boolean): void;
       isWayland?(): Promise<boolean>;
     };
