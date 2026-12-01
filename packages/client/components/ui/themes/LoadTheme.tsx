@@ -103,8 +103,9 @@ export function LoadTheme() {
           ? "--md-sys-color-surface-container-lowest"
           : "--md-sys-color-surface-container-high"
       ];
+    // iOS takes the status bar from the background colour, gradients don't count
     document.documentElement.style.background =
-      document.body.style.background = `linear-gradient(${top} 50%, ${bottom} 50%)`;
+      document.body.style.background = `linear-gradient(${top} 50%, ${bottom} 50%) ${top}`;
   });
 
   //Match system UI (keyboard, form controls) to the theme
