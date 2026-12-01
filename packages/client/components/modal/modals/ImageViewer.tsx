@@ -46,18 +46,25 @@ export function ImageViewerModal(
     if (!pointers.delete(e.pointerId)) return;
     panzoom.handleUp(e);
 
-    // Double tap zooms in on that spot, or back out
     if (e.type !== "pointerup" || pointers.size || !tapStart) return;
     if (Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10) return;
+
+    // One click on desktop, double tap on touch
+    if (e.pointerType === "mouse") return toggleZoom(e);
 
     const now = performance.now();
     if (now - lastTap < 300) {
       lastTap = 0;
-      if (panzoom.getScale() > 1) panzoom.reset();
-      else panzoom.zoomToPoint(2.5, e);
+      toggleZoom(e);
     } else {
       lastTap = now;
     }
+  }
+
+  // Zoom in on that spot, or back out if already zoomed
+  function toggleZoom(e: PointerEvent) {
+    if (panzoom.getScale() > 1) panzoom.reset();
+    else panzoom.zoomToPoint(2.5, e);
   }
 
   function onMouseWheel(event: WheelEvent) {
