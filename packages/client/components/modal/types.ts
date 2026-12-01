@@ -1,4 +1,3 @@
-import { TrackReference } from "solid-livekit-components";
 import {
   API,
   Bot,
@@ -18,8 +17,9 @@ import {
   Session,
   File as StoatFile,
   User,
-  VideoEmbed,
-} from "stoat.js";
+  WebsiteEmbed,
+} from "@stoat/lib";
+import { TrackReference } from "solid-livekit-components";
 
 import type { SettingsConfigurations } from "@revolt/app";
 import { CategoryData } from "@revolt/app/menus/CategoryContextMenu";
@@ -168,7 +168,7 @@ export type Modals =
   | {
       type: "image_viewer";
       embed?: ImageEmbed;
-      gif?: VideoEmbed;
+      gif?: WebsiteEmbed;
       file?: StoatFile;
       originalUrl?: string;
     }
@@ -391,4 +391,7 @@ export type Modals =
     }
   | {
       type: "quick_switch";
+    }
+  | {
+      type: "avatar_radius";
     };

@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useUsers } from "@revolt/markdown/users";
@@ -71,8 +71,6 @@ const Preview = styled("div", {
     flexDirection: "column",
     gap: "var(--gap-sm)",
     padding: "var(--gap-lg)",
-
-    color: "var(--md-sys-color-on-surface)",
   },
 });
 

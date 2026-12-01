@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 
 import { useClient } from "@revolt/client";
 import { debounce } from "@revolt/common";
@@ -452,7 +452,8 @@ export function MessageComposition(props: Props) {
             <IconButton
               _compositionSendMessage
               size="sm"
-              variant={canSend() ? "filled" : "tonal"}
+              variant="filled"
+              selected={canSend()}
               shape="square"
               isDisabled={!canSend()}
               onPress={sendMessage}

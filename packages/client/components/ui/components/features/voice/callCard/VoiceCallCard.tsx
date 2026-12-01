@@ -13,7 +13,7 @@ import {
 import { Portal } from "solid-js/web";
 
 import { createResizeObserver } from "@solid-primitives/resize-observer";
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useVoice } from "@revolt/rtc";
@@ -358,7 +358,8 @@ const Card = styled("div", {
     transitionTimingFunction: "ease-in-out",
 
     borderRadius: "var(--borderRadius-lg)",
-    background: "var(--md-sys-color-secondary-container)",
+    background: "var(--md-sys-color-surface-container-high)",
+    color: "var(--md-sys-color-on-surface)",
   },
   variants: {
     active: {

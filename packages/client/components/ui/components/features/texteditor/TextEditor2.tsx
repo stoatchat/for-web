@@ -1,4 +1,4 @@
-import { Accessor, createEffect, on, onMount } from "solid-js";
+import { Accessor, createEffect, on, onCleanup, onMount } from "solid-js";
 
 import { defaultKeymap, history } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
@@ -10,6 +10,7 @@ import { scrollableStyles } from "../../../directives/scrollable";
 import { AutoCompleteSearchSpace } from "../../utils/autoComplete";
 
 import { useDevice } from "@revolt/common";
+import { useState } from "@revolt/state";
 import { codeMirrorAutoComplete } from "./codeMirrorAutoComplete";
 import { isInFencedCodeBlock } from "./codeMirrorCommon";
 import { smartLineWrapping } from "./codeMirrorLineWrap";
@@ -75,6 +76,7 @@ export function TextEditor2(props: Props) {
   const editorScrollbarClasses = scrollableStyles();
 
   const { isMobile } = useDevice();
+  const { favourites } = useState();
   const codeMirror = document.createElement("div");
   codeMirror.className = editor;
 
@@ -154,7 +156,9 @@ export function TextEditor2(props: Props) {
 
         /* Autocomplete */
         // eslint-disable-next-line solid/reactivity
-        codeMirrorAutoComplete(props.autoCompleteSearchSpace),
+        codeMirrorAutoComplete(props.autoCompleteSearchSpace, (emoji) =>
+          favourites.recordUse(emoji),
+        ),
 
         /* Custom items */
         codeMirrorWidgets(),
@@ -241,6 +245,10 @@ export function TextEditor2(props: Props) {
       },
     ),
   );
+
+  // Tear down CodeMirror's window/scroll listeners and observers, which
+  // otherwise keep this editor (and the whole UI around it) alive forever
+  onCleanup(() => view.destroy());
 
   // auto focus on mount
   onMount(

@@ -1,7 +1,7 @@
 import { Match, Show, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import type { Message } from "stoat.js";
+import type { Message } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { Row } from "@revolt/ui/components/layout";
@@ -108,7 +108,7 @@ export function MessageReplyPreview(props: Props) {
       <ReplyTo>
         <Trans>Replying to</Trans>
       </ReplyTo>
-      <MessageReply message={props.message} noDecorations />
+      <MessageReply message={props.message} noDecorations preview />
       <Row gap="lg" align>
         <Show when={!props.self}>
           <MentionToggle mention={props.mention} onClick={props.toggle}>

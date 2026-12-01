@@ -20,9 +20,8 @@ COPY patches/ patches/
 # Install dependencies
 RUN pnpm install --frozen-lockfile
 
-# Build sub-dependencies (stoat.js, livekit-components, lingui plugins, panda css etc)
-RUN pnpm --filter stoat.js build && \
-  pnpm --filter solid-livekit-components build && \
+# Build sub-dependencies (livekit-components, lingui plugins, panda css etc)
+RUN pnpm --filter solid-livekit-components build && \
   pnpm --filter client exec lingui compile --typescript && \
   pnpm --filter client exec node scripts/copyAssets.mjs && \
   pnpm --filter client exec panda codegen
@@ -38,6 +37,7 @@ ENV VITE_DEV_WS_URL=__VITE_WS_URL__
 ENV VITE_DEV_MEDIA_URL=__VITE_MEDIA_URL__
 ENV VITE_DEV_PROXY_URL=__VITE_PROXY_URL__
 ENV VITE_DEV_GIFBOX_URL=__VITE_GIFBOX_URL__
+ENV VITE_GIFBOX_API_KEY=__VITE_GIFBOX_API_KEY__
 ENV VITE_RNNOISE_WORKLET_CDN_URL=__VITE_RNNOISE_WORKLET_CDN_URL__
 
 ARG BASE_PATH=/

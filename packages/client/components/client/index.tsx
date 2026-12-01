@@ -9,7 +9,7 @@ import {
   useContext,
 } from "solid-js";
 
-import type { Client, User } from "stoat.js";
+import type { Client, User } from "@stoat/lib";
 
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";

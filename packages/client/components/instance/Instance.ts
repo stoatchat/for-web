@@ -3,7 +3,7 @@ import { Accessor, createMemo, createSignal } from "solid-js";
 
 import { CONFIGURATION } from "@revolt/common";
 import { AppConfig, STOAT_HOST } from "@revolt/common/lib/env";
-import { Client, UserLimits } from "stoat.js";
+import { Client, UserLimits } from "@stoat/lib";
 
 import { DefaultHost } from ".";
 
@@ -19,7 +19,10 @@ export default class Instance {
   readonly apiUrl: string;
   readonly mediaUrl: string;
   readonly proxyUrl: string;
+  /** Gifbox server origin */
   readonly gifboxUrl: string;
+  /** Gifbox API key; when unset, the Stoat picker API is used */
+  readonly gifboxApiKey: string | undefined;
 
   #cli;
   #setCli;
@@ -43,8 +46,8 @@ export default class Instance {
     this.apiUrl = appCfg.api;
     this.mediaUrl = apiCfg.features.autumn.url;
     this.proxyUrl = apiCfg.features.january.url;
-    //TODO Gifbox URL from backend
-    this.gifboxUrl = CONFIGURATION.DEV_GIFBOX_URL || "https://api.gifbox.me";
+    this.gifboxUrl = CONFIGURATION.DEV_GIFBOX_URL || "https://rpc.gifbox.me";
+    this.gifboxApiKey = CONFIGURATION.GIFBOX_API_KEY || undefined;
 
     //Features
     this.config = apiCfg;
@@ -104,10 +107,7 @@ export default class Instance {
       return this.client;
     }
 
-    //TODO Client.dispose() method
-    this.client.events.removeAllListeners();
-    this.client.removeAllListeners();
-    this.client.events.disconnect();
+    this.client.dispose();
 
     this.#setCli(_newClient(this.apiUrl));
     return this.client;

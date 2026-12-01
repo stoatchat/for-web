@@ -3,15 +3,15 @@
  */
 import "./sentry";
 
-import { JSX, onMount } from "solid-js";
+import { JSX, createEffect, on, onMount } from "solid-js";
 import { render } from "solid-js/web";
 
 import { attachDevtoolsOverlay } from "@solid-devtools/overlay";
 import { Navigate, Route, Router, useParams } from "@solidjs/router";
+import { PublicBot, PublicChannelInvite } from "@stoat/lib";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
 import "material-symbols";
 import "mdui/mdui.css";
-import { PublicBot, PublicChannelInvite } from "stoat.js";
 
 import FlowCheck from "@revolt/auth/src/flows/FlowCheck";
 import FlowConfirmReset from "@revolt/auth/src/flows/FlowConfirmReset";
@@ -115,6 +115,16 @@ function BotRedirect() {
   return <PWARedirect />;
 }
 
+/**
+ * Drop cached queries whenever the active client is replaced, so they no longer
+ * hold into old data.
+ */
+function QueryCacheReset(props: { client: QueryClient }) {
+  const client = useClient();
+  createEffect(on(client, () => props.client.clear(), { defer: true }));
+  return null;
+}
+
 function MountContext(props: { children?: JSX.Element }) {
   const client = new QueryClient();
 
@@ -126,6 +136,7 @@ function MountContext(props: { children?: JSX.Element }) {
             <SoundContext>
               <VoiceContext>
                 <QueryClientProvider client={client}>
+                  <QueryCacheReset client={client} />
                   {props.children}
                   <ModalRenderer />
                   <FloatingManager />

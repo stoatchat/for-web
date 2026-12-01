@@ -1,7 +1,7 @@
 import { batch } from "solid-js";
 
 import { ReactiveSet } from "@solid-primitives/set";
-import { Client } from "stoat.js";
+import { Client } from "@stoat/lib";
 
 import { State } from "..";
 
@@ -46,6 +46,7 @@ export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
   default(): TypeSynchronisation {
     return {
       revision: {
+        favourites: 0,
         ordering: 0,
         notifications: 0,
         "release-notes": 0,

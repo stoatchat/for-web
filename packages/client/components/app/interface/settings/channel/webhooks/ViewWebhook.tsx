@@ -2,8 +2,8 @@ import { createFormControl, createFormGroup } from "solid-forms";
 import { Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { API, ChannelWebhook } from "@stoat/lib";
 import { useMutation } from "@tanstack/solid-query";
-import { API, ChannelWebhook } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";

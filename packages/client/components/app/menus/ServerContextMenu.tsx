@@ -1,8 +1,8 @@
 import { For, Show } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { Server } from "@stoat/lib";
 import dayjs from "dayjs";
-import { Server } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
