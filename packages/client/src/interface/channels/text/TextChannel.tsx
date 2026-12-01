@@ -166,6 +166,19 @@ export function TextChannel(props: ChannelPageProps) {
   // Sidebar scroll target
   let sidebarScrollTargetElement!: HTMLDivElement;
 
+  // A role preview without ReadMessageHistory can't see messages, search or pins
+  const canReadHistory = () =>
+    !props.channel.server?.previewRoles ||
+    props.channel.havePermission("ReadMessageHistory");
+
+  const historyHidden = () => (
+    <HistoryHidden>
+      <Text class="body" size="large">
+        <Trans>This role can't read the message history in this channel.</Trans>
+      </Text>
+    </HistoryHidden>
+  );
+
   // Sidebar state
   const [sidebarState, setSidebarState] = createSignal<SidebarState>({
     state: "default",
@@ -221,21 +234,7 @@ export function TextChannel(props: ChannelPageProps) {
             <VoiceChannelCallCardMount channel={props.channel} />
           </Show>
 
-          <Show
-            when={
-              !props.channel.server?.previewRoles ||
-              props.channel.havePermission("ReadMessageHistory")
-            }
-            fallback={
-              <HistoryHidden>
-                <Text class="body" size="large">
-                  <Trans>
-                    This role can't read the message history in this channel.
-                  </Trans>
-                </Text>
-              </HistoryHidden>
-            }
-          >
+          <Show when={canReadHistory()} fallback={historyHidden()}>
             <Messages
               channel={props.channel}
               lastReadId={lastId}
@@ -295,12 +294,14 @@ export function TextChannel(props: ChannelPageProps) {
                       Search Results
                     </Text>
                   </SidebarTitle>
-                  <TextSearchSidebar
-                    channel={props.channel}
-                    query={{
-                      query: (sidebarState() as { query: string }).query,
-                    }}
-                  />
+                  <Show when={canReadHistory()} fallback={historyHidden()}>
+                    <TextSearchSidebar
+                      channel={props.channel}
+                      query={{
+                        query: (sidebarState() as { query: string }).query,
+                      }}
+                    />
+                  </Show>
                 </WideSidebarContainer>
               </Match>
               <Match when={sidebarState().state === "pins"}>
@@ -310,10 +311,12 @@ export function TextChannel(props: ChannelPageProps) {
                       Pinned Messages
                     </Text>
                   </SidebarTitle>
-                  <TextSearchSidebar
-                    channel={props.channel}
-                    query={{ pinned: true, sort: "Latest" }}
-                  />
+                  <Show when={canReadHistory()} fallback={historyHidden()}>
+                    <TextSearchSidebar
+                      channel={props.channel}
+                      query={{ pinned: true, sort: "Latest" }}
+                    />
+                  </Show>
                 </WideSidebarContainer>
               </Match>
             </Switch>

@@ -131,6 +131,13 @@ export function MessageComposition(props: Props) {
     ),
   );
 
+  // The editor is recreated when a preview or timeout ends, so start it from the draft
+  createEffect(
+    on([readOnly, isTimedOut], () => setInitialValue([currentValue()]), {
+      defer: true,
+    }),
+  );
+
   createEffect(
     on(
       () => currentValue(),
