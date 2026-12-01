@@ -3,7 +3,7 @@ import {
   getEmojiByShorthand,
   isCustomEmoji,
 } from "@revolt/ui";
-import { WebsiteEmbed } from "stoat.js";
+import { WebsiteEmbed } from "@stoat/lib";
 import { AbstractSyncedStore } from ".";
 import { State } from "..";
 

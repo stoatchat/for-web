@@ -1,5 +1,5 @@
-import { Client } from "stoat.js";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { Client } from "../../../lib";
 
 const VIEW = 2 ** 20;
 const READ = 2 ** 21;

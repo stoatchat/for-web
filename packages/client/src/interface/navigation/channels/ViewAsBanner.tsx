@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 
 import { Plural, Trans } from "@lingui/solid/macro";
-import type { Server } from "stoat.js";
+import type { Server } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

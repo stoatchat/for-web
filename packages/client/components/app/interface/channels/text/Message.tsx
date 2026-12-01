@@ -13,7 +13,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import { Message as MessageInterface } from "stoat.js";
+import { Message as MessageInterface } from "@stoat/lib";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime } from "ulid";
@@ -410,7 +410,7 @@ export function Message(props: Props) {
             props.message.reactions as never as Map<string, Set<string>>
           }
           interactions={props.message.interactions}
-          userId={client().user!.id}
+          userId={client().user?.id}
           addReaction={react}
           removeReaction={unreact}
         />

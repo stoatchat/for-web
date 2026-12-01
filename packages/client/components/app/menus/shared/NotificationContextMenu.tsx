@@ -1,8 +1,8 @@
 import { For, Match, Show, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { Channel } from "@stoat/lib";
 import dayjs from "dayjs";
-import { Channel } from "stoat.js";
 
 import { useState } from "@revolt/state";
 import { Column, Symbol, Text, Time } from "@revolt/ui";

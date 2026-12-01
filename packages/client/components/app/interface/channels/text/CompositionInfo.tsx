@@ -3,7 +3,7 @@ import { For, Match, Show, Switch, createMemo, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { createResizeObserver } from "@solid-primitives/resize-observer";
-import { Channel, User } from "stoat.js";
+import { Channel, User } from "@stoat/lib";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -87,7 +87,7 @@ export function CompositionInfo(props: Props) {
         props.channel.typing.filter(
           (user) =>
             typeof user !== "undefined" &&
-            user.id !== client().user!.id &&
+            user.id !== client().user?.id &&
             user.relationship !== "Blocked",
         ) as User[]
       )

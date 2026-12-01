@@ -5,8 +5,8 @@ import { useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Slider, Symbol, Text } from "@revolt/ui";
 import { useNavigate } from "@solidjs/router";
+import type { Channel, Message, ServerMember, User } from "@stoat/lib";
 import { type JSX, Match, Show, Switch } from "solid-js";
-import type { Channel, Message, ServerMember, User } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import {

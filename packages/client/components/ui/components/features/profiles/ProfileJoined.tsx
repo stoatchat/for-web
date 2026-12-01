@@ -1,7 +1,7 @@
 import { Show } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { ServerMember, User } from "stoat.js";
+import { ServerMember, User } from "@stoat/lib";
 
 import { timeLocale, useTime } from "@revolt/i18n";
 

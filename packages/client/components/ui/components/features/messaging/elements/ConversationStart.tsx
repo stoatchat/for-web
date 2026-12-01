@@ -1,7 +1,7 @@
 import { Match, Show, Switch, createMemo } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { Text } from "../../../design";

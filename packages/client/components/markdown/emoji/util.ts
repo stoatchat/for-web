@@ -1,4 +1,4 @@
-import { RE_CUSTOM_EMOJI } from "stoat.js";
+import { RE_CUSTOM_EMOJI } from "@stoat/lib";
 
 import emojiRegex from "emoji-regex";
 

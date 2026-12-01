@@ -2,7 +2,7 @@ import { useNavigate } from "@solidjs/router";
 import { Match, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { PublicChannelInvite } from "stoat.js";
+import { PublicChannelInvite } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

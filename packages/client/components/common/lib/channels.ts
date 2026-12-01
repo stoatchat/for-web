@@ -1,4 +1,4 @@
-import { Channel } from "stoat.js";
+import { Channel } from "@stoat/lib";
 
 const CHANNEL_ICONS = {
   TEXT_SIDEBAR: "grid_3x3",

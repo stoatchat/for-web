@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Server } from "stoat.js";
+import { Server } from "@stoat/lib";
 
 import { TextWithEmoji } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";

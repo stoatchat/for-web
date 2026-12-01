@@ -1,8 +1,8 @@
 import { onCleanup, onMount, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { Server } from "@stoat/lib";
 import { useMutation } from "@tanstack/solid-query";
-import { Server } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

@@ -3,7 +3,7 @@ import { JSX, Match, Show, Switch } from "solid-js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import { WebsiteEmbed } from "stoat.js";
+import { WebsiteEmbed } from "@stoat/lib";
 
 import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useModals } from "@revolt/modal";

@@ -11,7 +11,7 @@ import {
 import { Portal } from "solid-js/web";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Channel, Server, User } from "stoat.js";
+import { Channel, Server, User } from "@stoat/lib";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 

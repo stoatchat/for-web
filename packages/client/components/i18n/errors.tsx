@@ -1,7 +1,7 @@
 import { createMemo, Match, Switch } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { API } from "stoat.js";
+import { API } from "@stoat/lib";
 
 import { AuthError } from "@revolt/state/stores/Auth";
 
