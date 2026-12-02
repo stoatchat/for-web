@@ -83,18 +83,26 @@ export function useNotifications() {
       !(await getPushWorker(getClient()))
     ) {
       // Push is on but the worker is gone, so quietly subscribe again
-      await enablePushSubscription();
+      await enablePushSubscription(true);
     }
 
     //Unproductive workers will not be tolerated in Soviet Russia
     //Also catches old ?@ workers. Safari can't always remove those, so only log real removals
-    const sesList = auth.getSessions().map((s) => pushScope(s.userId));
-    for (const worker of await navigator.serviceWorker.getRegistrations()) {
-      const wUrl = new URL(worker.scope);
-      const path = wUrl.pathname + wUrl.search;
+    const workers = await navigator.serviceWorker.getRegistrations();
+    const paths = workers.map((w) => {
+      const wUrl = new URL(w.scope);
+      return wUrl.pathname + wUrl.search;
+    });
+    const keep = auth.getSessions().flatMap((s) => {
+      const scope = pushScope(s.userId);
+      //Other saved accounts keep their old worker until they've moved over
+      return paths.includes(scope) ? [scope] : [scope, `${pwDir}?@${s.userId}`];
+    });
+    for (const [i, worker] of workers.entries()) {
+      const path = paths[i];
       if (
         path.startsWith(pwDir) &&
-        !sesList.includes(path) &&
+        !keep.includes(path) &&
         (await worker.unregister())
       ) {
         console.warn(`[push] Unregistered dead worker at ${path}`);
@@ -114,7 +122,7 @@ export function useNotifications() {
     }
   };
 
-  const enablePushSubscription = async () => {
+  const enablePushSubscription = async (repair = false) => {
     settings.pushNotificationsState = "allowed";
     try {
       await setUpServiceWorkerSubscription(getClient());
@@ -123,7 +131,8 @@ export function useNotifications() {
       snackbar.show({
         message: t`Failed to enable push notifications. Please try again later.`,
       });
-      settings.pushNotificationsState = "default";
+      //Leave it on after a failed repair so the next launch tries again
+      if (!repair) settings.pushNotificationsState = "default";
     }
   };
 
