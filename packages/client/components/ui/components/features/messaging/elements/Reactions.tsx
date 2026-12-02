@@ -185,6 +185,7 @@ function Reaction(props: {
   return (
     <Tooltip
       placement="top"
+      longPress
       content={() => (
         <Row align gap="lg">
           <span style={{ "--emoji-size": "3em" }}>

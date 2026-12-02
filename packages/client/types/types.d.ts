@@ -72,6 +72,11 @@ declare module "solid-js" {
            * Where the tooltip should be placed
            */
           placement: Placement;
+
+          /**
+           * Show the tooltip on touch long press instead of the parent's context menu
+           */
+          longPress?: boolean;
         } & (
           | {
               /**
