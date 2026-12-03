@@ -310,11 +310,27 @@ export class Channel {
     )
       return false;
 
+    return !this.acknowledged;
+  }
+
+  /**
+   * Whether this channel is read to the latest message
+   */
+  get acknowledged(): boolean {
     const unread = this.#collection.client.channelUnreads.for(this);
+    if (!this.lastMessageId) return true;
     return (
-      (unread.lastMessageId ?? "0").localeCompare(this.lastMessageId) === -1 ||
-      unread.messageMentionIds.size > 0
+      (unread.lastMessageId ?? "0").localeCompare(this.lastMessageId) >= 0 &&
+      unread.messageMentionIds.size === 0
     );
+  }
+
+  /**
+   * The last read message of this channel
+   */
+  get lastReadMessageId(): string | undefined {
+    const unread = this.#collection.client.channelUnreads.for(this);
+    return unread.lastMessageId;
   }
 
   /**
@@ -547,6 +563,9 @@ export class Channel {
       msg.flags |= 1;
     }
 
+    // Save read status before sending the message (in-case a message comes in while sending)
+    const read = this.acknowledged;
+
     const message = await this.#collection.client.api.post(
       `/channels/${this.id as ""}/messages`,
       msg,
@@ -556,6 +575,10 @@ export class Channel {
         },
       },
     );
+
+    // Progress ack if channel was read before sending, bypassing rate limiter
+    if (read && (this.lastReadMessageId ?? "0").localeCompare(message._id) <= 0)
+      this.ack(message._id, true);
 
     return this.#collection.client.messages.getOrCreate(
       message._id,
@@ -781,8 +804,9 @@ export class Channel {
         lastMessageId,
       );
 
-      if (channelUnread.messageMentionIds.size) {
-        channelUnread.messageMentionIds.clear();
+      for (const mention of channelUnread.messageMentionIds.values()) {
+        if (lastMessageId.localeCompare(mention) >= 0)
+          channelUnread.messageMentionIds.delete(mention);
       }
     });
 
@@ -799,11 +823,12 @@ export class Channel {
       );
     };
 
-    if (skipRateLimiter) return performAck();
+    if (skipRateLimiter) this.#ackLimit = +new Date() - 1;
 
     clearTimeout(this.#ackTimeout);
     if (this.#ackLimit && +new Date() > this.#ackLimit) {
       performAck();
+      return;
     }
 
     this.#ackTimeout = setTimeout(performAck, 1500) as unknown as number;
