@@ -105,6 +105,10 @@ export function KeybindContext(props: { children: JSXElement }) {
    * @returns Whether a hold action took the event
    */
   function onHoldKeyDown(event: KeyboardEvent) {
+    // a longer combo wins, so M for push to mute doesn't swallow Shift+M for mute
+    const press = resolveKeybind(event, sequences(), isBound);
+    const pressLength = press ? sequence(press).length : 0;
+
     let matched = false;
     for (const action of HOLD_ACTIONS) {
       if (!holdListeners[action]!.size) continue;
@@ -112,6 +116,7 @@ export function KeybindContext(props: { children: JSXElement }) {
       const seq = sequence(action);
       if (!sequenceHasKey(seq, event.key) || !matchesSequence(seq, event))
         continue;
+      if (pressLength > seq.length) continue;
 
       matched = true;
       setHeld(action, true);
