@@ -522,8 +522,9 @@ export function Messages(props: Props) {
     // Scroll to the bottom if we're already at the end
     // Scroll the list itself, scrollIntoView drags the page up on iOS
     if (isAtEnd()) {
+      // The list is reversed, so 0 is the bottom
       const el = findScrollContainer(listRef());
-      el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      el?.scrollTo({ top: 0, behavior: "smooth" });
     }
     // Otherwise fetch present messages
     else {
