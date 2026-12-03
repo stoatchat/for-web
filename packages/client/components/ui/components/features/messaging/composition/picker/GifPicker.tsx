@@ -95,6 +95,10 @@ type PickerGif = {
     width: number;
     height: number;
   };
+  /**
+   * Preview URL saved when favourited, playable on every device
+   */
+  favouritePreview?: string;
 };
 
 /**
@@ -659,6 +663,8 @@ function GifSearch(props: { query: string }) {
         .flatMap((page) => page.results)
         .flatMap((gif): PickerGif[] => {
           const preview = gifboxPreviewMedia(gif.media, canPlayVp9);
+          // favourites sync to other devices, so don't save WebM
+          const favourite = gifboxPreviewMedia(gif.media, false);
           return preview
             ? [
                 {
@@ -672,6 +678,7 @@ function GifSearch(props: { query: string }) {
                     width: preview.media.width,
                     height: preview.media.height,
                   },
+                  favouritePreview: favourite?.media.url,
                 },
               ]
             : [];
@@ -737,6 +744,28 @@ function GifLayout(props: {
   const client = useClient();
   const gifbox = useGifboxApi();
 
+  function toEmbed(gif: PickerGif, url = gif.preview.url) {
+    return new WebsiteEmbed(client(), {
+      original_url: gif.url,
+      ...(gif.preview.type === "image"
+        ? {
+            image: new ImageEmbed(client(), {
+              url,
+              width: gif.preview.width,
+              height: gif.preview.height,
+              size: "Preview",
+            }),
+          }
+        : {
+            video: new VideoEmbed(client(), {
+              url,
+              width: gif.preview.width,
+              height: gif.preview.height,
+            }),
+          }),
+    });
+  }
+
   /**
    * Send a GIF and report the share to Gifbox for popularity ranking
    */
@@ -781,26 +810,12 @@ function GifLayout(props: {
               }}
             >
               <Gif
-                gif={
-                  new WebsiteEmbed(client(), {
-                    original_url: gif.url,
-                    ...(gif.preview.type === "image"
-                      ? {
-                          image: new ImageEmbed(client(), {
-                            url: gif.preview.url,
-                            width: gif.preview.width,
-                            height: gif.preview.height,
-                            size: "Preview",
-                          }),
-                        }
-                      : {
-                          video: new VideoEmbed(client(), {
-                            url: gif.preview.url,
-                            width: gif.preview.width,
-                            height: gif.preview.height,
-                          }),
-                        }),
-                  })
+                gif={toEmbed(gif)}
+                favourite={
+                  gif.favouritePreview &&
+                  gif.favouritePreview !== gif.preview.url
+                    ? toEmbed(gif, gif.favouritePreview)
+                    : undefined
                 }
                 preSized
                 noModal
