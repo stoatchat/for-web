@@ -2,19 +2,32 @@ import {
   type JSXElement,
   createContext,
   createEffect,
+  createSignal,
   onCleanup,
   useContext,
 } from "solid-js";
 
+import { useState } from "@revolt/state";
+
 import {
   ACTION_PRIORITY,
+  HOLD_ACTIONS,
+  isTypingContext,
   KeybindAction,
+  matchesSequence,
   resolveKeybind,
+  sequenceHasKey,
 } from "./keybindActions";
 import { DEFAULT_MAC_SEQUENCES, DEFAULT_SEQUENCES } from "./keybindSequences";
 
 type KeybindContext = {
   createKeybind: (keybind: KeybindAction, callback: () => void) => void;
+  createHoldKeybind: (
+    keybind: KeybindAction,
+    callback: (held: boolean) => void,
+  ) => void;
+  sequence: (keybind: KeybindAction) => (string | RegExp)[];
+  defaultSequence: (keybind: KeybindAction) => (string | RegExp)[];
 };
 
 const keybindContext = createContext<KeybindContext>(null! as KeybindContext);
@@ -23,9 +36,24 @@ const keybindContext = createContext<KeybindContext>(null! as KeybindContext);
  * Keybinds whose browser default must be suppressed
  * (e.g. Ctrl+K focuses the address/search bar in Firefox)
  */
-const PREVENT_DEFAULT = new Set<KeybindAction>([KeybindAction.QUICK_SWITCH]);
+const PREVENT_DEFAULT = new Set<KeybindAction>([
+  KeybindAction.QUICK_SWITCH,
+  KeybindAction.VOICE_TOGGLE_MUTE,
+  KeybindAction.VOICE_TOGGLE_DEAFEN,
+]);
+
+/** Whether we're on a Mac */
+export const isMac = () => navigator.platform.startsWith("Mac");
+
+// the action whose keys are being recorded in settings, so global keys hold off
+const [recordingKeybind, setRecordingKeybind] = createSignal<KeybindAction>();
+export { recordingKeybind, setRecordingKeybind };
+/** Whether any keybind is being recorded */
+export const isRecordingKeybind = () => recordingKeybind() !== undefined;
 
 export function KeybindContext(props: { children: JSXElement }) {
+  const state = useState();
+
   /**
    * Keep track of active callbacks for each keybind action
    */
@@ -34,20 +62,74 @@ export function KeybindContext(props: { children: JSXElement }) {
     {} as Record<KeybindAction, Set<{ callback: () => void }>>,
   );
 
+  const holdListeners = HOLD_ACTIONS.reduce(
+    (d, k) => ({ ...d, [k]: new Set<{ callback: (held: boolean) => void }>() }),
+    {} as Record<
+      KeybindAction,
+      Set<{ callback: (held: boolean) => void }> | undefined
+    >,
+  );
+
   const isBound = (action: KeybindAction) => listeners[action].size > 0;
 
+  const defaults = isMac() ? DEFAULT_MAC_SEQUENCES : DEFAULT_SEQUENCES;
+
   /**
-   * Sequences for use
+   * Sequence for an action, taking the user's overrides into account
    */
-  const sequences = navigator.platform.startsWith("Mac")
-    ? DEFAULT_MAC_SEQUENCES
-    : DEFAULT_SEQUENCES;
+  const sequence = (action: KeybindAction) =>
+    state.keybinds.getOverride(action) ?? defaults[action];
+
+  const sequences = () =>
+    Object.fromEntries(
+      Object.values(KeybindAction).map((action) => [action, sequence(action)]),
+    ) as Record<KeybindAction, (string | RegExp)[]>;
+
+  /**
+   * Hold actions that are currently down
+   */
+  const held = new Set<KeybindAction>();
+
+  function setHeld(action: KeybindAction, value: boolean) {
+    if (held.has(action) === value) return;
+    if (value) held.add(action);
+    else held.delete(action);
+
+    for (const entry of [...holdListeners[action]!]) {
+      entry.callback(value);
+    }
+  }
+
+  /**
+   * Handle key down for hold actions
+   * @returns Whether a hold action took the event
+   */
+  function onHoldKeyDown(event: KeyboardEvent) {
+    let matched = false;
+    for (const action of HOLD_ACTIONS) {
+      if (!holdListeners[action]!.size) continue;
+
+      const seq = sequence(action);
+      if (!sequenceHasKey(seq, event.key) || !matchesSequence(seq, event))
+        continue;
+
+      matched = true;
+      setHeld(action, true);
+    }
+
+    // still let the key type in text boxes, but stop e.g. Space pressing a focused button
+    if (matched && !isTypingContext(event.target)) event.preventDefault();
+
+    return matched;
+  }
 
   /**
    * Handle key down event by resolving and firing the highest-priority matching keybind
    */
   function onKeyDown(event: KeyboardEvent) {
-    const fired = resolveKeybind(event, sequences, isBound);
+    if (onHoldKeyDown(event)) return;
+
+    const fired = resolveKeybind(event, sequences(), isBound);
     if (!fired) return;
 
     if (PREVENT_DEFAULT.has(fired)) {
@@ -73,10 +155,33 @@ export function KeybindContext(props: { children: JSXElement }) {
     }
   }
 
+  function onKeyUp(event: KeyboardEvent) {
+    for (const action of [...held]) {
+      if (sequenceHasKey(sequence(action), event.key)) {
+        setHeld(action, false);
+      }
+    }
+  }
+
+  // we won't see the key up once focus leaves, so let go of everything
+  function releaseAll() {
+    for (const action of [...held]) setHeld(action, false);
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) releaseAll();
+  }
+
   document.body.addEventListener("keydown", onKeyDown);
+  document.body.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", releaseAll);
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   onCleanup(() => {
     document.body.removeEventListener("keydown", onKeyDown);
+    document.body.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", releaseAll);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   });
 
   return (
@@ -87,6 +192,16 @@ export function KeybindContext(props: { children: JSXElement }) {
           listeners[keybind].add(entry);
           onCleanup(() => listeners[keybind].delete(entry));
         },
+        createHoldKeybind(keybind, callback) {
+          const entry = { callback };
+          holdListeners[keybind]!.add(entry);
+          onCleanup(() => {
+            holdListeners[keybind]!.delete(entry);
+            if (!holdListeners[keybind]!.size) held.delete(keybind);
+          });
+        },
+        sequence,
+        defaultSequence: (action) => defaults[action],
       }}
     >
       {props.children}
@@ -102,6 +217,27 @@ export function KeybindContext(props: { children: JSXElement }) {
 export function createKeybind(keybind: KeybindAction, callback: () => void) {
   const { createKeybind } = useContext(keybindContext);
   createKeybind(keybind, callback);
+}
+
+/**
+ * Listen for a keybind being held down and let go
+ * @param keybind Keybind, must be in HOLD_ACTIONS
+ * @param callback Called with true on press and false on release
+ */
+export function createHoldKeybind(
+  keybind: KeybindAction,
+  callback: (held: boolean) => void,
+) {
+  const { createHoldKeybind } = useContext(keybindContext);
+  createHoldKeybind(keybind, callback);
+}
+
+/**
+ * Look up current and default sequences for any keybind
+ */
+export function useKeybindSequences() {
+  const { sequence, defaultSequence } = useContext(keybindContext);
+  return { sequence, defaultSequence };
 }
 
 /**

@@ -17,6 +17,11 @@ export const DEFAULT_SEQUENCES: Record<KeybindAction, (string | RegExp)[]> = {
   [KeybindAction.CLOSE_FLOATING]: ["Escape"],
   [KeybindAction.CLOSE_SIDEBAR]: ["Escape"],
   [KeybindAction.QUICK_SWITCH]: ["Control", "k"],
+  // Ctrl+Shift+M/D are taken by the browser (profiles, bookmark all tabs)
+  [KeybindAction.VOICE_TOGGLE_MUTE]: ["Alt", "Shift", "m"],
+  [KeybindAction.VOICE_TOGGLE_DEAFEN]: ["Alt", "Shift", "d"],
+  [KeybindAction.VOICE_PUSH_TO_TALK]: [],
+  [KeybindAction.VOICE_PUSH_TO_MUTE]: [],
 };
 
 /**
@@ -46,4 +51,9 @@ export const DEFAULT_MAC_SEQUENCES: Record<KeybindAction, (string | RegExp)[]> =
     [KeybindAction.CLOSE_FLOATING]: ["Escape"],
     [KeybindAction.CLOSE_SIDEBAR]: ["Escape"],
     [KeybindAction.QUICK_SWITCH]: ["Meta" /* Command */, "k"],
+    // Option changes event.key on mac so stick to Control here
+    [KeybindAction.VOICE_TOGGLE_MUTE]: ["Control", "Shift", "m"],
+    [KeybindAction.VOICE_TOGGLE_DEAFEN]: ["Control", "Shift", "d"],
+    [KeybindAction.VOICE_PUSH_TO_TALK]: [],
+    [KeybindAction.VOICE_PUSH_TO_MUTE]: [],
   };
