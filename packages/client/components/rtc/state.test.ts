@@ -482,6 +482,22 @@ describe("Voice: push to mute", () => {
     expect(voice.microphone()).toBe(false);
   });
 
+  test("unmuting without mic permission stays muted and retries next time", async () => {
+    const { voice, room } = await joinVoiceActivity({ micOn: false });
+    const denied = Object.assign(new Error("denied"), {
+      name: "NotAllowedError",
+    });
+    room.localParticipant.setMicrophoneEnabled.mockRejectedValueOnce(denied);
+
+    await voice.toggleMute();
+    expect(voice.microphone()).toBe(false);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+
+    await voice.toggleMute();
+    expect(voice.microphone()).toBe(true);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+  });
+
   test("letting go while muted doesn't turn the mic on", async () => {
     const { voice, room } = await joinVoiceActivity({ micOn: false });
 

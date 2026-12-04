@@ -500,7 +500,14 @@ export class Voice {
           this.#settings.micOn && !this.#settings.deafen && this.keysAllowMic();
 
         if (room.localParticipant.isMicrophoneEnabled !== enabled) {
-          await room.localParticipant.setMicrophoneEnabled(enabled);
+          try {
+            await room.localParticipant.setMicrophoneEnabled(enabled);
+          } catch (e) {
+            // couldn't turn it on (e.g. no permission), so show it muted and
+            // let the next click try again
+            if (enabled) this.#settings.micOn = false;
+            throw e;
+          }
         }
       })
       .catch((e) => this.onErr(e)));
