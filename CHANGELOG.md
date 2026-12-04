@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.3...stoat-for-web-v0.19.0) (2026-12-04)
+
+
+### Features
+
+* Put the current server first in the emoji server list ([#1841](https://github.com/stoatchat/for-web/issues/1841)) ([07aa37b](https://github.com/stoatchat/for-web/commit/07aa37bd03c8e53a0343cd2e6ef07da7000ae7b8))
+
 ## [0.18.3](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.2...stoat-for-web-v0.18.3) (2026-12-04)
 
 
