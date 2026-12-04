@@ -12,6 +12,10 @@ import { SizedContent, Symbol } from "@revolt/ui/components/utils";
 
 export function Gif(props: {
   gif: WebsiteEmbed;
+  /**
+   * Embed saved when favourited, if different from the one shown
+   */
+  favourite?: WebsiteEmbed;
   preSized?: boolean;
   noModal?: boolean;
   /**
@@ -32,7 +36,7 @@ export function Gif(props: {
 
   return (
     <GifFavouriterHolder>
-      <GifFavouriter gif={props.gif} />
+      <GifFavouriter gif={props.favourite ?? props.gif} />
       <Switch>
         <Match when={props.gif.image}>
           <MaybeSizedContent
@@ -48,7 +52,7 @@ export function Gif(props: {
                     message={message}
                     reactPicker={reactPicker}
                     file={props.gif.image}
-                    gif={props.gif}
+                    gif={props.favourite ?? props.gif}
                   />
                 ),
               }}
@@ -85,7 +89,7 @@ export function Gif(props: {
                     message={message}
                     reactPicker={reactPicker}
                     file={props.gif.video}
-                    gif={props.gif}
+                    gif={props.favourite ?? props.gif}
                   />
                 ),
               }}
