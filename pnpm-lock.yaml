@@ -195,7 +195,7 @@ importers:
         version: 1.5.4(solid-js@1.9.14)
       '@solid-primitives/set':
         specifier: ^0.7.1
-        version: 0.7.1(solid-js@1.9.14)
+        version: 0.7.6(solid-js@1.9.14)
       '@solidjs/router':
         specifier: ^0.15.3
         version: 0.15.3(solid-js@1.9.14)
@@ -3380,8 +3380,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.14
 
-  '@solid-primitives/set@0.7.1':
-    resolution: {integrity: sha512-mB5SfKHnyTlVZGLhh5BDivDemKWtMePNyUX3FIiBisTf7mkJZVFdgiKLO0l+QaOlRKM5+VsRT1pThL5grl2sig==}
+  '@solid-primitives/set@0.7.6':
+    resolution: {integrity: sha512-H0uZz/rwon56M9KNSyoekBlLfyBv7sAvIenjosFJTSLHy5zcc33YF0I3CMkssqjLw2RTweUHtbHBY274Ltp5hg==}
     peerDependencies:
       solid-js: 1.9.14
 
@@ -3417,11 +3417,6 @@ packages:
 
   '@solid-primitives/transition-group@1.1.1':
     resolution: {integrity: sha512-yf8mheMunnAkPSH2WNlemdSR2mrBar0Hw2FenZCqr10iKrI4sUiERIOR4nnFNnUK73BVwAA/xeYbiOk6s36fvw==}
-    peerDependencies:
-      solid-js: 1.9.14
-
-  '@solid-primitives/trigger@1.2.1':
-    resolution: {integrity: sha512-pvNmddYs5AYUpiH373F7wbQOlcc10SSNHY8kUiu4UHoDlv4jhSnlNXzbFkmt33hq4ODKdN5gVm00jCnAJ+wm8Q==}
     peerDependencies:
       solid-js: 1.9.14
 
@@ -10769,9 +10764,9 @@ snapshots:
     dependencies:
       solid-js: 1.9.14
 
-  '@solid-primitives/set@0.7.1(solid-js@1.9.14)':
+  '@solid-primitives/set@0.7.6(solid-js@1.9.14)':
     dependencies:
-      '@solid-primitives/trigger': 1.2.1(solid-js@1.9.14)
+      '@solid-primitives/trigger': 1.2.6(solid-js@1.9.14)
       solid-js: 1.9.14
 
   '@solid-primitives/static-store@0.0.5(solid-js@1.9.14)':
@@ -10805,11 +10800,6 @@ snapshots:
 
   '@solid-primitives/transition-group@1.1.1(solid-js@1.9.14)':
     dependencies:
-      solid-js: 1.9.14
-
-  '@solid-primitives/trigger@1.2.1(solid-js@1.9.14)':
-    dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.14)
       solid-js: 1.9.14
 
   '@solid-primitives/trigger@1.2.6(solid-js@1.9.14)':
