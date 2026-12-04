@@ -5,6 +5,7 @@ import {
   createEffect,
   createSignal,
   JSX,
+  on,
   Setter,
   useContext,
 } from "solid-js";
@@ -39,6 +40,7 @@ import { VoiceCallCardContext } from "@revolt/ui/components/features/voice/callC
 import { Device, useDevice } from "@revolt/common";
 import { InRoom } from "./components/InRoom";
 import { RoomAudioManager } from "./components/RoomAudioManager";
+import { VoiceKeybinds } from "./components/VoiceKeybinds";
 import { VoiceProcessor } from "./VoiceProcessor";
 
 type State =
@@ -92,6 +94,22 @@ export class Voice {
 
   showBar: Accessor<boolean>;
   #setShowBar: Setter<boolean>;
+
+  /**
+   * Push to talk is held, or was let go less than the release delay ago
+   */
+  pushToTalkActive: Accessor<boolean>;
+  #setPushToTalkActive: Setter<boolean>;
+  #pushToTalkTimer?: ReturnType<typeof setTimeout>;
+
+  /**
+   * Push to mute is held, only does anything in voice activity
+   */
+  pushToMuteActive: Accessor<boolean>;
+  #setPushToMuteActive: Setter<boolean>;
+
+  // queue mic changes so a quick press and release can't overlap
+  #micSync: Promise<void> = Promise.resolve();
 
   private sound: SoundController;
   private device: Device;
@@ -148,6 +166,14 @@ export class Voice {
     const [showBar, setShowBar] = createSignal(true);
     this.showBar = showBar;
     this.#setShowBar = setShowBar;
+
+    const [pushToTalkActive, setPushToTalkActive] = createSignal(false);
+    this.pushToTalkActive = pushToTalkActive;
+    this.#setPushToTalkActive = setPushToTalkActive;
+
+    const [pushToMuteActive, setPushToMuteActive] = createSignal(false);
+    this.pushToMuteActive = pushToMuteActive;
+    this.#setPushToMuteActive = setPushToMuteActive;
 
     const inst = useInstance();
     this.config = inst.config;
@@ -207,6 +233,15 @@ export class Voice {
       setNoiseSuppression(getSettings().noiseSupression ?? "browser");
       restartTrack();
     });
+
+    // switching input mode mid call
+    createEffect(
+      on(
+        () => getSettings().inputMode,
+        () => this.syncMicrophone(),
+        { defer: true },
+      ),
+    );
   }
 
   async connect(channel: Channel, auth?: { url: string; token: string }) {
@@ -254,7 +289,8 @@ export class Voice {
 
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
-      if (this.speakingPermission)
+      if (this.pushToTalk()) this.syncMicrophone();
+      else if (this.speakingPermission)
         room.localParticipant
           .setMicrophoneEnabled(this.#settings.micOn)
           .then((track) => {
@@ -345,6 +381,9 @@ export class Voice {
 
   disconnect() {
     this.device.releaseWakeLock();
+    clearTimeout(this.#pushToTalkTimer);
+    this.#setPushToTalkActive(false);
+    this.#setPushToMuteActive(false);
     try {
       const room = this.room();
       if (!room) return;
@@ -369,50 +408,109 @@ export class Voice {
   }
 
   async toggleDeafen(fromMute?: boolean) {
-    try {
-      const room = this.room();
-      if (!room) throw "invalid state";
-      await room.localParticipant.setMicrophoneEnabled(
-        (this.#settings.micOn || !!fromMute) &&
-          !room.localParticipant.isMicrophoneEnabled,
-      );
+    if (!this.room()) return this.onErr("invalid state");
 
-      this.#settings.deafen = !this.#settings.deafen;
-      if (fromMute) {
-        this.#settings.micOn = room.localParticipant.isMicrophoneEnabled;
-      }
-      if (this.#settings.deafen) {
-        this.sound.playSound("deafen");
-      } else {
-        this.sound.playSound("undeafen");
-      }
-    } catch (e) {
-      this.onErr(e);
-    }
+    this.#settings.deafen = !this.#settings.deafen;
+    if (fromMute) this.#settings.micOn = true;
+    this.sound.playSound(this.#settings.deafen ? "deafen" : "undeafen");
+    await this.syncMicrophone();
   }
 
   async toggleMute() {
     if (this.#settings.deafen) {
-      this.toggleDeafen(true);
-      return;
+      return this.toggleDeafen(true);
     }
-    try {
-      const room = this.room();
-      if (!room) throw "invalid state";
-      await room.localParticipant.setMicrophoneEnabled(
-        !room.localParticipant.isMicrophoneEnabled,
-      );
+    if (!this.room()) return this.onErr("invalid state");
 
-      this.#settings.micOn = room.localParticipant.isMicrophoneEnabled;
+    // flip the saved state and let the mic queue catch up, so a toggle right
+    // after letting go of a key can't read a mic that's still changing
+    this.#settings.micOn = !this.#settings.micOn;
+    this.sound.playSound(this.#settings.micOn ? "unmute" : "mute");
+    await this.syncMicrophone();
+  }
 
-      if (this.#settings.micOn) {
-        this.sound.playSound("unmute");
-      } else {
-        this.sound.playSound("mute");
-      }
-    } catch (e) {
-      this.onErr(e);
+  /**
+   * Whether push to talk is the input mode
+   */
+  pushToTalk() {
+    return this.#settings.inputMode === "push_to_talk";
+  }
+
+  /**
+   * Whether the held keys currently allow sending audio
+   */
+  private keysAllowMic() {
+    return this.pushToTalk()
+      ? this.pushToTalkActive()
+      : !this.pushToMuteActive();
+  }
+
+  /**
+   * Whether we're actually sending mic audio right now
+   */
+  transmitting() {
+    return this.microphone() && this.keysAllowMic();
+  }
+
+  /**
+   * Push to talk key went down or up. Doesn't care where the key came from,
+   * so a desktop global shortcut can call this the same way.
+   * @param held Whether it's held
+   */
+  setPushToTalk(held: boolean) {
+    clearTimeout(this.#pushToTalkTimer);
+
+    if (held) {
+      if (!this.pushToTalk()) return;
+      this.#setPushToTalkActive(true);
+      this.syncMicrophone();
+    } else if (this.pushToTalkActive()) {
+      // short delay so the end of what you said doesn't get cut off
+      this.#pushToTalkTimer = setTimeout(() => {
+        this.#setPushToTalkActive(false);
+        this.syncMicrophone();
+      }, this.#settings.pushToTalkReleaseDelay ?? 200);
     }
+  }
+
+  /**
+   * Push to mute key went down or up, only does anything in voice activity
+   * @param held Whether it's held
+   */
+  setPushToMute(held: boolean) {
+    if (held && this.pushToTalk()) return;
+    if (this.pushToMuteActive() === held) return;
+
+    this.#setPushToMuteActive(held);
+    this.syncMicrophone();
+  }
+
+  /**
+   * Turn the mic on or off to match mute, deafen and the held keys,
+   * without touching the saved mic state
+   */
+  private syncMicrophone() {
+    return (this.#micSync = this.#micSync
+      .then(async () => {
+        const room = this.room();
+        if (!room || this.state() !== "CONNECTED" || !this.speakingPermission)
+          return;
+
+        const enabled =
+          this.#settings.micOn && !this.#settings.deafen && this.keysAllowMic();
+
+        if (room.localParticipant.isMicrophoneEnabled !== enabled) {
+          try {
+            await room.localParticipant.setMicrophoneEnabled(enabled);
+          } catch (e) {
+            // couldn't turn it on (e.g. no permission), so show it muted and
+            // let the next click try again
+            if (enabled) this.#settings.micOn = false;
+            throw e;
+          }
+        }
+      })
+      .catch((e) => this.onErr(e)));
   }
 
   async toggleCamera() {
@@ -736,6 +834,7 @@ export function VoiceContext(props: { children: JSX.Element }) {
         <VoiceCallCardContext>{props.children}</VoiceCallCardContext>
         <InRoom>
           <RoomAudioManager />
+          <VoiceKeybinds />
         </InRoom>
       </RoomContext.Provider>
     </voiceContext.Provider>

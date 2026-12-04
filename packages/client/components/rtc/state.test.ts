@@ -11,7 +11,14 @@ class FakeRoom {
   static instances: FakeRoom[] = [];
 
   connected = false;
-  localParticipant = { setMicrophoneEnabled: vi.fn(async () => null) };
+  localParticipant = {
+    isMicrophoneEnabled: false,
+    setMicrophoneEnabled: vi.fn(async (enabled: boolean) => {
+      this.localParticipant.isMicrophoneEnabled = enabled;
+      // like LiveKit, hand back the track only when the mic was turned on
+      return enabled ? {} : undefined;
+    }),
+  };
   remoteParticipants = new Map();
 
   private finishConnect?: () => void;
@@ -114,6 +121,7 @@ vi.mock("./components/InRoom", () => ({ InRoom: () => null }));
 vi.mock("./components/RoomAudioManager", () => ({
   RoomAudioManager: () => null,
 }));
+vi.mock("./components/VoiceKeybinds", () => ({ VoiceKeybinds: () => null }));
 vi.mock("./VoiceProcessor", () => ({ VoiceProcessor: class {} }));
 
 const { Voice } = await import("./state");
@@ -156,7 +164,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 /**
  * Voice state with stubbed settings, modals, sounds and device
  */
-const createVoice = () =>
+const createVoice = (settings: Record<string, unknown> = {}) =>
   createRoot(
     () =>
       new Voice(
@@ -166,6 +174,7 @@ const createVoice = () =>
           noiseSupression: "browser",
           micOn: true,
           deafen: false,
+          ...settings,
         } as never,
         { openModal: vi.fn() } as never,
         { playSound: vi.fn() } as never,
@@ -298,5 +307,210 @@ describe("Voice: switching channels quickly", () => {
     expect(connected).toEqual([FakeRoom.instances.at(-1)]);
     expect(voice.room()).toBe(FakeRoom.instances.at(-1));
     expectOnlyIn(voice, channels[4]);
+  });
+});
+
+describe("Voice: push to talk", () => {
+  beforeEach(() => {
+    FakeRoom.instances = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response())),
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  /**
+   * Join a call with push to talk on and return the room
+   */
+  const joinPushToTalk = async (settings: Record<string, unknown> = {}) => {
+    const voice = createVoice({
+      inputMode: "push_to_talk",
+      pushToTalkReleaseDelay: 200,
+      ...settings,
+    });
+    const a = channel("a");
+    const joining = join(voice, a);
+    a.finishJoin();
+    await settle();
+    FakeRoom.instances[0].completeConnect();
+    await joining;
+    await settle();
+    return { voice, room: FakeRoom.instances[0] };
+  };
+
+  test("joining doesn't turn the mic on or change the saved mic state", async () => {
+    const { voice, room } = await joinPushToTalk();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(true);
+    expect(voice.transmitting()).toBe(false);
+  });
+
+  test("holding the key sends audio and letting go stops after the delay", async () => {
+    const { voice, room } = await joinPushToTalk();
+    vi.useFakeTimers();
+
+    voice.setPushToTalk(true);
+    await vi.runAllTimersAsync();
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+    expect(voice.transmitting()).toBe(true);
+
+    voice.setPushToTalk(false);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(100);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.transmitting()).toBe(false);
+  });
+
+  test("pressing again during the delay keeps the mic on", async () => {
+    const { voice, room } = await joinPushToTalk();
+    vi.useFakeTimers();
+
+    voice.setPushToTalk(true);
+    voice.setPushToTalk(false);
+    await vi.advanceTimersByTimeAsync(150);
+    voice.setPushToTalk(true);
+    await vi.advanceTimersByTimeAsync(500);
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+  });
+
+  test("the key does nothing while muted or deafened", async () => {
+    for (const settings of [{ micOn: false }, { deafen: true }]) {
+      FakeRoom.instances = [];
+      const { voice, room } = await joinPushToTalk(settings);
+
+      voice.setPushToTalk(true);
+      await settle();
+      expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    }
+  });
+
+  test("muting while holding the key cuts the mic", async () => {
+    const { voice, room } = await joinPushToTalk();
+
+    voice.setPushToTalk(true);
+    await settle();
+    await voice.toggleMute();
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(false);
+  });
+
+  test("the key is ignored in voice activity mode", async () => {
+    const voice = createVoice({ inputMode: "voice_activity" });
+    voice.setPushToTalk(true);
+    expect(voice.pushToTalkActive()).toBe(false);
+  });
+});
+
+describe("Voice: push to mute", () => {
+  beforeEach(() => {
+    FakeRoom.instances = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response())),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  /**
+   * Join a call in voice activity mode and return the room
+   */
+  const joinVoiceActivity = async (settings: Record<string, unknown> = {}) => {
+    const voice = createVoice({ inputMode: "voice_activity", ...settings });
+    const a = channel("a");
+    const joining = join(voice, a);
+    a.finishJoin();
+    await settle();
+    FakeRoom.instances[0].completeConnect();
+    await joining;
+    await settle();
+    return { voice, room: FakeRoom.instances[0] };
+  };
+
+  test("holding mutes and letting go unmutes, without touching saved state", async () => {
+    const { voice, room } = await joinVoiceActivity();
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+
+    voice.setPushToMute(true);
+    await settle();
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(true);
+    expect(voice.transmitting()).toBe(false);
+
+    voice.setPushToMute(false);
+    await settle();
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+  });
+
+  test("muting while held stays muted after letting go", async () => {
+    const { voice, room } = await joinVoiceActivity();
+
+    voice.setPushToMute(true);
+    await settle();
+    await voice.toggleMute();
+    voice.setPushToMute(false);
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(false);
+  });
+
+  test("muting right after letting go stays muted", async () => {
+    const { voice, room } = await joinVoiceActivity();
+
+    voice.setPushToMute(true);
+    await settle();
+    // the mic is still turning back on when mute is pressed
+    voice.setPushToMute(false);
+    await voice.toggleMute();
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(false);
+  });
+
+  test("unmuting without mic permission stays muted and retries next time", async () => {
+    const { voice, room } = await joinVoiceActivity({ micOn: false });
+    const denied = Object.assign(new Error("denied"), {
+      name: "NotAllowedError",
+    });
+    room.localParticipant.setMicrophoneEnabled.mockRejectedValueOnce(denied);
+
+    await voice.toggleMute();
+    expect(voice.microphone()).toBe(false);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+
+    await voice.toggleMute();
+    expect(voice.microphone()).toBe(true);
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(true);
+  });
+
+  test("letting go while muted doesn't turn the mic on", async () => {
+    const { voice, room } = await joinVoiceActivity({ micOn: false });
+
+    voice.setPushToMute(true);
+    voice.setPushToMute(false);
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+  });
+
+  test("is ignored in push to talk mode", () => {
+    const voice = createVoice({ inputMode: "push_to_talk" });
+    voice.setPushToMute(true);
+    expect(voice.pushToMuteActive()).toBe(false);
   });
 });
