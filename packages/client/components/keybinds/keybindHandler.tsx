@@ -86,13 +86,18 @@ export function KeybindContext(props: { children: JSXElement }) {
     ) as Record<KeybindAction, (string | RegExp)[]>;
 
   /**
-   * Hold actions that are currently down
+   * Hold actions that are currently down, with the keys they were pressed with
+   * so a rebind mid hold still lets go on the old key
    */
-  const held = new Set<KeybindAction>();
+  const held = new Map<KeybindAction, (string | RegExp)[]>();
 
-  function setHeld(action: KeybindAction, value: boolean) {
+  function setHeld(
+    action: KeybindAction,
+    value: boolean,
+    keys: (string | RegExp)[] = [],
+  ) {
     if (held.has(action) === value) return;
-    if (value) held.add(action);
+    if (value) held.set(action, keys);
     else held.delete(action);
 
     for (const entry of [...holdListeners[action]!]) {
@@ -119,7 +124,7 @@ export function KeybindContext(props: { children: JSXElement }) {
       if (pressLength > seq.length) continue;
 
       matched = true;
-      setHeld(action, true);
+      setHeld(action, true, seq);
     }
 
     // still let the key type in text boxes, but stop e.g. Space pressing a focused button
@@ -161,8 +166,8 @@ export function KeybindContext(props: { children: JSXElement }) {
   }
 
   function onKeyUp(event: KeyboardEvent) {
-    for (const action of [...held]) {
-      if (sequenceHasKey(sequence(action), event.key)) {
+    for (const [action, keys] of [...held]) {
+      if (sequenceHasKey(keys, event.key)) {
         setHeld(action, false);
       }
     }
@@ -170,8 +175,13 @@ export function KeybindContext(props: { children: JSXElement }) {
 
   // we won't see the key up once focus leaves, so let go of everything
   function releaseAll() {
-    for (const action of [...held]) setHeld(action, false);
+    for (const action of [...held.keys()]) setHeld(action, false);
   }
+
+  // recording swallows key events, including the key up for anything held
+  createEffect(() => {
+    if (isRecordingKeybind()) releaseAll();
+  });
 
   function onVisibilityChange() {
     if (document.hidden) releaseAll();

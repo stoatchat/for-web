@@ -285,23 +285,25 @@ const MAC_MODIFIER_ORDER = ["Control", "Alt", "Shift", "Meta"];
 
 /**
  * Human readable label for each key in a sequence, e.g. ["Ctrl", "Shift", "M"].
- * With the recorded codes, letters come from the key itself, so ⌥D isn't ⌥∂
+ * Option on Mac types other characters, so there the recorded code names the key
  */
 export function formatKeys(
   sequence: (string | RegExp)[],
   mac: boolean,
   codes?: string[],
 ) {
+  // only for Option on Mac, other layouts already type the key's own letter
+  const physical = mac && sequence.includes("Alt");
   const pairs = sequence.map((part, i) => ({
     part,
-    code: codes?.length === sequence.length ? codes[i] : undefined,
+    code: physical && codes?.length === sequence.length ? codes[i] : undefined,
   }));
   if (mac) pairs.sort((a, b) => macOrder(a.part) - macOrder(b.part));
 
   return pairs.map(({ part, code }) => {
     if (part instanceof RegExp) return "…";
-    const physical = code?.match(/^(?:Key([A-Z])|Digit([0-9]))$/);
-    if (physical && part.length === 1) return physical[1] ?? physical[2];
+    const key = code?.match(/^(?:Key([A-Z])|Digit([0-9]))$/);
+    if (key && part.length === 1) return key[1] ?? key[2];
     switch (part) {
       case "Control":
         return mac ? "⌃" : "Ctrl";

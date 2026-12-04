@@ -468,6 +468,20 @@ describe("Voice: push to mute", () => {
     expect(voice.microphone()).toBe(false);
   });
 
+  test("muting right after letting go stays muted", async () => {
+    const { voice, room } = await joinVoiceActivity();
+
+    voice.setPushToMute(true);
+    await settle();
+    // the mic is still turning back on when mute is pressed
+    voice.setPushToMute(false);
+    await voice.toggleMute();
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(false);
+  });
+
   test("letting go while muted doesn't turn the mic on", async () => {
     const { voice, room } = await joinVoiceActivity({ micOn: false });
 

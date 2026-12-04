@@ -408,68 +408,25 @@ export class Voice {
   }
 
   async toggleDeafen(fromMute?: boolean) {
-    try {
-      const room = this.room();
-      if (!room) throw "invalid state";
+    if (!this.room()) return this.onErr("invalid state");
 
-      if (this.keyControlsMic()) {
-        this.#settings.deafen = !this.#settings.deafen;
-        if (fromMute) this.#settings.micOn = true;
-        this.sound.playSound(this.#settings.deafen ? "deafen" : "undeafen");
-        this.syncMicrophone();
-        return;
-      }
-
-      await room.localParticipant.setMicrophoneEnabled(
-        (this.#settings.micOn || !!fromMute) &&
-          !room.localParticipant.isMicrophoneEnabled,
-      );
-
-      this.#settings.deafen = !this.#settings.deafen;
-      if (fromMute) {
-        this.#settings.micOn = room.localParticipant.isMicrophoneEnabled;
-      }
-      if (this.#settings.deafen) {
-        this.sound.playSound("deafen");
-      } else {
-        this.sound.playSound("undeafen");
-      }
-    } catch (e) {
-      this.onErr(e);
-    }
+    this.#settings.deafen = !this.#settings.deafen;
+    if (fromMute) this.#settings.micOn = true;
+    this.sound.playSound(this.#settings.deafen ? "deafen" : "undeafen");
+    await this.syncMicrophone();
   }
 
   async toggleMute() {
     if (this.#settings.deafen) {
-      this.toggleDeafen(true);
-      return;
+      return this.toggleDeafen(true);
     }
-    try {
-      const room = this.room();
-      if (!room) throw "invalid state";
+    if (!this.room()) return this.onErr("invalid state");
 
-      // mic is being driven by a held key, so just flip the saved state and resync
-      if (this.keyControlsMic()) {
-        this.#settings.micOn = !this.#settings.micOn;
-        this.sound.playSound(this.#settings.micOn ? "unmute" : "mute");
-        this.syncMicrophone();
-        return;
-      }
-
-      await room.localParticipant.setMicrophoneEnabled(
-        !room.localParticipant.isMicrophoneEnabled,
-      );
-
-      this.#settings.micOn = room.localParticipant.isMicrophoneEnabled;
-
-      if (this.#settings.micOn) {
-        this.sound.playSound("unmute");
-      } else {
-        this.sound.playSound("mute");
-      }
-    } catch (e) {
-      this.onErr(e);
-    }
+    // flip the saved state and let the mic queue catch up, so a toggle right
+    // after letting go of a key can't read a mic that's still changing
+    this.#settings.micOn = !this.#settings.micOn;
+    this.sound.playSound(this.#settings.micOn ? "unmute" : "mute");
+    await this.syncMicrophone();
   }
 
   /**
@@ -477,13 +434,6 @@ export class Voice {
    */
   pushToTalk() {
     return this.#settings.inputMode === "push_to_talk";
-  }
-
-  /**
-   * Whether a held key decides if the mic is on, rather than the mute button alone
-   */
-  private keyControlsMic() {
-    return this.pushToTalk() || this.pushToMuteActive();
   }
 
   /**
@@ -540,7 +490,7 @@ export class Voice {
    * without touching the saved mic state
    */
   private syncMicrophone() {
-    this.#micSync = this.#micSync
+    return (this.#micSync = this.#micSync
       .then(async () => {
         const room = this.room();
         if (!room || this.state() !== "CONNECTED" || !this.speakingPermission)
@@ -553,7 +503,7 @@ export class Voice {
           await room.localParticipant.setMicrophoneEnabled(enabled);
         }
       })
-      .catch((e) => this.onErr(e));
+      .catch((e) => this.onErr(e)));
   }
 
   async toggleCamera() {

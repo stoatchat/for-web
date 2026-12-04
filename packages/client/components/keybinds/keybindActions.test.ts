@@ -58,6 +58,15 @@ describe("keybinds", () => {
       "Alt",
       "1",
     ]);
+    // other layouts type the key's own letter, e.g. A on AZERTY is KeyQ
+    expect(formatKeys(["Control", "a"], false, ["Control", "KeyQ"])).toEqual([
+      "Ctrl",
+      "A",
+    ]);
+    expect(formatKeys(["Control", "a"], true, ["Control", "KeyQ"])).toEqual([
+      "⌃",
+      "A",
+    ]);
     // codes that don't line up are ignored
     expect(formatKeys(["Alt", "∂"], true, ["KeyD"])).toEqual(["⌥", "∂"]);
     expect(formatKeys(["Control", "Shift", "m"], false)).toEqual([
