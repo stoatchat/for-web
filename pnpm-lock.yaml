@@ -192,7 +192,7 @@ importers:
         version: 2.1.1(solid-js@1.9.14)
       '@solid-primitives/scheduled':
         specifier: ^1.5.3
-        version: 1.5.3(solid-js@1.9.14)
+        version: 1.5.4(solid-js@1.9.14)
       '@solid-primitives/set':
         specifier: ^0.7.1
         version: 0.7.1(solid-js@1.9.14)
@@ -508,7 +508,7 @@ importers:
         version: 1.5.3(solid-js@1.9.14)
       '@solid-primitives/scheduled':
         specifier: ^1.5.2
-        version: 1.5.3(solid-js@1.9.14)
+        version: 1.5.4(solid-js@1.9.14)
       livekit-client:
         specifier: ^2.20.2
         version: 2.22.3(patch_hash=89c117764eb3347ddbeb7a7290b55b5ff09becd8ec55b100d6f9024fd578f5d2)(@types/dom-mediacapture-record@1.0.22)
@@ -2987,11 +2987,11 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/pluginutils@5.5.1':
-    resolution: {integrity: sha512-P9ZvnfouRu4MSC+ilERaw6FmZs8zqKhpHxEs4aGDGWQAMzQGXnhvCSvoNwokfNvdt7t3Y5Y4p6gStQgezeIqug==}
+  '@rollup/pluginutils@5.6.0':
+    resolution: {integrity: sha512-sHGIxCuydUbd2Rr3eg5TQqXSIA5Gi7esaC0T+v1Wr4n2jbJMXb9r133pRajV+5HM3dgr0bJIQQPO6ZxXabFTYQ==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -3370,8 +3370,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.14
 
-  '@solid-primitives/scheduled@1.5.3':
-    resolution: {integrity: sha512-oNwLE6E6lxJAWrc8QXuwM0k2oU1BnANnkChwMw82aK1j3+mWGJkG1IFe5gCwbV+afYmjI76t9JJV3md/8tLw+g==}
+  '@solid-primitives/scheduled@1.5.4':
+    resolution: {integrity: sha512-WiGpLu4xA/QAAeJ901xWGn60Hixb6aQ6nnJBWr4sThrO9g6Dp5Ipxr0+MGpnMv30lEactdRwyYyjldn+SreFKw==}
     peerDependencies:
       solid-js: 1.9.14
 
@@ -10268,7 +10268,7 @@ snapshots:
 
   '@rollup/plugin-node-resolve@15.3.1(rollup@2.80.0)':
     dependencies:
-      '@rollup/pluginutils': 5.5.1(rollup@2.80.0)
+      '@rollup/pluginutils': 5.6.0(rollup@2.80.0)
       '@types/resolve': 1.20.2
       deepmerge: 4.3.1
       is-module: 1.0.0
@@ -10305,7 +10305,7 @@ snapshots:
     optionalDependencies:
       rollup: 2.80.0
 
-  '@rollup/pluginutils@5.5.1(rollup@2.80.0)':
+  '@rollup/pluginutils@5.6.0(rollup@2.80.0)':
     dependencies:
       '@types/estree': 1.0.11
       estree-walker: 2.0.2
@@ -10497,7 +10497,7 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.14)
       '@solid-primitives/keyboard': 1.3.1(solid-js@1.9.14)
       '@solid-primitives/platform': 0.0.102(solid-js@1.9.14)
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/utils': 4.0.1(solid-js@1.9.14)
       solid-js: 1.9.14
       type-fest: 3.13.1
@@ -10513,7 +10513,7 @@ snapshots:
       '@solid-primitives/keyboard': 1.3.1(solid-js@1.9.14)
       '@solid-primitives/platform': 0.1.2(solid-js@1.9.14)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.14)
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.14)
       '@solid-primitives/utils': 6.3.1(solid-js@1.9.14)
       solid-js: 1.9.14
@@ -10537,7 +10537,7 @@ snapshots:
       '@solid-primitives/props': 3.2.1(solid-js@1.9.14)
       '@solid-primitives/range': 0.1.18(solid-js@1.9.14)
       '@solid-primitives/resize-observer': 2.1.1(solid-js@1.9.14)
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.14)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.14)
       '@solid-primitives/timer': 1.4.1(solid-js@1.9.14)
@@ -10565,7 +10565,7 @@ snapshots:
       '@solid-primitives/media': 2.3.1(solid-js@1.9.14)
       '@solid-primitives/refs': 0.3.7(solid-js@1.9.14)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.14)
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/styles': 0.0.101(solid-js@1.9.14)
       '@solid-primitives/utils': 4.0.1(solid-js@1.9.14)
       solid-js: 1.9.14
@@ -10578,7 +10578,7 @@ snapshots:
       '@solid-primitives/media': 2.3.1(solid-js@1.9.14)
       '@solid-primitives/refs': 1.1.1(solid-js@1.9.14)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.14)
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.14)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.14)
       '@solid-primitives/utils': 6.3.2(solid-js@1.9.14)
@@ -10697,7 +10697,7 @@ snapshots:
 
   '@solid-primitives/memo@1.4.5(solid-js@1.9.14)':
     dependencies:
-      '@solid-primitives/scheduled': 1.5.3(solid-js@1.9.14)
+      '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.14)
       '@solid-primitives/utils': 6.4.0(solid-js@1.9.14)
       solid-js: 1.9.14
 
@@ -10761,7 +10761,7 @@ snapshots:
       '@solid-primitives/utils': 6.3.2(solid-js@1.9.14)
       solid-js: 1.9.14
 
-  '@solid-primitives/scheduled@1.5.3(solid-js@1.9.14)':
+  '@solid-primitives/scheduled@1.5.4(solid-js@1.9.14)':
     dependencies:
       solid-js: 1.9.14
 
