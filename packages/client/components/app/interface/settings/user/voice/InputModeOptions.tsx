@@ -85,6 +85,7 @@ export function InputModeOptions() {
  * Shows the key for the current input mode and links to where it's set
  */
 function HoldKeyLink(props: { action: KeybindAction }) {
+  const { keybinds } = useState();
   const { navigate } = useSettingsNavigation();
   const { sequence } = useKeybindSequences();
   const label = useKeybindLabel();
@@ -108,7 +109,7 @@ function HoldKeyLink(props: { action: KeybindAction }) {
             )
           }
         >
-          <KeyCaps sequence={keys()} />
+          <KeyCaps sequence={keys()} codes={keybinds.getCodes(props.action)} />
         </Show>
       }
     >

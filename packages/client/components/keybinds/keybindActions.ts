@@ -284,15 +284,24 @@ export function findConflicts(
 const MAC_MODIFIER_ORDER = ["Control", "Alt", "Shift", "Meta"];
 
 /**
- * Human readable label for each key in a sequence, e.g. ["Ctrl", "Shift", "M"]
+ * Human readable label for each key in a sequence, e.g. ["Ctrl", "Shift", "M"].
+ * With the recorded codes, letters come from the key itself, so ⌥D isn't ⌥∂
  */
-export function formatKeys(sequence: (string | RegExp)[], mac: boolean) {
-  const parts = mac
-    ? [...sequence].sort((a, b) => macOrder(a) - macOrder(b))
-    : sequence;
+export function formatKeys(
+  sequence: (string | RegExp)[],
+  mac: boolean,
+  codes?: string[],
+) {
+  const pairs = sequence.map((part, i) => ({
+    part,
+    code: codes?.length === sequence.length ? codes[i] : undefined,
+  }));
+  if (mac) pairs.sort((a, b) => macOrder(a.part) - macOrder(b.part));
 
-  return parts.map((part) => {
+  return pairs.map(({ part, code }) => {
     if (part instanceof RegExp) return "…";
+    const physical = code?.match(/^(?:Key([A-Z])|Digit([0-9]))$/);
+    if (physical && part.length === 1) return physical[1] ?? physical[2];
     switch (part) {
       case "Control":
         return mac ? "⌃" : "Ctrl";

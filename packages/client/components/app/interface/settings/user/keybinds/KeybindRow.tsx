@@ -128,7 +128,10 @@ export function KeybindRow(props: { action: KeybindAction }) {
                 when={sequence(props.action).length}
                 fallback={<Trans>Not set</Trans>}
               >
-                <KeyCaps sequence={sequence(props.action)} />
+                <KeyCaps
+                  sequence={sequence(props.action)}
+                  codes={keybinds.getCodes(props.action)}
+                />
               </Show>
             </Show>
           </Text>

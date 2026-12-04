@@ -6,10 +6,13 @@ import { formatKeys, isMac } from "@revolt/keybinds";
 /**
  * A sequence drawn as keycaps, no + needed since each key has its own cap
  */
-export function KeyCaps(props: { sequence: (string | RegExp)[] }) {
+export function KeyCaps(props: {
+  sequence: (string | RegExp)[];
+  codes?: string[];
+}) {
   return (
     <Keys>
-      <For each={formatKeys(props.sequence, isMac())}>
+      <For each={formatKeys(props.sequence, isMac(), props.codes)}>
         {(key) => <Kbd symbol={SYMBOLS.has(key)}>{key}</Kbd>}
       </For>
     </Keys>

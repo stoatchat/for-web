@@ -50,6 +50,16 @@ describe("keybinds", () => {
     );
     expect(formatSequence([" "], false)).toBe("Space");
     expect(formatSequence(["Alt", "ArrowUp"], false)).toBe("Alt + ↑");
+    // Option changes the typed character on Mac, the code has the real key
+    expect(
+      formatKeys(["Shift", "Alt", "∂"], true, ["Shift", "Alt", "KeyD"]),
+    ).toEqual(["⌥", "⇧", "D"]);
+    expect(formatKeys(["Alt", "1"], false, ["Alt", "Digit1"])).toEqual([
+      "Alt",
+      "1",
+    ]);
+    // codes that don't line up are ignored
+    expect(formatKeys(["Alt", "∂"], true, ["KeyD"])).toEqual(["⌥", "∂"]);
     expect(formatKeys(["Control", "Shift", "m"], false)).toEqual([
       "Ctrl",
       "Shift",
