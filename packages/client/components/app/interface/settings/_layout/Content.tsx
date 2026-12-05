@@ -30,8 +30,14 @@ export function SettingsContent(props: {
     <div ref={props.ref} use:scrollable={{ class: base }}>
       <Show when={props.page()}>
         <InnerContent class="settings_cont">
-          <InnerColumn>
-            <Show when={props.page() !== "account"}>
+          <InnerColumn
+            style={
+              props.page() === "audit"
+                ? { flex: 1, "margin-block-end": 0, "min-height": 0 }
+                : undefined
+            }
+          >
+            <Show when={props.page() !== "account" && props.page() !== "audit"}>
               <Text class="title" size="large">
                 <Breadcrumbs
                   elements={props.page()!.split("/")}
@@ -43,7 +49,9 @@ export function SettingsContent(props: {
               </Text>
             </Show>
             {props.children}
-            <div class={css({ minHeight: "80px" })} />
+            <Show when={props.page() !== "audit"}>
+              <div class={css({ minHeight: "80px" })} />
+            </Show>
           </InnerColumn>
         </InnerContent>
       </Show>
