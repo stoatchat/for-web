@@ -707,17 +707,15 @@ const EmojiItem = (props: { style: unknown; tabIndex: number; item: Item }) => {
         </Match>
         <Match when={props.item.t === 2}>
           <Ripple />
-          <Show keyed when={(props.item as Item & { t: 2 }).emoji.id}>
-            <img
-              use:floating={{
-                contextMenu: () => (
-                  <EmojiContextMenu
-                    id={(props.item as Item & { t: 2 }).emoji.id}
-                  />
-                ),
-              }}
-              src={(props.item as Item & { t: 2 }).emoji.url}
-            />
+          <Show keyed when={(props.item as Item & { t: 2 }).emoji}>
+            {(emoji) => (
+              <img
+                use:floating={{
+                  contextMenu: () => <EmojiContextMenu id={emoji.id} />,
+                }}
+                src={emoji.url}
+              />
+            )}
           </Show>
         </Match>
         <Match when={props.item.t === 3}>
