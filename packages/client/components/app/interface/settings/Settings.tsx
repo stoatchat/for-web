@@ -128,8 +128,23 @@ export function Settings(props: SettingsProps & SettingsConfiguration<never>) {
                   <Motion.div
                     style={
                       untrack(transition) === "normal"
-                        ? {}
-                        : { visibility: "hidden" }
+                        ? page() === "audit"
+                          ? {
+                              display: "flex",
+                              "flex-direction": "column",
+                              flex: 1,
+                              "min-height": 0,
+                            }
+                          : {}
+                        : page() === "audit"
+                          ? {
+                              visibility: "hidden",
+                              display: "flex",
+                              "flex-direction": "column",
+                              flex: 1,
+                              "min-height": 0,
+                            }
+                          : { visibility: "hidden" }
                     }
                     ref={(el) =>
                       untrack(transition) !== "normal" &&

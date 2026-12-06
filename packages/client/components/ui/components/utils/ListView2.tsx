@@ -320,6 +320,8 @@ const container = cva({
     parent: {
       true: {
         height: "100%",
+        maxHeight: "100dvh",
+        minHeight: 0,
         flexGrow: 1,
         overscrollBehaviorY: "contain",
       },
