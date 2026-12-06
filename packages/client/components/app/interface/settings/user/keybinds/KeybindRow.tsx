@@ -2,11 +2,11 @@ import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import { useDevice } from "@revolt/common";
 import {
   findConflicts,
   formatSequence,
   HOLD_ACTIONS,
-  isMac,
   KeybindAction,
   recordingKeybind,
   setRecordingKeybind,
@@ -27,6 +27,7 @@ const MODIFIERS = ["Control", "Meta", "Alt", "Shift"];
 export function KeybindRow(props: { action: KeybindAction }) {
   const { t } = useLingui();
   const { keybinds } = useState();
+  const { isMac } = useDevice();
   const { sequence, defaultSequence } = useKeybindSequences();
   const label = useKeybindLabel();
   const [recording, setRecording] = createSignal(false);
@@ -151,7 +152,7 @@ export function KeybindRow(props: { action: KeybindAction }) {
                   placement: "top",
                   content: t`Reset to ${
                     defaultSequence(props.action).length
-                      ? formatSequence(defaultSequence(props.action), isMac())
+                      ? formatSequence(defaultSequence(props.action), isMac)
                       : t`not set`
                   }`,
                 },

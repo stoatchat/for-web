@@ -10,7 +10,6 @@ export {
   KeybindContext,
   createHoldKeybind,
   createKeybind,
-  isMac,
   isRecordingKeybind,
   recordingKeybind,
   setRecordingKeybind,

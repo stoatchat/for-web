@@ -7,6 +7,7 @@ import {
   useContext,
 } from "solid-js";
 
+import { useDevice } from "@revolt/common";
 import { useState } from "@revolt/state";
 
 import {
@@ -42,9 +43,6 @@ const PREVENT_DEFAULT = new Set<KeybindAction>([
   KeybindAction.VOICE_TOGGLE_DEAFEN,
 ]);
 
-/** Whether we're on a Mac */
-export const isMac = () => navigator.platform.startsWith("Mac");
-
 // the action whose keys are being recorded in settings, so global keys hold off
 const [recordingKeybind, setRecordingKeybind] = createSignal<KeybindAction>();
 export { recordingKeybind, setRecordingKeybind };
@@ -53,6 +51,7 @@ export const isRecordingKeybind = () => recordingKeybind() !== undefined;
 
 export function KeybindContext(props: { children: JSXElement }) {
   const state = useState();
+  const device = useDevice();
 
   /**
    * Keep track of active callbacks for each keybind action
@@ -72,7 +71,7 @@ export function KeybindContext(props: { children: JSXElement }) {
 
   const isBound = (action: KeybindAction) => listeners[action].size > 0;
 
-  const defaults = isMac() ? DEFAULT_MAC_SEQUENCES : DEFAULT_SEQUENCES;
+  const defaults = device.isMac ? DEFAULT_MAC_SEQUENCES : DEFAULT_SEQUENCES;
 
   /**
    * Sequence for an action, taking the user's overrides into account
