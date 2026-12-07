@@ -241,7 +241,8 @@ export class Voice {
         { source: Track.Source.Camera, withPlaceholder: true },
         { source: Track.Source.ScreenShare, withPlaceholder: false },
       ],
-      { room, onlySubscribed: false },
+      // use the new room instead of the old room
+      { room: () => room, onlySubscribed: false },
     );
 
     batch(() => {
