@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/solid/macro";
 
-import { Client } from "stoat.js";
+import { Client } from "@stoat/lib";
 
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
@@ -9,8 +9,10 @@ import { useSnackbar } from "@revolt/ui";
 import { IS_DEV, useClient } from ".";
 import pushWorker from "/src/pushWorker?worker&url";
 
-const PushPrefix = "/?@";
-const pwPath = pushWorker.slice(0, pushWorker.lastIndexOf("/")) + PushPrefix;
+const pwDir = pushWorker.slice(0, pushWorker.lastIndexOf("/") + 1);
+//Scope goes in the path, Safari drops the query from saved registrations
+const pushScope = (userId: string) => `${pwDir}@${userId}/`;
+const legacyScope = (userId: string) => `${pwDir}?@${userId}`;
 
 export function useNotifications() {
   const { settings, auth } = useState();
@@ -31,7 +33,7 @@ export function useNotifications() {
     await killServiceWorkerSubscription(getClient());
   };
 
-  const notificationStateMismatch = async () => {
+  const notificationStateMismatch = () => {
     const areNotificationsAllowed =
       settings.desktopNotificationsState === "allowed" ||
       settings.pushNotificationsState === "allowed";
@@ -39,16 +41,13 @@ export function useNotifications() {
     const notificationPermissionGranted =
       !supportsNotification || Notification.permission === "granted";
 
-    return (
-      areNotificationsAllowed &&
-      (!notificationPermissionGranted || !(await getPushWorker(getClient())))
-    );
+    return areNotificationsAllowed && !notificationPermissionGranted;
   };
 
   const initNotifications = async () => {
     if (
       settings.desktopNotificationsState === "default" ||
-      (await notificationStateMismatch())
+      notificationStateMismatch()
     ) {
       // We do this before permission checking because the constructor will still work fine if we don't have permission.
       if (supportsNotification) {
@@ -80,19 +79,34 @@ export function useNotifications() {
       } else {
         await enablePushSubscription();
       }
+    } else if (
+      settings.pushNotificationsState === "allowed" &&
+      !(await getPushWorker(getClient()))
+    ) {
+      // Push is on but the worker is gone, so quietly subscribe again
+      await enablePushSubscription(true);
     }
 
     //Unproductive workers will not be tolerated in Soviet Russia
-    const sesList = auth.getSessions().map((s) => pwPath + s.userId);
-    for (const worker of await navigator.serviceWorker.getRegistrations()) {
-      if (worker.scope.indexOf(PushPrefix) !== -1) {
-        const wUrl = new URL(worker.scope);
-        if (!sesList.includes(wUrl.pathname + wUrl.search)) {
-          console.warn(
-            `[push] Unregistered dead worker for ${wUrl.search.slice(1)}`,
-          );
-          worker.unregister();
-        }
+    //Also catches old ?@ workers. Safari can't always remove those, so only log real removals
+    const workers = await navigator.serviceWorker.getRegistrations();
+    const paths = workers.map((w) => {
+      const wUrl = new URL(w.scope);
+      return wUrl.pathname + wUrl.search;
+    });
+    const keep = auth.getSessions().flatMap((s) => {
+      const scope = pushScope(s.userId);
+      //Other saved accounts keep their old worker until they've moved over
+      return paths.includes(scope) ? [scope] : [scope, legacyScope(s.userId)];
+    });
+    for (const [i, worker] of workers.entries()) {
+      const path = paths[i];
+      if (
+        path.startsWith(pwDir) &&
+        !keep.includes(path) &&
+        (await worker.unregister())
+      ) {
+        console.warn(`[push] Unregistered dead worker at ${path}`);
       }
     }
   };
@@ -109,7 +123,7 @@ export function useNotifications() {
     }
   };
 
-  const enablePushSubscription = async () => {
+  const enablePushSubscription = async (repair = false) => {
     settings.pushNotificationsState = "allowed";
     try {
       await setUpServiceWorkerSubscription(getClient());
@@ -118,7 +132,8 @@ export function useNotifications() {
       snackbar.show({
         message: t`Failed to enable push notifications. Please try again later.`,
       });
-      settings.pushNotificationsState = "default";
+      //Leave it on after a failed repair so the next launch tries again
+      if (!repair) settings.pushNotificationsState = "default";
     }
   };
 
@@ -158,7 +173,7 @@ async function setUpServiceWorkerSubscription(client: Client) {
   }
 
   const worker = await navigator.serviceWorker.register(pushWorker, {
-    scope: pwPath + client.user.id,
+    scope: pushScope(client.user.id),
     type: "module",
   });
 
@@ -198,8 +213,9 @@ function arrayBufferToBase64URL(buffer: ArrayBuffer): string {
   return intArray.toBase64({ alphabet: "base64url" });
 }
 
-async function getPushWorker(client: Client) {
-  const scope = client.user && pwPath + client.user.id;
+async function getPushWorker(client: Client, legacy = false) {
+  const scope =
+    client.user && (legacy ? legacyScope : pushScope)(client.user.id);
   if (!scope) return;
   const worker = await navigator.serviceWorker.getRegistration(scope);
   if (!worker) return;
@@ -218,11 +234,14 @@ export async function killServiceWorkerSubscription(
     return;
   }
 
-  const worker = await getPushWorker(client);
-  if (!worker) return;
-  const subscription = await worker.pushManager.getSubscription();
-  if ((await subscription?.unsubscribe()) && !loggingOut) {
-    await client.api.post("/push/unsubscribe");
+  //The old ?@ worker can still be around if moving to the new scope failed
+  let unsubscribed = false;
+  for (const legacy of [false, true]) {
+    const worker = await getPushWorker(client, legacy);
+    if (!worker) continue;
+    const subscription = await worker.pushManager.getSubscription();
+    if (await subscription?.unsubscribe()) unsubscribed = true;
+    await worker.unregister();
   }
-  await worker.unregister();
+  if (unsubscribed && !loggingOut) await client.api.post("/push/unsubscribe");
 }

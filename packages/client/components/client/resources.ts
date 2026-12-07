@@ -1,5 +1,5 @@
+import { User } from "@stoat/lib";
 import { useQuery } from "@tanstack/solid-query";
-import { User } from "stoat.js";
 
 import { useClient } from ".";
 

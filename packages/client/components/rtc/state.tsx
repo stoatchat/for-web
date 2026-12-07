@@ -14,6 +14,7 @@ import {
   useTracks,
 } from "solid-livekit-components";
 
+import { Channel } from "@stoat/lib";
 import {
   LocalTrackPublication,
   Room,
@@ -23,7 +24,6 @@ import {
   VideoEncoding,
   VideoPresets,
 } from "livekit-client";
-import { Channel } from "stoat.js";
 
 import { SoundController, useSound } from "@revolt/client";
 import { useInstance } from "@revolt/instance";

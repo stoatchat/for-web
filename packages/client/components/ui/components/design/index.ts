@@ -50,7 +50,7 @@ export { MenuButton } from "./MenuButton";
 export { Radio2 } from "./Radio";
 export { Ripple } from "./Ripple";
 export { Searchbar } from "./Searchbar";
-export { Slider } from "./Slider";
+export { type Slider2Props, Slider, Slider2 } from "./Slider";
 export {
   type ShowSnackbarOptions,
   type SnackbarItem,
@@ -60,6 +60,7 @@ export {
   useSnackbar,
 } from "./Snackbar";
 export { Switch } from "./Switch";
+export { TabGroup } from "./Tabs";
 export { Text, typography } from "./Text";
 export { TextEditor } from "./TextEditor";
 export { TextField } from "./TextField";

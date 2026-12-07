@@ -15,7 +15,7 @@ import { createResizeObserver } from "@solid-primitives/resize-observer";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import type { Channel, Emoji, Server } from "stoat.js";
+import type { Channel, Emoji, Server } from "@stoat/lib";
 
 import { EmojiContextMenu } from "@revolt/app/menus/EmojiContextMenu";
 import { useClient } from "@revolt/client";
@@ -108,11 +108,23 @@ export function EmojiPicker(props: { channel?: Channel }) {
   );
 
   // emoji from other servers need permission
-  const servers = createMemo(() =>
-    props.channel?.server && !props.channel.havePermission("UseExternalEmojis")
-      ? [props.channel.server]
-      : ordering.orderedServers(client()),
-  );
+  const servers = createMemo(() => {
+    if (
+      props.channel?.server &&
+      !props.channel.havePermission("UseExternalEmojis")
+    ) {
+      return [props.channel.server];
+    }
+
+    const ordered = ordering.orderedServers(client());
+    if (props.channel?.server) {
+      return [
+        props.channel.server,
+        ...ordered.filter((server) => server.id !== props.channel!.server?.id),
+      ];
+    }
+    return ordered;
+  });
 
   const favouriteEmojis = () =>
     favourites.emojis().filter((id) => {
@@ -695,17 +707,15 @@ const EmojiItem = (props: { style: unknown; tabIndex: number; item: Item }) => {
         </Match>
         <Match when={props.item.t === 2}>
           <Ripple />
-          <Show keyed when={(props.item as Item & { t: 2 }).emoji.id}>
-            <img
-              use:floating={{
-                contextMenu: () => (
-                  <EmojiContextMenu
-                    id={(props.item as Item & { t: 2 }).emoji.id}
-                  />
-                ),
-              }}
-              src={(props.item as Item & { t: 2 }).emoji.url}
-            />
+          <Show keyed when={(props.item as Item & { t: 2 }).emoji}>
+            {(emoji) => (
+              <img
+                use:floating={{
+                  contextMenu: () => <EmojiContextMenu id={emoji.id} />,
+                }}
+                src={emoji.url}
+              />
+            )}
           </Show>
         </Match>
         <Match when={props.item.t === 3}>

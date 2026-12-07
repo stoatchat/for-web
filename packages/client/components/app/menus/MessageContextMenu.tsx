@@ -1,7 +1,13 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { Accessor, For, Match, Show, Switch } from "solid-js";
 
-import { File, ImageEmbed, Message, VideoEmbed, WebsiteEmbed } from "stoat.js";
+import {
+  File,
+  ImageEmbed,
+  Message,
+  VideoEmbed,
+  WebsiteEmbed,
+} from "@stoat/lib";
 
 import { useClient, useUser } from "@revolt/client";
 import { gifboxIdFromUrl } from "@revolt/common/lib/gifbox";

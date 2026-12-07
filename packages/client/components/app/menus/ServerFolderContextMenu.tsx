@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/solid/macro";
+import { Server } from "@stoat/lib";
 import { Show } from "solid-js";
-import { Server } from "stoat.js";
 
 import { useModals } from "@revolt/modal";
 import { ServerFolder, useState } from "@revolt/state";

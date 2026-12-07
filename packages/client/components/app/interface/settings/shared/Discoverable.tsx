@@ -8,7 +8,7 @@ import {
   Switch,
 } from "solid-js";
 
-import { Bot, Server } from "stoat.js";
+import { Bot, Server } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useError } from "@revolt/i18n";

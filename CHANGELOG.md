@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.18.3](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.2...stoat-for-web-v0.18.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ios:** stop push notification setup re-running on every launch ([#1824](https://github.com/stoatchat/for-web/issues/1824)) ([4a2b50c](https://github.com/stoatchat/for-web/commit/4a2b50cd81a3e650cd58908feaae191835aa11d0))
+* **ios:** stop the composer drifting and match the home indicator area ([#1822](https://github.com/stoatchat/for-web/issues/1822)) ([f79d8f6](https://github.com/stoatchat/for-web/commit/f79d8f6b438d08141099ccec42a94564a01e565a))
+* scroll to your own messages again after sending ([#1852](https://github.com/stoatchat/for-web/issues/1852)) ([46591cd](https://github.com/stoatchat/for-web/commit/46591cd4431c047e3eb154981dcac6c98ed61ae5))
+* show who reacted on long press on mobile ([#1850](https://github.com/stoatchat/for-web/issues/1850)) ([502c0cc](https://github.com/stoatchat/for-web/commit/502c0ccc3951d9dc9846d6489e206267ab6afea7))
+* titlebar update indicator not working ([#1837](https://github.com/stoatchat/for-web/issues/1837)) ([fa42b75](https://github.com/stoatchat/for-web/commit/fa42b75c8a2cab0b6e28718a42b4446dcd221093))
+
 ## [0.18.2](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.1...stoat-for-web-v0.18.2) (2026-11-29)
 
 

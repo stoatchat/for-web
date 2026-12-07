@@ -10,7 +10,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import type { Channel, Server, ServerFlags } from "stoat.js";
+import type { Channel, Server, ServerFlags } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { getChannelIcon, useDevice } from "@revolt/common";
@@ -46,6 +46,7 @@ import {
   applyChannelOrdering,
   orderedCategories,
 } from "./ordering";
+import { ViewAsBanner } from "./ViewAsBanner";
 
 interface Props {
   /**
@@ -165,7 +166,8 @@ export const ServerSidebar = (props: Props) => {
     }
   });
 
-  const noOrdering = () => !props.server.havePermission("ManageChannel");
+  const noOrdering = () =>
+    !props.server.havePermission("ManageChannel") || props.server.readOnly;
 
   const [list, setList] = createSignal<HTMLDivElement>();
 
@@ -251,6 +253,7 @@ export const ServerSidebar = (props: Props) => {
           </Header>
         </Match>
       </Switch>
+      <ViewAsBanner server={props.server} />
       <ChannelList>
         <UnreadCallout list={list} />
         <div

@@ -2,7 +2,13 @@ import type { SolidOptions } from "solid-dnd-directive";
 import { Setter } from "solid-js";
 
 import type { Placement } from "@floating-ui/dom";
-import type { Channel, Client, ServerMember, ServerRole, User } from "stoat.js";
+import type {
+  Channel,
+  Client,
+  ServerMember,
+  ServerRole,
+  User,
+} from "@stoat/lib";
 
 declare global {
   interface Window {
@@ -66,6 +72,11 @@ declare module "solid-js" {
            * Where the tooltip should be placed
            */
           placement: Placement;
+
+          /**
+           * Show the tooltip on touch long press instead of the parent's context menu
+           */
+          longPress?: boolean;
         } & (
           | {
               /**

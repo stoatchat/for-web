@@ -144,7 +144,13 @@ export class SlideDrawer {
     let dx = tNew.screenX - t.x,
       trig = t.trig;
 
-    if (!trig && Math.abs(dy) > CANCEL_Y) {
+    // Ignore swipes that can't move the pane, or they'd flip the theme colour
+    const blocked = (dx > 0 && this.ofs === 0) || (dx < 0 && this.ofs === max);
+
+    if (
+      !trig &&
+      (Math.abs(dy) > CANCEL_Y || (Math.abs(dx) > TRIG_X && blocked))
+    ) {
       this.endTouch();
     } else if (trig || Math.abs(dx) > TRIG_X) {
       //Store new/prev X for vel calc

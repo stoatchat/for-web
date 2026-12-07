@@ -1,7 +1,7 @@
 import { For, Match, Show, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import type { Channel } from "stoat.js";
+import type { Channel } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useUser } from "@revolt/client";

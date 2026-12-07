@@ -2,10 +2,8 @@ import { useFloating } from "solid-floating-ui";
 import {
   Accessor,
   JSX,
-  Match,
   Setter,
   Show,
-  Switch,
   createContext,
   createSignal,
   onCleanup,
@@ -15,13 +13,12 @@ import { Portal } from "solid-js/web";
 import { Motion, Presence } from "solid-motionone";
 
 import { flip, offset, shift } from "@floating-ui/dom";
-import type { Channel } from "stoat.js";
+import type { Channel } from "@stoat/lib";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useDevice } from "@revolt/common";
-import { Button } from "@revolt/ui/components/design";
-import { Row } from "@revolt/ui/components/layout";
+import { TabGroup } from "@revolt/ui/components/design";
 
 import { EmojiPicker } from "./EmojiPicker";
 import { GifPicker } from "./GifPicker";
@@ -172,40 +169,22 @@ function Picker(
       }
     >
       <Container>
-        <Row gap="xs" justify class="CompositionButton">
-          <Show
-            when={!props.channel || props.channel.havePermission("SendEmbeds")}
-          >
-            <Button
-              groupActive={props.show() === "gif"}
-              onPress={() => props.setShow("gif")}
-              group="connected-start"
-            >
-              GIFs
-            </Button>
-          </Show>
-
-          <Button
-            groupActive={props.show() === "emoji"}
-            onPress={() => props.setShow("emoji")}
-            group={
-              !props.channel || props.channel.havePermission("SendEmbeds")
-                ? "connected-end"
-                : undefined
-            }
-          >
-            Emoji
-          </Button>
-        </Row>
-
-        <Switch fallback={<span>Not available yet.</span>}>
-          <Match when={props.show() === "gif"}>
-            <GifPicker />
-          </Match>
-          <Match when={props.show() === "emoji"}>
-            <EmojiPicker channel={props.channel} />
-          </Match>
-        </Switch>
+        <TabGroup
+          currentPage={props.show}
+          onChange={(page) => props.setShow(page)}
+          pages={{
+            gif: {
+              title: "GIFs",
+              hidden:
+                props.channel && !props.channel?.havePermission("SendEmbeds"),
+              children: () => <GifPicker />,
+            },
+            emoji: {
+              title: "Emoji",
+              children: () => <EmojiPicker channel={props.channel} />,
+            },
+          }}
+        />
       </Container>
     </Base>
   );
@@ -241,7 +220,6 @@ const Container = styled("div", {
     alignItems: "stretch",
 
     overflow: "hidden",
-    padding: "var(--gap-md) 0",
 
     borderRadius: "var(--borderRadius-lg)",
     color: "var(--md-sys-color-on-surface)",

@@ -1,7 +1,7 @@
 import { throttle } from "@solid-primitives/scheduled";
 import { createEffect, on, onCleanup } from "solid-js";
 
-import { ProtocolV1 } from "stoat.js";
+import { ProtocolV1 } from "@stoat/lib";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";

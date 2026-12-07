@@ -1,8 +1,8 @@
 import { For, Show, Suspense, createSignal } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { API, Channel } from "@stoat/lib";
 import { useQuery } from "@tanstack/solid-query";
-import { API, Channel } from "stoat.js";
 
 import { Message } from "@revolt/app";
 import { Button, CircularProgress, Row } from "@revolt/ui";

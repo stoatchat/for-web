@@ -16,8 +16,8 @@ import {
   splitProps,
 } from "solid-js";
 
+import { Channel, Message as MessageInterface } from "@stoat/lib";
 import isEqual from "lodash.isequal";
-import { Channel, Message as MessageInterface } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
@@ -520,11 +520,11 @@ export function Messages(props: Props) {
     if (!canReadHistory()) return;
 
     // Scroll to the bottom if we're already at the end
+    // Scroll the list itself, scrollIntoView drags the page up on iOS
     if (isAtEnd()) {
-      listRef()!.scrollIntoView({
-        behavior: "smooth",
-        block: "end",
-      });
+      // The list is reversed, so 0 is the bottom
+      const el = findScrollContainer(listRef());
+      el?.scrollTo({ top: 0, behavior: "smooth" });
     }
     // Otherwise fetch present messages
     else {
@@ -575,16 +575,12 @@ export function Messages(props: Props) {
 
         // Animate scroll to bottom
         setTimeout(() => {
-          listRef()!.scrollIntoView({
-            behavior: "instant",
-            block: "start",
-          });
+          const el = findScrollContainer(listRef());
+          // The list is reversed, so 0 is the bottom and the top is negative
+          el?.scrollTo({ top: -el.scrollHeight, behavior: "instant" });
 
           setTimeout(() => {
-            listRef()!.scrollIntoView({
-              behavior: "smooth",
-              block: "end",
-            });
+            el?.scrollTo({ top: 0, behavior: "smooth" });
 
             // Mark as fetching has ended
             setFetching();
@@ -626,9 +622,18 @@ export function Messages(props: Props) {
 
       if (index === -1) return;
 
-      listRef()!.children[index + (atStart() ? 1 : 0)]?.scrollIntoView({
+      const target = listRef()!.children[index + (atStart() ? 1 : 0)];
+      const el = findScrollContainer(listRef());
+      if (!target || !el) return;
+
+      const offset =
+        target.getBoundingClientRect().top -
+        el.getBoundingClientRect().top +
+        el.scrollTop;
+
+      el.scrollTo({
+        top: offset - el.clientHeight / 2 + target.clientHeight / 2,
         behavior: "smooth",
-        block: "center",
       });
     };
 
