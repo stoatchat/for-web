@@ -1,35 +1,38 @@
-import { Match, Switch, createSignal, onMount } from "solid-js";
+import { Match, Show, Switch, createSignal, onMount } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { File } from "@stoat/lib";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
-import { Button, CircularProgress } from "@revolt/ui/components/design";
-import { Row } from "@revolt/ui/components/layout";
-import { humanFileSize } from "@revolt/ui/components/utils";
+import { isMarkdown, renderUntrustedMarkdown } from "@revolt/markdown";
+import { Button, CircularProgress, Row, humanFileSize } from "@revolt/ui";
 
 interface Props {
   /**
    * Relevant file
    */
   file: File;
+
+  /**
+   * Whether to render this file's content (Markdown Only)
+   */
+  showRenderedContent?: boolean;
 }
 
 /**
  * Text file container
  */
-const Container = styled("pre", {
+const Container = styled("div", {
   base: {
     display: "flex",
     overflow: "auto",
     scrollbarWidth: "thin",
     flexDirection: "column",
-    maxHeight: "120px",
-    whiteSpace: "pre-wrap",
-
-    "& code": {
-      overflowWrap: "anywhere",
-    },
+    paddingInline: "var(--gap-md)",
+    paddingBlock: "var(--gap-sm)",
+    background:
+      "var(--attachment-background, var(--md-sys-color-surface-container-low))",
   },
 });
 
@@ -64,7 +67,11 @@ export function TextFile(props: Props) {
   });
 
   return (
-    <Container>
+    <Container
+      data-component="message"
+      data-part="attachment-content"
+      data-kind={props.showRenderedContent ? "preview" : "source"}
+    >
       <Switch fallback={<CircularProgress />}>
         <Match
           when={
@@ -80,9 +87,40 @@ export function TextFile(props: Props) {
           </Row>
         </Match>
         <Match when={typeof contents() !== "undefined"}>
-          <code>{contents()}</code>
+          <Show
+            when={isMarkdown(props.file.filename) && props.showRenderedContent}
+            fallback={
+              <pre
+                class={css({
+                  whiteSpace: "pre-wrap",
+
+                  "& code": {
+                    overflowWrap: "anywhere",
+                  },
+                })}
+              >
+                <code>{contents()}</code>
+              </pre>
+            }
+          >
+            <div>
+              <BreakText>{renderUntrustedMarkdown(contents()!)}</BreakText>
+            </div>
+          </Show>
         </Match>
       </Switch>
     </Container>
   );
 }
+
+const BreakText = styled("div", {
+  base: {
+    wordBreak: "break-word",
+
+    "& .math": {
+      overflowX: "auto",
+      overflowY: "hidden",
+      maxHeight: "100vh",
+    },
+  },
+});
