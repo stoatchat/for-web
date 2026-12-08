@@ -1,13 +1,22 @@
-import { Match, Show, Switch } from "solid-js";
+import { Match, Show, Switch, createSignal } from "solid-js";
 
 import { File, ImageEmbed, Message, VideoEmbed } from "@stoat/lib";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
+import { useLingui } from "@lingui/solid/macro";
+
 import { MessageContextMenu, useMessage } from "@revolt/app";
+import { MARKDOWN_FILE_EXTENSIONS } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
-import { Column } from "@revolt/ui/components/layout";
-import { SizedContent, Spoiler } from "@revolt/ui/components/utils";
+import {
+  Column,
+  IconButton,
+  SizedContent,
+  Spoiler,
+  Symbol,
+  Tooltip,
+} from "@revolt/ui";
 
 import { FileInfo } from "./FileInfo";
 import { TextFile } from "./TextFile";
@@ -17,7 +26,6 @@ import { TextFile } from "./TextFile";
  */
 export const AttachmentContainer = styled(Column, {
   base: {
-    padding: "var(--gap-md)",
     borderRadius: "var(--borderRadius-md)",
     color: "var(--md-sys-color-on-secondary-container)",
     background: "var(--md-sys-color-secondary-container)",
@@ -61,6 +69,7 @@ export function Attachment(props: { file: File; message?: Message }) {
           <Show when={props.file.isSpoiler}>
             <Spoiler contentType="Image" />
           </Show>
+          {/* TODO: Images should be bundled together, probably in a separate component? */}
           <img
             class={css({ cursor: "pointer" })}
             onClick={() =>
@@ -91,6 +100,7 @@ export function Attachment(props: { file: File; message?: Message }) {
           <Show when={props.file.isSpoiler}>
             <Spoiler contentType="Video" />
           </Show>
+          {/* TODO: style video player */}
           <video
             controls
             playsinline
@@ -111,6 +121,7 @@ export function Attachment(props: { file: File; message?: Message }) {
       <Match when={props.file.metadata.type === "Audio"}>
         <AttachmentContainer>
           <FileInfo file={props.file} />
+          {/* TODO: style audio player */}
           <audio
             controls
             src={props.file.originalUrl}
@@ -132,11 +143,63 @@ export function Attachment(props: { file: File; message?: Message }) {
         </AttachmentContainer>
       </Match>
       <Match when={props.file.metadata.type === "Text"}>
-        <AttachmentContainer dynamic="grow">
-          <FileInfo file={props.file} />
-          <TextFile file={props.file} />
-        </AttachmentContainer>
+        <TextFileViewer file={props.file} />
       </Match>
     </Switch>
+  );
+}
+
+function TextFileViewer(props: { file: File }) {
+  const [showMarkdownViewer, setShowMarkdownViewer] = createSignal(false);
+  const isMarkdown = () =>
+    MARKDOWN_FILE_EXTENSIONS.includes(
+      props.file.filename?.split(".")?.at(-1)?.toLowerCase() ?? "",
+    );
+  const { t } = useLingui();
+
+  return (
+    <div
+      class={css({
+        display: "flex",
+        flexDirection: "column",
+        overflow: "clip",
+        borderRadius: "var(--borderRadius-md)",
+        color: "var(--md-sys-color-on-surface)",
+        background: "var(--md-sys-color-surface-container-low)",
+        alignSelf: "start",
+        width: "100%",
+        maxWidth: "500px",
+        height: "auto",
+        maxHeight: "500px",
+        transition: "height var(--transitions-fast)",
+      })}
+    >
+      <FileInfo
+        file={props.file}
+        extraActions={
+          <Show when={isMarkdown()}>
+            <Tooltip
+              placement="top"
+              content={
+                showMarkdownViewer() ? t`Show source file` : t`Show preview`
+              }
+            >
+              <IconButton
+                variant="tonal"
+                selected={showMarkdownViewer()}
+                onPress={() => setShowMarkdownViewer((prev) => !prev)}
+              >
+                <Symbol>
+                  <Show when={showMarkdownViewer()} fallback={"preview"}>
+                    preview_off
+                  </Show>
+                </Symbol>
+              </IconButton>
+            </Tooltip>
+          </Show>
+        }
+      />
+      <TextFile file={props.file} showRenderedContent={showMarkdownViewer()} />
+    </div>
   );
 }
