@@ -12,7 +12,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { Channel } from "@stoat/lib";
 
 import { useClient } from "@revolt/client";
-import { debounce } from "@revolt/common";
+import { debounce, useDevice } from "@revolt/common";
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
 import { useInstance } from "@revolt/instance";
 import { createKeybind, Keybind, KeybindAction } from "@revolt/keybinds";
@@ -51,6 +51,7 @@ export function MessageComposition(props: Props) {
   const { t } = useLingui();
   const client = useClient();
   const { limits } = useInstance();
+  const { layout } = useDevice();
   const { showError } = useModals();
 
   const isTimedOut = createIsTimedOut(
@@ -80,6 +81,11 @@ export function MessageComposition(props: Props) {
 
   // Sending is blocked while previewing the server as a role
   const readOnly = () => !!props.channel.server?.readOnly;
+  const forceEnableSendButton = () => layout() === "phone";
+
+  const sendButtonEnabled = () =>
+    forceEnableSendButton() ||
+    (state.settings.getValue("accessibility:show_send_button") ?? false);
 
   // Can the user upload files here?
   const canUploadFiles = createMemo(() => {
@@ -460,11 +466,9 @@ export function MessageComposition(props: Props) {
         updateDraftSelection={(start, end) =>
           state.draft.setSelection(props.channel.id, start, end)
         }
-        hasActionsAppend={
-          state.settings.getValue("appearance:show_send_button") || false
-        }
+        hasActionsAppend={sendButtonEnabled()}
         actionsAppend={
-          <Show when={state.settings.getValue("appearance:show_send_button")}>
+          <Show when={sendButtonEnabled()}>
             <IconButton
               _compositionSendMessage
               size="sm"
