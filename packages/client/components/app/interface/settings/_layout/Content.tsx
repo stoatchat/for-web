@@ -161,7 +161,7 @@ const PaneTitle = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "4px",
+    gap: "var(--gap-sm)",
   },
 });
 
