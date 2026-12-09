@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/solid/macro";
-import { JSX, Match, Show, Switch } from "solid-js";
+import { createEffect, createSignal, JSX, Match, Show, Switch } from "solid-js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -12,8 +12,7 @@ import { SizedContent, Symbol } from "@revolt/ui/components/utils";
 
 export function Gif(props: {
   gif: WebsiteEmbed;
-  preSized?: boolean;
-  noModal?: boolean;
+  picker?: boolean;
   /**
    * Still frame shown while a video loads
    */
@@ -21,6 +20,10 @@ export function Gif(props: {
 }) {
   const { openModal } = useModals();
   const { message, reactPicker } = useMessage();
+  const { settings } = useState();
+
+  const [isHovering, setIsHovering] = createSignal(false);
+  const [videoRef, setVideoRef] = createSignal<HTMLVideoElement | undefined>();
 
   /**
    * Link to the page the embed came from (not the raw media)
@@ -30,16 +33,46 @@ export function Gif(props: {
       ? props.gif.originalUrl || props.gif.url
       : undefined;
 
+  const hoverOnly = () =>
+    !props.picker &&
+    (settings.getValue("accessibility:autoplay_gif_on_hover") ?? false);
+
+  createEffect(() => {
+    const r = videoRef();
+    if (!r) return;
+
+    // This effect swallows all errors
+
+    if (hoverOnly()) {
+      if (isHovering()) {
+        r.play().catch(() => {});
+      } else {
+        try {
+          r.pause();
+        } catch {
+          // swallow
+        }
+      }
+      return;
+    }
+    r.play().catch(() => {});
+  });
+
   return (
-    <GifFavouriterHolder>
+    <GifFavouriterHolder
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+      // TODO: Add IsHovering with keyboard, requires fixing keyboard navigation for messages.
+    >
       <GifFavouriter gif={props.gif} />
       <Switch>
         <Match when={props.gif.image}>
           <MaybeSizedContent
-            preSized={props.preSized}
+            preSized={props.picker}
             width={props.gif.image!.width}
             height={props.gif.image!.height}
           >
+            {/* This is dead code, and doesn't support hover playing/pausing. Add support for it if this is ever used again. */}
             <img
               src={props.gif.image!.url}
               use:floating={{
@@ -55,7 +88,7 @@ export function Gif(props: {
               loading="lazy"
               class={css({ cursor: "pointer" })}
               onClick={() =>
-                !props.noModal &&
+                !props.picker &&
                 openModal({
                   type: "image_viewer",
                   gif: props.gif,
@@ -67,15 +100,16 @@ export function Gif(props: {
         </Match>
         <Match when={props.gif.video}>
           <MaybeSizedContent
-            preSized={props.preSized}
+            preSized={props.picker}
             width={props.gif.video!.width}
             height={props.gif.video!.height}
           >
             <video
+              ref={setVideoRef}
               playsinline
               loop
               muted
-              autoplay
+              autoplay={!hoverOnly()}
               preload="metadata"
               poster={props.poster}
               src={props.gif.video!.url}
@@ -91,7 +125,7 @@ export function Gif(props: {
               }}
               class={css({ cursor: "pointer" })}
               onClick={() =>
-                !props.noModal &&
+                !props.picker &&
                 openModal({
                   type: "image_viewer",
                   gif: props.gif,

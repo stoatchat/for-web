@@ -800,8 +800,7 @@ function GifLayout(props: {
                         }),
                   })
                 }
-                preSized
-                noModal
+                picker
                 poster={gif.poster}
               />
             </GifTile>
