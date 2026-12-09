@@ -10,8 +10,6 @@ import type { UserCollection } from "../collections/UserCollection.js";
 import { hydrate } from "../hydration/index.js";
 import { U32_MAX, UserPermission } from "../permissions/definitions.js";
 
-import systemAvatar from "../../../public/assets/web/android-chrome-192x192.png";
-
 import type { Channel } from "./Channel.js";
 import type { File } from "./File.js";
 import { UserProfile } from "./UserProfile.js";
@@ -22,6 +20,11 @@ export type UserLimits = APIUserLimits;
  * ID of the backend's built-in system user
  */
 export const SYSTEM_USER_ID = "00000000000000000000000000";
+
+/**
+ * Avatar for the system user, served from the assets dir
+ */
+const SYSTEM_AVATAR_URL = `${import.meta.env.BASE_URL}assets/web/android-chrome-192x192.png`;
 
 /**
  * User Class
@@ -180,7 +183,7 @@ export class User {
    */
   get defaultAvatarURL(): string {
     // The backend has no avatar for the system user
-    if (this.isSystem) return systemAvatar;
+    if (this.isSystem) return SYSTEM_AVATAR_URL;
 
     return `${this.#collection.client.options.baseURL}/users/${
       this.id

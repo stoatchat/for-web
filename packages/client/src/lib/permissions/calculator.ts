@@ -51,6 +51,15 @@ export function calculatePermission(
     previewMember(target instanceof Server ? target : target.server);
   if (preview) options = { member: preview };
 
+  // Nobody can talk to the system user, not even staff
+  if (
+    target instanceof Channel &&
+    target.type === "DirectMessage" &&
+    target.recipient?.isSystem
+  ) {
+    return DEFAULT_PERMISSION_VIEW_ONLY;
+  }
+
   const user = options?.member ? options?.member.user : client.user;
   if (user?.privileged) {
     return Permission.GrantAllSafe;
