@@ -16,6 +16,10 @@ export function Gif(props: {
    * Embed saved when favourited, if different from the one shown
    */
   favourite?: WebsiteEmbed;
+  /**
+   * WebM preview saved with the favourite
+   */
+  favouriteWebm?: string;
   preSized?: boolean;
   noModal?: boolean;
   /**
@@ -36,7 +40,10 @@ export function Gif(props: {
 
   return (
     <GifFavouriterHolder>
-      <GifFavouriter gif={props.favourite ?? props.gif} />
+      <GifFavouriter
+        gif={props.favourite ?? props.gif}
+        webm={props.favouriteWebm}
+      />
       <Switch>
         <Match when={props.gif.image}>
           <MaybeSizedContent
@@ -53,6 +60,7 @@ export function Gif(props: {
                     reactPicker={reactPicker}
                     file={props.gif.image}
                     gif={props.favourite ?? props.gif}
+                    gifWebm={props.favouriteWebm}
                   />
                 ),
               }}
@@ -90,6 +98,7 @@ export function Gif(props: {
                     reactPicker={reactPicker}
                     file={props.gif.video}
                     gif={props.favourite ?? props.gif}
+                    gifWebm={props.favouriteWebm}
                   />
                 ),
               }}
@@ -130,7 +139,7 @@ function MaybeSizedContent(props: {
   );
 }
 
-export function GifFavouriter(props: { gif: WebsiteEmbed }) {
+export function GifFavouriter(props: { gif: WebsiteEmbed; webm?: string }) {
   const { favourites } = useState();
   const { t } = useLingui();
 
@@ -143,7 +152,7 @@ export function GifFavouriter(props: { gif: WebsiteEmbed }) {
           onKeyDown={(e) => {
             if (e.key === " " || e.key === "Enter") {
               e.preventDefault();
-              favourites.toggleGif(gif());
+              favourites.toggleGif(gif(), props.webm);
             }
           }}
           aria-label={
@@ -151,7 +160,7 @@ export function GifFavouriter(props: { gif: WebsiteEmbed }) {
           }
           onClick={(e) => {
             e.stopPropagation();
-            favourites.toggleGif(gif());
+            favourites.toggleGif(gif(), props.webm);
           }}
           onMouseDown={(e) => {
             e.preventDefault();

@@ -99,6 +99,10 @@ type PickerGif = {
    * Preview URL saved when favourited, playable on every device
    */
   favouritePreview?: string;
+  /**
+   * WebM preview saved with the favourite
+   */
+  favouriteWebm?: string;
 };
 
 /**
@@ -123,7 +127,7 @@ function useGifboxApi() {
 }
 
 export function GifPicker() {
-  const { isMobile } = useDevice();
+  const { isMobile, canPlayVp9 } = useDevice();
   const { favourites } = useState();
   const { t } = useLingui();
   const [filter, setFilter] = createSignal("");
@@ -200,10 +204,12 @@ export function GifPicker() {
                   id: gifboxIdFromUrl(gif.url),
                   preview: {
                     type: gif.image ? "image" : "video",
-                    url: gif.preview,
+                    url: (canPlayVp9 && gif.webm) || gif.preview,
                     width: 0,
                     height: 0,
                   },
+                  favouritePreview: gif.preview,
+                  favouriteWebm: gif.webm,
                 }),
               )}
               showingFavourites={showFavourites()}
@@ -475,7 +481,7 @@ function Categories(props: {
                 return (
                   gif && {
                     type: gif.image ? "image" : "video",
-                    url: gif.preview,
+                    url: (canPlayVp9 && gif.webm) || gif.preview,
                   }
                 );
               }
@@ -663,7 +669,7 @@ function GifSearch(props: { query: string }) {
         .flatMap((page) => page.results)
         .flatMap((gif): PickerGif[] => {
           const preview = gifboxPreviewMedia(gif.media, canPlayVp9);
-          // favourites sync to other devices, so don't save WebM
+          // favourites sync to other devices, so keep the MP4 and save the WebM too
           const favourite = gifboxPreviewMedia(gif.media, false);
           return preview
             ? [
@@ -679,6 +685,7 @@ function GifSearch(props: { query: string }) {
                     height: preview.media.height,
                   },
                   favouritePreview: favourite?.media.url,
+                  favouriteWebm: gif.media.webm?.url,
                 },
               ]
             : [];
@@ -817,6 +824,7 @@ function GifLayout(props: {
                     ? toEmbed(gif, gif.favouritePreview)
                     : undefined
                 }
+                favouriteWebm={gif.favouriteWebm}
                 preSized
                 noModal
                 poster={gif.poster}

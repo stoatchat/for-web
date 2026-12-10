@@ -30,6 +30,7 @@ export function MessageContextMenu(props: {
   reactPicker?: Accessor<MediaPickerProps | undefined>;
   file?: File | ImageEmbed | VideoEmbed | WebsiteEmbed;
   gif?: WebsiteEmbed;
+  gifWebm?: string;
   link?: string;
 }) {
   const user = useUser();
@@ -272,7 +273,9 @@ export function MessageContextMenu(props: {
                     star
                   </Symbol>
                 }
-                onClick={() => state.favourites.toggleGif(favourite())}
+                onClick={() =>
+                  state.favourites.toggleGif(favourite(), props.gifWebm)
+                }
               >
                 <Show
                   when={state.favourites.hasGif(favourite())}

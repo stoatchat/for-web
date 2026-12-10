@@ -20,6 +20,10 @@ export type FavouriteGif = {
   preview: string;
   favouritedAt: Date;
   image?: boolean;
+  /**
+   * WebM copy of the preview, if Gifbox had one
+   */
+  webm?: string;
 };
 
 type EmojiUsage = {
@@ -106,6 +110,7 @@ export class Favourites extends AbstractSyncedStore<
           preview: entry.preview,
           favouritedAt: new Date(entry.favouritedAt),
           image: typeof entry.image === "boolean" ? entry.image : undefined,
+          webm: typeof entry.webm === "string" ? entry.webm : undefined,
         });
       }
     }
@@ -193,8 +198,9 @@ export class Favourites extends AbstractSyncedStore<
   /**
    * Toggle favourability of a gif
    * @param gif The website embed of the gif to toggle.
+   * @param webm WebM preview to save alongside it, if there is one
    */
-  toggleGif(gif: WebsiteEmbed) {
+  toggleGif(gif: WebsiteEmbed, webm?: string) {
     const f = websiteEmbedToFavouriteGif(gif);
     // If the gif failed to parse, ignore it
     if (!f) return;
@@ -205,7 +211,10 @@ export class Favourites extends AbstractSyncedStore<
       this.set("gifs", [...this.get().gifs.toSpliced(i, 1)]);
       return;
     }
-    this.set("gifs", [...this.get().gifs, { ...f, favouritedAt: new Date() }]);
+    this.set("gifs", [
+      ...this.get().gifs,
+      { ...f, webm, favouritedAt: new Date() },
+    ]);
   }
 
   /**
