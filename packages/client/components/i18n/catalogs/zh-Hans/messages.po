@@ -3,9 +3,10 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-11-08 19:48+0000\n"
+"PO-Revision-Date: 2026-11-26 22:42+0000\n"
 "Last-Translator: Rainy101112 <rainy101112official@gmail.com>\n"
-"Language-Team: Chinese (Simplified Han script) <https://translate.stoat.chat/projects/revolt/revolt-for-web/zh_Hans/>\n"
+"Language-Team: Chinese (Simplified Han script) <https://translate.stoat.chat/"
+"projects/revolt/revolt-for-web/zh_Hans/>\n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -47,9 +48,6 @@ msgstr "(正在保存更改...)"
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0}条被屏蔽的信息"
 
-#~ msgid "{0, plural, one {# Member} other {# Members}}"
-#~ msgstr ""
-
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
 msgid "{0, plural, one {# new mention} other {# new mentions}}"
@@ -89,7 +87,9 @@ msgstr "剩余 {0} 个表情槽位"
 
 #. placeholder {0}: rejectedFiles.length
 #: src/interface/channels/text/Composition.tsx
-msgid "{0} files exceed the maximum size limit of {maxSizeFormatted} and were not uploaded."
+msgid ""
+"{0} files exceed the maximum size limit of {maxSizeFormatted} and were not "
+"uploaded."
 msgstr "{0} 个文件超过了 {maxSizeFormatted} 的最大大小限制，未被上传。"
 
 #. placeholder {0}: name(id)
@@ -126,7 +126,7 @@ msgstr "{0} 将 {1} 设定新群主所有者"
 #. placeholder {0}: onlineMembers()
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0} members online"
-msgstr ""
+msgstr "{0} 个成员在线"
 
 #. placeholder {0}: name(id)
 #. placeholder {1}: to + 1
@@ -179,7 +179,8 @@ msgstr "{0} 被 {1} 踢除出了"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/TimeoutMember.tsx
-msgid "{0} will not be able to interact with the server until the timeout expires."
+msgid ""
+"{0} will not be able to interact with the server until the timeout expires."
 msgstr "{0} 在倒计时结束前将无法与服务器进行交互。"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
@@ -196,17 +197,10 @@ msgstr "{0} 的身份组"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/RemoveTimeout.tsx
-msgid "{0}'s timeout will be removed and they will be able to interact with the server again."
+msgid ""
+"{0}'s timeout will be removed and they will be able to interact with the "
+"server again."
 msgstr "{0} 的倒计时将被移除且可继续与服务器交互。"
-
-#~ msgid "{h} hours"
-#~ msgstr ""
-
-#~ msgid "{m} minutes"
-#~ msgstr ""
-
-#~ msgid "{sec} seconds"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "{unknown} reacted"
@@ -282,62 +276,21 @@ msgid "<0/> updated the group name to <1>{0}</1>"
 msgstr "<0/> 将群组名称更新为 <1>{0}</1>"
 
 #: components/modal/modals/LinkWarning.tsx
-msgid "<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
+msgid ""
+"<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
 msgstr "<0>请小心！</0><1/>此链接与实际显示的不一致："
-
-#~ msgid "1 day"
-#~ msgstr ""
-
-#~ msgid "1 hour"
-#~ msgstr ""
-
-#~ msgid "1 minute"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "1 person reacted"
 msgstr "1 人反应了"
 
-#~ msgid "1 second"
-#~ msgstr ""
-
-#~ msgid "10 minutes"
-#~ msgstr ""
-
-#~ msgid "10 seconds"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "12 hours"
 msgstr "12小时"
 
-#~ msgid "2 hours"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr "24小时"
-
-#~ msgid "3 days"
-#~ msgstr ""
-
-#~ msgid "30 minutes"
-#~ msgstr ""
-
-#~ msgid "30 seconds"
-#~ msgstr ""
-
-#~ msgid "5 minutes"
-#~ msgstr ""
-
-#~ msgid "5 seconds"
-#~ msgstr ""
-
-#~ msgid "6 hours"
-#~ msgstr ""
-
-#~ msgid "7 days"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to access channels on this server"
@@ -350,9 +303,6 @@ msgstr "能够访问此频道"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr "能够在语音通话中发言"
-
-#~ msgid "About"
-#~ msgstr "关于"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -371,18 +321,17 @@ msgstr "确认"
 msgid "Add"
 msgstr "添加"
 
-#: components/modal/modals/AddFriend.tsx
-#: src/interface/Friends.tsx
+#: components/modal/modals/AddFriend.tsx src/interface/Friends.tsx
 msgid "Add a new friend"
 msgstr "添加一个新好友"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Add an account"
-msgstr ""
+msgstr "添加一个账户"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Add an additional account login for fast-switching"
-msgstr ""
+msgstr "添加额外账户登录，以便快速切换"
 
 #: components/ui/components/features/profiles/ProfileActions.tsx
 msgid "Add Bot"
@@ -424,9 +373,6 @@ msgstr "管理员面板"
 msgid "Advanced"
 msgstr "高级"
 
-#~ msgid "Affects all roles and users"
-#~ msgstr ""
-
 #: src/interface/Friends.tsx
 msgid "All"
 msgstr "所有"
@@ -450,15 +396,15 @@ msgstr "允许成员在每条信息更改名称和头像"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Allow others to add your bot to their servers from Discover"
-msgstr "允许其他人将你的机器人添加到他们来自发现的服务器"
+msgstr "允许其他人将您的机器人添加到他们来自发现的服务器"
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Allow others to invite your bot"
-msgstr "允许其他人邀请你的机器人"
+msgstr "允许其他人邀请您的机器人"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Allow others to join your server from Discover"
-msgstr "允许其他人从发现中加入你的服务器"
+msgstr "允许其他人从发现中加入您的服务器"
 
 #: components/i18n/errors.tsx
 msgid "Already friends with this user."
@@ -490,6 +436,10 @@ msgstr "发生了一个错误。"
 msgid "An internal error occurred. ({0})"
 msgstr "发生了一个内部错误。{0}"
 
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
+
 #: components/app/interface/settings/user/Sync.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Appearance"
@@ -497,37 +447,34 @@ msgstr "外观"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Are you sure you want to clear your sessions?"
-msgstr "你确定要清理你所有的会话吗？"
+msgstr "您确定要清理你所有的会话吗？"
 
 #: components/modal/modals/DeleteMessage.tsx
 msgid "Are you sure you want to delete this?"
-msgstr "你确定要删除这个吗？"
+msgstr "您确定要删除这个吗？"
 
 #: components/modal/modals/LinkWarning.tsx
 msgid "Are you sure you want to go to "
-msgstr "你确定你要前往 "
-
-#~ msgid "Are you sure you want to go to <0>{0}</0>?"
-#~ msgstr ""
+msgstr "您确定你要前往 "
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Are you sure you want to pin this message?"
-msgstr "你确定你要置顶这条消息吗？"
+msgstr "您确定要置顶这条消息吗？"
 
 #. placeholder {0}: props.user?.displayName ?? props.user.username
 #. placeholder {1}: props.group.name
 #: components/modal/modals/RemoveMember.tsx
 msgid "Are you sure you want to remove {0} from {1}?"
-msgstr "你确定你要从 {1} 中移除 {0} 吗？"
+msgstr "您确定要从 {1} 中移除 {0} 吗？"
 
 #. placeholder {0}: props.user?.username
 #: components/modal/modals/TransferGroup.tsx
 msgid "Are you sure you want to transfer ownership to <0>{0}</0>?"
-msgstr ""
+msgstr "您确定要将所有权移交给 <0>{0}</0>？"
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Are you sure you want to unpin this message?"
-msgstr "你确定你要取消置顶这条消息吗？"
+msgstr "您确定要取消置顶这条消息吗？"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Assign lower-ranked roles to lower-ranking members"
@@ -556,8 +503,7 @@ msgstr "头像"
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/auth/src/flows/FlowCheck.tsx
-#: components/auth/src/flows/FlowCreate.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowCreate.tsx components/modal/modals/MFAFlow.tsx
 #: src/interface/channels/AgeGate.tsx
 msgid "Back"
 msgstr "返回"
@@ -632,9 +578,6 @@ msgstr "浏览器"
 msgid "Browser Echo Cancellation"
 msgstr "浏览器回声消除"
 
-#~ msgid "Browser Noise Supression"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Feedback.tsx
 msgid "Bug Tracker"
 msgstr "漏洞追踪"
@@ -646,20 +589,12 @@ msgid "Busy"
 msgstr "正忙"
 
 #: components/modal/modals/CreateBot.tsx
-#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr "创建此机器人即意味着你同意 <0>用户许可政策</0>。"
-
-#: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
-msgstr ""
-
-#: components/modal/modals/CreateServer.tsx
-#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr "创建此服务器意味着你同意 <0>用户许可政策</0>。"
+msgstr "创建此机器人即表示您同意 <0>社区准则</0>。"
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
-msgstr ""
+msgstr "创建此服务器即表示您同意 <0>社区准则</0>。"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Bypass Slowmode"
@@ -670,15 +605,16 @@ msgid "Bypasses slowmode in channels"
 msgstr "在频道中绕过慢速模式"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Can't find the perfect GIF? Head to Gifbox and upload your own for everyone to use."
-msgstr "找不到心仪的 GIF 动图？前往 Gifbox 上传你自己的作品供大家使用。"
+msgid ""
+"Can't find the perfect GIF? Head to Gifbox and upload your own for everyone "
+"to use."
+msgstr "找不到心仪的 GIF 动图？前往 Gifbox 上传您自己的作品供大家使用。"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Can't get discover request status right now"
 msgstr "目前无法获取发现请求的状态"
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/AddBot.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/AddBot.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/CropProcess.tsx
@@ -691,12 +627,10 @@ msgstr "目前无法获取发现请求的状态"
 #: components/modal/modals/DeleteServer.tsx
 #: components/modal/modals/EditCategory.tsx
 #: components/modal/modals/EditServerFolder.tsx
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/KickMember.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/KickMember.tsx
 #: components/modal/modals/LeaveServer.tsx
 #: components/modal/modals/MFAEnableTOTP.tsx
-#: components/modal/modals/MFAFlow.tsx
-#: components/modal/modals/Onboarding.tsx
+#: components/modal/modals/MFAFlow.tsx components/modal/modals/Onboarding.tsx
 #: components/modal/modals/PinMessage.tsx
 #: components/modal/modals/RemoveMember.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -709,6 +643,7 @@ msgstr "目前无法获取发现请求的状态"
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/AvatarRadius.tsx
 msgid "Cancel"
 msgstr "取消"
 
@@ -801,9 +736,6 @@ msgstr "更改用户名"
 msgid "Change your profile per-server"
 msgstr "针对不同服务器设置个人资料"
 
-#~ msgid "Changelog"
-#~ msgstr ""
-
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Channel Description"
 msgstr "频道简介"
@@ -844,14 +776,11 @@ msgstr "请经常回来查看您的 {0} 是否已获批准！"
 
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "Check your email"
-msgstr "查看你的邮箱"
-
-#~ msgid "Check your mail!"
-#~ msgstr "请检查您的邮件！"
+msgstr "查看您的邮箱"
 
 #: components/auth/src/flows/FlowConfirmReset.tsx
 msgid "Choose a new password for your Stoat account."
-msgstr "为你的 Stoat 账户选择一个新密码。"
+msgstr "为您的 Stoat 账户选择一个新密码。"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Choose a username"
@@ -859,7 +788,7 @@ msgstr "选择一个用户名"
 
 #: components/modal/modals/SwapUser.tsx
 msgid "Choose an account"
-msgstr ""
+msgstr "选择一个账户"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Choose username"
@@ -885,6 +814,10 @@ msgstr "点击显示完整简介"
 msgid "Click to show spoiler"
 msgstr "点击显示剧透内容"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
+
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
 msgstr "客户端设置"
@@ -903,16 +836,14 @@ msgstr "客户端设置"
 #: components/modal/modals/CustomStatus.tsx
 #: components/modal/modals/DeleteChannel.tsx
 #: components/modal/modals/EditBotUsername.tsx
-#: components/modal/modals/EditEmail.tsx
-#: components/modal/modals/EditEmoji.tsx
+#: components/modal/modals/EditEmail.tsx components/modal/modals/EditEmoji.tsx
 #: components/modal/modals/EditPassword.tsx
 #: components/modal/modals/EditUsername.tsx
 #: components/modal/modals/EmojiPreview.tsx
 #: components/modal/modals/JoinServer.tsx
 #: components/modal/modals/LinkWarning.tsx
 #: components/modal/modals/PolicyChange.tsx
-#: components/modal/modals/ServerInfo.tsx
-#: components/modal/modals/SwapUser.tsx
+#: components/modal/modals/ServerInfo.tsx components/modal/modals/SwapUser.tsx
 #: components/modal/modals/UserProfileMutualFriends.tsx
 #: components/modal/modals/UserProfileMutualGroups.tsx
 #: components/modal/modals/UserProfileRoles.tsx
@@ -948,8 +879,7 @@ msgstr "设置一种在双重身份验证（2FA）失效时找回账户的方法
 msgid "Configure one-time password authentication"
 msgstr "设置一次性密码验证"
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/MFAFlow.tsx
 #: components/modal/modals/TransferGroup.tsx
 msgid "Confirm"
 msgstr "确认"
@@ -1024,9 +954,6 @@ msgstr "复制频道 ID"
 msgid "Copy file"
 msgstr "复制文件"
 
-#~ msgid "Copy file link"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Copy ID"
 msgstr "复制 ID"
@@ -1050,7 +977,7 @@ msgstr "复制链接"
 
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy link to file"
-msgstr "将链接复制到文件中"
+msgstr "复制文件链接"
 
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy message ID"
@@ -1113,9 +1040,6 @@ msgstr "创建"
 msgid "Create a channel before inviting others!"
 msgstr "在邀请他人前创建一个频道！"
 
-#~ msgid "Create a group"
-#~ msgstr "创建一个群组"
-
 #: src/interface/Home.tsx
 msgid "Create a group or server"
 msgstr "创建一个群组或服务器"
@@ -1133,20 +1057,13 @@ msgstr "创建一个新的类别"
 msgid "Create a new group"
 msgstr "创建一个新的群组"
 
-#~ msgid "Create a new role"
-#~ msgstr "创建新角色"
-
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr "创建一个 Webhook"
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowCreate.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr "创建账户"
-
-#~ msgid "Create an account"
-#~ msgstr "创建账户"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1303,11 +1220,9 @@ msgstr "隔音成员"
 
 #: components/app/menus/shared/NotificationContextMenu.tsx
 #: components/ui/components/design/ColourPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "默认"
-
-#~ msgid "Default Permissions"
-#~ msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "Degraded Performance"
@@ -1395,10 +1310,11 @@ msgstr "删除服务器"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Delete session"
-msgstr ""
+msgstr "删除会话"
 
 #: components/modal/modals/DeleteEmoji.tsx
-msgid "Deleting this emoji will disallow future use. All past uses will remain."
+msgid ""
+"Deleting this emoji will disallow future use. All past uses will remain."
 msgstr "删除此表情符号后将无法再使用它。此前的使用记录将予以保留。"
 
 #. placeholder {0}: props.invite.username
@@ -1462,14 +1378,11 @@ msgstr "勿扰"
 
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Don't ask me again"
-msgstr "别再问我了"
+msgstr "不再询问我"
 
 #: components/modal/modals/LinkWarning.tsx
 msgid "Don't ask me again for "
-msgstr "别再问我 "
-
-#~ msgid "Don't ask me again for <0>{0}</0>"
-#~ msgstr ""
+msgstr "不再询问我 "
 
 #: components/modal/modals/BanMember.tsx
 msgid "Don't delete messages"
@@ -1477,7 +1390,7 @@ msgstr "不要删除消息"
 
 #: components/modal/modals/LeaveServer.tsx
 msgid "Don't notify others that you've left"
-msgstr "不要提醒他人你已离开"
+msgstr "不要提醒他人您已离开"
 
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
@@ -1579,8 +1492,7 @@ msgid "Effective <0/> (<1/>)"
 msgstr "有效的 <0/> (<1/>)"
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditEmail.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditEmail.tsx
 msgid "Email"
 msgstr "电子邮件地址"
 
@@ -1595,7 +1507,7 @@ msgstr "表情名称"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Emoji Pack (affects your messages only)"
-msgstr "表情包（只作用于你的消息）"
+msgstr "表情包（只作用于您的消息）"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Emojis"
@@ -1623,7 +1535,7 @@ msgstr "启用透明玻璃/模糊效果（在旧机器上运行较慢）"
 
 #: components/i18n/errors.tsx
 msgid "Encountered a problem while saving previous session."
-msgstr ""
+msgstr "保存先前会话时遇到问题。"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "End call"
@@ -1641,8 +1553,7 @@ msgstr "增强 (RNNoise)"
 msgid "Enter a new name for this session"
 msgstr "为此会话键入一个新名词"
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "Enter a new password."
 msgstr "输入新密码。"
 
@@ -1696,7 +1607,8 @@ msgid "Extreme violence, gore or animal cruelty"
 msgstr "极端暴力、血腥或虐待动物"
 
 #: components/client/NotificationsController.ts
-msgid "Failed to enable notifications. Stoat does not have notification permission."
+msgid ""
+"Failed to enable notifications. Stoat does not have notification permission."
 msgstr "启用通知失败。Stoat 没有通知权限。"
 
 #: components/client/NotificationsController.ts
@@ -1705,7 +1617,7 @@ msgstr "启用推送通知失败。请稍候重试。"
 
 #: components/i18n/errors.tsx
 msgid "Failed to process the image you provided."
-msgstr "处理由你提供的图像失败。"
+msgstr "处理由您提供的图像失败。"
 
 #: components/app/interface/channels/text/DraftMessage.tsx
 msgid "Failed to send"
@@ -1728,9 +1640,6 @@ msgstr "文件必须小于 {0}"
 #: src/interface/Home.tsx
 msgid "Find a community based on your hobbies or interests."
 msgstr "根据您的爱好和兴趣寻找社区。"
-
-#~ msgid "Find your com<0/>munity,<1/>connect with the world."
-#~ msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
@@ -1776,8 +1685,7 @@ msgstr "持续8小时"
 msgid "Forgot password?"
 msgstr "忘记密码？"
 
-#: src/interface/Friends.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Friends.tsx src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Friends"
 msgstr "好友"
 
@@ -1809,8 +1717,7 @@ msgstr "获取一组新的恢复代码"
 msgid "Get active recovery codes"
 msgstr "获取有效的恢复代码"
 
-#: components/auth/src/AppUpsell.tsx
-#: src/AndroidNag.tsx
+#: components/auth/src/AppUpsell.tsx src/AndroidNag.tsx
 msgid "Get it on Google Play"
 msgstr "在 Google Play 上获取"
 
@@ -1819,12 +1726,17 @@ msgid "Get Stoat for Android and keep up with your friends wherever you are."
 msgstr "下载 Android 版 Stoat，无论身在何处，都能与朋友保持联系。"
 
 #: components/auth/src/AppUpsell.tsx
-msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
-msgstr "下载适用于 Windows、macOS 和 Linux 的桌面应用，只需轻轻一点，即可开启对话。"
+msgid ""
+"Get the desktop app for Windows, macOS and Linux and keep your conversations "
+"one click away."
+msgstr ""
+"下载适用于 Windows、macOS 和 Linux 的桌面应用，只需轻轻一点，即可开启对话。"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
-msgstr "Gifbox 是我们自有的 GIF 服务，让你可以在 Stoat 平台上直接分享 GIF。"
+msgid ""
+"Gifbox is our own GIF service, so you can keep sharing GIFs right here on "
+"Stoat."
+msgstr "Gifbox 是我们自有的 GIF 服务，让您可以在 Stoat 平台上直接分享 GIF。"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "GIFs are now powered by Gifbox"
@@ -1854,13 +1766,9 @@ msgstr "返回登录页面"
 msgid "Go to account settings to edit your username"
 msgstr "前往账户设置来编辑您的用户名"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "前往 Stoat Lounge"
-
-#~ msgid "Go to the testers server"
-#~ msgstr "前往测试服务器"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -1900,9 +1808,6 @@ msgstr "硬件加速"
 msgid "Hear other people and see their video"
 msgstr "收听他人的声音并观看他们的视频"
 
-#~ msgid "Hello!"
-#~ msgstr "您好！"
-
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr "帮助"
@@ -1918,7 +1823,7 @@ msgstr "帮助翻译 Stoat"
 #. placeholder {0}: link()
 #: components/modal/modals/CreateInvite.tsx
 msgid "Here is your new invite code: <0>{0}</0>"
-msgstr "这是你的新邀请码：<0>{0}</0>"
+msgstr "这是您的新邀请码：<0>{0}</0>"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Hide Others"
@@ -1932,8 +1837,7 @@ msgstr "高对比度"
 msgid "Hoist Role"
 msgstr "提升身份组"
 
-#: src/interface/Home.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Home.tsx src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Home"
 msgstr "主页"
@@ -1961,24 +1865,29 @@ msgstr "离开"
 msgid "Illegal hacking or cracking"
 msgstr "非法入侵或破解"
 
-#~ msgid "Image by @fakurian"
-#~ msgstr ""
-
 #: components/modal/modals/ReportContent.tsx
 msgid "Impersonation"
 msgstr "冒充"
 
 #: src/AndroidNag.tsx
-msgid "In the meantime, install Stoat from Google Play for a faster, smoother experience designed for Android."
-msgstr "与此同时，请从 Google Play 安装 Stoat，以获得专为 Android 设计、更快捷、更流畅的体验。"
+msgid ""
+"In the meantime, install Stoat from Google Play for a faster, smoother "
+"experience designed for Android."
+msgstr ""
+"与此同时，请从 Google Play 安装 Stoat，以获得专为 Android 设计、更快捷、更流"
+"畅的体验。"
 
 #: src/interface/Friends.tsx
 msgid "Incoming"
-msgstr ""
+msgstr "即将到来"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Input Volume"
 msgstr "输入音量"
+
+#: src/Interface.tsx
+msgid "Install update"
+msgstr ""
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Instead of closing, Stoat will hide in your tray."
@@ -2033,8 +1942,7 @@ msgstr "无关笑话徽章 2"
 msgid "ISO Standard (YYYY-MM-DD)"
 msgstr "ISO 标准 （YYYY-MM-DD）"
 
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/JoinServer.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/JoinServer.tsx
 msgid "Join"
 msgstr "加入"
 
@@ -2042,15 +1950,11 @@ msgstr "加入"
 msgid "Join a server"
 msgstr "加入一个服务器"
 
-#~ msgid "Join call"
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Join Stoat"
 msgstr "加入 Stoat"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Join the Stoat Lounge"
 msgstr "加入 Stoat Lounge"
 
@@ -2163,17 +2067,9 @@ msgstr "聆听"
 msgid "Load file ({0})"
 msgstr "加载文件 ({0})"
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowLogin.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr "登录"
-
-#~ msgid "Log In"
-#~ msgstr ""
-
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "Log in again"
-#~ msgstr "再次登录"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2195,9 +2091,6 @@ msgstr "登出其他会话"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr "正在登录……"
-
-#~ msgid "Login"
-#~ msgstr "登录"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2469,8 +2362,7 @@ msgstr "自 {0} 以来的新消息"
 msgid "New name"
 msgstr "新名称"
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "New Password"
 msgstr "新密码"
 
@@ -2547,8 +2439,7 @@ msgstr "官方服务器"
 msgid "Offline"
 msgstr "离线"
 
-#: components/modal/modals/CreateInvite.tsx
-#: components/modal/modals/Error2.tsx
+#: components/modal/modals/CreateInvite.tsx components/modal/modals/Error2.tsx
 #: components/modal/modals/SignedOut.tsx
 msgid "OK"
 msgstr "确定"
@@ -2578,8 +2469,7 @@ msgid "Ongoing Maintenance"
 msgstr "持续维护"
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
-#: src/interface/channels/text/MemberSidebar.tsx
-#: src/interface/Friends.tsx
+#: src/interface/channels/text/MemberSidebar.tsx src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Online"
@@ -2588,10 +2478,6 @@ msgstr "在线"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions will notify you"
 msgstr "仅在有提及时通知您"
-
-#: components/instance/index.tsx
-#~ msgid "Oops, something went wrong! {e}"
-#~ msgstr "啊哦，出现了一点问题！{e}"
 
 #: components/modal/modals/Invite.tsx
 msgid "Open"
@@ -2648,8 +2534,7 @@ msgid "Partial Outage"
 msgstr "部分中断"
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/MFAFlow.tsx
 msgid "Password"
 msgstr "密码"
 
@@ -2678,7 +2563,9 @@ msgid "Pick a Screen to Share"
 msgstr "选择要分享的屏幕"
 
 #: components/auth/src/flows/FlowLogin.tsx
-msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
+msgid ""
+"Pick a username that you want people to be able to find you by. This can be "
+"changed later in your user settings."
 msgstr "选择一个用户名，让人们能够找到您。您之后也可以在用户设置中修改。"
 
 #: components/modal/modals/PinMessage.tsx
@@ -2705,10 +2592,6 @@ msgstr "请使用已选择的方式确认此操作。"
 #: components/auth/src/flows/Form.tsx
 msgid "Please enter your email."
 msgstr "请输入您的电子邮件地址。"
-
-#: components/i18n/errors.tsx
-#~ msgid "Please log in again."
-#~ msgstr "请再次登录。"
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
@@ -2742,9 +2625,6 @@ msgstr "隐私"
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr "隐私政策"
-
-#~ msgid "Privacy Policy"
-#~ msgstr "隐私政策"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -2788,9 +2668,6 @@ msgstr "用表情反应消息"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read Message History"
 msgstr "阅读消息历史"
-
-#~ msgid "Read More"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read past messages sent in channel"
@@ -2847,9 +2724,6 @@ msgstr "恢复代码"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Reduced"
 msgstr "已减少"
-
-#~ msgid "Register"
-#~ msgstr "注册"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -2990,47 +2864,44 @@ msgstr "重置密码"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Reset Recovery Codes"
-msgstr ""
+msgstr "重置恢复代码"
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Reset Token"
-msgstr ""
+msgstr "重置令牌"
 
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Responsibly disclosed security issues"
-msgstr ""
+msgstr "已负责任地披露的安全问题"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Restore call window"
-msgstr ""
+msgstr "还原通话窗口"
 
 #: components/app/menus/DraftMessageContextMenu.tsx
 msgid "Retry sending"
-msgstr ""
+msgstr "重试发送"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Return to voice channel"
-msgstr ""
+msgstr "返回语音频道"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Revenge or underage pornography"
-msgstr ""
+msgstr "复仇色情或未成年人色情"
 
 #: components/modal/modals/PolicyChange.tsx
 msgid "Review policy changes"
-msgstr ""
-
-#~ msgid "Roadmap"
-#~ msgstr ""
+msgstr "查看政策变更"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Role Colour"
-msgstr ""
+msgstr "身份颜色"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Role Icon"
-msgstr ""
+msgstr "身份图标"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/modal/modals/CreateRole.tsx
@@ -3039,7 +2910,7 @@ msgstr "角色名称"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Role Overrides"
-msgstr ""
+msgstr "身份覆盖"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #: components/ui/components/features/profiles/ProfileRoles.tsx
@@ -3048,7 +2919,7 @@ msgstr "角色"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Roles with No Overrides"
-msgstr ""
+msgstr "无覆盖的身份"
 
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/channel/webhooks/ViewWebhook.tsx
@@ -3063,11 +2934,11 @@ msgstr "保存"
 
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Save file"
-msgstr ""
+msgstr "保存文件"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Save permissions"
-msgstr ""
+msgstr "保存权限"
 
 #: src/interface/channels/text/Composition.tsx
 msgid "Save to your notes"
@@ -3075,69 +2946,67 @@ msgstr "保存至笔记"
 
 #: src/interface/channels/ChannelHeader.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
+#: components/modal/modals/QuickSwitch.tsx
 msgid "Saved Notes"
 msgstr "保存的笔记"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Saving…"
-msgstr ""
+msgstr "保存中…"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Scams or fraud"
-msgstr ""
+msgstr "诈骗或欺诈"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Scan with your phone, or"
-msgstr ""
+msgstr "用手机扫描，或"
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Screen Share Settings"
-msgstr ""
+msgstr "屏幕分享设置"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Screen Share Volume"
-msgstr ""
+msgstr "屏幕分享音量"
 
 #: src/interface/channels/ChannelHeader.tsx
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Search for groups..."
-msgstr ""
+msgstr "搜索群组..."
 
 #: components/modal/modals/AddMembersToGroup.tsx
 #: components/modal/modals/CreateGroup.tsx
 msgid "Search for users..."
-msgstr ""
-
-#~ msgid "See what we're currently working on."
-#~ msgstr ""
+msgstr "搜索用户..."
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio input"
-msgstr ""
+msgstr "选择音频输入"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio output"
-msgstr ""
+msgstr "选择音频输出"
 
 #: components/modal/modals/CreateGroup.tsx
 msgid "Select members to add"
-msgstr ""
+msgstr "选择要添加的成员"
 
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Select noise suppression"
-msgstr ""
+msgstr "选择降噪"
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Select screen share quality"
-msgstr ""
+msgstr "选择屏幕分享质量"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select video input"
-msgstr ""
+msgstr "选择视频输入"
 
 #: components/app/interface/settings/user/Language.tsx
 msgid "Select your language"
@@ -3145,15 +3014,15 @@ msgstr "选择语言"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send attachments to chat"
-msgstr ""
+msgstr "将附件发送至聊天"
 
 #: components/modal/modals/EditEmail.tsx
 msgid "Send email"
-msgstr ""
+msgstr "发送邮件"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send embedded content such as link embeds or custom embeds"
-msgstr ""
+msgstr "发送嵌入式内容，例如链接嵌入或自定义嵌入"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send Embeds"
@@ -3165,28 +3034,28 @@ msgstr "发送消息"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send messages in channel"
-msgstr ""
+msgstr "在频道中发送消息"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send messages in channels"
-msgstr ""
+msgstr "在频道中发送消息"
 
 #: components/modal/modals/AddFriend.tsx
 msgid "Send Request"
-msgstr ""
+msgstr "发送请求"
 
 #: components/app/interface/channels/text/DraftMessage.tsx
 msgid "Sending..."
-msgstr ""
+msgstr "发送中..."
 
 #: components/ui/components/features/messaging/elements/Container.tsx
 msgid "Sent"
-msgstr ""
+msgstr "已发送"
 
 #. placeholder {0}: message.attachments!.length
 #: components/client/NotificationsWorker.tsx
 msgid "Sent {0} attachments"
-msgstr ""
+msgstr "已发送 {0} 个附件"
 
 #: components/ui/components/features/messaging/elements/MessageReply.tsx
 msgid "Sent an attachment"
@@ -3198,19 +3067,19 @@ msgstr "发送多个附件"
 
 #: src/interface/navigation/servers/railDrag.ts
 msgid "Server"
-msgstr ""
+msgstr "服务器"
 
 #: components/modal/modals/ServerIdentity.tsx
 msgid "Server Avatar"
-msgstr ""
+msgstr "服务器头像"
 
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Server Banner"
-msgstr ""
+msgstr "服务器横幅"
 
 #: components/app/menus/shared/NotificationContextMenu.tsx
 msgid "Server Default"
-msgstr ""
+msgstr "服务器默认项"
 
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Server Description"
@@ -3218,11 +3087,11 @@ msgstr "服务器简介"
 
 #: components/app/interface/settings/server/Overview.tsx
 msgid "Server Icon"
-msgstr ""
+msgstr "服务器图标"
 
 #: components/app/interface/settings/user/profile/EditProfile.tsx
 msgid "Server Identities"
-msgstr ""
+msgstr "服务器标识"
 
 #: components/app/interface/settings/server/Overview.tsx
 #: components/modal/modals/CreateServer.tsx
@@ -3231,7 +3100,7 @@ msgstr "服务器名称"
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Server Roles"
-msgstr ""
+msgstr "服务器身份"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Sessions"
@@ -3239,23 +3108,23 @@ msgstr "登录会话"
 
 #: components/ui/components/design/ColourPicker.tsx
 msgid "Set colour to {colour}"
-msgstr ""
+msgstr "将颜色设为 {colour}"
 
 #: components/modal/modals/EditServerFolder.tsx
 msgid "Set folder colour to {value}"
-msgstr ""
+msgstr "将文件夹颜色设为 {value}"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Set role colour to {colour}"
-msgstr ""
+msgstr "将身份颜色设为 {colour}"
 
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Set up your account and make yourself at home."
-msgstr ""
+msgstr "设置好您的账户，就像在自己家一样自在。"
 
 #: components/modal/modals/CustomStatus.tsx
 msgid "Set your status"
-msgstr ""
+msgstr "设置您的状态"
 
 #: components/modal/modals/ServerInfo.tsx
 msgid "Settings"
@@ -3263,11 +3132,11 @@ msgstr "设置"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Setup one-time password authenticator"
-msgstr ""
+msgstr "设置一次性密码验证器"
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Setup recovery codes"
-msgstr ""
+msgstr "设置恢复代码"
 
 #: components/app/interface/channels/text/CompositionInfo.tsx
 msgid "Several people are typing…"
@@ -3276,49 +3145,43 @@ msgstr "多人正在输入…"
 #: components/modal/modals/ScreenSharePicker.tsx
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Share audio"
-msgstr ""
+msgstr "分享音频"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Share camera or screen in voice call"
-msgstr ""
+msgstr "在语音通话中分享摄像头或屏幕"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Share screen"
-msgstr ""
+msgstr "分享屏幕"
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Show corrections and suggestions as you type."
-msgstr ""
+msgstr "在您输入时显示更正和建议。"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 msgid "Show Others"
-msgstr ""
+msgstr "显示其他人"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Show send message button"
-msgstr ""
-
-#~ msgid "Sign into Stoat"
-#~ msgstr ""
-
-#~ msgid "Sign Up"
-#~ msgstr ""
+msgstr "显示发送消息按钮"
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
-msgstr ""
+msgstr "静默"
 
 #: components/app/interface/channels/text/CompositionInfo.tsx
 msgid "Slowmode Immune"
-msgstr ""
+msgstr "不受慢速模式影响"
 
 #: components/app/interface/channels/text/CompositionInfo.tsx
 msgid "Slowmode is enabled."
-msgstr ""
+msgstr "慢速模式已启用。"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Slowmode off"
-msgstr ""
+msgstr "慢速模式关闭"
 
 #: components/modal/modals/EditEmail.tsx
 msgid "someone@example.com"
@@ -3331,18 +3194,15 @@ msgstr ""
 #. placeholder {0}: err.error
 #: components/i18n/errors.tsx
 msgid "Something is wrong with your request, {0}."
-msgstr ""
+msgstr "您的请求有问题，{0}。"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Something went wrong"
-msgstr ""
+msgstr "出错了"
 
 #: components/i18n/errors.tsx
 msgid "Something went wrong! {error}"
-msgstr ""
-
-#~ msgid "Something went wrong! Try again later."
-#~ msgstr ""
+msgstr "出错了！{error}"
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Sounds"
@@ -3354,7 +3214,7 @@ msgstr "源代码"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Spam or similar platform abuse"
-msgstr ""
+msgstr "垃圾信息或类似的平台滥用行为"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Speak"
@@ -3362,7 +3222,7 @@ msgstr "发言"
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Spellchecker"
-msgstr ""
+msgstr "拼写检查器"
 
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -3370,45 +3230,39 @@ msgstr ""
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Square"
-msgstr ""
+msgstr "矩形"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Start camera"
-msgstr ""
+msgstr "启动摄像头"
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Start Minimised to Tray"
-msgstr ""
+msgstr "启动时最小化至托盘"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "Start the call"
-msgstr ""
+msgstr "开始通话"
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Start with Computer"
-msgstr ""
+msgstr "开机自启"
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 msgid "Status"
-msgstr ""
-
-#~ msgid "Stoat Desktop"
-#~ msgstr ""
+msgstr "状态"
 
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Developer"
-msgstr ""
+msgstr "Stoat 开发者"
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Stoat for Desktop"
-msgstr ""
+msgstr "Stoat 桌面版"
 
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Founder"
-msgstr ""
-
-#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
-#~ msgstr ""
+msgstr "Stoat 创始人"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
@@ -3416,31 +3270,31 @@ msgstr ""
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Stoat will start in the system tray."
-msgstr ""
+msgstr "Stoat 将在系统托盘中启动。"
 
 #: src/AndroidNag.tsx
 msgid "Stoat works best as an app"
-msgstr ""
+msgstr "Stoat 作为应用程序工作时最佳"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Stoat, right on <0>your desktop.</0>"
-msgstr ""
+msgstr "Stoat，就在<0>你的桌面上。</0>"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Stop camera"
-msgstr ""
+msgstr "停止摄像头"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 msgid "Stop sharing"
-msgstr ""
+msgstr "停止分享"
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Stream End"
-msgstr ""
+msgstr "直播结束"
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Stream Start"
-msgstr ""
+msgstr "直播开始"
 
 #: components/app/interface/settings/user/Feedback.tsx
 msgid "Submit feature suggestion"
@@ -3452,15 +3306,15 @@ msgstr "提交反馈"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Submit to Discover"
-msgstr ""
+msgstr "提交至发现"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Subscriptions"
-msgstr ""
+msgstr "订阅"
 
 #: components/app/interface/settings/user/Feedback.tsx
 msgid "Suggest new Stoat features on GitHub discussions."
-msgstr ""
+msgstr "在 GitHub 讨论区中提出 Stoat 的新功能建议。"
 
 #: src/interface/Home.tsx
 msgid "Support the project by donating - thank you!"
@@ -3468,31 +3322,31 @@ msgstr "捐赠以支持此项目——谢谢！"
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Switch Accounts"
-msgstr ""
+msgstr "切换账户"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "Switch to this voice channel"
-msgstr ""
+msgstr "切换到此语音频道"
 
 #: components/app/interface/settings/user/Sync.tsx
 msgid "Sync appearance options, such as chosen emoji pack and message density."
-msgstr ""
+msgstr "同步外观选项，例如所选的表情符号包和消息密度。"
 
 #: components/app/interface/settings/user/Sync.tsx
 msgid "Sync your chosen theme, colours, and any custom CSS."
-msgstr ""
+msgstr "同步您所选的主题、配色以及任何自定义 CSS。"
 
 #: components/app/interface/settings/user/Sync.tsx
 msgid "Sync your currently chosen language."
-msgstr ""
+msgstr "同步您当前选择的语言。"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: components/app/interface/settings/server/Overview.tsx
 msgid "System message channels"
-msgstr ""
+msgstr "系统消息频道"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Take your communities <0>with you.</0>"
@@ -3500,27 +3354,24 @@ msgstr ""
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Tell us what's wrong with this message"
-msgstr ""
+msgstr "请告诉我们此条消息有什么问题"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Tell us what's wrong with this server"
-msgstr ""
+msgstr "请告诉我们此服务器有什么问题"
 
 #: components/modal/modals/ReportContent.tsx
 msgid "Tell us what's wrong with this user"
-msgstr ""
+msgstr "请告诉我们此用户有什么问题"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Temporarily prevent lower-ranking members from interacting"
-msgstr ""
+msgstr "暂时禁止级别较低的成员进行互动"
 
 #: components/app/interface/settings/UserSettings.tsx
 #: components/auth/src/AuthPage.tsx
 msgid "Terms"
-msgstr ""
-
-#~ msgid "Terms of Service"
-#~ msgstr "服务条款"
+msgstr "条款"
 
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
@@ -3528,31 +3379,45 @@ msgstr "文本频道"
 
 #: components/i18n/errors.tsx
 msgid "That action had no effect."
-msgstr ""
+msgstr "那个操作无效。"
 
 #: components/i18n/errors.tsx
-msgid "The bot has been removed from discover by moderators, the user must contact support."
-msgstr ""
+msgid ""
+"The bot has been removed from discover by moderators, the user must contact "
+"support."
+msgstr "机器人已被版主从探索中移除，用户须联系支持人员。"
 
 #: components/i18n/errors.tsx
-msgid "The bot is already on discover, the user must contact support to have it removed"
-msgstr ""
+msgid ""
+"The bot is already on discover, the user must contact support to have it "
+"removed"
+msgstr "机器人已在探索中，用户须联系支持人员将其移除"
 
 #: components/i18n/errors.tsx
-msgid "The Discover request is approved or the item has been removed from discover. In either case, the user must contact support."
+msgid ""
+"The Discover request is approved or the item has been removed from discover. "
+"In either case, the user must contact support."
 msgstr ""
+"探索请求已获批准，或者相关内容已从探索中移除。无论是哪种情况，用户都必须联系"
+"支持人员。"
 
 #: components/i18n/errors.tsx
-msgid "The Discover request was declined. Declined requests cannot be removed, but the user may submit again."
+msgid ""
+"The Discover request was declined. Declined requests cannot be removed, but "
+"the user may submit again."
 msgstr ""
 
 #. placeholder {0}: file.name
 #: src/interface/channels/text/Composition.tsx
-msgid "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSizeFormatted}."
+msgid ""
+"The file \"{0}\" ({fileSize}) exceeds the maximum size limit of "
+"{maxSizeFormatted}."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
+msgid ""
+"The item was removed by moderators, and as such future applications are "
+"prohibited. Contact support for more information."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3560,11 +3425,15 @@ msgid "The password is too short."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The server has been removed from discover by moderators, the user must contact support."
+msgid ""
+"The server has been removed from discover by moderators, the user must "
+"contact support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The server is already on discover, the user must contact support to have it removed."
+msgid ""
+"The server is already on discover, the user must contact support to have it "
+"removed."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3585,7 +3454,9 @@ msgid "This account is disabled."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "This account is not activated! Please check your account's inbox and try again."
+msgid ""
+"This account is not activated! Please check your account's inbox and try "
+"again."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3601,7 +3472,9 @@ msgid "This channel is marked as mature."
 msgstr ""
 
 #: src/interface/channels/AgeGate.tsx
-msgid "This channel is not available in your region while we review options on legal compliance."
+msgid ""
+"This channel is not available in your region while we review options on "
+"legal compliance."
 msgstr ""
 
 #: src/interface/channels/AgeGate.tsx
@@ -3646,7 +3519,9 @@ msgid "This message is empty and has not been sent."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "This password has previously appeared in security leaks, please use another password."
+msgid ""
+"This password has previously appeared in security leaks, please use another "
+"password."
 msgstr ""
 
 #: components/app/interface/settings/server/Overview.tsx
@@ -3674,7 +3549,9 @@ msgid "This username is not allowed."
 msgstr ""
 
 #: components/modal/modals/ResetBotToken.tsx
-msgid "This will invalidate the current token and stop any existing instances of the bot from running."
+msgid ""
+"This will invalidate the current token and stop any existing instances of "
+"the bot from running."
 msgstr ""
 
 #: components/app/interface/settings/user/Language.tsx
@@ -3811,6 +3688,14 @@ msgstr ""
 msgid "Until I turn it back on"
 msgstr ""
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Upload Files"
 msgstr "上传文件"
@@ -3885,8 +3770,7 @@ msgid "User's profile has inappropriate content"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/AddFriend.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/AddFriend.tsx
 #: components/modal/modals/CreateBot.tsx
 #: components/modal/modals/EditBotUsername.tsx
 #: components/modal/modals/EditUsername.tsx
@@ -3907,14 +3791,10 @@ msgid "Users will be asked to confirm their age before opening this channel."
 msgstr ""
 
 #: components/modal/modals/ChannelToggleMature.tsx
-msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
+msgid ""
+"Users will no longer be asked to confirm their age before joining this "
+"channel.<0/> Please ensure the content is appropriate for all ages."
 msgstr ""
-
-#~ msgid "Using default microphone"
-#~ msgstr ""
-
-#~ msgid "Using default speaker"
-#~ msgstr ""
 
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Verified"
@@ -3944,9 +3824,6 @@ msgstr "在此处查看当前活跃的错误报告。"
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View members"
 msgstr ""
-
-#~ msgid "View older updates"
-#~ msgstr "查看以前的更新"
 
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
@@ -3993,12 +3870,10 @@ msgstr ""
 msgid "We are working hard on optimising our web app for mobile."
 msgstr ""
 
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "We couldn't finish logging you in. Try again, and if it keeps happening, check Stoat's status."
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
-msgid "We only use it to verify your account and help you get back in if you're ever locked out. We'll never sell it or send you spam."
+msgid ""
+"We only use it to verify your account and help you get back in if you're "
+"ever locked out. We'll never sell it or send you spam."
 msgstr ""
 
 #: components/auth/src/flows/FlowReset.tsx
@@ -4006,7 +3881,9 @@ msgid "We'll email you a secure link to choose a new password."
 msgstr ""
 
 #: components/auth/src/flows/FlowCheck.tsx
-msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
+msgid ""
+"We've sent you a verification email. Please allow up to 10 minutes for it to "
+"arrive."
 msgstr "我们已向您发送验证邮件。请等待邮件送达，最长可能需要 10 分钟。"
 
 #: components/app/interface/channels/text/Message.tsx
@@ -4030,12 +3907,6 @@ msgstr "Webhook"
 msgid "Welcome back"
 msgstr ""
 
-#~ msgid "Welcome to"
-#~ msgstr "欢迎使用"
-
-#~ msgid "Welcome!"
-#~ msgstr "欢迎！"
-
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr ""
@@ -4056,9 +3927,6 @@ msgstr ""
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0}"
 msgstr ""
-
-#~ msgid "With {0}"
-#~ msgstr ""
 
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
@@ -4101,15 +3969,11 @@ msgstr ""
 msgid "You can also click the gear icon in the bottom left."
 msgstr ""
 
-#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
-#~ msgstr "您也可以右键点击左上角的用户图标，或者在主页时直接左键点击。"
-
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "这也会为对方删除此对话，但您可以稍后再重新打开。"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "You can report issues and discuss improvements with us directly here."
 msgstr "您可以在此处直接报告问题和讨论建议。"
 
@@ -4179,7 +4043,9 @@ msgid "You have {0} pending friend requests."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
+msgid ""
+"You have been locked out for entering a wrong password multiple times. "
+"Please wait a couple minutes and try again."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -4198,15 +4064,14 @@ msgstr ""
 msgid "You muted this user."
 msgstr ""
 
-#~ msgid "You were logged out!"
-#~ msgstr ""
-
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "You won't be able to access your account unless you contact support - however, your data will not be deleted."
+msgid ""
+"You won't be able to access your account unless you contact support - "
+"however, your data will not be deleted."
 msgstr "除非您联系技术支持人员，否则就无法访问您的账户——但您的数据不会被删除。"
 
 #: components/modal/modals/DeleteChannel.tsx
@@ -4218,8 +4083,7 @@ msgstr "除非重新接受邀请，否则您将无法重新加入。"
 msgid "You're already part of this group."
 msgstr ""
 
-#: components/i18n/errors.tsx
-#: components/modal/modals/Invite.tsx
+#: components/i18n/errors.tsx components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr ""
 
@@ -4254,7 +4118,10 @@ msgid "Your {0} is under review"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
+msgid ""
+"Your account and all of your data (including your messages and friends list) "
+"will be queued for deletion. A confirmation email will be sent - you can "
+"cancel this within 7 days by contacting support."
 msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
@@ -4294,9 +4161,249 @@ msgid "Your role ranking is too low to take this action."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
+msgid ""
+"Your session ended, possibly because you logged out on another device. Log "
+"in again to continue."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "Your user has already been created? Try logging in again or refreshing the app."
+msgid ""
+"Your user has already been created? Try logging in again or refreshing the "
+"app."
 msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in category {category}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to yoink"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Click the star on GIFs to stash them here."
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid ""
+"Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Favourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Favourite GIF"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Favourites"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Frequently Used"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
+#: components/app/menus/ServerFolderContextMenu.tsx
+msgid "Mark folder as read"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No recent channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No results"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Pro tip:"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Search channels"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Search for emojis..."
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Search for GIFs..."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Server: {name}"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid ""
+"Start searches with <0>@</0> <1>#</1> <2>!</2> <3>*</3> to narrow results."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Unfavourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Unfavourite GIF"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Where would you like to go?"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to favourite"
+msgstr ""
+
+#~ msgid "About"
+#~ msgstr "关于"
+
+#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "创建此机器人即意味着你同意 <0>用户许可政策</0>。"
+
+#~ msgid ""
+#~ "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr "创建此服务器意味着你同意 <0>用户许可政策</0>。"
+
+#~ msgid "Check your mail!"
+#~ msgstr "请检查您的邮件！"
+
+#~ msgid "Create a group"
+#~ msgstr "创建一个群组"
+
+#~ msgid "Create a new role"
+#~ msgstr "创建新角色"
+
+#~ msgid "Create an account"
+#~ msgstr "创建账户"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "前往测试服务器"
+
+#~ msgid "Hello!"
+#~ msgstr "您好！"
+
+#~ msgid "Log in again"
+#~ msgstr "再次登录"
+
+#~ msgid "Login"
+#~ msgstr "登录"
+
+#~ msgid "Oops, something went wrong! {e}"
+#~ msgstr "啊哦，出现了一点问题！{e}"
+
+#~ msgid "Please log in again."
+#~ msgstr "请再次登录。"
+
+#~ msgid "Privacy Policy"
+#~ msgstr "隐私政策"
+
+#~ msgid "Register"
+#~ msgstr "注册"
+
+#~ msgid "Terms of Service"
+#~ msgstr "服务条款"
+
+#~ msgid "View older updates"
+#~ msgstr "查看以前的更新"
+
+#~ msgid "Welcome to"
+#~ msgstr "欢迎使用"
+
+#~ msgid "Welcome!"
+#~ msgstr "欢迎！"
+
+#~ msgid ""
+#~ "You can also right-click the user icon in the top left, or left click it "
+#~ "if you're already home."
+#~ msgstr "您也可以右键点击左上角的用户图标，或者在主页时直接左键点击。"

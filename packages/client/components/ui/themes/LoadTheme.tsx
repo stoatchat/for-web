@@ -64,10 +64,17 @@ export function LoadTheme() {
   });
 
   //Set PWA theme color
+  let settledShown = false;
   createEffect(() => {
-    const drawerShown =
-      state.appDrawer()?.state === SlideState.SHOWN ||
-      state.diagDrawer()?.state === SlideState.SHOWN;
+    const states = [state.appDrawer()?.state, state.diagDrawer()?.state];
+    const moving = states.includes(SlideState.MOVING);
+    const shown = states.some(
+      (s) => s === SlideState.SHOWN || s === SlideState.SHOWING,
+    );
+
+    // Switch as soon as a drawer starts moving, a swipe heads to the other side
+    const drawerShown = moving ? !settledShown : shown;
+    if (!moving) settledShown = shown;
 
     const color =
       getCssProps()[
@@ -96,8 +103,9 @@ export function LoadTheme() {
           ? "--md-sys-color-surface-container-lowest"
           : "--md-sys-color-surface-container-high"
       ];
+    // iOS takes the status bar from the background colour, gradients don't count
     document.documentElement.style.background =
-      document.body.style.background = `linear-gradient(${top} 50%, ${bottom} 50%)`;
+      document.body.style.background = `linear-gradient(${top} 50%, ${bottom} 50%) ${top}`;
   });
 
   //Match system UI (keyboard, form controls) to the theme

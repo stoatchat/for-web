@@ -1,4 +1,3 @@
-import { Accessor, createMemo } from "solid-js";
 import {
   Channel,
   Client,
@@ -8,7 +7,8 @@ import {
   ServerMember,
   ServerRole,
   User,
-} from "stoat.js";
+} from "@stoat/lib";
+import { Accessor, createMemo } from "solid-js";
 
 export interface AutoCompleteSearchSpace {
   users?: User[];

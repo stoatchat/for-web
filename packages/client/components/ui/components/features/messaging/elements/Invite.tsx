@@ -2,8 +2,8 @@ import { Match, Suspense, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
+import { PublicChannelInvite, ServerPublicInvite } from "@stoat/lib";
 import { useMutation, useQuery } from "@tanstack/solid-query";
-import { PublicChannelInvite, ServerPublicInvite } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";

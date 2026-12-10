@@ -50,6 +50,7 @@ Notable states should have a documentation page explaining them.
 
 Any state store that extends `AbstractSyncedStore` will be synced with the backend. Currently, the following state stores are synced:
 
+- favourites
 - notifications
 - ordering
 - release-notes
@@ -77,3 +78,5 @@ Stores are written to the user's device using IndexedDB via the LocalForage libr
 All data is stored under a single DB named `localforage`, however this DB contains multiple tables. The `global` table holds global stores, while user stores are held within tables that follow the name format `@<userID>` (or `<host>@<userID>` for alternate instances).
 
 User stores are automatically cleared after logout during the unused store pruning process. Global stores, however, are not cleared.
+
+Stores must only contain basic types and nested basic types. For example, Date is not allowed. This is due to how the hydration and syncing process works. You cannot compare a string to a Date, and therefore the hydration process can fail causing a total store reset.

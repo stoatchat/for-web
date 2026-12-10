@@ -1,6 +1,6 @@
 import { Accessor, createSignal, JSX, onCleanup } from "solid-js";
 
-import { Channel, Client, ServerMember, ServerRole, User } from "stoat.js";
+import { Channel, Client, ServerMember, ServerRole, User } from "@stoat/lib";
 
 import {
   EMOJI_KEYS,

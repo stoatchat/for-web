@@ -6,7 +6,7 @@ import { Symbol } from "../utils";
 
 export type Props = {
   unread: boolean;
-  count: number;
+  count?: number;
 };
 
 /**
@@ -34,11 +34,15 @@ const UnreadCounter = styled("div", {
 function UnreadsGraphic(props: Props) {
   return (
     <Switch>
-      <Match when={props.count > 0}>
+      <Match when={props.count && props.count > 0}>
         <circle cx="27" cy="5" r="5" fill="var(--md-sys-color-error)" />
         <foreignObject x="22" y="0" width="10" height="10">
           <UnreadCounter>
-            {props.count < 10 ? props.count : <Symbol size={10}>add</Symbol>}
+            {props.count && props.count < 10 ? (
+              props.count
+            ) : (
+              <Symbol size={10}>add</Symbol>
+            )}
           </UnreadCounter>
         </foreignObject>
       </Match>

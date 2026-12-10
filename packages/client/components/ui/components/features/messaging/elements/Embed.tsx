@@ -6,15 +6,15 @@ import {
   TextEmbed as TextEmbedClass,
   VideoEmbed,
   WebsiteEmbed,
-} from "stoat.js";
+} from "@stoat/lib";
 import { css } from "styled-system/css";
 
+import { MessageContextMenu, useMessage } from "@revolt/app";
 import { isGif as isGifLib } from "@revolt/common/lib/gifs";
 import { useModals } from "@revolt/modal";
 import { SizedContent } from "@revolt/ui/components/utils";
-
-import { MessageContextMenu, useMessage } from "@revolt/app";
 import { Gif } from "@revolt/ui/components/utils/GifEmbed";
+
 import { TextEmbed } from "./TextEmbed";
 
 /**

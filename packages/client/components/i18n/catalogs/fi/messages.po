@@ -3,15 +3,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-08-14 02:29+0000\n"
-"Last-Translator: Elli Niemeläinen <blarpdog@gmail.com>\n"
-"Language-Team: Finnish <https://translate.stoat.chat/projects/revolt/revolt-for-web/fi/>\n"
+"PO-Revision-Date: 2026-11-20 22:18+0000\n"
+"Last-Translator: MrNamelessKnight <laeppamoogle@gmail.com>\n"
+"Language-Team: Finnish <https://translate.stoat.chat/projects/revolt/revolt-"
+"for-web/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.9.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #. js-lingui-explicit-id
 #: components/i18n/dayjs.tsx
@@ -47,13 +48,10 @@ msgstr "(muutoksia tallennetaan...)"
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, one {# estetty viesti} other {# estettyä viestiä}}"
 
-#~ msgid "{0, plural, one {# Member} other {# Members}}"
-#~ msgstr ""
-
 #. placeholder {0}: mentions()
 #: components/ui/components/features/navigation/UnreadCallout.tsx
 msgid "{0, plural, one {# new mention} other {# new mentions}}"
-msgstr ""
+msgstr "{0, plural, one {# uusi maininta} other {# uudet maininnat}}"
 
 #. placeholder {0}: items().length
 #: components/ui/components/utils/files/FileDropAnywhereCollector.tsx
@@ -80,7 +78,7 @@ msgstr "{0} muutti kanavan kuvakkeen"
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} dropped"
-msgstr ""
+msgstr "{0} pudotettu"
 
 #. placeholder {0}: instance.globalLimits.server_emoji - props.server.emojis.length
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
@@ -89,18 +87,22 @@ msgstr "{0} emojipaikkaa jäljellä"
 
 #. placeholder {0}: rejectedFiles.length
 #: src/interface/channels/text/Composition.tsx
-msgid "{0} files exceed the maximum size limit of {maxSizeFormatted} and were not uploaded."
-msgstr "{0} tiedostoa ylittivät {maxSizeFormatted} enimmäiskokorajan eikä niitä voitu ladata."
+msgid ""
+"{0} files exceed the maximum size limit of {maxSizeFormatted} and were not "
+"uploaded."
+msgstr ""
+"{0} tiedostoa ylittivät {maxSizeFormatted} enimmäiskokorajan eikä niitä "
+"voitu ladata."
 
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} is already at the bottom"
-msgstr ""
+msgstr "{0} on jo pohjalla"
 
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} is already at the top"
-msgstr ""
+msgstr "{0} on jo ylhäällä"
 
 #. placeholder {0}: users()[0]!.username
 #: components/app/interface/channels/text/CompositionInfo.tsx
@@ -126,19 +128,21 @@ msgstr "{0} siirsi kanavan omistajuuden {1}lle"
 #. placeholder {0}: onlineMembers()
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0} members online"
-msgstr ""
+msgstr "{0} jäseniä paikalla"
 
 #. placeholder {0}: name(id)
 #. placeholder {1}: to + 1
 #. placeholder {2}: list.length
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} moved to position {1} of {2}"
-msgstr ""
+msgstr "{0} siirrettiin {1} paikasta {2} paikkaan"
 
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
 msgid "{0} picked up, use the arrow keys to move it and space to drop it"
 msgstr ""
+"{0} poimittiin, käytä nuolinäppäimiä liikuttaaksesi sitä ja välilyöntiä "
+"pudottaaksesi sen"
 
 #. placeholder {0}: (message.systemMessage as MessagePinnedSystemMessage).by?.username
 #: components/client/NotificationsWorker.tsx
@@ -179,7 +183,8 @@ msgstr "{1} poisti {0}n"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/TimeoutMember.tsx
-msgid "{0} will not be able to interact with the server until the timeout expires."
+msgid ""
+"{0} will not be able to interact with the server until the timeout expires."
 msgstr ""
 
 #. placeholder {0}: page() * itemsPerPage() + 1
@@ -196,17 +201,10 @@ msgstr "{0}n roolit"
 
 #. placeholder {0}: props.member.user?.username
 #: components/modal/modals/RemoveTimeout.tsx
-msgid "{0}'s timeout will be removed and they will be able to interact with the server again."
+msgid ""
+"{0}'s timeout will be removed and they will be able to interact with the "
+"server again."
 msgstr ""
-
-#~ msgid "{h} hours"
-#~ msgstr ""
-
-#~ msgid "{m} minutes"
-#~ msgstr ""
-
-#~ msgid "{sec} seconds"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "{unknown} reacted"
@@ -282,62 +280,21 @@ msgid "<0/> updated the group name to <1>{0}</1>"
 msgstr "<0/> päivitti ryhmän nimeksi <1>{0}</1>"
 
 #: components/modal/modals/LinkWarning.tsx
-msgid "<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
+msgid ""
+"<0>Be careful!</0><1/>This is not the same as the link that was displayed:"
 msgstr "<0>Ole varovainen!</0>Tämä ei ole sama linkki mikä oli esillä:"
-
-#~ msgid "1 day"
-#~ msgstr ""
-
-#~ msgid "1 hour"
-#~ msgstr ""
-
-#~ msgid "1 minute"
-#~ msgstr ""
 
 #: components/ui/components/features/messaging/elements/Reactions.tsx
 msgid "1 person reacted"
 msgstr "1 käyttäjä reagoi"
 
-#~ msgid "1 second"
-#~ msgstr ""
-
-#~ msgid "10 minutes"
-#~ msgstr ""
-
-#~ msgid "10 seconds"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "12 hours"
 msgstr "12 tuntia"
 
-#~ msgid "2 hours"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Language.tsx
 msgid "24 hours"
 msgstr "24 tuntia"
-
-#~ msgid "3 days"
-#~ msgstr ""
-
-#~ msgid "30 minutes"
-#~ msgstr ""
-
-#~ msgid "30 seconds"
-#~ msgstr ""
-
-#~ msgid "5 minutes"
-#~ msgstr ""
-
-#~ msgid "5 seconds"
-#~ msgstr ""
-
-#~ msgid "6 hours"
-#~ msgstr ""
-
-#~ msgid "7 days"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to access channels on this server"
@@ -350,10 +307,6 @@ msgstr "Pääsee tälle kanavalle"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to speak in voice call"
 msgstr "Pystyy puhumaan puhekanavilla"
-
-#: components/auth/src/AuthPage.tsx
-#~ msgid "About"
-#~ msgstr "Tietoa"
 
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Accept"
@@ -372,8 +325,7 @@ msgstr "Hyväksy"
 msgid "Add"
 msgstr "Lisää"
 
-#: components/modal/modals/AddFriend.tsx
-#: src/interface/Friends.tsx
+#: components/modal/modals/AddFriend.tsx src/interface/Friends.tsx
 msgid "Add a new friend"
 msgstr "Lisää uusi kaveri"
 
@@ -424,9 +376,6 @@ msgstr "Ylläpitopaneeli"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Advanced"
 msgstr "Edistynyt"
-
-#~ msgid "Affects all roles and users"
-#~ msgstr "Vaikuttaa kaikkiin rooleihin ja käyttäjiin"
 
 #: src/interface/Friends.tsx
 msgid "All"
@@ -491,6 +440,10 @@ msgstr "Tapahtui virhe."
 msgid "An internal error occurred. ({0})"
 msgstr "Sisäinen virhe tapahtui. ({0})"
 
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
+
 #: components/app/interface/settings/user/Sync.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Appearance"
@@ -507,9 +460,6 @@ msgstr "Haluatko varmasti poistaa tämän?"
 #: components/modal/modals/LinkWarning.tsx
 msgid "Are you sure you want to go to "
 msgstr "Haluatko varmasti mennä "
-
-#~ msgid "Are you sure you want to go to <0>{0}</0>?"
-#~ msgstr ""
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Are you sure you want to pin this message?"
@@ -557,8 +507,7 @@ msgstr "Kuva"
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/auth/src/flows/FlowCheck.tsx
-#: components/auth/src/flows/FlowCreate.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowCreate.tsx components/modal/modals/MFAFlow.tsx
 #: src/interface/channels/AgeGate.tsx
 msgid "Back"
 msgstr "Takaisin"
@@ -633,9 +582,6 @@ msgstr ""
 msgid "Browser Echo Cancellation"
 msgstr "Selaimen kaiun poisto"
 
-#~ msgid "Browser Noise Supression"
-#~ msgstr ""
-
 #: components/app/interface/settings/user/Feedback.tsx
 msgid "Bug Tracker"
 msgstr "Bugiseuranta"
@@ -647,16 +593,8 @@ msgid "Busy"
 msgstr "Kiireinen"
 
 #: components/modal/modals/CreateBot.tsx
-#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr "Luomalla tämän botin, hyväksyt Stoatin <0>Hyväksyttävän Käytön Ehdot</0>."
-
-#: components/modal/modals/CreateBot.tsx
 msgid "By creating this bot, you agree to the <0>Community Guidelines</0>."
 msgstr ""
-
-#: components/modal/modals/CreateServer.tsx
-#~ msgid "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
-#~ msgstr "Luomalla tämän palvelimen, hyväksyt Stoatin <0>Hyväksyttävän Käytön Ehdot</0>."
 
 #: components/modal/modals/CreateServer.tsx
 msgid "By creating this server, you agree to the <0>Community Guidelines</0>."
@@ -671,15 +609,16 @@ msgid "Bypasses slowmode in channels"
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Can't find the perfect GIF? Head to Gifbox and upload your own for everyone to use."
+msgid ""
+"Can't find the perfect GIF? Head to Gifbox and upload your own for everyone "
+"to use."
 msgstr ""
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Can't get discover request status right now"
 msgstr ""
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/AddBot.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/AddBot.tsx
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
 #: components/modal/modals/CropProcess.tsx
@@ -692,12 +631,10 @@ msgstr ""
 #: components/modal/modals/DeleteServer.tsx
 #: components/modal/modals/EditCategory.tsx
 #: components/modal/modals/EditServerFolder.tsx
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/KickMember.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/KickMember.tsx
 #: components/modal/modals/LeaveServer.tsx
 #: components/modal/modals/MFAEnableTOTP.tsx
-#: components/modal/modals/MFAFlow.tsx
-#: components/modal/modals/Onboarding.tsx
+#: components/modal/modals/MFAFlow.tsx components/modal/modals/Onboarding.tsx
 #: components/modal/modals/PinMessage.tsx
 #: components/modal/modals/RemoveMember.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -710,6 +647,7 @@ msgstr ""
 #: components/modal/modals/SignOutSessions.tsx
 #: components/modal/modals/TimeoutMember.tsx
 #: components/modal/modals/TransferGroup.tsx
+#: components/modal/modals/AvatarRadius.tsx
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -802,9 +740,6 @@ msgstr ""
 msgid "Change your profile per-server"
 msgstr "Muuta profiilia tälle palvelimelle"
 
-#~ msgid "Changelog"
-#~ msgstr ""
-
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Channel Description"
 msgstr "Kanavan kuvaus"
@@ -847,10 +782,6 @@ msgstr ""
 msgid "Check your email"
 msgstr ""
 
-#: components/auth/src/flows/FlowCheck.tsx
-#~ msgid "Check your mail!"
-#~ msgstr "Tarkista sähköpostisi!"
-
 #: components/auth/src/flows/FlowConfirmReset.tsx
 msgid "Choose a new password for your Stoat account."
 msgstr ""
@@ -887,6 +818,10 @@ msgstr "Klikkaa nähdäksesi koko kuvaus"
 msgid "Click to show spoiler"
 msgstr "Klikkaa näyttääksesi spoilerin"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
+
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
 msgstr "Sovelluksen asetukset"
@@ -905,16 +840,14 @@ msgstr "Sovelluksen asetukset"
 #: components/modal/modals/CustomStatus.tsx
 #: components/modal/modals/DeleteChannel.tsx
 #: components/modal/modals/EditBotUsername.tsx
-#: components/modal/modals/EditEmail.tsx
-#: components/modal/modals/EditEmoji.tsx
+#: components/modal/modals/EditEmail.tsx components/modal/modals/EditEmoji.tsx
 #: components/modal/modals/EditPassword.tsx
 #: components/modal/modals/EditUsername.tsx
 #: components/modal/modals/EmojiPreview.tsx
 #: components/modal/modals/JoinServer.tsx
 #: components/modal/modals/LinkWarning.tsx
 #: components/modal/modals/PolicyChange.tsx
-#: components/modal/modals/ServerInfo.tsx
-#: components/modal/modals/SwapUser.tsx
+#: components/modal/modals/ServerInfo.tsx components/modal/modals/SwapUser.tsx
 #: components/modal/modals/UserProfileMutualFriends.tsx
 #: components/modal/modals/UserProfileMutualGroups.tsx
 #: components/modal/modals/UserProfileRoles.tsx
@@ -944,14 +877,15 @@ msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Configure a way to get back into your account in case your 2FA is lost"
-msgstr "Aseta tapa päästä takaisin tilillesi, jos kaksivaiheinen tunnistautuminen ei onnistu."
+msgstr ""
+"Aseta tapa päästä takaisin tilillesi, jos kaksivaiheinen tunnistautuminen ei "
+"onnistu."
 
 #: components/app/interface/settings/user/Account.tsx
 msgid "Configure one-time password authentication"
 msgstr "Kertakäyttöisellä salasanalla tunnistautumisen asetukset"
 
-#: components/auth/src/flows/FlowLogin.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/FlowLogin.tsx components/modal/modals/MFAFlow.tsx
 #: components/modal/modals/TransferGroup.tsx
 msgid "Confirm"
 msgstr "Vahvista"
@@ -1025,10 +959,6 @@ msgstr "Kopioi kanavan tunniste"
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Copy file"
 msgstr ""
-
-#: components/app/menus/MessageContextMenu.tsx
-#~ msgid "Copy file link"
-#~ msgstr ""
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 msgid "Copy ID"
@@ -1116,9 +1046,6 @@ msgstr "Luo"
 msgid "Create a channel before inviting others!"
 msgstr "Luo kanava ennen muiden kutsumista!"
 
-#~ msgid "Create a group"
-#~ msgstr "Luo ryhmä"
-
 #: src/interface/Home.tsx
 msgid "Create a group or server"
 msgstr "Luo ryhmä tai palvelin"
@@ -1136,21 +1063,13 @@ msgstr "Luo uusi kategoria"
 msgid "Create a new group"
 msgstr "Luo uusi ryhmä"
 
-#~ msgid "Create a new role"
-#~ msgstr "Luo uusi rooli"
-
 #: components/modal/modals/CreateWebhook.tsx
 msgid "Create a webhook"
 msgstr "Luo webhook"
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowCreate.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowCreate.tsx
 msgid "Create account"
 msgstr ""
-
-#: components/auth/src/flows/FlowCreate.tsx
-#~ msgid "Create an account"
-#~ msgstr "Luo tili"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create and edit server roles"
@@ -1307,14 +1226,9 @@ msgstr "Jäsenien kuurouttaminen"
 
 #: components/app/menus/shared/NotificationContextMenu.tsx
 #: components/ui/components/design/ColourPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Default"
 msgstr "Oletus"
-
-#~ msgid "Default Permissions"
-#~ msgstr "Oletusarvoiset valtuudet"
-
-#~ msgid "Defean"
-#~ msgstr ""
 
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "Degraded Performance"
@@ -1405,7 +1319,8 @@ msgid "Delete session"
 msgstr ""
 
 #: components/modal/modals/DeleteEmoji.tsx
-msgid "Deleting this emoji will disallow future use. All past uses will remain."
+msgid ""
+"Deleting this emoji will disallow future use. All past uses will remain."
 msgstr ""
 
 #. placeholder {0}: props.invite.username
@@ -1474,9 +1389,6 @@ msgstr ""
 #: components/modal/modals/LinkWarning.tsx
 msgid "Don't ask me again for "
 msgstr "Älä pyydä enää "
-
-#~ msgid "Don't ask me again for <0>{0}</0>"
-#~ msgstr ""
 
 #: components/modal/modals/BanMember.tsx
 msgid "Don't delete messages"
@@ -1586,8 +1498,7 @@ msgid "Effective <0/> (<1/>)"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditEmail.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditEmail.tsx
 msgid "Email"
 msgstr "Sähköpostiosoite"
 
@@ -1626,7 +1537,9 @@ msgstr ""
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Enable transparency glass/blur effects (slow on older machines)"
-msgstr "Ota käyttöön läpinäkyvyyslasi / sumennustehosteet (toimii hitaammin vanhemmilla koneilla)"
+msgstr ""
+"Ota käyttöön läpinäkyvyyslasi / sumennustehosteet (toimii hitaammin "
+"vanhemmilla koneilla)"
 
 #: components/i18n/errors.tsx
 msgid "Encountered a problem while saving previous session."
@@ -1648,8 +1561,7 @@ msgstr ""
 msgid "Enter a new name for this session"
 msgstr "Anna tälle istunnolle uusi nimi"
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "Enter a new password."
 msgstr "Anna uusi salasana."
 
@@ -1703,7 +1615,8 @@ msgid "Extreme violence, gore or animal cruelty"
 msgstr "Äärimmäistä väkivaltaa, raakaa/veristä kuvastoa tai eläinrääkkäystä"
 
 #: components/client/NotificationsController.ts
-msgid "Failed to enable notifications. Stoat does not have notification permission."
+msgid ""
+"Failed to enable notifications. Stoat does not have notification permission."
 msgstr ""
 
 #: components/client/NotificationsController.ts
@@ -1735,10 +1648,6 @@ msgstr ""
 #: src/interface/Home.tsx
 msgid "Find a community based on your hobbies or interests."
 msgstr "Löydä harrastuksiisi tai kiinnostuksen kohteisiisi pohjautuva yhteisö."
-
-#: components/auth/src/flows/FlowHome.tsx
-#~ msgid "Find your com<0/>munity,<1/>connect with the world."
-#~ msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
 #: src/interface/channels/text/MemberSidebar.tsx
@@ -1784,8 +1693,7 @@ msgstr "8 tunnin ajan"
 msgid "Forgot password?"
 msgstr ""
 
-#: src/interface/Friends.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Friends.tsx src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Friends"
 msgstr "Kaverit"
 
@@ -1817,8 +1725,7 @@ msgstr "Hanki uudet palautuskoodit"
 msgid "Get active recovery codes"
 msgstr "Hanki käytössä olevat palautuskoodit"
 
-#: components/auth/src/AppUpsell.tsx
-#: src/AndroidNag.tsx
+#: components/auth/src/AppUpsell.tsx src/AndroidNag.tsx
 msgid "Get it on Google Play"
 msgstr ""
 
@@ -1827,11 +1734,15 @@ msgid "Get Stoat for Android and keep up with your friends wherever you are."
 msgstr ""
 
 #: components/auth/src/AppUpsell.tsx
-msgid "Get the desktop app for Windows, macOS and Linux and keep your conversations one click away."
+msgid ""
+"Get the desktop app for Windows, macOS and Linux and keep your conversations "
+"one click away."
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
-msgid "Gifbox is our own GIF service, so you can keep sharing GIFs right here on Stoat."
+msgid ""
+"Gifbox is our own GIF service, so you can keep sharing GIFs right here on "
+"Stoat."
 msgstr ""
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
@@ -1862,13 +1773,9 @@ msgstr "Palaa kirjautumiseen"
 msgid "Go to account settings to edit your username"
 msgstr "Mene omiin tiliasetuksiin vaihtamaan käyttäjänimesi"
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Go to the Stoat Lounge"
 msgstr "Mene Stoatin Loungeen"
-
-#~ msgid "Go to the testers server"
-#~ msgstr "Mene testaajien palvelimeen"
 
 #: components/modal/modals/Onboarding.tsx
 msgid "Good"
@@ -1908,10 +1815,6 @@ msgstr "Laitteistokiihdytys"
 msgid "Hear other people and see their video"
 msgstr "Voi kuulla muita käyttäjiä ja nähdä heidän videokuvansa"
 
-#: components/auth/src/flows/FlowCreate.tsx
-#~ msgid "Hello!"
-#~ msgstr "Hei!"
-
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr ""
@@ -1941,8 +1844,7 @@ msgstr "Suuri Kontrasti"
 msgid "Hoist Role"
 msgstr ""
 
-#: src/interface/Home.tsx
-#: src/interface/navigation/channels/HomeSidebar.tsx
+#: src/interface/Home.tsx src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Home"
 msgstr "Koti"
@@ -1970,15 +1872,14 @@ msgstr "Toimeton"
 msgid "Illegal hacking or cracking"
 msgstr "Laiton hakkerointi tai krakkerointi"
 
-#~ msgid "Image by @fakurian"
-#~ msgstr ""
-
 #: components/modal/modals/ReportContent.tsx
 msgid "Impersonation"
 msgstr "Esiintyminen toisena henkilönä"
 
 #: src/AndroidNag.tsx
-msgid "In the meantime, install Stoat from Google Play for a faster, smoother experience designed for Android."
+msgid ""
+"In the meantime, install Stoat from Google Play for a faster, smoother "
+"experience designed for Android."
 msgstr ""
 
 #: src/interface/Friends.tsx
@@ -1987,6 +1888,10 @@ msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Input Volume"
+msgstr ""
+
+#: src/Interface.tsx
+msgid "Install update"
 msgstr ""
 
 #: components/app/interface/settings/user/Native.tsx
@@ -2042,8 +1947,7 @@ msgstr "asiakuulumaton vitsi merkki 2"
 msgid "ISO Standard (YYYY-MM-DD)"
 msgstr "ISO-Standardi (YYYY-MM-DD)"
 
-#: components/modal/modals/Invite.tsx
-#: components/modal/modals/JoinServer.tsx
+#: components/modal/modals/Invite.tsx components/modal/modals/JoinServer.tsx
 msgid "Join"
 msgstr "Liity"
 
@@ -2051,15 +1955,11 @@ msgstr "Liity"
 msgid "Join a server"
 msgstr "Liity palvelimelle"
 
-#~ msgid "Join call"
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Join Stoat"
 msgstr ""
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "Join the Stoat Lounge"
 msgstr "Liity Stoat Loungeen"
 
@@ -2156,7 +2056,8 @@ msgstr "Anna Stoatin käyttää omaa mukautettua otsikkoriviä."
 
 #: src/interface/Home.tsx
 msgid "Let us know how we can improve our app by giving us feedback."
-msgstr "Kerro meille, miten voimme parantaa sovellustamme antamalla palautetta."
+msgstr ""
+"Kerro meille, miten voimme parantaa sovellustamme antamalla palautetta."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
@@ -2172,18 +2073,9 @@ msgstr "Kuuntelu"
 msgid "Load file ({0})"
 msgstr "Lataa tiedosto ({0})"
 
-#: components/auth/src/AuthPage.tsx
-#: components/auth/src/flows/FlowLogin.tsx
+#: components/auth/src/AuthPage.tsx components/auth/src/flows/FlowLogin.tsx
 msgid "Log in"
 msgstr ""
-
-#: components/auth/src/flows/FlowHome.tsx
-#~ msgid "Log In"
-#~ msgstr "Kirjaudu sisään"
-
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "Log in again"
-#~ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Log in to pick up right where you left off."
@@ -2205,10 +2097,6 @@ msgstr "Kirjaudu ulos muista istunnoista"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Logging you in…"
 msgstr ""
-
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "Login"
-#~ msgstr "Kirjaudu sisään"
 
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Logs you out of all sessions except this device."
@@ -2480,8 +2368,7 @@ msgstr "Uusia viestejä alkaen {0}"
 msgid "New name"
 msgstr ""
 
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/EditPassword.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/EditPassword.tsx
 msgid "New Password"
 msgstr "Uusi salasana"
 
@@ -2558,8 +2445,7 @@ msgstr "Virallinen Palvelin"
 msgid "Offline"
 msgstr "Ei paikalla"
 
-#: components/modal/modals/CreateInvite.tsx
-#: components/modal/modals/Error2.tsx
+#: components/modal/modals/CreateInvite.tsx components/modal/modals/Error2.tsx
 #: components/modal/modals/SignedOut.tsx
 msgid "OK"
 msgstr "OK"
@@ -2589,8 +2475,7 @@ msgid "Ongoing Maintenance"
 msgstr ""
 
 #: components/ui/components/features/profiles/ProfileStatus.tsx
-#: src/interface/channels/text/MemberSidebar.tsx
-#: src/interface/Friends.tsx
+#: src/interface/channels/text/MemberSidebar.tsx src/interface/Friends.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Online"
@@ -2599,10 +2484,6 @@ msgstr "Paikalla"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions will notify you"
 msgstr "Vain maininnat ilmoittavat sinulle"
-
-#: components/instance/index.tsx
-#~ msgid "Oops, something went wrong! {e}"
-#~ msgstr ""
 
 #: components/modal/modals/Invite.tsx
 msgid "Open"
@@ -2659,8 +2540,7 @@ msgid "Partial Outage"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/MFAFlow.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/MFAFlow.tsx
 msgid "Password"
 msgstr "Salasana"
 
@@ -2689,8 +2569,12 @@ msgid "Pick a Screen to Share"
 msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
-msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
-msgstr "Valitse käyttäjätunnus, jolla haluat ihmisten löytävän sinut. Tätä voi muuttaa myöhemmin asetuksissa."
+msgid ""
+"Pick a username that you want people to be able to find you by. This can be "
+"changed later in your user settings."
+msgstr ""
+"Valitse käyttäjätunnus, jolla haluat ihmisten löytävän sinut. Tätä voi "
+"muuttaa myöhemmin asetuksissa."
 
 #: components/modal/modals/PinMessage.tsx
 msgid "Pin"
@@ -2716,10 +2600,6 @@ msgstr "Vahvista tämä toimenpide valitulla menetelmällä."
 #: components/auth/src/flows/Form.tsx
 msgid "Please enter your email."
 msgstr "Anna sähköpostiosoitteesi."
-
-#: components/i18n/errors.tsx
-#~ msgid "Please log in again."
-#~ msgstr "Kirjaudu sisään uudelleen."
 
 #: components/modal/modals/MFARecovery.tsx
 msgid "Please save these to a safe location."
@@ -2753,10 +2633,6 @@ msgstr ""
 #: components/auth/src/flows/FlowCreate.tsx
 msgid "Privacy policy"
 msgstr ""
-
-#: components/auth/src/AuthPage.tsx
-#~ msgid "Privacy Policy"
-#~ msgstr "Tietosuojakäytäntö"
 
 #: components/markdown/plugins/anchors.tsx
 msgid "Private Channel"
@@ -2800,9 +2676,6 @@ msgstr "Voi reagoida emojeilla viesteihin"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read Message History"
 msgstr "Viestihistorian lukeminen"
-
-#~ msgid "Read More"
-#~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Read past messages sent in channel"
@@ -2859,10 +2732,6 @@ msgstr "Palautuskoodit"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Reduced"
 msgstr "Vähennetty"
-
-#: components/auth/src/flows/FlowCreate.tsx
-#~ msgid "Register"
-#~ msgstr "Rekisteröidy"
 
 #: components/modal/modals/AddBot.tsx
 msgid "Registered since <0/>"
@@ -3034,9 +2903,6 @@ msgstr "Kosto- tai alaikäisporno"
 msgid "Review policy changes"
 msgstr "Tarkista käytäntömuutokset"
 
-#~ msgid "Roadmap"
-#~ msgstr ""
-
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Role Colour"
 msgstr ""
@@ -3088,6 +2954,7 @@ msgstr "Tallenna muistiinpanoihisi"
 
 #: src/interface/channels/ChannelHeader.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
+#: components/modal/modals/QuickSwitch.tsx
 msgid "Saved Notes"
 msgstr "Tallennetut muistiinpanot"
 
@@ -3124,9 +2991,6 @@ msgstr "Etsi ryhmiä..."
 #: components/modal/modals/CreateGroup.tsx
 msgid "Search for users..."
 msgstr "Etsi käyttäjiä..."
-
-#~ msgid "See what we're currently working on."
-#~ msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Select audio input"
@@ -3166,7 +3030,9 @@ msgstr "Lähetä sähköposti"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send embedded content such as link embeds or custom embeds"
-msgstr "Voi lähettää upotettua sisältöä kuten linkkiupotteita tai mukautettuja upotteita"
+msgstr ""
+"Voi lähettää upotettua sisältöä kuten linkkiupotteita tai mukautettuja "
+"upotteita"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Send Embeds"
@@ -3311,14 +3177,6 @@ msgstr ""
 msgid "Show send message button"
 msgstr "Näytä lähetä viesti -painike"
 
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "Sign into Stoat"
-#~ msgstr "Kirjaudu sisään Stoatiin"
-
-#: components/auth/src/flows/FlowHome.tsx
-#~ msgid "Sign Up"
-#~ msgstr "Rekisteröidy"
-
 #: components/app/interface/channels/text/Message.tsx
 msgid "Silent"
 msgstr "Hiljainen"
@@ -3355,9 +3213,6 @@ msgstr ""
 #: components/i18n/errors.tsx
 msgid "Something went wrong! {error}"
 msgstr "Jotain meni pieleen! {error}"
-
-#~ msgid "Something went wrong! Try again later."
-#~ msgstr ""
 
 #: components/app/interface/settings/user/notifications/Sounds.tsx
 msgid "Sounds"
@@ -3407,9 +3262,6 @@ msgstr "Aloita tietokoneella"
 msgid "Status"
 msgstr "Tila"
 
-#~ msgid "Stoat Desktop"
-#~ msgstr ""
-
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Developer"
 msgstr "Stoatin kehittäjä"
@@ -3421,10 +3273,6 @@ msgstr "Stoat-työpöytäsovellus"
 #: components/ui/components/features/profiles/ProfileBadges.tsx
 msgid "Stoat Founder"
 msgstr "Stoatin Perustaja"
-
-#: components/auth/src/flows/FlowHome.tsx
-#~ msgid "Stoat is one of the best ways to stay connected with your friends and community, anywhere, anytime."
-#~ msgstr "Stoat on yksi parhaista tavoista pysyä yhteydessä ystäviisi ja yhteisöihisi missä vain, milloin vain."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Stoat rocks!"
@@ -3535,10 +3383,6 @@ msgstr "Voi estää alempiasemaisten jäsenten vuorovaikutuksen väliaikaisesti"
 msgid "Terms"
 msgstr ""
 
-#: components/auth/src/AuthPage.tsx
-#~ msgid "Terms of Service"
-#~ msgstr "Käyttöehdot"
-
 #: components/modal/modals/CreateChannel.tsx
 msgid "Text Channel"
 msgstr "Tekstikanava"
@@ -3548,28 +3392,41 @@ msgid "That action had no effect."
 msgstr "Toimenpiteellä ei ollut vaikutusta."
 
 #: components/i18n/errors.tsx
-msgid "The bot has been removed from discover by moderators, the user must contact support."
+msgid ""
+"The bot has been removed from discover by moderators, the user must contact "
+"support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The bot is already on discover, the user must contact support to have it removed"
+msgid ""
+"The bot is already on discover, the user must contact support to have it "
+"removed"
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The Discover request is approved or the item has been removed from discover. In either case, the user must contact support."
+msgid ""
+"The Discover request is approved or the item has been removed from discover. "
+"In either case, the user must contact support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The Discover request was declined. Declined requests cannot be removed, but the user may submit again."
+msgid ""
+"The Discover request was declined. Declined requests cannot be removed, but "
+"the user may submit again."
 msgstr ""
 
 #. placeholder {0}: file.name
 #: src/interface/channels/text/Composition.tsx
-msgid "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSizeFormatted}."
-msgstr "Tiedosto \"{0} ({fileSize}) ylittää {maxSizeFormatted}n enimmäiskokorajan."
+msgid ""
+"The file \"{0}\" ({fileSize}) exceeds the maximum size limit of "
+"{maxSizeFormatted}."
+msgstr ""
+"Tiedosto \"{0} ({fileSize}) ylittää {maxSizeFormatted}n enimmäiskokorajan."
 
 #: components/i18n/errors.tsx
-msgid "The item was removed by moderators, and as such future applications are prohibited. Contact support for more information."
+msgid ""
+"The item was removed by moderators, and as such future applications are "
+"prohibited. Contact support for more information."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3577,11 +3434,15 @@ msgid "The password is too short."
 msgstr "Salasana on liian lyhyt."
 
 #: components/i18n/errors.tsx
-msgid "The server has been removed from discover by moderators, the user must contact support."
+msgid ""
+"The server has been removed from discover by moderators, the user must "
+"contact support."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "The server is already on discover, the user must contact support to have it removed."
+msgid ""
+"The server is already on discover, the user must contact support to have it "
+"removed."
 msgstr ""
 
 #: components/i18n/errors.tsx
@@ -3602,8 +3463,11 @@ msgid "This account is disabled."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "This account is not activated! Please check your account's inbox and try again."
-msgstr "Tätä käyttäjää ei ole aktivoitu! Tarkista tilisi viestit ja yritä uudelleen."
+msgid ""
+"This account is not activated! Please check your account's inbox and try "
+"again."
+msgstr ""
+"Tätä käyttäjää ei ole aktivoitu! Tarkista tilisi viestit ja yritä uudelleen."
 
 #: components/i18n/errors.tsx
 msgid "This bot is private and can only be added by the creator."
@@ -3618,8 +3482,12 @@ msgid "This channel is marked as mature."
 msgstr "Tämä kanava on merkattu aikuisille suunnatuksi."
 
 #: src/interface/channels/AgeGate.tsx
-msgid "This channel is not available in your region while we review options on legal compliance."
-msgstr "Tämä kanava ei ole saatavilla alueellasi, koska tarkastelemme vaihtoehtoja lainsäädännön noudattamiseksi."
+msgid ""
+"This channel is not available in your region while we review options on "
+"legal compliance."
+msgstr ""
+"Tämä kanava ei ole saatavilla alueellasi, koska tarkastelemme vaihtoehtoja "
+"lainsäädännön noudattamiseksi."
 
 #: src/interface/channels/AgeGate.tsx
 msgid "This content is not available in your region."
@@ -3663,8 +3531,12 @@ msgid "This message is empty and has not been sent."
 msgstr "Tämä viesti on tyhjä, joten sitä ei lähetetty."
 
 #: components/i18n/errors.tsx
-msgid "This password has previously appeared in security leaks, please use another password."
-msgstr "Tämä salasana on aiemmin esiintynyt tietoturvavuodoissa, käytä toista salasanaa."
+msgid ""
+"This password has previously appeared in security leaks, please use another "
+"password."
+msgstr ""
+"Tämä salasana on aiemmin esiintynyt tietoturvavuodoissa, käytä toista "
+"salasanaa."
 
 #: components/app/interface/settings/server/Overview.tsx
 msgid "This server is about..."
@@ -3691,8 +3563,12 @@ msgid "This username is not allowed."
 msgstr "Tämä käyttäjänimi ei ole sallittu."
 
 #: components/modal/modals/ResetBotToken.tsx
-msgid "This will invalidate the current token and stop any existing instances of the bot from running."
-msgstr "Tämä mitätöi botin nykyisen tokenin ja pysäyttää kaikki olemassa olevat instanssit."
+msgid ""
+"This will invalidate the current token and stop any existing instances of "
+"the bot from running."
+msgstr ""
+"Tämä mitätöi botin nykyisen tokenin ja pysäyttää kaikki olemassa olevat "
+"instanssit."
 
 #: components/app/interface/settings/user/Language.tsx
 msgid "Time format"
@@ -3828,6 +3704,14 @@ msgstr "Ei-toivottu mainonta tai roskaposti"
 msgid "Until I turn it back on"
 msgstr "Kunnes laitan sen takaisin päälle"
 
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Upload Files"
 msgstr "Tiedostojen lähettäminen"
@@ -3902,8 +3786,7 @@ msgid "User's profile has inappropriate content"
 msgstr "Käyttäjän profiili sisältää asiatonta sisältöä"
 
 #: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/Form.tsx
-#: components/modal/modals/AddFriend.tsx
+#: components/auth/src/flows/Form.tsx components/modal/modals/AddFriend.tsx
 #: components/modal/modals/CreateBot.tsx
 #: components/modal/modals/EditBotUsername.tsx
 #: components/modal/modals/EditUsername.tsx
@@ -3924,14 +3807,12 @@ msgid "Users will be asked to confirm their age before opening this channel."
 msgstr "Käyttäjien täytyy vahvistaa ikänsä ennen kanavan avaamista."
 
 #: components/modal/modals/ChannelToggleMature.tsx
-msgid "Users will no longer be asked to confirm their age before joining this channel.<0/> Please ensure the content is appropriate for all ages."
-msgstr "Käyttäjien ei enää täydy vahvistaa ikäänsä ennen kanavalle liittymistä.<0/> Varmistathan, että sisältö on sopivaa kaikenikäisille."
-
-#~ msgid "Using default microphone"
-#~ msgstr ""
-
-#~ msgid "Using default speaker"
-#~ msgstr ""
+msgid ""
+"Users will no longer be asked to confirm their age before joining this "
+"channel.<0/> Please ensure the content is appropriate for all ages."
+msgstr ""
+"Käyttäjien ei enää täydy vahvistaa ikäänsä ennen kanavalle liittymistä.<0/> "
+"Varmistathan, että sisältö on sopivaa kaikenikäisille."
 
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Verified"
@@ -3961,9 +3842,6 @@ msgstr "Katso tällä hetkellä aktiivisia bugireportteja täällä."
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View members"
 msgstr "Näytä jäsenet"
-
-#~ msgid "View older updates"
-#~ msgstr "Näytä vanhemmat päivitykset"
 
 #: src/interface/channels/ChannelHeader.tsx
 msgid "View pinned messages"
@@ -4010,12 +3888,10 @@ msgstr "Haluatko vaihtaa käyttäjänimeä?"
 msgid "We are working hard on optimising our web app for mobile."
 msgstr ""
 
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "We couldn't finish logging you in. Try again, and if it keeps happening, check Stoat's status."
-#~ msgstr ""
-
 #: components/auth/src/flows/FlowCreate.tsx
-msgid "We only use it to verify your account and help you get back in if you're ever locked out. We'll never sell it or send you spam."
+msgid ""
+"We only use it to verify your account and help you get back in if you're "
+"ever locked out. We'll never sell it or send you spam."
 msgstr ""
 
 #: components/auth/src/flows/FlowReset.tsx
@@ -4023,8 +3899,12 @@ msgid "We'll email you a secure link to choose a new password."
 msgstr ""
 
 #: components/auth/src/flows/FlowCheck.tsx
-msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
-msgstr "Lähetimme vahvistussähköpostin. Sen saapumisessa voi kestää jopa 10 minuuttia."
+msgid ""
+"We've sent you a verification email. Please allow up to 10 minutes for it to "
+"arrive."
+msgstr ""
+"Lähetimme vahvistussähköpostin. Sen saapumisessa voi kestää jopa 10 "
+"minuuttia."
 
 #: components/app/interface/channels/text/Message.tsx
 msgid "Webhook"
@@ -4047,13 +3927,6 @@ msgstr "Webhookit"
 msgid "Welcome back"
 msgstr ""
 
-#~ msgid "Welcome to"
-#~ msgstr "Tervetuloa"
-
-#: components/auth/src/flows/FlowLogin.tsx
-#~ msgid "Welcome!"
-#~ msgstr "Tervetuloa!"
-
 #: components/modal/modals/Changelog.tsx
 msgid "What's new"
 msgstr ""
@@ -4075,11 +3948,6 @@ msgstr ""
 msgid "with {0}"
 msgstr ""
 
-#. placeholder {0}: names.join(", ")
-#: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
-#~ msgid "With {0}"
-#~ msgstr "{0}n kanssa"
-
 #. placeholder {0}: names.length
 #: components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx
 msgid "with {0} others"
@@ -4091,11 +3959,13 @@ msgstr "Haluatko luoda uuden ryhmän tai palvelimen?"
 
 #: components/modal/modals/CreateOrJoinServer.tsx
 msgid "Would you like to create a new server or join an existing one?"
-msgstr "Haluatko luoda uuden palvelimen vai liittyä olemassa olevalle palvelimelle?"
+msgstr ""
+"Haluatko luoda uuden palvelimen vai liittyä olemassa olevalle palvelimelle?"
 
 #: components/app/interface/settings/user/bots/MyBots.tsx
 msgid "You agree that your bot is subject to the Acceptable Usage Policy."
-msgstr "Hyväksyt, että bottisi noudattaa Stoatin Hyväksyttävän Käytöksen Sääntöjä."
+msgstr ""
+"Hyväksyt, että bottisi noudattaa Stoatin Hyväksyttävän Käytöksen Sääntöjä."
 
 #. placeholder {0}: props.member.user?.username
 #. placeholder {0}: props.user?.username
@@ -4121,15 +3991,11 @@ msgstr ""
 msgid "You can also click the gear icon in the bottom left."
 msgstr "Voit myös painaa hammaspyöräkuvaketta alavasemmalla."
 
-#~ msgid "You can also right-click the user icon in the top left, or left click it if you're already home."
-#~ msgstr "Voit myös napsauttaa oikealla klikkauksella vasemmassa yläkulmassa olevaa käyttäjäkuvaketta, tai napsauttaa sitä vasemmalla klikkauksella, jos olet jo kotona."
-
 #: components/modal/modals/DeleteChannel.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
 msgstr "Voit avata sen myöhemmin uudelleen, mutta se katoaa molemmin puolin."
 
-#: components/app/interface/settings/user/Feedback.tsx
-#: src/interface/Home.tsx
+#: components/app/interface/settings/user/Feedback.tsx src/interface/Home.tsx
 msgid "You can report issues and discuss improvements with us directly here."
 msgstr "Voit ilmoittaa ongelmia ja keskustella kanssamme parannuksista täällä."
 
@@ -4140,7 +4006,8 @@ msgstr ""
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "You can't be in more than {0} servers, please leave one and try again."
-msgstr "Et voi olla yli {0} palvelimella, kokeile lähteä yhdeltä ja yritä uudelleen."
+msgstr ""
+"Et voi olla yli {0} palvelimella, kokeile lähteä yhdeltä ja yritä uudelleen."
 
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
@@ -4199,8 +4066,12 @@ msgid "You have {0} pending friend requests."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
-msgstr "Sinut on lukittu ulos, koska syötit väärän salasanan liian monta kertaa. Odota muutama minuutti ja yritä uudelleen."
+msgid ""
+"You have been locked out for entering a wrong password multiple times. "
+"Please wait a couple minutes and try again."
+msgstr ""
+"Sinut on lukittu ulos, koska syötit väärän salasanan liian monta kertaa. "
+"Odota muutama minuutti ja yritä uudelleen."
 
 #: components/i18n/errors.tsx
 msgid "You have this user blocked."
@@ -4218,17 +4089,17 @@ msgstr ""
 msgid "You muted this user."
 msgstr "Tämä käyttäjä on mykistetty."
 
-#: components/auth/src/flows/FlowHome.tsx
-#~ msgid "You were logged out!"
-#~ msgstr "Sinut on kirjattu ulos!"
-
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
 msgstr "Et saa mitään ilmoituksia"
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "You won't be able to access your account unless you contact support - however, your data will not be deleted."
-msgstr "Et voi käyttää tiliäsi ellet ota yhteyttä tukeen - emme kuitenkaan poista tietojasi."
+msgid ""
+"You won't be able to access your account unless you contact support - "
+"however, your data will not be deleted."
+msgstr ""
+"Et voi käyttää tiliäsi ellet ota yhteyttä tukeen - emme kuitenkaan poista "
+"tietojasi."
 
 #: components/modal/modals/DeleteChannel.tsx
 #: components/modal/modals/LeaveServer.tsx
@@ -4239,8 +4110,7 @@ msgstr "Et voi liittyä uudelleen, ellet saa uutta kutsua."
 msgid "You're already part of this group."
 msgstr "Olet jo osa tätä ryhmää."
 
-#: components/i18n/errors.tsx
-#: components/modal/modals/Invite.tsx
+#: components/i18n/errors.tsx components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr "Olet jo tämän palvelimen jäsen."
 
@@ -4275,8 +4145,14 @@ msgid "Your {0} is under review"
 msgstr ""
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and all of your data (including your messages and friends list) will be queued for deletion. A confirmation email will be sent - you can cancel this within 7 days by contacting support."
-msgstr "Käyttäjätilisi ja tietosi (mukaanlukien viestisi ja kaverilistasi) ovat jonossa poistoa varten. Vahvistusviesti lähetetään sähköpostiisi - voit perua tämän päätöksen 7 päivän sisällä ottamalla yhteyttä tukeen."
+msgid ""
+"Your account and all of your data (including your messages and friends list) "
+"will be queued for deletion. A confirmation email will be sent - you can "
+"cancel this within 7 days by contacting support."
+msgstr ""
+"Käyttäjätilisi ja tietosi (mukaanlukien viestisi ja kaverilistasi) ovat "
+"jonossa poistoa varten. Vahvistusviesti lähetetään sähköpostiisi - voit "
+"perua tämän päätöksen 7 päivän sisällä ottamalla yhteyttä tukeen."
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
@@ -4315,9 +4191,279 @@ msgid "Your role ranking is too low to take this action."
 msgstr "Roolisijoituksesi on liian alhainen tämän toiminnon suorittamiseksi."
 
 #: components/i18n/errors.tsx
-msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
+msgid ""
+"Your session ended, possibly because you logged out on another device. Log "
+"in again to continue."
 msgstr ""
 
 #: components/i18n/errors.tsx
-msgid "Your user has already been created? Try logging in again or refreshing the app."
-msgstr "Käyttäjäsi on jo luotu? Yritä kirjautua sisään uudelleen tai päivitä sovellus."
+msgid ""
+"Your user has already been created? Try logging in again or refreshing the "
+"app."
+msgstr ""
+"Käyttäjäsi on jo luotu? Yritä kirjautua sisään uudelleen tai päivitä "
+"sovellus."
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in category {category}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "{channel}, in server {serverName}"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "1234"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to yoink"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Choose radius"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Circular"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Click the star on GIFs to stash them here."
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Copy link to GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid ""
+"Double-click a voice channel in the channel list to join it straight away."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Favourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Favourite GIF"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Favourites"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Frequently Used"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Gifbox Admin Panel"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Join voice channels with a double click"
+msgstr ""
+
+#: components/app/menus/ServerFolderContextMenu.tsx
+msgid "Mark folder as read"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No recent channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "No results"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Open in Gifbox"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username and a 4-digit tag."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Please enter a username."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "PREVIOUS CHANNELS"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Pro tip:"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Profile Picture shape"
+msgstr ""
+
+#: components/app/menus/shared/GifboxContextMenu.tsx
+msgid "Report GIF"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Rounded"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Search channels"
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
+msgid "Search for emojis..."
+msgstr ""
+
+#: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
+msgid "Search for GIFs..."
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Server: {name}"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Sharp"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid ""
+"Start searches with <0>@</0> <1>#</1> <2>!</2> <3>*</3> to narrow results."
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "Tag"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "The tag must be exactly 4 digits."
+msgstr ""
+
+#: components/app/menus/EmojiContextMenu.tsx
+msgid "Unfavourite emoji"
+msgstr ""
+
+#: components/app/menus/MessageContextMenu.tsx
+#: components/ui/components/utils/GifEmbed.tsx
+msgid "Unfavourite GIF"
+msgstr ""
+
+#: components/modal/modals/AvatarRadius.tsx
+msgid "Use"
+msgstr ""
+
+#: components/modal/modals/AddFriend.tsx
+msgid "username"
+msgstr ""
+
+#: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
+msgid "Voice Channels"
+msgstr ""
+
+#: components/modal/modals/QuickSwitch.tsx
+msgid "Where would you like to go?"
+msgstr ""
+
+#: components/markdown/plugins/customEmoji.tsx
+msgid "Alt+Click to favourite"
+msgstr ""
+
+#~ msgid "About"
+#~ msgstr "Tietoa"
+
+#~ msgid "Affects all roles and users"
+#~ msgstr "Vaikuttaa kaikkiin rooleihin ja käyttäjiin"
+
+#~ msgid "By creating this bot, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr ""
+#~ "Luomalla tämän botin, hyväksyt Stoatin <0>Hyväksyttävän Käytön Ehdot</0>."
+
+#~ msgid ""
+#~ "By creating this server, you agree to the <0>Acceptable Use Policy</0>."
+#~ msgstr ""
+#~ "Luomalla tämän palvelimen, hyväksyt Stoatin <0>Hyväksyttävän Käytön "
+#~ "Ehdot</0>."
+
+#~ msgid "Check your mail!"
+#~ msgstr "Tarkista sähköpostisi!"
+
+#~ msgid "Create a group"
+#~ msgstr "Luo ryhmä"
+
+#~ msgid "Create a new role"
+#~ msgstr "Luo uusi rooli"
+
+#~ msgid "Create an account"
+#~ msgstr "Luo tili"
+
+#~ msgid "Default Permissions"
+#~ msgstr "Oletusarvoiset valtuudet"
+
+#~ msgid "Go to the testers server"
+#~ msgstr "Mene testaajien palvelimeen"
+
+#~ msgid "Hello!"
+#~ msgstr "Hei!"
+
+#~ msgid "Log In"
+#~ msgstr "Kirjaudu sisään"
+
+#~ msgid "Login"
+#~ msgstr "Kirjaudu sisään"
+
+#~ msgid "Please log in again."
+#~ msgstr "Kirjaudu sisään uudelleen."
+
+#~ msgid "Privacy Policy"
+#~ msgstr "Tietosuojakäytäntö"
+
+#~ msgid "Register"
+#~ msgstr "Rekisteröidy"
+
+#~ msgid "Sign into Stoat"
+#~ msgstr "Kirjaudu sisään Stoatiin"
+
+#~ msgid "Sign Up"
+#~ msgstr "Rekisteröidy"
+
+#~ msgid ""
+#~ "Stoat is one of the best ways to stay connected with your friends and "
+#~ "community, anywhere, anytime."
+#~ msgstr ""
+#~ "Stoat on yksi parhaista tavoista pysyä yhteydessä ystäviisi ja "
+#~ "yhteisöihisi missä vain, milloin vain."
+
+#~ msgid "Terms of Service"
+#~ msgstr "Käyttöehdot"
+
+#~ msgid "View older updates"
+#~ msgstr "Näytä vanhemmat päivitykset"
+
+#~ msgid "Welcome to"
+#~ msgstr "Tervetuloa"
+
+#~ msgid "Welcome!"
+#~ msgstr "Tervetuloa!"
+
+#~ msgid "With {0}"
+#~ msgstr "{0}n kanssa"
+
+#~ msgid ""
+#~ "You can also right-click the user icon in the top left, or left click it "
+#~ "if you're already home."
+#~ msgstr ""
+#~ "Voit myös napsauttaa oikealla klikkauksella vasemmassa yläkulmassa olevaa "
+#~ "käyttäjäkuvaketta, tai napsauttaa sitä vasemmalla klikkauksella, jos olet "
+#~ "jo kotona."
+
+#~ msgid "You were logged out!"
+#~ msgstr "Sinut on kirjattu ulos!"

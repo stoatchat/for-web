@@ -1,5 +1,5 @@
 import { useInstance } from "@revolt/instance";
-import { RE_CHANNELS } from "stoat.js";
+import { RE_CHANNELS } from "@stoat/lib";
 import { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 

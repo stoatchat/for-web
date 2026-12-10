@@ -5,8 +5,8 @@ import { useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Slider, Symbol, Text } from "@revolt/ui";
 import { useNavigate } from "@solidjs/router";
+import type { Channel, Message, ServerMember, User } from "@stoat/lib";
 import { type JSX, Match, Show, Switch } from "solid-js";
-import type { Channel, Message, ServerMember, User } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import {
@@ -264,7 +264,7 @@ export function UserContextMenu(props: {
   function canEditRoles() {
     return (
       props.member &&
-      (props.member?.server?.owner?.self ||
+      (props.member?.server?.hasOwnerPrivileges ||
         (props.member?.server?.havePermission("AssignRoles") &&
           props.member.inferiorTo(props.member.server.member!)))
     );

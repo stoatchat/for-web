@@ -13,8 +13,8 @@ import {
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { ImageEmbed, VideoEmbed, WebsiteEmbed } from "@stoat/lib";
 import { useInfiniteQuery, useQuery } from "@tanstack/solid-query";
-import { ImageEmbed, VideoEmbed, WebsiteEmbed } from "stoat.js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -825,8 +825,7 @@ function GifLayout(props: {
                     : undefined
                 }
                 favouriteWebm={gif.favouriteWebm}
-                preSized
-                noModal
+                picker
                 poster={gif.poster}
               />
             </GifTile>

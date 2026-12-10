@@ -1,7 +1,7 @@
 import { For, Show, createMemo } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import { API } from "stoat.js";
+import { API } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
 import { useMessage } from "@revolt/app";
@@ -185,6 +185,7 @@ function Reaction(props: {
   return (
     <Tooltip
       placement="top"
+      longPress
       content={() => (
         <Row align gap="lg">
           <span style={{ "--emoji-size": "3em" }}>

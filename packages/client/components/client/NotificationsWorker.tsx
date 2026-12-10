@@ -10,7 +10,7 @@ import {
   TextSystemMessage,
   UserModeratedSystemMessage,
   UserSystemMessage,
-} from "stoat.js";
+} from "@stoat/lib";
 
 import { useNavigate, useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -220,8 +220,9 @@ export function NotificationsWorker() {
   }
 
   createEffect(() => {
-    client().addListener("messageCreate", onMessage);
-    onCleanup(() => client().removeListener("messageCreate", onMessage));
+    const c = client();
+    c.addListener("messageCreate", onMessage);
+    onCleanup(() => c.removeListener("messageCreate", onMessage));
   });
 
   /**

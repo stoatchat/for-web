@@ -1,8 +1,8 @@
 import { For, Show } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { Server } from "@stoat/lib";
 import dayjs from "dayjs";
-import { Server } from "stoat.js";
 
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
@@ -130,7 +130,7 @@ export function ServerContextMenu(props: { server: Server }) {
    * Determine whether we can access settings
    */
   const permissionServerSettings = () =>
-    props.server.owner?.self ||
+    props.server.hasOwnerPrivileges ||
     props.server.havePermission("AssignRoles") ||
     props.server.havePermission("BanMembers") ||
     props.server.havePermission("KickMembers") ||

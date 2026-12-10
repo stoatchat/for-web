@@ -1,8 +1,8 @@
 import { createMemo, createSignal, For, Match, Switch } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
+import { Server, ServerBan } from "@stoat/lib";
 import { useQuery, useQueryClient } from "@tanstack/solid-query";
-import { Server, ServerBan } from "stoat.js";
 
 import { useModals } from "@revolt/modal";
 import {

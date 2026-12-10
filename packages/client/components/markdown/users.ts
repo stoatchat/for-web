@@ -1,6 +1,6 @@
 import { type Accessor, createMemo } from "solid-js";
 
-import { ServerMember, User } from "stoat.js";
+import { ServerMember, User } from "@stoat/lib";
 
 import { useClient } from "@revolt/client";
 import { useSmartParams } from "@revolt/routing";

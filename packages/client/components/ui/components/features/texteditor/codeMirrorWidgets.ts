@@ -7,7 +7,7 @@ import {
   ViewUpdate,
   WidgetType,
 } from "@codemirror/view";
-import { Channel, ServerMember, ServerRole, User } from "stoat.js";
+import { Channel, ServerMember, ServerRole, User } from "@stoat/lib";
 
 import { getChannelIcon } from "@revolt/common";
 import { useInstance } from "@revolt/instance";

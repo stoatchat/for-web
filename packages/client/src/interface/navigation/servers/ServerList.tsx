@@ -11,7 +11,7 @@ import {
 import { Portal } from "solid-js/web";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { Channel, Server, User } from "stoat.js";
+import { Channel, Server, User } from "@stoat/lib";
 import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -132,6 +132,10 @@ export const ServerList = (props: Props) => {
   const homeNotifications = createMemo(() => {
     return client().users.filter((user) => user.relationship === "Incoming")
       .length;
+  });
+
+  const showUnreadConversations = createMemo(() => {
+    return state.settings.getValue("accessibility:show_unread_conversations");
   });
 
   // Ref for floating menu
@@ -320,45 +324,47 @@ export const ServerList = (props: Props) => {
           </a>
           <UserMenu anchor={menuButton} />
         </Tooltip>
-        <For each={props.unreadConversations.slice(0, 9)}>
-          {(conversation) => (
-            <Tooltip placement="right" content={conversation.displayName}>
-              <a
-                class={entryContainer()}
-                use:floating={props.menuGenerator(conversation)}
-                href={`/channel/${conversation.id}`}
-              >
-                <Avatar
-                  size={42}
-                  // TODO: fix this
-                  src={conversation.iconURL}
-                  holepunch={conversation.unread ? "top-right" : "none"}
-                  overlay={
-                    <>
-                      <Show when={conversation.unread}>
-                        <Unreads.Graphic
-                          count={conversation.mentions?.size ?? 0}
-                          unread
-                        />
-                      </Show>
-                    </>
-                  }
-                  fallback={
-                    conversation.name ?? conversation.recipient?.username
-                  }
-                  interactive
-                />
-              </a>
-            </Tooltip>
-          )}
-        </For>
-        <Show when={props.unreadConversations.length > 9}>
-          <a class={entryContainer()} href={`/`}>
-            <Avatar
-              size={42}
-              fallback={<>+{props.unreadConversations.length - 9}</>}
-            />
-          </a>
+        <Show when={showUnreadConversations()}>
+          <For each={props.unreadConversations.slice(0, 9)}>
+            {(conversation) => (
+              <Tooltip placement="right" content={conversation.displayName}>
+                <a
+                  class={entryContainer()}
+                  use:floating={props.menuGenerator(conversation)}
+                  href={`/channel/${conversation.id}`}
+                >
+                  <Avatar
+                    size={42}
+                    // TODO: fix this
+                    src={conversation.iconURL}
+                    holepunch={conversation.unread ? "top-right" : "none"}
+                    overlay={
+                      <>
+                        <Show when={conversation.unread}>
+                          <Unreads.Graphic
+                            count={conversation.mentions?.size ?? 0}
+                            unread
+                          />
+                        </Show>
+                      </>
+                    }
+                    fallback={
+                      conversation.name ?? conversation.recipient?.username
+                    }
+                    interactive
+                  />
+                </a>
+              </Tooltip>
+            )}
+          </For>
+          <Show when={props.unreadConversations.length > 9}>
+            <a class={entryContainer()} href={`/`}>
+              <Avatar
+                size={42}
+                fallback={<>+{props.unreadConversations.length - 9}</>}
+              />
+            </a>
+          </Show>
         </Show>
         <LineDivider />
         <div ref={rail}>
@@ -510,7 +516,7 @@ function ServerEntry(props: {
         <Column>
           <Text class="label" size="large">
             {props.server.name}
-          </Text>{" "}
+          </Text>
           <Show when={state.notifications.isMuted(props.server)}>
             <Text class="label" size="small">
               <Show

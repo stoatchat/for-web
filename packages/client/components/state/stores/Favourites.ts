@@ -3,7 +3,7 @@ import {
   getEmojiByShorthand,
   isCustomEmoji,
 } from "@revolt/ui";
-import { WebsiteEmbed } from "stoat.js";
+import { WebsiteEmbed } from "@stoat/lib";
 import { AbstractSyncedStore } from ".";
 import { State } from "..";
 
@@ -11,14 +11,14 @@ const RECENCY_HALFLIFE_MS = 7 * 24 * 60 * 60 * 1000; // a week
 
 type FavouriteEmoji = {
   id: string;
-  favouritedAt: Date;
+  favouritedAt: string;
 };
 
 export type FavouriteGif = {
   url: string;
   name: string;
   preview: string;
-  favouritedAt: Date;
+  favouritedAt: string;
   image?: boolean;
   /**
    * WebM copy of the preview, if Gifbox had one
@@ -27,7 +27,7 @@ export type FavouriteGif = {
 };
 
 type EmojiUsage = {
-  lastUsed: Date;
+  lastUsed: string;
   score: number;
 };
 
@@ -108,7 +108,7 @@ export class Favourites extends AbstractSyncedStore<
           url: entry.url,
           name: entry.name,
           preview: entry.preview,
-          favouritedAt: new Date(entry.favouritedAt),
+          favouritedAt: entry.favouritedAt,
           image: typeof entry.image === "boolean" ? entry.image : undefined,
           webm: typeof entry.webm === "string" ? entry.webm : undefined,
         });
@@ -132,7 +132,7 @@ export class Favourites extends AbstractSyncedStore<
 
           emojiFavourites.push({
             id: entry.id,
-            favouritedAt: new Date(entry.favouritedAt),
+            favouritedAt: entry.favouritedAt,
           });
         }
       }
@@ -153,20 +153,19 @@ export class Favourites extends AbstractSyncedStore<
             continue;
           }
 
-          const lastUsed = new Date(input.emojis.usageMap[usage].lastUsed);
-
           // Drop emoji usages that are extremely rare to trim data.
           if (
             this.getScore(
               input.emojis.usageMap[usage].score,
-              new Date().getTime() - lastUsed.getTime(),
+              new Date().getTime() -
+                new Date(input.emojis.usageMap[usage].lastUsed).getTime(),
             ) < 0.001
           ) {
             continue;
           }
 
           emojiUsage[usage] = {
-            lastUsed: lastUsed,
+            lastUsed: input.emojis.usageMap[usage].lastUsed,
             score: input.emojis.usageMap[usage].score,
           };
         }
@@ -213,7 +212,7 @@ export class Favourites extends AbstractSyncedStore<
     }
     this.set("gifs", [
       ...this.get().gifs,
-      { ...f, webm, favouritedAt: new Date() },
+      { ...f, webm, favouritedAt: new Date().toJSON() },
     ]);
   }
 
@@ -233,7 +232,7 @@ export class Favourites extends AbstractSyncedStore<
     }
     this.set("emojis", "favourites", [
       ...this.get().emojis.favourites,
-      { id, favouritedAt: new Date() },
+      { id, favouritedAt: new Date().toJSON() },
     ]);
   }
 
@@ -252,9 +251,9 @@ export class Favourites extends AbstractSyncedStore<
         lastUsed: now,
       }),
     };
-    const elapsed = now.getTime() - entry.lastUsed.getTime();
+    const elapsed = now.getTime() - new Date(entry.lastUsed).getTime();
     entry.score = this.getScore(entry.score, elapsed) + 1;
-    entry.lastUsed = now;
+    entry.lastUsed = now.toJSON();
     this.set("emojis", "usageMap", { ...record, [id]: entry });
   }
 
@@ -269,7 +268,7 @@ export class Favourites extends AbstractSyncedStore<
     return Object.entries(record)
       .map(([emoji, { score, lastUsed }]) => [
         emoji,
-        this.getScore(score, now.getTime() - lastUsed.getTime()),
+        this.getScore(score, now.getTime() - new Date(lastUsed).getTime()),
       ])
       .filter(
         ([emoji]) =>
@@ -328,7 +327,11 @@ export class Favourites extends AbstractSyncedStore<
       gifs
         // Copy the array as it's currently referencing the solid array
         .map((g) => g)
-        .sort((a, b) => b.favouritedAt.getTime() - a.favouritedAt.getTime())[0]
+        .sort(
+          (a, b) =>
+            new Date(b.favouritedAt).getTime() -
+            new Date(a.favouritedAt).getTime(),
+        )[0]
     );
   }
 }

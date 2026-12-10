@@ -16,8 +16,8 @@ import {
   splitProps,
 } from "solid-js";
 
+import { Channel, Message as MessageInterface } from "@stoat/lib";
 import isEqual from "lodash.isequal";
-import { Channel, Message as MessageInterface } from "stoat.js";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
@@ -87,7 +87,7 @@ interface Props {
    */
   jumpToBottomRef?: (fn: (nearby?: string) => void) => void;
 
-  atEnd?: Signal<boolean>;
+  atEndFor?: Signal<string>;
 }
 
 /**
@@ -114,7 +114,9 @@ export function Messages(props: Props) {
    * Whether we've reached the end of the conversation
    */
   // eslint-disable-next-line solid/reactivity
-  const [atEnd, setEnd] = props.atEnd ?? createSignal(true);
+  const [atEndFor, setAtEndFor] = props.atEndFor ?? createSignal("");
+
+  const isAtEnd = () => atEndFor() === props.channel.id;
 
   /**
    * The current direction of fetching
@@ -243,7 +245,8 @@ export function Messages(props: Props) {
 
     // Set the initial position
     setStart(false);
-    setEnd(true);
+    // Assume that nearby = not at end as most linked messages will be in the past
+    setAtEndFor(nearby ? "" : props.channel.id);
 
     // Start collecting messages
     const collected: MessageInterface[] = [];
@@ -259,7 +262,7 @@ export function Messages(props: Props) {
         collectedMessages = undefined;
         batch(() => {
           setStart(true);
-          setEnd(true);
+          setAtEndFor(props.channel.id);
           setFetching();
         });
         return;
@@ -284,12 +287,14 @@ export function Messages(props: Props) {
       // Assume we are not at the end if we jumped to a message
       // NB. we set this late to not display the "jump to bottom" bar
       if (typeof nearby === "string") {
-        setEnd(
+        setAtEndFor(
           // If the messages fetched include the latest message,
           // then we are at the end and mark the channel as such.
           messages.findIndex(
             (msg) => msg.id === props.channel.lastMessageId,
-          ) !== -1,
+          ) !== -1
+            ? props.channel.id
+            : "",
         );
       }
       // Check if we're at the start of the conversation otherwise
@@ -299,11 +304,11 @@ export function Messages(props: Props) {
       // Apply existing state if present
       else if (existingState) {
         setStart(existingState.atStart);
-        setEnd(existingState.atEnd);
+        setAtEndFor(existingState.atEnd ? props.channel.id : "");
       }
 
       // Merge list with any new ones that have come in if we are at the end
-      if (atEnd()) {
+      if (isAtEnd()) {
         const knownIds = new Set(collected.map((x) => x.id));
         setMessagesSafely(
           collected,
@@ -331,7 +336,7 @@ export function Messages(props: Props) {
         );
       }
       // Or... reset scroll to the end
-      else if (atEnd()) {
+      else if (isAtEnd()) {
         setTimeout(() =>
           findScrollContainer(listRef())?.scrollTo({
             top: 9999999,
@@ -395,7 +400,7 @@ export function Messages(props: Props) {
 
         // If it's at least one element, we are no longer at the end
         if (tooManyBy > 0) {
-          setEnd(false);
+          setAtEndFor("");
         }
 
         const msgs = messages();
@@ -435,7 +440,7 @@ export function Messages(props: Props) {
     // Pre-conditions:
     // - Must not already be at the end
     // - Must not already be fetching (or otherwise the fetch must have failed)
-    if (atEnd() || !canFetch()) return;
+    if (isAtEnd() || !canFetch()) return;
 
     // In-case initial load failed and left us with an empty message list
     if (messages().length === 0) {
@@ -462,7 +467,7 @@ export function Messages(props: Props) {
 
       // If it's less than we expected, we are at the end
       if (result.messages.length < FETCH_LIMIT) {
-        setEnd(true);
+        setAtEndFor(props.channel.id);
       }
 
       // If we received any messages at all, append them to the bottom
@@ -515,11 +520,11 @@ export function Messages(props: Props) {
     if (!canReadHistory()) return;
 
     // Scroll to the bottom if we're already at the end
-    if (atEnd()) {
-      listRef()!.scrollIntoView({
-        behavior: "smooth",
-        block: "end",
-      });
+    // Scroll the list itself, scrollIntoView drags the page up on iOS
+    if (isAtEnd()) {
+      // The list is reversed, so 0 is the bottom
+      const el = findScrollContainer(listRef());
+      el?.scrollTo({ top: 0, behavior: "smooth" });
     }
     // Otherwise fetch present messages
     else {
@@ -556,7 +561,7 @@ export function Messages(props: Props) {
         }
 
         // Indicate we are at the end now
-        setEnd(true);
+        setAtEndFor(props.channel.id);
 
         // Merge list with any new ones that have come in
         const knownIds = new Set(collected.map((x) => x.id));
@@ -570,16 +575,12 @@ export function Messages(props: Props) {
 
         // Animate scroll to bottom
         setTimeout(() => {
-          listRef()!.scrollIntoView({
-            behavior: "instant",
-            block: "start",
-          });
+          const el = findScrollContainer(listRef());
+          // The list is reversed, so 0 is the bottom and the top is negative
+          el?.scrollTo({ top: -el.scrollHeight, behavior: "instant" });
 
           setTimeout(() => {
-            listRef()!.scrollIntoView({
-              behavior: "smooth",
-              block: "end",
-            });
+            el?.scrollTo({ top: 0, behavior: "smooth" });
 
             // Mark as fetching has ended
             setFetching();
@@ -621,9 +622,18 @@ export function Messages(props: Props) {
 
       if (index === -1) return;
 
-      listRef()!.children[index + (atStart() ? 1 : 0)]?.scrollIntoView({
+      const target = listRef()!.children[index + (atStart() ? 1 : 0)];
+      const el = findScrollContainer(listRef());
+      if (!target || !el) return;
+
+      const offset =
+        target.getBoundingClientRect().top -
+        el.getBoundingClientRect().top +
+        el.scrollTop;
+
+      el.scrollTo({
+        top: offset - el.clientHeight / 2 + target.clientHeight / 2,
         behavior: "smooth",
-        block: "center",
       });
     };
 
@@ -652,7 +662,7 @@ export function Messages(props: Props) {
       // Assume we are somewhere in history
       // NB. we could be clever here, but best not to be
       setStart(false);
-      setEnd(false);
+      setAtEndFor("");
 
       // Replace the messages
       setMessagesSafely(messages);
@@ -698,7 +708,7 @@ export function Messages(props: Props) {
             cache!.manage(channel, {
               messages: messages(),
               atStart: atStart(),
-              atEnd: atEnd(),
+              atEnd: atEndFor() === channel.id, // Deliberately not isAtEnd as we want the cleanup channel, not the props channel
               scrollTop: findScrollContainer(listRef())?.scrollTop,
             });
           }
@@ -746,7 +756,7 @@ export function Messages(props: Props) {
         collectedMessages.push(message);
         return;
       }
-      if (atEnd()) {
+      if (isAtEnd()) {
         setMessages([message, ...messages()]);
       }
     }
@@ -782,15 +792,16 @@ export function Messages(props: Props) {
   }
 
   // Add listener for messages
+  let c: ReturnType<typeof client> | undefined;
   onMount(() => {
-    const c = client();
+    c = client();
     c.addListener("messageCreate", onMessage);
     c.addListener("messageDelete", onMessageDelete);
     c.addListener("messageDeleteBulk", onMessageDeleteBulk);
   });
 
   onCleanup(() => {
-    const c = client();
+    if (!c) return;
     c.removeListener("messageCreate", onMessage);
     c.removeListener("messageDeleteBulk", onMessageDeleteBulk);
     c.removeListener("messageDelete", onMessageDelete);
@@ -803,7 +814,7 @@ export function Messages(props: Props) {
       (state) => {
         if (
           state === State.Connected &&
-          atEnd() &&
+          isAtEnd() &&
           canReadHistory() &&
           !props.highlightedMessageId()
         ) {
@@ -874,9 +885,12 @@ export function Messages(props: Props) {
           next.systemMessage ||
           // replies present on current message
           message.replyIds?.length ||
-          // next message in history has already been read
-          // so there will be a message divider present
-          (next.id.localeCompare(lastReadId) === -1 && !insertedUnreadDivider)
+          // this message is the oldest unread one: the unread divider is
+          // rendered between it and the (read) message above, so it must
+          // not tail-attach to it
+          (next.id.localeCompare(lastReadId) <= 0 &&
+            message.id.localeCompare(lastReadId) > 0 &&
+            !insertedUnreadDivider)
         ) {
           tail = false;
         }
@@ -885,10 +899,7 @@ export function Messages(props: Props) {
       }
 
       // Try to add the unread divider
-      if (
-        !insertedUnreadDivider &&
-        message.id.localeCompare(lastReadId) === -1
-      ) {
+      if (!insertedUnreadDivider && message.id.localeCompare(lastReadId) <= 0) {
         insertedUnreadDivider = true;
 
         messagesWithTail.push(
@@ -1016,7 +1027,7 @@ export function Messages(props: Props) {
         fetchTop={caseFetchUpwards}
         fetchBottom={caseFetchDownwards}
         atStart={atStart}
-        atEnd={atEnd}
+        atEnd={isAtEnd}
         permitFetching={() =>
           canReadHistory() && typeof fetching() !== "string" && renderSettled()
         }
@@ -1041,7 +1052,7 @@ export function Messages(props: Props) {
               )}
             </For>
             {/* TODO: show (loading icon) OR (load more) */}
-            <Show when={atEnd()}>
+            <Show when={isAtEnd()}>
               {props.pendingMessages?.({
                 tail: pendingMessageIsTrailing(),
                 ids: sentMessageIdempotency(),
@@ -1053,7 +1064,7 @@ export function Messages(props: Props) {
       </ListView2>
       <AnchorToEnd>
         <div>
-          <Show when={!atEnd()}>
+          <Show when={!isAtEnd()}>
             <JumpToBottom onClick={jumpToBottom} />
           </Show>
           <CompositionInfo
