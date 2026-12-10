@@ -30,7 +30,7 @@ export function ImageViewerModal(
 
   const pointers = new Set<number>();
   let tapStart: { x: number; y: number } | undefined,
-    lastTap = 0;
+    lastTap: { x: number; y: number; time: number } | undefined;
 
   function onPointerDown(e: PointerEvent) {
     if (e.button === 2) return;
@@ -42,22 +42,35 @@ export function ImageViewerModal(
     panzoom.handleDown(e);
   }
 
+  function onPointerMove(e: PointerEvent) {
+    // Anything past a small wobble is a pan, not a tap
+    if (
+      tapStart &&
+      Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10
+    )
+      tapStart = undefined;
+    panzoom.handleMove(e);
+  }
+
   function onPointerUp(e: PointerEvent) {
     if (!pointers.delete(e.pointerId)) return;
     panzoom.handleUp(e);
 
     if (e.type !== "pointerup" || pointers.size || !tapStart) return;
-    if (Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10) return;
 
     // One click on desktop, double tap on touch
     if (e.pointerType === "mouse") return toggleZoom(e);
 
     const now = performance.now();
-    if (now - lastTap < 300) {
-      lastTap = 0;
+    if (
+      lastTap &&
+      now - lastTap.time < 300 &&
+      Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40
+    ) {
+      lastTap = undefined;
       toggleZoom(e);
     } else {
-      lastTap = now;
+      lastTap = { x: e.clientX, y: e.clientY, time: now };
     }
   }
 
@@ -86,7 +99,7 @@ export function ImageViewerModal(
           const area = ref.parentElement!;
 
           area.addEventListener("pointerdown", onPointerDown);
-          document.addEventListener("pointermove", panzoom.handleMove);
+          document.addEventListener("pointermove", onPointerMove);
           document.addEventListener("pointerup", onPointerUp);
           document.addEventListener("pointerleave", onPointerUp);
           document.addEventListener("pointercancel", onPointerUp);
@@ -95,7 +108,7 @@ export function ImageViewerModal(
           onCleanup(() => {
             area.removeEventListener("pointerdown", onPointerDown);
             document.removeEventListener("pointercancel", onPointerUp);
-            document.removeEventListener("pointermove", panzoom.handleMove);
+            document.removeEventListener("pointermove", onPointerMove);
             document.removeEventListener("pointerup", onPointerUp);
             document.removeEventListener("pointerleave", onPointerUp);
             document.removeEventListener("wheel", onMouseWheel as never);
