@@ -27,11 +27,56 @@ export function ImageViewerModal(
 
   let panzoom: PanzoomObject;
 
+  const pointers = new Set<number>();
+  let tapStart: { x: number; y: number } | undefined,
+    lastTap: { x: number; y: number; time: number } | undefined;
+
   function onPointerDown(e: PointerEvent) {
-    if (e.button !== 2) {
-      panzoom.handleDown(e);
-      return;
+    if (e.button === 2) return;
+    // Let the second finger land anywhere so small images can be pinched
+    if (e.target !== ref() && !pointers.size) return;
+
+    pointers.add(e.pointerId);
+    tapStart = pointers.size === 1 ? { x: e.clientX, y: e.clientY } : undefined;
+    panzoom.handleDown(e);
+  }
+
+  function onPointerMove(e: PointerEvent) {
+    // Anything past a small wobble is a pan, not a tap
+    if (
+      tapStart &&
+      Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10
+    )
+      tapStart = undefined;
+    panzoom.handleMove(e);
+  }
+
+  function onPointerUp(e: PointerEvent) {
+    if (!pointers.delete(e.pointerId)) return;
+    panzoom.handleUp(e);
+
+    if (e.type !== "pointerup" || pointers.size || !tapStart) return;
+
+    // One click on desktop, double tap on touch
+    if (e.pointerType === "mouse") return toggleZoom(e);
+
+    const now = performance.now();
+    if (
+      lastTap &&
+      now - lastTap.time < 300 &&
+      Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40
+    ) {
+      lastTap = undefined;
+      toggleZoom(e);
+    } else {
+      lastTap = { x: e.clientX, y: e.clientY, time: now };
     }
+  }
+
+  // Zoom in on that spot, or back out if already zoomed
+  function toggleZoom(e: PointerEvent) {
+    if (panzoom.getScale() > 1) panzoom.reset();
+    else panzoom.zoomToPoint(2.5, e);
   }
 
   function onMouseWheel(event: WheelEvent) {
@@ -50,21 +95,23 @@ export function ImageViewerModal(
           });
 
           panzoom = zoom;
+          const area = ref.parentElement!;
 
-          ref.addEventListener("pointerdown", onPointerDown);
-          document.addEventListener("pointermove", panzoom.handleMove);
-          document.addEventListener("pointerup", panzoom.handleUp);
-          document.addEventListener("pointerleave", panzoom.handleUp);
-          document.addEventListener("pointercancel", panzoom.handleUp);
+          area.addEventListener("pointerdown", onPointerDown);
+          document.addEventListener("pointermove", onPointerMove);
+          document.addEventListener("pointerup", onPointerUp);
+          document.addEventListener("pointerleave", onPointerUp);
+          document.addEventListener("pointercancel", onPointerUp);
           document.addEventListener("wheel", onMouseWheel as never);
 
           onCleanup(() => {
-            ref.removeEventListener("pointerdown", onPointerDown);
-            document.removeEventListener("pointercancel", panzoom.handleUp);
-            document.removeEventListener("pointermove", panzoom.handleMove);
-            document.removeEventListener("pointerup", panzoom.handleUp);
-            document.removeEventListener("pointerleave", panzoom.handleUp);
+            area.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("pointercancel", onPointerUp);
+            document.removeEventListener("pointermove", onPointerMove);
+            document.removeEventListener("pointerup", onPointerUp);
+            document.removeEventListener("pointerleave", onPointerUp);
             document.removeEventListener("wheel", onMouseWheel as never);
+            pointers.clear();
           });
         }
       },
