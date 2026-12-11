@@ -67,6 +67,11 @@ export type Props = {
   onClick?: (e: MouseEvent) => void;
 
   /**
+   * Colour of the border, used for UserCard2
+   */
+  border?: string;
+
+  /**
    * HTML Web Component slot
    */
   slot?: string;
@@ -132,6 +137,11 @@ export function Avatar(props: Props) {
     <ParentBase
       slot={props.slot}
       style={{
+        ...(props.border
+          ? {
+              "--border-colour": props.border,
+            }
+          : {}),
         width: props.size + "px",
         height: props.size + "px",
       }}
@@ -154,11 +164,14 @@ export function Avatar(props: Props) {
           class={css({ transition: "var(--transitions-fast) filter" })}
         >
           <Shape
-            style={
-              !props.shape
-                ? { "border-radius": `${state.theme.avatarRadius}%` }
-                : {}
-            }
+            style={{
+              ...(!props.shape
+                ? { "border-radius": `${state?.theme.avatarRadius ?? 50}%` }
+                : {}),
+              ...(props.border
+                ? { border: "2px solid var(--border-colour)" }
+                : {}),
+            }}
             shape={props.shape}
           >
             <Show when={props.interactive}>
