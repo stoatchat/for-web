@@ -12,6 +12,14 @@ import { SizedContent, Symbol } from "@revolt/ui/components/utils";
 
 export function Gif(props: {
   gif: WebsiteEmbed;
+  /**
+   * Embed saved when favourited, if different from the one shown
+   */
+  favourite?: WebsiteEmbed;
+  /**
+   * WebM preview saved with the favourite
+   */
+  favouriteWebm?: string;
   picker?: boolean;
   /**
    * Still frame shown while a video loads
@@ -64,7 +72,10 @@ export function Gif(props: {
       onMouseLeave={() => setIsHovering(false)}
       // TODO: Add IsHovering with keyboard, requires fixing keyboard navigation for messages.
     >
-      <GifFavouriter gif={props.gif} />
+      <GifFavouriter
+        gif={props.favourite ?? props.gif}
+        webm={props.favouriteWebm}
+      />
       <Switch>
         <Match when={props.gif.image}>
           <MaybeSizedContent
@@ -81,7 +92,8 @@ export function Gif(props: {
                     message={message}
                     reactPicker={reactPicker}
                     file={props.gif.image}
-                    gif={props.gif}
+                    gif={props.favourite ?? props.gif}
+                    gifWebm={props.favouriteWebm}
                   />
                 ),
               }}
@@ -119,7 +131,8 @@ export function Gif(props: {
                     message={message}
                     reactPicker={reactPicker}
                     file={props.gif.video}
-                    gif={props.gif}
+                    gif={props.favourite ?? props.gif}
+                    gifWebm={props.favouriteWebm}
                   />
                 ),
               }}
@@ -160,7 +173,7 @@ function MaybeSizedContent(props: {
   );
 }
 
-export function GifFavouriter(props: { gif: WebsiteEmbed }) {
+export function GifFavouriter(props: { gif: WebsiteEmbed; webm?: string }) {
   const { favourites } = useState();
   const { t } = useLingui();
 
@@ -173,7 +186,7 @@ export function GifFavouriter(props: { gif: WebsiteEmbed }) {
           onKeyDown={(e) => {
             if (e.key === " " || e.key === "Enter") {
               e.preventDefault();
-              favourites.toggleGif(gif());
+              favourites.toggleGif(gif(), props.webm);
             }
           }}
           aria-label={
@@ -181,7 +194,7 @@ export function GifFavouriter(props: { gif: WebsiteEmbed }) {
           }
           onClick={(e) => {
             e.stopPropagation();
-            favourites.toggleGif(gif());
+            favourites.toggleGif(gif(), props.webm);
           }}
           onMouseDown={(e) => {
             e.preventDefault();
