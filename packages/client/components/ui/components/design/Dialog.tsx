@@ -29,14 +29,20 @@ type Props = DialogProps & {
   children: JSX.Element;
   actions?: DialogAction[];
   isDisabled?: boolean;
-
   scrimBackground?: string;
+
   /**
    * Minimum breakpoint used to toggle fullscreen dialog.
    */
   fullscreen?: Layout;
 
+  /** Set to true if the dialog body has a scrollable. Do not set height on
+   * the scrollable (use `minHeight` dialog prop), and ensure it is at
+   * root-level of children or wrapped in a `<form>` only. */
+  hasScroll?: boolean;
+
   minWidth?: number;
+  minHeight?: number;
   padding?: number;
 };
 
@@ -67,7 +73,16 @@ export function Dialog(props: Props) {
         onClick={props.onClose}
         padding={!fullscreen()}
         fullscreen={fullscreen()}
+        scroll={props.hasScroll}
         style={{
+          "--diag-w":
+            props.minWidth || props.hasScroll
+              ? `${props.minWidth ?? 500}px`
+              : undefined,
+          "--diag-h":
+            props.minHeight || props.hasScroll
+              ? `${props.minHeight ?? 320}px`
+              : undefined,
           "--scrim": "rgba(from var(--md-sys-color-scrim) r g b / 0.32)",
           "--background": props.scrimBackground
             ? `url('${props.scrimBackground}'), var(--scrim)`
@@ -85,10 +100,6 @@ export function Dialog(props: Props) {
             >
               <Container
                 style={{
-                  "min-width":
-                    props.minWidth && !fullscreen()
-                      ? `${props.minWidth}px`
-                      : undefined,
                   padding: props.padding ? `${props.padding}px` : undefined,
                 }}
                 fullscreen={fullscreen()}
@@ -139,8 +150,6 @@ export function Dialog(props: Props) {
                                   variant="text"
                                   size="sm"
                                   onPress={() => {
-                                    if (action.isDisabled) return;
-
                                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                     const value = action.onClick?.() as any;
                                     if (value instanceof Promise) {
@@ -163,11 +172,12 @@ export function Dialog(props: Props) {
                     </div>
                   </Match>
                 </Switch>
-                <ScrollContent fullscreen={fullscreen()}>
-                  <Content class={typography()} fullscreen={fullscreen()}>
-                    {props.children}
-                  </Content>
-                </ScrollContent>
+                <Show
+                  when={fullscreen() && !props.hasScroll}
+                  fallback={props.children}
+                >
+                  <ScrollContent>{props.children}</ScrollContent>
+                </Show>
                 <Show when={props.actions && !fullscreen()}>
                   <Actions fullscreen={fullscreen()}>
                     <For each={props.actions}>
@@ -176,8 +186,6 @@ export function Dialog(props: Props) {
                           variant="text"
                           size="sm"
                           onPress={() => {
-                            if (action.isDisabled) return;
-
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             const value = action.onClick?.() as any;
                             if (value instanceof Promise) {
@@ -218,11 +226,16 @@ Dialog.Scrim = (
     "children",
     "padding",
     "overflow",
+    "scroll",
   ]);
 
   return (
     <Scrim {...remote} class="dialog_scrim" inert={!props.show}>
-      <ScrimSurface fullscreen={remote.fullscreen} {...local} />
+      <ScrimSurface
+        {...local}
+        fullscreen={remote.fullscreen}
+        class={typography()}
+      />
     </Scrim>
   );
 };
@@ -284,6 +297,17 @@ const ScrimSurface = styled("div", {
     userSelect: "none",
     placeItems: "center",
     pointerEvents: "all",
+    color: "var(--md-sys-color-on-surface-variant)",
+
+    "& > *": {
+      minHeight: "var(--diag-h)",
+    },
+    "& form": {
+      display: "contents",
+    },
+    "& form > *:not(:last-child)": {
+      marginBottom: "var(--gap-md)",
+    },
   },
   variants: {
     padding: {
@@ -300,6 +324,25 @@ const ScrimSurface = styled("div", {
     fullscreen: {
       true: {
         display: "block",
+      },
+    },
+    scroll: {
+      true: {
+        alignItems: "stretch",
+        "& > *": {
+          display: "flex",
+          alignItems: "center",
+          width: "min(var(--diag-w), 100%)",
+        },
+        "& > * > *": {
+          maxHeight: "100%",
+          width: "100%",
+        },
+      },
+      false: {
+        "& > *": {
+          minWidth: "var(--diag-w)",
+        },
       },
     },
   },
@@ -393,34 +436,7 @@ const ScrollContent = styled("div", {
   base: {
     display: "flex",
     minHeight: "0",
-  },
-  variants: {
-    fullscreen: {
-      true: {
-        overflowY: "auto",
-      },
-    },
-  },
-  defaultVariants: {
-    fullscreen: false,
-  },
-});
-
-const Content = styled("div", {
-  base: {
-    color: "var(--md-sys-color-on-surface-variant)",
-    flex: 1,
-  },
-  variants: {
-    fullscreen: {
-      true: {
-        marginTop: "1.5rem",
-        marginInline: "1.5rem",
-      },
-    },
-  },
-  defaultVariants: {
-    fullscreen: false,
+    overflowY: "auto",
   },
 });
 
