@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/solid/macro";
 import {
   createResource,
+  createSignal,
   ErrorBoundary,
   Match,
   Show,
@@ -11,28 +12,80 @@ import {
 import { Bot, Server } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
 
-import { useError } from "@revolt/i18n";
+import { cleanError, useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
+import { useModals } from "@revolt/modal";
 import { CategoryButton, CircularProgress, Symbol, Text } from "@revolt/ui";
+
+/**
+ * Whether an error is an API NotFound response
+ */
+function isNotFoundError(error: unknown): boolean {
+  const parsed = cleanError(error);
+  return (
+    !!parsed &&
+    typeof parsed === "object" &&
+    (parsed as { type?: unknown }).type === "NotFound"
+  );
+}
 
 export function Discoverable(props: {
   discoverable: Bot | Server;
   fullPage?: boolean;
 }) {
   const { isStoat } = useInstance();
+  const { showError } = useModals();
   const err = useError();
 
-  const [discoverRequest, discoverRequestActions] = createResource(() =>
-    props.discoverable.discoverRequestStatus(),
+  const [isSubmitting, setIsSubmitting] = createSignal(false);
+
+  const [discoverRequest, discoverRequestActions] = createResource(
+    () => props.discoverable,
+    async (discoverable) => {
+      try {
+        return await discoverable.discoverRequestStatus();
+      } catch (error) {
+        // 404 means no discover request exists yet
+        if (isNotFoundError(error)) {
+          return null;
+        }
+        throw error;
+      }
+    },
   );
 
-  // We don't need to subscribe to props.discoverable.
-  // eslint-disable-next-line solid/reactivity
-  const onDiscoverRequestClick = (reset?: () => void) => () => {
-    props.discoverable.requestDiscover().then(async () => {
-      discoverRequestActions.refetch();
-      reset?.();
-    });
+  const onDiscoverRequestClick = async () => {
+    if (isSubmitting()) return;
+    setIsSubmitting(true);
+    try {
+      await props.discoverable.requestDiscover();
+      discoverRequestActions.mutate({
+        type: props.discoverable instanceof Bot ? "Bot" : "Server",
+        id: props.discoverable.id,
+        status: "Pending",
+      });
+    } catch (error) {
+      showError(new Error(err(error, "discover")));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const onCancelDiscoverRequestClick = async () => {
+    if (isSubmitting()) return;
+    setIsSubmitting(true);
+    try {
+      await props.discoverable.cancelDiscoverRequest();
+      discoverRequestActions.mutate(null);
+    } catch (error) {
+      if (isNotFoundError(error)) {
+        discoverRequestActions.mutate(null);
+      } else {
+        showError(new Error(err(error, "discover")));
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -64,37 +117,38 @@ export function Discoverable(props: {
       >
         <Suspense fallback={<CircularProgress />}>
           <ErrorBoundary
-            fallback={(e: Error, reset) => {
-              // Parse the error because a 404 means you can request.
-              const parsed = JSON.parse(e.message);
-              if (parsed.type === "NotFound") {
-                return (
-                  <DiscoverButton
-                    discoverable={props.discoverable}
-                    onDiscoverRequestClick={onDiscoverRequestClick(reset)}
-                  />
-                );
-              }
-              return (
+            fallback={(e: Error, reset) => (
+              <>
                 <MessagePreview>
                   <Text class="title" size="small">
                     <Trans>Can't get discover request status right now</Trans>
                   </Text>
-                  <Text>{err(e)}</Text>
+                  <Text>{err(e, "discover")}</Text>
                 </MessagePreview>
-              );
-            }}
+                <CategoryButton.Group>
+                  <CategoryButton
+                    icon={<Symbol size={22}>refresh</Symbol>}
+                    action="chevron"
+                    onClick={() => {
+                      discoverRequestActions.refetch();
+                      reset();
+                    }}
+                  >
+                    <Trans>Try again</Trans>
+                  </CategoryButton>
+                </CategoryButton.Group>
+              </>
+            )}
           >
             <Show
               when={discoverRequest()}
               keyed={true}
               fallback={
-                <MessagePreview>
-                  <Text class="title" size="small">
-                    <Trans>Can't get discover request status right now</Trans>
-                  </Text>
-                  <Text>Please try again later</Text>
-                </MessagePreview>
+                <DiscoverButton
+                  discoverable={props.discoverable}
+                  disabled={isSubmitting()}
+                  onDiscoverRequestClick={onDiscoverRequestClick}
+                />
               }
             >
               {(dr) => {
@@ -135,13 +189,8 @@ export function Discoverable(props: {
                           }
                           icon={<Symbol size={22}>cancel</Symbol>}
                           action="chevron"
-                          onClick={() =>
-                            props.discoverable
-                              .cancelDiscoverRequest()
-                              .then(async () =>
-                                discoverRequestActions.refetch(),
-                              )
-                          }
+                          disabled={isSubmitting()}
+                          onClick={onCancelDiscoverRequestClick}
                         >
                           <Trans>Cancel discover request</Trans>
                         </CategoryButton>
@@ -176,7 +225,8 @@ export function Discoverable(props: {
                       </MessagePreview>
                       <DiscoverButton
                         discoverable={props.discoverable}
-                        onDiscoverRequestClick={onDiscoverRequestClick()}
+                        disabled={isSubmitting()}
+                        onDiscoverRequestClick={onDiscoverRequestClick}
                       />
                     </Match>
                     <Match
@@ -220,6 +270,7 @@ export function Discoverable(props: {
 
 function DiscoverButton(props: {
   discoverable: Bot | Server;
+  disabled?: boolean;
   onDiscoverRequestClick: () => void;
 }) {
   return (
@@ -236,6 +287,7 @@ function DiscoverButton(props: {
         }
         icon={<Symbol size={22}>public</Symbol>}
         action="chevron"
+        disabled={props.disabled}
         onClick={props.onDiscoverRequestClick}
       >
         <Trans>Submit to Discover</Trans>
