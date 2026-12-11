@@ -9,6 +9,11 @@ export {
 
 export { InRoom } from "./components/InRoom";
 export { RoomAudioManager } from "./components/RoomAudioManager";
+export {
+  type NativeVoiceKeys,
+  type NativeVoiceKeyStatus,
+  nativeVoiceKeys,
+} from "./nativeVoiceKeys";
 export { stoatSinkName } from "./virtualMic";
 
 if (
