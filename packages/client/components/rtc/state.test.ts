@@ -482,6 +482,38 @@ describe("Voice: push to mute", () => {
     expect(voice.microphone()).toBe(false);
   });
 
+  test("muting while the mic is still starting stays muted", async () => {
+    const voice = createVoice({ inputMode: "voice_activity" });
+    const a = channel("a");
+    const joining = join(voice, a);
+    a.finishJoin();
+    await settle();
+
+    // the mic doesn't start until the test says so, like a permission prompt
+    const room = FakeRoom.instances[0];
+    let finish!: () => void;
+    room.localParticipant.setMicrophoneEnabled.mockImplementationOnce(
+      (enabled) =>
+        new Promise((resolve) => {
+          finish = () => {
+            room.localParticipant.isMicrophoneEnabled = enabled;
+            resolve({});
+          };
+        }),
+    );
+    room.completeConnect();
+    await joining;
+    await settle();
+
+    const muting = voice.toggleMute();
+    finish();
+    await muting;
+    await settle();
+
+    expect(room.localParticipant.isMicrophoneEnabled).toBe(false);
+    expect(voice.microphone()).toBe(false);
+  });
+
   test("unmuting without mic permission stays muted and retries next time", async () => {
     const { voice, room } = await joinVoiceActivity({ micOn: false });
     const denied = Object.assign(new Error("denied"), {

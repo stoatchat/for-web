@@ -289,13 +289,8 @@ export class Voice {
 
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
-      if (this.pushToTalk()) this.syncMicrophone();
-      else if (this.speakingPermission)
-        room.localParticipant
-          .setMicrophoneEnabled(this.#settings.micOn)
-          .then((track) => {
-            this.#settings.micOn = track != null;
-          });
+      // through the mic queue, so muting while the mic is still starting sticks
+      this.syncMicrophone();
       for (const p of room.remoteParticipants.values()) {
         const screenShareTrack = p.getTrackPublication(
           Track.Source.ScreenShare,
