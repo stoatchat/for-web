@@ -74,7 +74,7 @@ export function MessageComposition(props: Props) {
     return state.draft.getDraft(props.channel.id);
   }
 
-  const messageLength = () => draft().content?.length ?? 0;
+  const messageLength = () => currentValue().length;
   const maxMessageLength = () => limits().message_length;
   const isAlmostTooLong = () => messageLength() > maxMessageLength() - 200;
   const wayTooLong = () => messageLength() > maxMessageLength() + 9999;
@@ -253,6 +253,9 @@ export function MessageComposition(props: Props) {
       setPreviewContent(content);
       return;
     }
+
+    // Putting the draft back after a preview isn't typing
+    if (content === (draft()?.content ?? "")) return;
 
     state.draft.setDraft(props.channel.id, { content });
     startTyping();
