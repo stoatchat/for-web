@@ -1,3 +1,5 @@
+import { Show } from "solid-js";
+
 import { Symbol } from "../utils/Symbol";
 
 import { styled } from "styled-system/jsx";
@@ -31,8 +33,13 @@ function OverrideSwitch(props: Props) {
         selected={props.value}
         onClick={() => !props.disabled && props.onChange("allow")}
         role="radio"
+        aria-checked={props.value === "allow"}
+        aria-disabled={props.disabled}
+        disabled={props.disabled}
       >
-        <Ripple />
+        <Show when={!props.disabled}>
+          <Ripple />
+        </Show>
         <Symbol size={20}>check</Symbol>
       </Override>
       <Override
@@ -40,8 +47,13 @@ function OverrideSwitch(props: Props) {
         selected={props.value}
         onClick={() => !props.disabled && props.onChange("neutral")}
         role="radio"
+        aria-checked={props.value === "neutral"}
+        aria-disabled={props.disabled}
+        disabled={props.disabled}
       >
-        <Ripple />
+        <Show when={!props.disabled}>
+          <Ripple />
+        </Show>
         <Symbol size={20}>remove</Symbol>
       </Override>
       <Override
@@ -49,8 +61,13 @@ function OverrideSwitch(props: Props) {
         selected={props.value}
         onClick={() => !props.disabled && props.onChange("deny")}
         role="radio"
+        aria-checked={props.value === "deny"}
+        aria-disabled={props.disabled}
+        disabled={props.disabled}
       >
-        <Ripple />
+        <Show when={!props.disabled}>
+          <Ripple />
+        </Show>
         <Symbol size={20}>close</Symbol>
       </Override>
     </SwitchContainer>
@@ -65,10 +82,10 @@ const SwitchContainer = styled("div", {
     overflow: "hidden",
     borderRadius: "var(--borderRadius-md)",
 
-    // "&[aria-disabled]": {
-    //   pointerEvents: "none",
-    //   opacity: 0.6,
-    // },
+    // M3 disabled state: content and container at reduced opacity
+    "&[aria-disabled=true]": {
+      opacity: 0.38,
+    },
 
     transition: "var(--transitions-fast) all",
     background: "var(--md-sys-color-primary-container)",
@@ -99,6 +116,11 @@ const Override = styled("div", {
     },
   },
   variants: {
+    disabled: {
+      true: {
+        cursor: "not-allowed",
+      },
+    },
     selected: {
       allow: {},
       neutral: {},

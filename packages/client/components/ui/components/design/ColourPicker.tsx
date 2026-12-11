@@ -76,6 +76,11 @@ export function ColourPicker(props: {
    */
   swatchLabel?: (colour: string) => string;
 
+  /**
+   * Show the current colour without allowing changes
+   */
+  disabled?: boolean;
+
   onChange: (colour: string | null) => void;
 }) {
   const { t } = useLingui();
@@ -106,9 +111,12 @@ export function ColourPicker(props: {
                   }
                   aria-pressed={isSelected(colour)}
                   style={{ background: colour }}
+                  disabled={props.disabled}
                   onClick={() => props.onChange(colour)}
                 >
-                  <Ripple />
+                  <Show when={!props.disabled}>
+                    <Ripple />
+                  </Show>
                 </ColourSwatch>
               )}
             </For>
@@ -121,6 +129,7 @@ export function ColourPicker(props: {
           <Button
             size="sm"
             variant={isCustom() ? "tonal" : "outlined"}
+            isDisabled={props.disabled}
             tabIndex={-1}
             aria-hidden="true"
           >
@@ -147,6 +156,7 @@ export function ColourPicker(props: {
             type="color"
             aria-label={t`Custom colour`}
             value={props.colour ?? "#ffffff"}
+            disabled={props.disabled}
             onInput={(event) => props.onChange(event.currentTarget.value)}
             style={{
               position: "absolute",
@@ -156,13 +166,14 @@ export function ColourPicker(props: {
               padding: 0,
               border: "none",
               opacity: 0,
-              cursor: "pointer",
+              cursor: props.disabled ? "not-allowed" : "pointer",
             }}
           />
         </div>
         <Button
           size="sm"
           variant={props.colour === null ? "tonal" : "outlined"}
+          isDisabled={props.disabled}
           onPress={() => props.onChange(null)}
         >
           <ColourActionContent>
@@ -206,6 +217,15 @@ const ColourSwatch = styled("button", {
     _focusVisible: {
       outline: "2px solid var(--md-sys-color-on-surface)",
       outlineOffset: "2px",
+    },
+
+    _disabled: {
+      cursor: "not-allowed",
+    },
+
+    // keep the chosen colour clear while the rest fade out
+    "&:disabled:not([aria-pressed=true])": {
+      opacity: 0.38,
     },
   },
   variants: {

@@ -75,4 +75,25 @@ export class ServerRole {
   delete() {
     return this.server!.deleteRole(this.id);
   }
+
+  /**
+   * Our own ranking in a server, smaller values rank higher
+   * The owner outranks every role, a member without roles ranks below all of them
+   * @returns Our ranking
+   */
+  public getOwnRanking(): number {
+    const server = this.server;
+    if (!server) return Infinity;
+    return server.hasOwnerPrivileges
+      ? -Infinity
+      : (server.member?.ranking ?? Infinity);
+  }
+
+  /**
+   * Whether we can move or edit a role, which requires it to rank below our own highest role
+   * @returns Whether we can manage the role
+   */
+  public canManageRole(): boolean {
+    return (this.rank ?? 0) > this.getOwnRanking();
+  }
 }
