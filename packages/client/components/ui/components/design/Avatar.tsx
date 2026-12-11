@@ -67,6 +67,11 @@ export type Props = {
   onClick?: (e: MouseEvent) => void;
 
   /**
+   * Colour of the border, used for UserCard2
+   */
+  border?: string;
+
+  /**
    * HTML Web Component slot
    */
   slot?: string;
@@ -160,7 +165,12 @@ export function Avatar(props: Props) {
           height="32"
           class={css({ transition: "var(--transitions-fast) filter" })}
         >
-          <Shape shape={props.shape ?? "user"}>
+          <Shape
+            shape={props.shape ?? "user"}
+            style={
+              props.border ? { border: `2px solid ${props.border}` } : undefined
+            }
+          >
             <Show when={props.interactive}>
               <Ripple />
             </Show>

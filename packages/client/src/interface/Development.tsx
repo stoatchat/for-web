@@ -24,6 +24,7 @@ import {
   Text,
   TextField,
   typography,
+  UserCard2,
 } from "@revolt/ui";
 import { SideSheet } from "@revolt/ui/components/floating/SideSheet";
 
@@ -96,6 +97,7 @@ export function DevelopmentPage() {
   const manyData = new Array(1000).fill(0).map((_, idx) => idx);
   const [showModalSideSheet, setShowModalSideSheet] = createSignal(false);
   const [showSideSheet, setShowSideSheet] = createSignal(false);
+  const [showNUCSheet, setShowNUCSheet] = createSignal(false);
 
   return (
     <div class={css({ display: "flex", width: "100%", height: "100%" })}>
@@ -139,6 +141,13 @@ export function DevelopmentPage() {
             >
               toggle standard side sheet :))
             </Button>
+            <Button
+              onPress={() => {
+                setShowNUCSheet((prev) => !prev);
+              }}
+            >
+              toggle new user card ✨
+            </Button>
 
             <Show when={showModalSideSheet()}>
               <SideSheet
@@ -163,6 +172,20 @@ export function DevelopmentPage() {
                   Try switching to a RTL language! The sidesheet will update
                   it's position accordingly 🐇
                 </p>
+              </SideSheet>
+            </Show>
+            <Show when={showNUCSheet()}>
+              <SideSheet
+                variant="modal"
+                type="detached"
+                show={showNUCSheet()}
+                onClose={() => {
+                  setShowNUCSheet(false);
+                }}
+              >
+                <UserCard2
+                  user={client().users.get("01FDVES092RQR3YTY4JBGA0VCA")!}
+                />
               </SideSheet>
             </Show>
 

@@ -269,7 +269,7 @@ SideSheet.Modal = (
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerCancel}
         >
-          <Column>
+          <Column minHeight={0} grow>
             <Show when={props.title}>
               <div
                 data-component="side-sheet"
@@ -323,7 +323,7 @@ SideSheet.Standard = (props: Omit<StdSideSheetProps, "variant">) => (
     data-variant="standard"
     class={`${Container({ variant: "standard" })} md-sidesheet`}
   >
-    <Column minHeight={0}>
+    <Column minHeight={0} grow>
       <Show when={props.title}>
         <div
           data-component="side-sheet"
@@ -454,8 +454,7 @@ const Container = cva({
     gridArea: "1 / 2",
     display: "flex",
     flexDirection: "column",
-    color:
-      "var(--side-sheet-foreground, var(--md-sys-color-on-surface-variant))",
+    color: "var(--side-sheet-foreground, var(--md-sys-color-on-surface))",
     paddingInline: "var(--side-sheet-padding, 24px)",
     "--sidesheet-offset": "100%",
     _rtl: {

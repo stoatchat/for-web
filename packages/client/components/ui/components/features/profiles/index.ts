@@ -8,6 +8,7 @@ import { ProfileMutuals } from "./ProfileMutuals";
 import { ProfileOwner } from "./ProfileOwner";
 import { ProfileRoles } from "./ProfileRoles";
 import { ProfileStatus } from "./ProfileStatus";
+import { UserCard2 } from "./UserCard2";
 
 export const Profile = {
   Actions: ProfileActions,
@@ -21,3 +22,5 @@ export const Profile = {
   Status: ProfileStatus,
   Owner: ProfileOwner,
 };
+
+export { UserCard2 };
