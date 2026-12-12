@@ -13,6 +13,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { VFile } from "vfile";
 
+import { useInstance } from "@revolt/instance";
 import * as elements from "./elements";
 import { injectEmojiSize } from "./emoji/util";
 import { RenderCodeblock } from "./plugins/Codeblock";
@@ -30,6 +31,7 @@ import {
   remarkMentions,
 } from "./plugins/mentions";
 import { remarkLinkify } from "./plugins/remarkLinkify";
+import { remarkProxyImage } from "./plugins/remarkProxyImage";
 import {
   RenderSpoiler,
   remarkSpoiler,
@@ -53,6 +55,17 @@ import { defaults } from "./solid-markdown/defaults";
  * Empty component
  */
 const Null = () => null;
+
+export const MARKDOWN_FILE_EXTENSIONS = [
+  "md",
+  "markdown",
+  "mkd",
+  "mkdn",
+  "mdown",
+  "mdwn",
+  "mdtxt",
+  "mdtext",
+];
 
 function RenderOrderedList(props: {
   start?: string;
@@ -123,6 +136,42 @@ const changelogComponents = () => ({
   timestamp: RenderTimestamp,
   spoiler: RenderSpoiler,
 
+  a: RenderAnchor,
+  p: elements.paragraph,
+  em: elements.emphasis,
+  strong: elements.strong,
+  del: elements.strikethrough,
+  h1: elements.heading1,
+  h2: elements.heading2,
+  h3: elements.heading3,
+  h4: elements.heading4,
+  h5: elements.heading5,
+  h6: elements.heading6,
+  pre: RenderCodeblock,
+  li: elements.listItem,
+  ul: elements.unorderedList,
+  ol: RenderOrderedList,
+  blockquote: elements.blockquote,
+  table: elements.table,
+  th: elements.tableHeader,
+  td: elements.tableElement,
+  code: elements.code,
+  time: elements.time,
+
+  // Block image elements
+  img: elements.img,
+  // Catch literally everything else just in case
+  video: Null,
+  figure: Null,
+  picture: Null,
+  source: Null,
+  audio: Null,
+  script: Null,
+  style: Null,
+});
+
+const genericMarkdownComponents = () => ({
+  timestamp: RenderTimestamp,
   a: RenderAnchor,
   p: elements.paragraph,
   em: elements.emphasis,
@@ -291,6 +340,32 @@ const replyPipeline = unified()
   })
   .use(remarkInsertBreaks);
 
+const untrustedPipeline = (proxy: string) =>
+  unified()
+    .use(remarkParse)
+    .use(remarkBreaks)
+    .use(remarkGfm)
+    .use(remarkLinkify)
+    .use(remarkProxyImage, { proxyURL: proxy })
+    .use(remarkMath)
+    .use(remarkHtmlToText)
+    .use(remarkTimestamps)
+    // @ts-expect-error non-standard elements not recognized by typing
+    .use(remarkRehype, {
+      handlers: {
+        timestamp: timestampHandler,
+      },
+    })
+    .use(rehypeKatex, {
+      maxSize: 10,
+      maxExpand: 2,
+      trust: false,
+      strict: false,
+      output: "html",
+      errorColor: "var(--md-sys-color-error)",
+    })
+    .use(rehypeHighlight, { languages: all });
+
 export interface MarkdownProps {
   /**
    * Content to render
@@ -346,6 +421,38 @@ export function renderChangelogMarkdown(content: string) {
         ...defaults,
         // @ts-expect-error it doesn't like the td component
         components: changelogComponents(),
+      },
+      schema: html,
+      listDepth: 0,
+    },
+    hastNode,
+  );
+}
+
+export function renderUntrustedMarkdown(content: string) {
+  const instance = useInstance();
+
+  const pipeline = untrustedPipeline(
+    instance.proxyUrl ||
+      import.meta.env.DEV_PROXY_URL ||
+      "https://proxy.stoatusercontent.com",
+  );
+  const file = new VFile();
+  file.value = content;
+  const hastNode = pipeline.runSync(pipeline.parse(file), file);
+
+  if (hastNode.type !== "root") {
+    throw new TypeError(
+      `Expected a \`root\` node, got a \`${hastNode.type}\` node instead`,
+    );
+  }
+
+  return childrenToSolid(
+    {
+      options: {
+        ...defaults,
+        // @ts-expect-error Not sure what's this about, should probably take a look later
+        components: genericMarkdownComponents(),
       },
       schema: html,
       listDepth: 0,
