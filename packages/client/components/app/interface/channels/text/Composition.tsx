@@ -19,6 +19,7 @@ import { useInstance } from "@revolt/instance";
 import { createKeybind, Keybind, KeybindAction } from "@revolt/keybinds";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
+import { DraftData } from "@revolt/state/stores/Draft";
 import {
   CompositionMediaPicker,
   FileCarousel,
@@ -48,7 +49,7 @@ interface Props {
 
 /** Externally accessible methods */
 export interface Composer {
-  onFiles: (files: File[], shares?: Channel[]) => void;
+  onFiles: (files: File[], shares?: Channel[]) => boolean;
 }
 
 /**
@@ -95,7 +96,7 @@ export function MessageComposition(props: Props) {
     forceEnableSendButton() ||
     (state.settings.getValue("accessibility:show_send_button") ?? false);
 
-  let shareDests: Channel[] | undefined;
+  let shareDests: Channel[] | undefined, shareDraft: DraftData | undefined;
 
   // Can the user upload files here?
   const canUploadFiles = createMemo(() => {
@@ -137,7 +138,6 @@ export function MessageComposition(props: Props) {
 
   // bind this composition instance to the global node replacement signal
   state.draft._setNodeReplacement = setNodeReplacement;
-  onCleanup(() => (state.draft._setNodeReplacement = undefined));
 
   createEffect(
     on(
@@ -237,13 +237,14 @@ export function MessageComposition(props: Props) {
         return props.channel.sendMessage(useContent);
       }
     } else if (shareDests) {
-      const currentDraft = JSON.parse(JSON.stringify(draft()));
+      const currentDraft = JSON.parse(JSON.stringify(shareDraft));
       for (const chan of shareDests) {
-        //TODO Only upload attachments once, get the URLs, and send those to the other users
-        state.draft.setDraft(chan.id, currentDraft);
-        state.draft.sendDraft(client(), chan);
+        state.draft.sendDraft(client(), chan, currentDraft);
       }
-      return props.setInfoText((shareDests = undefined));
+      for (const file of currentDraft.files) {
+        state.draft.deleteFile(file);
+      }
+      return props.setInfoText((shareDests = shareDraft = undefined));
     }
 
     state.draft.sendDraft(client(), props.channel);
@@ -262,7 +263,7 @@ export function MessageComposition(props: Props) {
    * @param files List of files
    */
   function onFiles(files: File[], shares?: Channel[]) {
-    if (!canUploadFiles()) return;
+    if (!canUploadFiles()) return false;
     const rejectedFiles: File[] = [];
     const validFiles: File[] = [];
     const maxSize = limits().file_upload_size_limits.attachments;
@@ -298,7 +299,9 @@ export function MessageComposition(props: Props) {
     if (validFiles.length && shares?.length) {
       props.setInfoText(t`Sharing to ${shares.length} users.`);
       shareDests = shares;
+      shareDraft = draft();
     }
+    return true;
   }
 
   /**
@@ -337,7 +340,7 @@ export function MessageComposition(props: Props) {
   function removeFile(fileId: string) {
     state.draft.removeFile(props.channel.id, fileId);
     if (shareDests && !draft().files?.length)
-      props.setInfoText((shareDests = undefined));
+      props.setInfoText((shareDests = shareDraft = undefined));
   }
 
   /**
@@ -359,6 +362,11 @@ export function MessageComposition(props: Props) {
   const searchSpace = useSearchSpace(() => props.channel, client);
 
   state.setComposer({ onFiles });
+
+  onCleanup(() => {
+    state.draft._setNodeReplacement = undefined;
+    state.setComposer();
+  });
 
   return (
     <>

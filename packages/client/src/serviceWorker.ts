@@ -7,6 +7,9 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
+const scope = new URL(self.registration.scope),
+  base = scope.pathname;
+
 const shares: File[] = [];
 let shareLock: Promise<void> | null, shareRes: () => void;
 
@@ -28,11 +31,11 @@ self.addEventListener("fetch", (event) => {
             event.waitUntil(shareLock);
           }
           shares.push(...files);
-          return Response.redirect("/#share", 303);
+          return Response.redirect(base + "#share", 303);
         })(),
       );
     else if (event.request.method === "PATCH") {
-      event.respondWith(Response.json(shares.map((f) => f.name)));
+      event.respondWith(Response.json(shares.map((f) => [f.name, f.type])));
     } else if (event.request.method === "GET") {
       const share = shares.shift();
       if (shareLock && !shares.length) {

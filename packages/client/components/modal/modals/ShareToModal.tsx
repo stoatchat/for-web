@@ -82,12 +82,12 @@ export function ShareToModal(
         const fRes = await fetch("/_share", { method: "PATCH" }),
           fData: File[] = [];
         if (fRes.status === 200) {
-          const fNames = (await fRes.json()) as string[];
-          for (let i = 0; i < fNames.length; ++i) {
+          const fInfo = (await fRes.json()) as [string, string][];
+          for (const fi of fInfo) {
             const share = await fetch("/_share");
             if (share.status === 404) break; //No more files
             if (share.status !== 200) throw `HTTP Code ${share.status}`;
-            fData.push(new File([await share.blob()], fNames[i]));
+            fData.push(new File([await share.blob()], fi[0], { type: fi[1] }));
           }
         }
 
@@ -110,17 +110,23 @@ export function ShareToModal(
     //Wait for composer
     let tries = 0;
     const tmr = setInterval(() => {
-      if (++tries > 100) {
+      try {
+        if (++tries > 100) {
+          clearInterval(tmr);
+          throw t`Request timed out`;
+        }
+        const composer = state.composer();
+        if (!composer) return;
         clearInterval(tmr);
-        setErr(t`Request timed out`);
+        if (!composer.onFiles(files!, shares.values().toArray())) {
+          throw t`File sharing isn't allowed here`;
+        }
+        files = undefined;
+        props.onClose();
+      } catch (e) {
+        setErr(e as string);
         setStat(1);
       }
-      const composer = state.composer();
-      if (!composer) return;
-      clearInterval(tmr);
-      composer.onFiles(files!, shares.values().toArray());
-      files = undefined;
-      props.onClose();
     }, 50);
   }
 
@@ -132,7 +138,7 @@ export function ShareToModal(
       title={
         <>
           <Plural
-            value={stat()}
+            value={(stat() && files?.length) || 0}
             _0="Loading shares"
             one="Share # file"
             other="Share # files"
@@ -149,7 +155,10 @@ export function ShareToModal(
       actions={[
         {
           text: <Trans>Cancel</Trans>,
-          onClick: () => props.onClose(),
+          onClick: () => {
+            files = undefined;
+            props.onClose();
+          },
         },
         ...(state.auth.hasMultiSession()
           ? [
@@ -238,7 +247,9 @@ function Entry(props: {
       <ChannelName twoLine={props.channel.type === "TextChannel"}>
         <Show
           when={props.channel.type === "TextChannel"}
-          fallback={props.channel?.recipient?.displayName}
+          fallback={
+            props.channel?.recipient?.displayName ?? props.channel?.name
+          }
         >
           <Show when={props.channel.server}>
             <div>

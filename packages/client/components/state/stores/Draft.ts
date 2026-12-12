@@ -285,8 +285,14 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    * @param client Client
    * @param channel Channel
    * @param existingDraft The existing draft to send
+   * @param multiShare True if sending to multiple recipients; Won't clear file cache
    */
-  async sendDraft(client: Client, channel: Channel, existingDraft?: DraftData) {
+  async sendDraft(
+    client: Client,
+    channel: Channel,
+    existingDraft?: DraftData,
+    multiShare?: boolean,
+  ) {
     const draft = existingDraft ?? this.popDraft(channel.id);
 
     // Check if this is something we can even send
@@ -382,10 +388,8 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
     try {
       await channel.sendMessage(data, idempotencyKey);
 
-      if (files) {
-        for (const file of files) {
-          this.removeFile(channel.id, file);
-        }
+      if (files && !multiShare) {
+        for (const file of files) this.removeFile(channel.id, file);
       }
 
       this.set(
@@ -641,7 +645,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    * Delete a file from cache
    * @param fileId File ID
    */
-  private deleteFile(fileId: string) {
+  deleteFile(fileId: string) {
     const file = this.fileCache[fileId];
     if (file?.dataUri) {
       URL.revokeObjectURL(file.dataUri);
