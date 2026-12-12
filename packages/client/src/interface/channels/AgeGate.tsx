@@ -1,4 +1,4 @@
-import { JSXElement, Match, Suspense, Switch } from "solid-js";
+import { createSignal, JSXElement, Match, Suspense, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { Channel } from "@stoat/lib";
@@ -20,10 +20,9 @@ type GeoBlock = {
 export function AgeGate(props: { channel: Channel; children: JSXElement }) {
   const state = useState();
 
-  const confirmed = () =>
-    state.layout.getSectionState(LAYOUT_SECTIONS.MATURE, false);
+  const [confirmed, setConfirm] = createSignal(false);
   const allowed = () =>
-    state.layout.getSectionState(props.channel.id + "-nsfw", false);
+    state.layout.getSectionState(LAYOUT_SECTIONS.MATURE, false);
 
   const geoQuery = useQuery(() => ({
     queryKey: ["geoblock"],
@@ -87,12 +86,7 @@ export function AgeGate(props: { channel: Channel; children: JSXElement }) {
             </Text>
 
             <Confirmation>
-              <Checkbox
-                checked={confirmed()}
-                onChange={() =>
-                  state.layout.toggleSectionState(LAYOUT_SECTIONS.MATURE, false)
-                }
-              />
+              <Checkbox onChange={() => setConfirm((v) => !v)} />
               <Text class="body" size="large">
                 <Trans>I confirm that I am at least 18 years old.</Trans>
               </Text>
@@ -107,7 +101,7 @@ export function AgeGate(props: { channel: Channel; children: JSXElement }) {
                 isDisabled={!confirmed()}
                 onPress={() =>
                   confirmed() &&
-                  state.layout.setSectionState(props.channel.id + "-nsfw", true)
+                  state.layout.setSectionState(LAYOUT_SECTIONS.MATURE, true)
                 }
               >
                 <Trans>Enter Channel</Trans>
