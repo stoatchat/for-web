@@ -1,6 +1,7 @@
 import { Accessor, JSX, Setter, Show } from "solid-js";
 import { Motion, Presence } from "solid-motionone";
 
+import { useLingui } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -24,6 +25,7 @@ export function SettingsContent(props: {
   action: Accessor<(() => JSX.Element) | undefined>;
 }) {
   const { navigate } = useSettingsNavigation();
+  const { t } = useLingui();
   const device = useDevice();
   const state = useState();
   const reduceMotion =
@@ -42,6 +44,7 @@ export function SettingsContent(props: {
                 <Show when={device.layout() === "phone"}>
                   <IconButton
                     onPress={() => state.diagDrawer()?.setShown(false)}
+                    aria-label={t`Back to settings`}
                   >
                     <Symbol>arrow_back</Symbol>
                   </IconButton>
