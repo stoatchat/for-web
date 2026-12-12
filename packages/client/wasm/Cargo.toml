@@ -1,0 +1,40 @@
+[package]
+name = "mls"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+extensions-draft = [
+  "openmls/extensions-draft",
+  "openmls_rust_crypto/extensions-draft"
+]
+targeted-messages-draft = [
+  "openmls/targeted-messages-draft",
+  "openmls_rust_crypto/targeted-messages-draft"
+]
+
+[dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4.79"
+openmls = {path = "./openmls/openmls", features = ["js"]}
+openmls_traits = {path = "./openmls/traits"}
+openmls_rust_crypto = {path = "./openmls/openmls_rust_crypto"}
+openmls_basic_credential = {path = "./openmls/basic_credential"}
+tls_codec = {version = "*"}
+console_error_panic_hook = {version = "0.1.7", optional = true}
+js-sys = "0.3.68"
+indexed-db = "0.4.2"
+serde = "1.0.229"
+serde_json = "1.0.154"
+
+# Currently, this dependency is required to enable the getrandom backend needed for openmls_rust_crypto and openmls_basic_credential
+getrandom_old = {package = "getrandom", version = "0.2.15", features = ["js"]}
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3.34"
+
+[profile.release]
+opt-level = "s"

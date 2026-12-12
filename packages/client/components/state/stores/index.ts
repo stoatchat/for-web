@@ -5,6 +5,7 @@ import { State } from "..";
 
 import { TypeAuth } from "./Auth";
 import { TypeDraft } from "./Draft";
+import { TypeEncrypted } from "./Encrypted";
 import { TypeExperiments } from "./Experiments";
 import { TypeFavourites } from "./Favourites";
 import { TypeKeybinds } from "./Keybinds";
@@ -36,6 +37,7 @@ export type UnsyncedStore = {
   sync: TypeSynchronisation;
   theme: TypeTheme;
   voice: TypeVoice;
+  e2e: TypeEncrypted;
 };
 
 export type SyncedStore = {
