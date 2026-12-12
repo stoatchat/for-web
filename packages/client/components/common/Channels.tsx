@@ -28,7 +28,7 @@ export const getChannelIcon = (
 /**
  * Create an icon /w status for Channel, Group, or DM
  */
-export function ChannelIcon(props: { channel: Channel }) {
+export function ChannelIcon(props: { channel: Channel; active?: boolean }) {
   const voice = useVoice();
   const inCall = () => props.channel.id === voice.channel()?.id;
 
@@ -42,7 +42,7 @@ export function ChannelIcon(props: { channel: Channel }) {
             special={props.channel.mature ? "warning" : undefined}
             color={
               inCall()
-                ? props.channel.active
+                ? props.active
                   ? "var(--md-sys-color-on-primary-container)"
                   : "var(--md-sys-color-primary)"
                 : undefined
@@ -95,7 +95,7 @@ function Icon(props: {
       <svg viewBox="0 0 24 24" width="24" height="24">
         <mask id={maskId}>
           <rect x="0" y="0" width="24" height="24" fill="#fff" />
-          <text {...warnProps} stroke="#000" stroke-width="3" color="#000">
+          <text {...warnProps} stroke="#000" stroke-width="3" fill="#000">
             {props.special}
           </text>
         </mask>
@@ -103,15 +103,15 @@ function Icon(props: {
           class={"material-symbols-outlined"}
           style={{
             "font-variation-settings": '"FILL" 0, "wght" 400, "GRAD" 0',
-            color: props.color,
           }}
           x="0"
           y="24"
           mask={`url(#${maskId})`}
+          fill={props.color}
         >
           {props.symbol}
         </text>
-        <text {...warnProps} color={props.color}>
+        <text {...warnProps} fill={props.color}>
           {props.special}
         </text>
       </svg>

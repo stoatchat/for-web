@@ -309,7 +309,7 @@ function Entry(
               ? "active"
               : "normal"
       }
-      icon={<ChannelIcon channel={props.channel} />}
+      icon={<ChannelIcon channel={props.channel} active={props.active} />}
       use:floating={{
         contextMenu: () =>
           local.channel.type === "DirectMessage" ? (

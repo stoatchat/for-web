@@ -73,7 +73,7 @@ export function AgeGate(props: { channel: Channel; children: JSXElement }) {
             </Button>
           </Base>
         </Match>
-        <Match when={props.channel.mature && !allowed()}>
+        <Match when={props.channel.mature && (!confirmed() || !allowed())}>
           <Base>
             <Symbol type="rounded" size={128}>
               warning

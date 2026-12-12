@@ -588,7 +588,7 @@ function Entry(
         data-mentions={props.channel.mentions?.size || undefined}
         alert={alertState()}
         attention={attentionState()}
-        icon={<ChannelIcon channel={props.channel} />}
+        icon={<ChannelIcon channel={props.channel} active={props.active} />}
         actions={
           <Show when={!isMobile}>
             <Show when={canInvite()}>
