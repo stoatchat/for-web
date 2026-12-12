@@ -25,6 +25,9 @@ export interface DraftData {
    * IDs of cached files
    */
   files?: string[];
+
+  /** List of multi-share destinations */
+  shares?: Channel[];
 }
 
 export type UnsentMessage = {
@@ -645,7 +648,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    * Delete a file from cache
    * @param fileId File ID
    */
-  deleteFile(fileId: string) {
+  private deleteFile(fileId: string) {
     const file = this.fileCache[fileId];
     if (file?.dataUri) {
       URL.revokeObjectURL(file.dataUri);
@@ -661,9 +664,13 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    */
   removeFile(channelId: string, fileId: string) {
     this.deleteFile(fileId);
-    this.setDraft(channelId, (data) => ({
-      files: data.files?.filter((entry) => entry !== fileId),
-    }));
+    this.setDraft(channelId, (data) => {
+      const newData: DraftData = {
+        files: data.files?.filter((entry) => entry !== fileId),
+      };
+      if (data.shares && !newData.files!.length) newData.shares = undefined;
+      return newData;
+    });
   }
 
   /**
@@ -767,5 +774,10 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    */
   get editingMessageContent() {
     return this.get().editingMessageContent;
+  }
+
+  /** Set share destinations on the draft of the first shared channel */
+  setShares(shares: Channel[]) {
+    this.setDraft(shares[0].id, { shares });
   }
 }

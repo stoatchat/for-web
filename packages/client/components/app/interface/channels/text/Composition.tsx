@@ -19,7 +19,6 @@ import { useInstance } from "@revolt/instance";
 import { createKeybind, Keybind, KeybindAction } from "@revolt/keybinds";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
-import { DraftData } from "@revolt/state/stores/Draft";
 import {
   CompositionMediaPicker,
   FileCarousel,
@@ -95,8 +94,6 @@ export function MessageComposition(props: Props) {
   const sendButtonEnabled = () =>
     forceEnableSendButton() ||
     (state.settings.getValue("accessibility:show_send_button") ?? false);
-
-  let shareDests: Channel[] | undefined, shareDraft: DraftData | undefined;
 
   // Can the user upload files here?
   const canUploadFiles = createMemo(() => {
@@ -222,8 +219,8 @@ export function MessageComposition(props: Props) {
     stopTyping();
     props.onMessageSend?.();
 
+    const currentDraft = draft();
     if (typeof useContent === "string") {
-      const currentDraft = draft();
       if (
         currentDraft?.replies?.length &&
         !currentDraft.content &&
@@ -236,15 +233,16 @@ export function MessageComposition(props: Props) {
       } else {
         return props.channel.sendMessage(useContent);
       }
-    } else if (shareDests) {
-      const currentDraft = JSON.parse(JSON.stringify(shareDraft));
-      for (const chan of shareDests) {
-        state.draft.sendDraft(client(), chan, currentDraft);
-      }
-      for (const file of currentDraft.files) {
-        state.draft.deleteFile(file);
-      }
-      return props.setInfoText((shareDests = shareDraft = undefined));
+    } else if (currentDraft.shares) {
+      const chanId = currentDraft.shares[0].id;
+      const popDraft = state.draft.popDraft(chanId);
+      for (const chan of currentDraft.shares)
+        state.draft.sendDraft(client(), chan, popDraft);
+      //Clear files after sending
+      if (currentDraft.files)
+        for (const file of currentDraft.files)
+          state.draft.removeFile(chanId, file);
+      return;
     }
 
     state.draft.sendDraft(client(), props.channel);
@@ -263,7 +261,9 @@ export function MessageComposition(props: Props) {
    * @param files List of files
    */
   function onFiles(files: File[], shares?: Channel[]) {
-    if (!canUploadFiles()) return false;
+    if ((shares && props.channel.id !== shares[0].id) || !canUploadFiles())
+      return false;
+
     const rejectedFiles: File[] = [];
     const validFiles: File[] = [];
     const maxSize = limits().file_upload_size_limits.attachments;
@@ -292,15 +292,9 @@ export function MessageComposition(props: Props) {
       showError(error);
     }
 
-    for (const file of validFiles) {
-      state.draft.addFile(props.channel.id, file);
-    }
+    for (const file of validFiles) state.draft.addFile(props.channel.id, file);
+    if (validFiles.length && shares?.length) state.draft.setShares(shares);
 
-    if (validFiles.length && shares?.length) {
-      props.setInfoText(t`Sharing to ${shares.length} users.`);
-      shareDests = shares;
-      shareDraft = draft();
-    }
     return true;
   }
 
@@ -339,8 +333,6 @@ export function MessageComposition(props: Props) {
    */
   function removeFile(fileId: string) {
     state.draft.removeFile(props.channel.id, fileId);
-    if (shareDests && !draft().files?.length)
-      props.setInfoText((shareDests = shareDraft = undefined));
   }
 
   /**
@@ -362,6 +354,12 @@ export function MessageComposition(props: Props) {
   const searchSpace = useSearchSpace(() => props.channel, client);
 
   state.setComposer({ onFiles });
+  createEffect(() => {
+    const shares = draft().shares;
+    props.setInfoText(
+      shares ? t`Sharing to ${shares.length} users.` : undefined,
+    );
+  });
 
   onCleanup(() => {
     state.draft._setNodeReplacement = undefined;
