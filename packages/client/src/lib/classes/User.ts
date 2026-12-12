@@ -17,6 +17,16 @@ import { UserProfile } from "./UserProfile.js";
 export type UserLimits = APIUserLimits;
 
 /**
+ * ID of the backend's built-in system user
+ */
+export const SYSTEM_USER_ID = "00000000000000000000000000";
+
+/**
+ * Avatar for the system user, served from the assets dir
+ */
+const SYSTEM_AVATAR_URL = `${import.meta.env.BASE_URL}assets/web/android-chrome-192x192.png`;
+
+/**
  * User Class
  */
 export class User {
@@ -162,9 +172,19 @@ export class User {
   }
 
   /**
+   * Whether this is the built-in system user
+   */
+  get isSystem(): boolean {
+    return this.id === SYSTEM_USER_ID;
+  }
+
+  /**
    * URL to the user's default avatar
    */
   get defaultAvatarURL(): string {
+    // The backend has no avatar for the system user
+    if (this.isSystem) return SYSTEM_AVATAR_URL;
+
     return `${this.#collection.client.options.baseURL}/users/${
       this.id
     }/default_avatar`;
@@ -209,6 +229,11 @@ export class User {
    * Permissions against this user
    */
   get permission(): number {
+    // The system user is view only, nobody can talk to it
+    if (this.isSystem) {
+      return UserPermission.Access | UserPermission.ViewProfile;
+    }
+
     let permissions = 0;
     switch (this.relationship) {
       case "Friend":

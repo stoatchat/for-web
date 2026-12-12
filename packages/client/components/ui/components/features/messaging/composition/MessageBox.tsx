@@ -82,6 +82,11 @@ interface Props {
   timeoutActive?: boolean;
 
   /**
+   * Whether this is a chat with the system user
+   */
+  systemActive?: boolean;
+
+  /**
    * Whether the server is being previewed as a role
    */
   previewActive?: boolean;
@@ -277,6 +282,11 @@ export function MessageBox(props: Props) {
               <Trans>
                 You are timed out and can't send messages right now.
               </Trans>
+            </Blocked>
+          </Match>
+          <Match when={props.systemActive}>
+            <Blocked align noPad>
+              <Trans>You can't reply to automated system messages.</Trans>
             </Blocked>
           </Match>
           <Match when={!props.sendingAllowed}>
