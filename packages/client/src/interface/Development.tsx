@@ -16,6 +16,7 @@ import {
   DataTable,
   Form2,
   IconButton,
+  Notice,
   Row,
   Slider2,
   Symbol,
@@ -92,193 +93,211 @@ export function DevelopmentPage() {
   const manyData = new Array(1000).fill(0).map((_, idx) => idx);
 
   return (
-    <Column>
-      <Button
-        onPress={() => {
-          client()
-            .api.get("/invites/Testers")
-            .then((invite) => PublicChannelInvite.from(client(), invite))
-            .then((invite) => openModal({ type: "invite", invite }));
-        }}
-      >
-        invite test
-      </Button>
-      <Button
-        onPress={() => {
-          client()
-            .api.get("/bots/01FHGJ3NPP7XANQQH8C2BE44ZY/invite")
-            .then((bot) => new PublicBot(client(), bot))
-            .then((bot) => openModal({ type: "add_bot", invite: bot }));
-        }}
-      >
-        bot test
-      </Button>
+    <div
+      use:scrollable={{
+        direction: "y",
+      }}
+      style={{ "max-width": "800px" }}
+    >
+      <Column>
+        <Button
+          onPress={() => {
+            client()
+              .api.get("/invites/Testers")
+              .then((invite) => PublicChannelInvite.from(client(), invite))
+              .then((invite) => openModal({ type: "invite", invite }));
+          }}
+        >
+          invite test
+        </Button>
+        <Button
+          onPress={() => {
+            client()
+              .api.get("/bots/01FHGJ3NPP7XANQQH8C2BE44ZY/invite")
+              .then((bot) => new PublicBot(client(), bot))
+              .then((bot) => openModal({ type: "add_bot", invite: bot }));
+          }}
+        >
+          bot test
+        </Button>
 
-      <Row align>
-        <Button variant="elevated">Elevated</Button>
-        <Button variant="filled">Filled</Button>
-        <Button variant="tonal">Tonal</Button>
-        <Button variant="outlined">Outlined</Button>
-        <Button variant="text">Text</Button>
-      </Row>
+        <Row align>
+          <Button variant="elevated">Elevated</Button>
+          <Button variant="filled">Filled</Button>
+          <Button variant="tonal">Tonal</Button>
+          <Button variant="outlined">Outlined</Button>
+          <Button variant="text">Text</Button>
+        </Row>
 
-      <Row>
-        <Slider2 value={50} orientation="vertical" />
-        <Slider2
-          value={50}
-          orientation="vertical"
-          verticalDirection="top-to-bottom"
+        <Row>
+          <Slider2 value={50} orientation="vertical" />
+          <Slider2
+            value={50}
+            orientation="vertical"
+            verticalDirection="top-to-bottom"
+          />
+        </Row>
+        <Row align>
+          <IconButton variant="filled">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton variant="tonal">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton variant="outlined">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton variant="standard">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+        </Row>
+        <Row align>
+          <IconButton size="xs" shape="square">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton size="sm" shape="square">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton size="md" shape="square">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton size="lg" shape="square">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+          <IconButton size="xl" shape="square">
+            <Symbol fill>face</Symbol>
+          </IconButton>
+        </Row>
+
+        <DataTable
+          header={<Text class="title">Table Title</Text>}
+          columns={["idx", "hello", "2"]}
+          itemCount={manyData.length}
+        >
+          {(page, itemsPerPage) => (
+            <For
+              each={manyData.slice(
+                page * itemsPerPage,
+                page * itemsPerPage + itemsPerPage,
+              )}
+            >
+              {(item) => (
+                <DataTable.Row>
+                  <DataTable.Cell>{item}</DataTable.Cell>
+                  <DataTable.Cell>rahh</DataTable.Cell>
+                  <DataTable.Cell>123</DataTable.Cell>
+                </DataTable.Row>
+              )}
+            </For>
+          )}
+        </DataTable>
+
+        <FormTest />
+
+        <div
+          style={{
+            width: "480px",
+            height: "480px",
+            display: "grid",
+            "place-items": "center",
+            color: "red",
+          }}
+        >
+          <Symbol size={128} fill>
+            face
+          </Symbol>
+        </div>
+
+        <TextField
+          variant="outlined"
+          label="Outlined Input"
+          placeholder="Type here :D"
         />
-      </Row>
-      <Row align>
-        <IconButton variant="filled">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton variant="tonal">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton variant="outlined">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton variant="standard">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-      </Row>
-      <Row align>
-        <IconButton size="xs" shape="square">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton size="sm" shape="square">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton size="md" shape="square">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton size="lg" shape="square">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-        <IconButton size="xl" shape="square">
-          <Symbol fill>face</Symbol>
-        </IconButton>
-      </Row>
 
-      <DataTable
-        header={<Text class="title">Table Title</Text>}
-        columns={["idx", "hello", "2"]}
-        itemCount={manyData.length}
-      >
-        {(page, itemsPerPage) => (
-          <For
-            each={manyData.slice(
-              page * itemsPerPage,
-              page * itemsPerPage + itemsPerPage,
-            )}
-          >
-            {(item) => (
-              <DataTable.Row>
-                <DataTable.Cell>{item}</DataTable.Cell>
-                <DataTable.Cell>rahh</DataTable.Cell>
-                <DataTable.Cell>123</DataTable.Cell>
-              </DataTable.Row>
-            )}
-          </For>
-        )}
-      </DataTable>
+        <TextField
+          variant="filled"
+          label="Filled Input"
+          placeholder="Type here :D"
+        />
 
-      <FormTest />
+        <div
+          // have to wrap the component in something that can receive a directive
+          use:floating={{ tooltip: { content: "hello", placement: "bottom" } }}
+        >
+          <NewComponent>hello, but im from panda-css</NewComponent>
+        </div>
 
-      <div
-        style={{
-          width: "480px",
-          height: "480px",
-          display: "grid",
-          "place-items": "center",
-          color: "red",
-        }}
-      >
-        <Symbol size={128} fill>
-          face
-        </Symbol>
-      </div>
+        <div
+          class={newComponent()}
+          use:floating={{ tooltip: { content: "hello", placement: "bottom" } }}
+        >
+          best of both worlds?
+        </div>
 
-      <TextField
-        variant="outlined"
-        label="Outlined Input"
-        placeholder="Type here :D"
-      />
-
-      <TextField
-        variant="filled"
-        label="Filled Input"
-        placeholder="Type here :D"
-      />
-
-      <div
-        // have to wrap the component in something that can receive a directive
-        use:floating={{ tooltip: { content: "hello", placement: "bottom" } }}
-      >
-        <NewComponent>hello, but im from panda-css</NewComponent>
-      </div>
-
-      <div
-        class={newComponent()}
-        use:floating={{ tooltip: { content: "hello", placement: "bottom" } }}
-      >
-        best of both worlds?
-      </div>
-
-      <Button onPress={open}>Open Modal</Button>
-      <Button
-        use:floating={{ tooltip: { content: "hi", placement: "bottom" } }}
-      >
-        I'm a button with a tooltip!
-      </Button>
-      <div style={{ padding: "1em", width: "400px" }}>
-        <Column>
-          <CategoryButton
-            icon={<BiSolidPalette size={24} />}
-            description="description!"
-            onClick={() => void 0}
-          >
-            I am a button
-          </CategoryButton>
-          <CategoryButton.Collapse
-            icon={<BiSolidSpeaker size={24} />}
-            description="description!"
-            title="Choose output device tbh"
-          >
+        <Button onPress={open}>Open Modal</Button>
+        <Button
+          use:floating={{ tooltip: { content: "hi", placement: "bottom" } }}
+        >
+          I'm a button with a tooltip!
+        </Button>
+        <div style={{ padding: "1em", width: "400px" }}>
+          <Column>
             <CategoryButton
-              description="Active device"
+              icon={<BiSolidPalette size={24} />}
+              description="description!"
               onClick={() => void 0}
-              icon={<div style={{ width: "24px" }} />}
             >
-              Realtek Audio
+              I am a button
             </CategoryButton>
-            <CategoryButton
-              onClick={() => void 0}
-              icon={<div style={{ width: "24px" }} />}
+            <CategoryButton.Collapse
+              icon={<BiSolidSpeaker size={24} />}
+              description="description!"
+              title="Choose output device tbh"
             >
-              Line-Out Speaker
-            </CategoryButton>
-            <CategoryButton
-              onClick={() => void 0}
-              icon={<div style={{ width: "24px" }} />}
-            >
-              Airpods 3
-            </CategoryButton>
-            <CategoryButton
-              icon={<div style={{ width: "24px" }} />}
-              action={
-                <ComboBox>
-                  <option>deez</option>
-                </ComboBox>
-              }
-            >
-              combo box
-            </CategoryButton>
-          </CategoryButton.Collapse>
-        </Column>
-      </div>
-    </Column>
+              <CategoryButton
+                description="Active device"
+                onClick={() => void 0}
+                icon={<div style={{ width: "24px" }} />}
+              >
+                Realtek Audio
+              </CategoryButton>
+              <CategoryButton
+                onClick={() => void 0}
+                icon={<div style={{ width: "24px" }} />}
+              >
+                Line-Out Speaker
+              </CategoryButton>
+              <CategoryButton
+                onClick={() => void 0}
+                icon={<div style={{ width: "24px" }} />}
+              >
+                Airpods 3
+              </CategoryButton>
+              <CategoryButton
+                icon={<div style={{ width: "24px" }} />}
+                action={
+                  <ComboBox>
+                    <option>deez</option>
+                  </ComboBox>
+                }
+              >
+                combo box
+              </CategoryButton>
+            </CategoryButton.Collapse>
+          </Column>
+        </div>
+        <Notice>
+          ATTENTION ONE ENTIRE GIANT MAN IS ENTERING YOUR WALLS AS WE SPEEK
+        </Notice>
+        <Notice icon="error">he is RAPIDLY APPROACHING YOUR LOCATION</Notice>
+        <Notice icon="two_pager">
+          This is a very long notice. You can observe it being very long as you
+          read this. Please note that this notice is so long that it carries
+          over into a second (or perhaps even a third!) line. This notice is so
+          long, in fact, that you quite possibly have become overwhelmed with
+          boredom by time you have gotten to this point!
+        </Notice>
+      </Column>
+    </div>
   );
 }
