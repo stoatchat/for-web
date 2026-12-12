@@ -46,6 +46,7 @@ export function ScreenSharePickerModal(
   return (
     <Dialog
       minWidth={420}
+      minHeight={200}
       show={props.show}
       onClose={() => {
         props.onCancel();
@@ -68,7 +69,6 @@ export function ScreenSharePickerModal(
         <Form2.VirtualSelect
           control={group.controls.idx}
           items={sources()}
-          maxHeight="max(30vh, 200px)"
           itemHeight={60}
         >
           {(val, selected) => (

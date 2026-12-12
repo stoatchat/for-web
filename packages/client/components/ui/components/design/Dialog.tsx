@@ -300,6 +300,7 @@ const ScrimSurface = styled("div", {
     color: "var(--md-sys-color-on-surface-variant)",
 
     "& > *": {
+      minWidth: "var(--diag-w)",
       minHeight: "var(--diag-h)",
     },
     "& form": {
@@ -333,15 +334,11 @@ const ScrimSurface = styled("div", {
           display: "flex",
           alignItems: "center",
           width: "min(var(--diag-w), 100%)",
+          minWidth: "unset",
         },
         "& > * > *": {
           maxHeight: "100%",
           width: "100%",
-        },
-      },
-      false: {
-        "& > *": {
-          minWidth: "var(--diag-w)",
         },
       },
     },
