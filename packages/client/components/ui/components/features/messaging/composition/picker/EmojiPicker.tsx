@@ -5,6 +5,7 @@ import {
   createEffect,
   createMemo,
   createSignal,
+  on,
   onMount,
   useContext,
 } from "solid-js";
@@ -104,6 +105,21 @@ export function EmojiPicker(props: { channel?: Channel }) {
   onMount(() =>
     createResizeObserver(emojiScrollTargetElement, ({ width }) =>
       setColCount(Math.floor(width / 40)),
+    ),
+  );
+
+  // Fetch all favorite emojis on change
+  createEffect(
+    on(
+      () => favourites.emojis(),
+      (ids) => {
+        for (const id of ids) {
+          if (isCustomEmoji(id))
+            client()
+              .emojis.fetch(id)
+              .catch(() => {});
+        }
+      },
     ),
   );
 
