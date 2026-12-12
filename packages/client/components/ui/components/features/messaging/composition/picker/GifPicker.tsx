@@ -1,5 +1,6 @@
 import {
   For,
+  Index,
   Match,
   Setter,
   Show,
@@ -76,6 +77,18 @@ const PAGE_SIZE = 30;
  * they don't take over a masonry column
  */
 const MAX_TILE_HEIGHT_RATIO = 2;
+
+/**
+ * Number of columns in the GIF masonry
+ */
+const MASONRY_COLUMNS = 2;
+
+/**
+ * Space under each tile (4px --gap-sm) as a fraction of a column's width
+ * (~190px in the 400px picker), so columns of many short GIFs aren't
+ * underestimated
+ */
+const TILE_GAP_RATIO = 0.02;
 
 /**
  * GIF shown in the picker grid
@@ -846,6 +859,30 @@ function GifLayout(props: {
 
   const [scroller, setScroller] = createSignal<HTMLDivElement>();
 
+  const columns = createMemo(() => {
+    const columns: PickerGif[][] = Array.from(
+      { length: MASONRY_COLUMNS },
+      () => [],
+    );
+
+    // heights relative to column width, unknown sizes are assumed square
+    const heights: number[] = new Array(MASONRY_COLUMNS).fill(0);
+
+    for (const gif of props.data) {
+      const ratio =
+        gif.preview.width && gif.preview.height
+          ? gif.preview.height / gif.preview.width
+          : 1;
+
+      const shortest = heights.indexOf(Math.min(...heights));
+      columns[shortest].push(gif);
+      heights[shortest] +=
+        Math.min(ratio, MAX_TILE_HEIGHT_RATIO) + TILE_GAP_RATIO;
+    }
+
+    return columns;
+  });
+
   return (
     <Scroller ref={setScroller}>
       <Show when={scroller()}>
@@ -855,73 +892,86 @@ function GifLayout(props: {
           return (
             <>
               <Masonry role="list">
-                <For each={props.data}>
-                  {(gif) => {
-                    const tile = useTileVisibility(observer);
-                    const hasSize = !!(gif.preview.width && gif.preview.height);
+                <Index each={columns()}>
+                  {(column) => (
+                    <MasonryColumn>
+                      <For each={column()}>
+                        {(gif) => {
+                          const tile = useTileVisibility(observer);
+                          const hasSize = !!(
+                            gif.preview.width && gif.preview.height
+                          );
 
-                    const embed = new WebsiteEmbed(client(), {
-                      original_url: gif.url,
-                      ...(gif.preview.type === "image"
-                        ? {
-                            image: new ImageEmbed(client(), {
-                              url: gif.preview.url,
-                              width: gif.preview.width,
-                              height: gif.preview.height,
-                              size: "Preview",
-                            }),
-                          }
-                        : {
-                            video: new VideoEmbed(client(), {
-                              url: gif.preview.url,
-                              width: gif.preview.width,
-                              height: gif.preview.height,
-                            }),
-                          }),
-                    });
+                          const embed = new WebsiteEmbed(client(), {
+                            original_url: gif.url,
+                            ...(gif.preview.type === "image"
+                              ? {
+                                  image: new ImageEmbed(client(), {
+                                    url: gif.preview.url,
+                                    width: gif.preview.width,
+                                    height: gif.preview.height,
+                                    size: "Preview",
+                                  }),
+                                }
+                              : {
+                                  video: new VideoEmbed(client(), {
+                                    url: gif.preview.url,
+                                    width: gif.preview.width,
+                                    height: gif.preview.height,
+                                  }),
+                                }),
+                          });
 
-                    return (
-                      <GifTile
-                        ref={tile.ref}
-                        role="listitem"
-                        tabIndex={0}
-                        title={gif.title}
-                        style={
-                          hasSize
-                            ? {
-                                "aspect-ratio": `${gif.preview.width} / ${Math.min(
-                                  gif.preview.height,
-                                  gif.preview.width * MAX_TILE_HEIGHT_RATIO,
-                                )}`,
+                          return (
+                            <GifTile
+                              ref={tile.ref}
+                              role="listitem"
+                              tabIndex={0}
+                              title={gif.title}
+                              style={
+                                hasSize
+                                  ? {
+                                      "aspect-ratio": `${gif.preview.width} / ${Math.min(
+                                        gif.preview.height,
+                                        gif.preview.width *
+                                          MAX_TILE_HEIGHT_RATIO,
+                                      )}`,
+                                    }
+                                  : {
+                                      // only while unloaded, loaded GIFs size themselves
+                                      "min-height": tile.visible()
+                                        ? undefined
+                                        : `${tile.height() ?? 120}px`,
+                                    }
                               }
-                            : {
-                                // only while unloaded, loaded GIFs size themselves
-                                "min-height": tile.visible()
-                                  ? undefined
-                                  : `${tile.height() ?? 120}px`,
-                              }
-                        }
-                        onClick={() => sendGif(gif)}
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          e.stopImmediatePropagation();
+                              onClick={() => sendGif(gif)}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                e.stopImmediatePropagation();
+                              }}
+                            >
+                              <Show
+                                when={tile.visible()}
+                                fallback={
+                                  <Show when={gif.poster}>
+                                    <img
+                                      loading="lazy"
+                                      alt=""
+                                      src={gif.poster}
+                                    />
+                                  </Show>
+                                }
+                              >
+                                <Gif gif={embed} picker poster={gif.poster} />
+                              </Show>
+                            </GifTile>
+                          );
                         }}
-                      >
-                        <Show
-                          when={tile.visible()}
-                          fallback={
-                            <Show when={gif.poster}>
-                              <img loading="lazy" alt="" src={gif.poster} />
-                            </Show>
-                          }
-                        >
-                          <Gif gif={embed} picker poster={gif.poster} />
-                        </Show>
-                      </GifTile>
-                    );
-                  }}
-                </For>
+                      </For>
+                    </MasonryColumn>
+                  )}
+                </Index>
               </Masonry>
               <Show when={props.onEndReached}>
                 <div
@@ -994,13 +1044,23 @@ const EndOfResults = styled("div", {
 });
 
 /**
- * CSS column masonry — keeps each GIF's natural aspect ratio
+ * Masonry of GIF columns — keeps each GIF's natural aspect ratio
  */
 const Masonry = styled("div", {
   base: {
-    columnCount: 2,
-    columnGap: "var(--gap-sm)",
+    display: "flex",
+    alignItems: "start",
+    gap: "var(--gap-sm)",
     paddingBlock: "var(--gap-sm)",
+  },
+});
+
+const MasonryColumn = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
   },
 });
 
@@ -1010,7 +1070,6 @@ const GifTile = styled("div", {
 
     width: "100%",
     marginBottom: "var(--gap-sm)",
-    breakInside: "avoid",
     // lets media size itself against the tile width (cqw) below
     containerType: "inline-size",
 
