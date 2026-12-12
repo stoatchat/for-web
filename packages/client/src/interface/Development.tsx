@@ -297,6 +297,9 @@ export function DevelopmentPage() {
           long, in fact, that you quite possibly have become overwhelmed with
           boredom by time you have gotten to this point!
         </Notice>
+        <Notice icon="link">
+          https://github.com/stoatchat/for-android/blob/e469727fa79029af4bd728869b39d9b4dd33bd97/shared/src/commonMain/kotlin/chat/stoat/composables/generic/InfoNotice.kt
+        </Notice>
       </Column>
     </div>
   );

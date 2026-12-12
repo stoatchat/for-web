@@ -1,3 +1,4 @@
+export { BreakingText } from "./BreakingText";
 export { ColouredText } from "./ColouredText";
 export { cropImage } from "./cropProcessor";
 export { Deferred } from "./Deferred";

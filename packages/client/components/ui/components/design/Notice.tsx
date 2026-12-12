@@ -6,6 +6,7 @@ import { Symbol } from "../utils/Symbol";
 
 import { useDevice } from "@revolt/common";
 import { Row } from "../layout";
+import { BreakingText } from "../utils";
 import { Text } from "./Text";
 
 interface Props {
@@ -36,9 +37,11 @@ export function Notice(props: Props) {
         <Symbol size={layout() === "phone" ? 20 : 24}>
           {props.icon ?? "info"}
         </Symbol>
-        <Text class="label" size={layout() === "phone" ? "medium" : "large"}>
-          {props.children}
-        </Text>
+        <BreakingText>
+          <Text class="label" size={layout() === "phone" ? "medium" : "large"}>
+            {props.children}
+          </Text>
+        </BreakingText>
       </Row>
     </Base>
   );
