@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.19.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.3...stoat-for-web-v0.19.0) (2026-12-12)
+
+
+### Features
+
+* add expiration and max use options to Create Invite modal ([#1678](https://github.com/stoatchat/for-web/issues/1678)) ([bab5611](https://github.com/stoatchat/for-web/commit/bab5611eea75f7ef499c172bf4ca84899e71930b))
+* Add notices to the available design components ([#1898](https://github.com/stoatchat/for-web/issues/1898)) ([7af0e6a](https://github.com/stoatchat/for-web/commit/7af0e6a894dce24045d61689218eb116dcd0bad9))
+* embeded gifs on hover ([aeeed86](https://github.com/stoatchat/for-web/commit/aeeed8663a2daaaa74214aea5e17270b8d75484f))
+* gif embed play only on hover ([#1014](https://github.com/stoatchat/for-web/issues/1014)) ([aeeed86](https://github.com/stoatchat/for-web/commit/aeeed8663a2daaaa74214aea5e17270b8d75484f))
+* initial work on accessibility settings ([#579](https://github.com/stoatchat/for-web/issues/579)) ([3367007](https://github.com/stoatchat/for-web/commit/336700718a752c3f325563266db18adfd92d2753))
+* push to talk, push to mute and customisable keybinds ([#1857](https://github.com/stoatchat/for-web/issues/1857)) ([d5c3625](https://github.com/stoatchat/for-web/commit/d5c3625484a78e9ae6749201ca28d08276a33c2c))
+* Put the current server first in the emoji server list ([#1841](https://github.com/stoatchat/for-web/issues/1841)) ([07aa37b](https://github.com/stoatchat/for-web/commit/07aa37bd03c8e53a0343cd2e6ef07da7000ae7b8))
+* Slider2 component ([#1826](https://github.com/stoatchat/for-web/issues/1826)) ([28a7632](https://github.com/stoatchat/for-web/commit/28a7632faafe986fc11a98bf43b6834b0c6d28da))
+* TabGroup component ([#1828](https://github.com/stoatchat/for-web/issues/1828)) ([7e0ab52](https://github.com/stoatchat/for-web/commit/7e0ab52930c12de43fc67ed7e59caaae7811f301))
+* view server as role ([#1733](https://github.com/stoatchat/for-web/issues/1733)) ([7f852e7](https://github.com/stoatchat/for-web/commit/7f852e70e83587e521b99de1f5d7b63b7cc5af1e))
+
+
+### Bug Fixes
+
+* Store favourite dates as strings instead of Dates to prevent wipe ([#1868](https://github.com/stoatchat/for-web/issues/1868)) ([1e9f18c](https://github.com/stoatchat/for-web/commit/1e9f18ceb4d408fe1ec5a7a2b9421a648ceeef74))
+* Unfavouriting a custom emoji no longer breaks the picker ([#1869](https://github.com/stoatchat/for-web/issues/1869)) ([a561c62](https://github.com/stoatchat/for-web/commit/a561c62336e2aedf8d415cb21dc51042fe35639c))
+
 ## [0.18.3](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.2...stoat-for-web-v0.18.3) (2026-12-04)
 
 
