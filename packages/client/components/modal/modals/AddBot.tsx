@@ -1,5 +1,12 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { Show, createMemo, createSignal } from "solid-js";
+import {
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createMemo,
+  createSignal,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { Server } from "@stoat/lib";
@@ -7,6 +14,7 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime } from "ulid";
 
+import { usePermissionEntries } from "@revolt/app/interface/settings/channel/permissions/ChannelPermissionsEditor";
 import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import {
@@ -24,19 +32,25 @@ import {
 import { useModals } from "..";
 import { Modals } from "../types";
 
+import { AddBotPermissions } from "./AddBotPermissions";
+
 /**
- * Modal to join a server
+ * Modal to add a bot to a server / group
  */
 export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
   const { t } = useLingui();
   const client = useClient();
   const { showError } = useModals();
 
+  const [step, setStep] = createSignal<"select" | "permissions">("select");
   const [filter, setFilter] = createSignal("");
-
   const filterLowercase = createMemo(() => filter().toLowerCase());
 
-  const availableGroups = createMemo(() => {
+  const group = createFormGroup({
+    id: createFormControl([] as string[], { required: true }),
+  });
+
+  const allGroups = createMemo(() => {
     const instance = client();
 
     return [
@@ -48,122 +62,264 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
         .filter((channel) => channel.type === "Group")
         .filter((channel) => !channel.recipientIds.has(props.invite.id)),
     ]
-      .filter((group) => group.name.toLowerCase().includes(filterLowercase()))
       .toSorted((a, b) => a.name.localeCompare(b.name))
       .map((item) => ({ item, value: item.id }));
   });
 
-  const group = createFormGroup({
-    id: createFormControl([] as string[], {
-      required: true,
-    }),
+  const availableGroups = createMemo(() =>
+    allGroups().filter((entry) =>
+      entry.item.name.toLowerCase().includes(filterLowercase()),
+    ),
+  );
+
+  const entries = usePermissionEntries();
+
+  /**
+   * Permissions the bot asks for (0n if the instance doesn't send any)
+   */
+  const requested = () => BigInt(props.invite.defaultPermissions ?? 0);
+
+  // resolve against the unfiltered list so searching doesn't drop the selection
+  const selectedItem = createMemo(
+    () => allGroups().find((e) => e.value === group.controls.id.value[0])?.item,
+  );
+
+  const selectedServer = createMemo(() => {
+    const item = selectedItem();
+    return item instanceof Server ? item : undefined;
   });
 
-  async function onSubmit() {
-    try {
-      const entry = availableGroups().find(
-        (entry) => entry.value === group.controls.id.value[0],
-      )!;
+  const canGrant = () => !!selectedServer()?.havePermission("ManageRole");
 
-      if (entry.item instanceof Server) {
-        await props.invite.addToServer(entry.item);
+  /**
+   * What the permission picker is currently able to do
+   */
+  const mode = (): "none" | "group" | "no_role" | "ok" => {
+    if (!selectedItem()) return "none";
+    if (!selectedServer()) return "group";
+    if (!canGrant()) return "no_role";
+    return "ok";
+  };
+
+  /** Whether the permissions step is worth showing at all */
+  const needsPermissionStep = () => requested() !== 0n && mode() === "ok";
+
+  /**
+   * Every permission the picker can show a checkbox for
+   */
+  const knownPermissions = entries.reduce((mask, e) => mask | e.value, 0n);
+
+  const grantable = createMemo(() => {
+    const server = selectedServer();
+    if (!server || !canGrant()) return 0n;
+    return requested() & BigInt(server.permission) & knownPermissions;
+  });
+
+  const [granted, setGranted] = createSignal(0n);
+
+  // pre-select everything when the server changes, but afterwards only
+  // narrow the user's choice so cleared permissions never come back
+  let lastServer: Server | undefined;
+  createEffect(() => {
+    const server = selectedServer();
+    const allowed = grantable();
+
+    if (server !== lastServer) {
+      lastServer = server;
+      setGranted(allowed);
+    } else {
+      setGranted((current) => current & allowed);
+    }
+  });
+
+  const [pending, setPending] = createSignal(false);
+
+  async function onSubmit() {
+    if (pending()) return;
+
+    const item = selectedItem();
+    if (!item) return;
+
+    setPending(true);
+    try {
+      if (item instanceof Server) {
+        await props.invite.addToServer(
+          item,
+          granted() !== 0n ? granted() : undefined,
+        );
       } else {
-        await props.invite.addToGroup(entry.item);
+        await props.invite.addToGroup(item);
       }
 
       props.onClose();
     } catch (error) {
       showError(error);
+    } finally {
+      setPending(false);
     }
   }
 
   const submit = Form2.useSubmitHandler(group, onSubmit);
 
+  const actions = () =>
+    step() === "select"
+      ? [
+          { text: <Trans>Cancel</Trans> },
+          needsPermissionStep()
+            ? {
+                text: <Trans>Next</Trans>,
+                onClick: () => {
+                  setStep("permissions");
+                  return false; // keep the dialog open
+                },
+                isDisabled: !Form2.canSubmit(group),
+              }
+            : {
+                text: <Trans>Add</Trans>,
+                onClick: () => {
+                  onSubmit();
+                  return false;
+                },
+                isDisabled: !Form2.canSubmit(group) || pending(),
+              },
+        ]
+      : [
+          {
+            text: <Trans>Back</Trans>,
+            onClick: () => {
+              setStep("select");
+              return false;
+            },
+            isDisabled: pending(),
+          },
+          {
+            text: <Trans>Add</Trans>,
+            onClick: () => {
+              onSubmit();
+              return false;
+            },
+            isDisabled: pending(),
+          },
+        ];
+
   return (
     <Dialog
       show={props.show}
       onClose={props.onClose}
-      actions={[
-        { text: <Trans>Cancel</Trans> },
-        {
-          text: <Trans>Add</Trans>,
-          onClick: () => {
-            onSubmit(); // doesn't go through submitHandler!
-            //             much like other modals don't either
-            return false;
-          },
-          isDisabled: !Form2.canSubmit(group),
-        },
-      ]}
-      isDisabled={group.isPending}
+      actions={actions()}
+      isDisabled={group.isPending || pending()}
     >
-      <form onSubmit={submit}>
-        <Column>
-          <Column align>
-            <Avatar
-              size={64}
-              src={props.invite.avatar?.originalUrl} // todo: correct URL
-              fallback={props.invite.username}
-            />
-            <Text class="title">{props.invite.username}</Text>
-            <Text class="label">
-              <Trans>
-                Registered since{" "}
-                <Time format="calendar" value={decodeTime(props.invite.id)} />
-              </Trans>
-            </Text>
-          </Column>
-
-          <Show when={props.invite.description}>
-            <div use:scrollable={{ class: description() }}>
-              <Markdown content={props.invite.description} />
-              <ProvidedBy>
-                <Text class="label" size="small">
-                  <Trans>Description provided by {props.invite.username}</Trans>
-                </Text>
-                <CoverText>
-                  <div />
-                </CoverText>
-              </ProvidedBy>
-            </div>
-          </Show>
-
-          <TextField
-            value={filter()}
-            variant="filled"
-            placeholder={t`Search for groups...`}
-            onKeyUp={(e) => setFilter(e.currentTarget.value)}
-          />
-
-          <Form2.VirtualSelect
-            control={group.controls.id}
-            items={availableGroups()}
-            selectHeight="240px"
-          >
-            {(item, selected) => (
-              <Item selected={selected}>
-                <Ripple />
+      <Switch>
+        <Match when={step() === "select"}>
+          <form onSubmit={submit}>
+            <Column>
+              <Column align>
                 <Avatar
-                  src={item.animatedIconURL}
-                  fallback={item.name}
-                  size={24}
-                  shape={item instanceof Server ? "circle" : "rounded-square"}
-                />{" "}
-                <span>{item.name}</span>
-              </Item>
-            )}
-          </Form2.VirtualSelect>
+                  size={64}
+                  src={props.invite.avatar?.originalUrl} // todo: correct URL
+                  fallback={props.invite.username}
+                />
+                <Text class="title">{props.invite.username}</Text>
+                <Text class="label">
+                  <Trans>
+                    Registered since{" "}
+                    <Time
+                      format="calendar"
+                      value={decodeTime(props.invite.id)}
+                    />
+                  </Trans>
+                </Text>
+              </Column>
 
-          <Column gap="sm" align>
-            <Text class="label" size="small">
-              Bots are not verified by Stoat.
-            </Text>
-            <Text class="label" size="small">
-              The bot will not be granted any permissions.
-            </Text>
-          </Column>
-        </Column>
-      </form>
+              <Show when={props.invite.description}>
+                <div use:scrollable={{ class: description() }}>
+                  <Markdown content={props.invite.description} />
+                  <ProvidedBy>
+                    <Text class="label" size="small">
+                      <Trans>
+                        Description provided by {props.invite.username}
+                      </Trans>
+                    </Text>
+                    <CoverText>
+                      <div />
+                    </CoverText>
+                  </ProvidedBy>
+                </div>
+              </Show>
+
+              <TextField
+                value={filter()}
+                variant="filled"
+                placeholder={t`Search for groups...`}
+                onKeyUp={(e) => setFilter(e.currentTarget.value)}
+              />
+
+              <Form2.VirtualSelect
+                control={group.controls.id}
+                items={availableGroups()}
+                selectHeight="240px"
+              >
+                {(item, selected) => (
+                  <Item selected={selected}>
+                    <Ripple />
+                    <Avatar
+                      src={item.animatedIconURL}
+                      fallback={item.name}
+                      size={24}
+                      shape={
+                        item instanceof Server ? "circle" : "rounded-square"
+                      }
+                    />{" "}
+                    <span>{item.name}</span>
+                  </Item>
+                )}
+              </Form2.VirtualSelect>
+
+              <Column gap="sm" align>
+                <Text class="label" size="small">
+                  <Trans>Bots are not endorsed by Stoat.</Trans>
+                </Text>
+
+                <Show when={needsPermissionStep()}>
+                  <Text class="label" size="small">
+                    <Trans>The bot will ask for permissions.</Trans>
+                  </Text>
+                </Show>
+
+                <Show when={requested() !== 0n && mode() === "no_role"}>
+                  <Text class="label" size="small">
+                    <Trans>
+                      You need Manage Roles on this server to grant permissions.
+                      The bot will be added without any.
+                    </Trans>
+                  </Text>
+                </Show>
+
+                <Show when={requested() !== 0n && mode() === "group"}>
+                  <Text class="label" size="small">
+                    <Trans>
+                      Permissions can only be granted when adding to a server.
+                    </Trans>
+                  </Text>
+                </Show>
+              </Column>
+            </Column>
+          </form>
+        </Match>
+
+        <Match when={step() === "permissions" && selectedServer()}>
+          {(server) => (
+            <AddBotPermissions
+              bot={props.invite}
+              server={server()}
+              requested={requested()}
+              grantable={grantable()}
+              granted={granted}
+              setGranted={setGranted}
+            />
+          )}
+        </Match>
+      </Switch>
     </Dialog>
   );
 }
