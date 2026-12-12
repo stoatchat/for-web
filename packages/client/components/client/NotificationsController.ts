@@ -2,16 +2,13 @@ import { useLingui } from "@lingui/solid/macro";
 
 import { Client } from "@stoat/lib";
 
-import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { useSnackbar } from "@revolt/ui";
 
 import { IS_DEV, useClient } from ".";
 
-console.log("BASE PATH", CONFIGURATION.BASE_PATH);
-
-const pwURL = CONFIGURATION.BASE_PATH + "pushWorker.js",
+const pwURL = "/pushWorker.js",
   pushScope = (userId: string) => `${pwURL}@${userId}/`;
 
 export function useNotifications() {
