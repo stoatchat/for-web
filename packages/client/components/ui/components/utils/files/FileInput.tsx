@@ -163,7 +163,7 @@ export function FileInput(props: Props) {
                 size="icon"
                 variant="text"
                 onPress={onClear}
-                isDisabled={!props.file}
+                isDisabled={!props.file || props.disabled}
               >
                 X
               </Button>
@@ -184,13 +184,17 @@ export function FileInput(props: Props) {
           />
           <Row align justify={props.imageJustify ?? true} gap="lg">
             <ImagePreview
-              onClick={() => inputRef!.click()}
+              disabled={props.disabled}
+              aria-disabled={props.disabled}
+              onClick={() => !props.disabled && inputRef!.click()}
               style={{
                 "aspect-ratio": props.imageAspect ?? "1/1",
               }}
               rounded={props.imageRounded ?? true}
             >
-              <Ripple />
+              <Show when={!props.disabled}>
+                <Ripple />
+              </Show>
               <Show when={local.file}>
                 <img src={imageSrc()} />
               </Show>
@@ -201,7 +205,7 @@ export function FileInput(props: Props) {
                 size="icon"
                 variant="text"
                 onPress={onClear}
-                isDisabled={!props.file}
+                isDisabled={!props.file || props.disabled}
               >
                 <Symbol>close</Symbol>
               </Button>
@@ -230,6 +234,11 @@ const ImagePreview = styled("div", {
     },
   },
   variants: {
+    disabled: {
+      true: {
+        cursor: "not-allowed",
+      },
+    },
     rounded: {
       true: {
         borderRadius: "50%",
