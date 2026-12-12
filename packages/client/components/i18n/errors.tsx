@@ -3,6 +3,7 @@ import { createMemo, Match, Switch } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@stoat/lib";
 
+import { ForceSwapUser } from "@revolt/instance";
 import { AuthError } from "@revolt/state/stores/Auth";
 
 const RE_BREAK = /\s*\n\s*/g;
@@ -26,7 +27,9 @@ type KnownError =
   | API.Error
   | AuthError
   | { type: "SocketError" }
-  | { type: "ViewingAsRole" };
+  | { type: "ViewingAsRole" }
+  | { type: "SocketError" }
+  | typeof ForceSwapUser;
 
 /**
  * Translate any error
@@ -153,6 +156,8 @@ export function useError() {
           return t`The web socket was unable to connect to the backend.`;
         case "ViewingAsRole":
           return t`You can't make changes while viewing as a role.`;
+        case "InitSwapUser":
+          return t`But not to worry! You can try logging in or swapping to another account from here.`;
         case "ContactSupport":
           switch (err.locale) {
             case "discover.bot_removal_approved":

@@ -7,12 +7,9 @@ import { useState } from "@revolt/state";
 import { useSnackbar } from "@revolt/ui";
 
 import { IS_DEV, useClient } from ".";
-import pushWorker from "/src/pushWorker?worker&url";
 
-const pwDir = pushWorker.slice(0, pushWorker.lastIndexOf("/") + 1);
-//Scope goes in the path, Safari drops the query from saved registrations
-const pushScope = (userId: string) => `${pwDir}@${userId}/`;
-const legacyScope = (userId: string) => `${pwDir}?@${userId}`;
+const pwURL = "/pushWorker.js",
+  pushScope = (userId: string) => `${pwURL}@${userId}/`;
 
 export function useNotifications() {
   const { settings, auth } = useState();
@@ -45,6 +42,8 @@ export function useNotifications() {
   };
 
   const initNotifications = async () => {
+    await clearOldWorkers();
+
     if (
       settings.desktopNotificationsState === "default" ||
       notificationStateMismatch()
@@ -86,30 +85,34 @@ export function useNotifications() {
       // Push is on but the worker is gone, so quietly subscribe again
       await enablePushSubscription(true);
     }
+  };
 
+  async function clearOldWorkers() {
     //Unproductive workers will not be tolerated in Soviet Russia
-    //Also catches old ?@ workers. Safari can't always remove those, so only log real removals
-    const workers = await navigator.serviceWorker.getRegistrations();
-    const paths = workers.map((w) => {
-      const wUrl = new URL(w.scope);
-      return wUrl.pathname + wUrl.search;
-    });
-    const keep = auth.getSessions().flatMap((s) => {
-      const scope = pushScope(s.userId);
-      //Other saved accounts keep their old worker until they've moved over
-      return paths.includes(scope) ? [scope] : [scope, legacyScope(s.userId)];
-    });
-    for (const [i, worker] of workers.entries()) {
-      const path = paths[i];
-      if (
-        path.startsWith(pwDir) &&
-        !keep.includes(path) &&
-        (await worker.unregister())
-      ) {
-        console.warn(`[push] Unregistered dead worker at ${path}`);
+    const scopes = auth.getSessions().map((s) => pushScope(s.userId));
+    let newUrl = false;
+    for (const worker of await navigator.serviceWorker.getRegistrations()) {
+      if (worker.scope.indexOf("@") !== -1) {
+        const wUrl = new URL(worker.scope);
+        if (scopes.includes(wUrl.pathname)) await worker.update();
+        else if (wUrl.search) {
+          //Unregister legacy worker
+          await worker.unregister();
+          newUrl = true;
+        } else {
+          console.warn(`[push] Unregistered dead worker at ${worker.scope}`);
+          await worker.unregister();
+        }
       }
     }
-  };
+
+    if (newUrl && auth.hasMultiSession())
+      snackbar.show({
+        message: t`Push worker updated! Be sure to quick-switch to each at least once to automatically re-enable push notifications.`,
+        closeable: true,
+        autoCloseDelay: 0,
+      });
+  }
 
   const toggleNotificationPermission = async (modalOnDeny?: boolean) => {
     if (settings.desktopNotificationsState !== "allowed") {
@@ -172,7 +175,7 @@ async function setUpServiceWorkerSubscription(client: Client) {
     throw "Client not configured";
   }
 
-  const worker = await navigator.serviceWorker.register(pushWorker, {
+  const worker = await navigator.serviceWorker.register(pwURL, {
     scope: pushScope(client.user.id),
     type: "module",
   });
@@ -213,9 +216,8 @@ function arrayBufferToBase64URL(buffer: ArrayBuffer): string {
   return intArray.toBase64({ alphabet: "base64url" });
 }
 
-async function getPushWorker(client: Client, legacy = false) {
-  const scope =
-    client.user && (legacy ? legacyScope : pushScope)(client.user.id);
+async function getPushWorker(client: Client) {
+  const scope = client.user && pushScope(client.user.id);
   if (!scope) return;
   const worker = await navigator.serviceWorker.getRegistration(scope);
   if (!worker) return;
@@ -234,14 +236,10 @@ export async function killServiceWorkerSubscription(
     return;
   }
 
-  //The old ?@ worker can still be around if moving to the new scope failed
-  let unsubscribed = false;
-  for (const legacy of [false, true]) {
-    const worker = await getPushWorker(client, legacy);
-    if (!worker) continue;
-    const subscription = await worker.pushManager.getSubscription();
-    if (await subscription?.unsubscribe()) unsubscribed = true;
-    await worker.unregister();
-  }
+  const worker = await getPushWorker(client);
+  if (!worker) return;
+  const subscription = await worker.pushManager.getSubscription(),
+    unsubscribed = await subscription?.unsubscribe();
+  await worker.unregister();
   if (unsubscribed && !loggingOut) await client.api.post("/push/unsubscribe");
 }
