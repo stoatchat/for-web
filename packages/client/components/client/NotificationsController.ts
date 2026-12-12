@@ -2,13 +2,16 @@ import { useLingui } from "@lingui/solid/macro";
 
 import { Client } from "@stoat/lib";
 
+import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { useSnackbar } from "@revolt/ui";
 
 import { IS_DEV, useClient } from ".";
 
-const pwURL = "/pushWorker.js",
+console.log("BASE PATH", CONFIGURATION.BASE_PATH);
+
+const pwURL = CONFIGURATION.BASE_PATH + "pushWorker.js",
   pushScope = (userId: string) => `${pwURL}@${userId}/`;
 
 export function useNotifications() {
@@ -94,7 +97,7 @@ export function useNotifications() {
     for (const worker of await navigator.serviceWorker.getRegistrations()) {
       if (worker.scope.indexOf("@") !== -1) {
         const wUrl = new URL(worker.scope);
-        if (scopes.includes(wUrl.pathname)) await worker.update();
+        if (scopes.includes(wUrl.pathname)) worker.update().catch();
         else if (wUrl.search) {
           //Unregister legacy worker
           await worker.unregister();
@@ -108,7 +111,7 @@ export function useNotifications() {
 
     if (newUrl && auth.hasMultiSession())
       snackbar.show({
-        message: t`Push worker updated! Be sure to quick-switch to each at least once to automatically re-enable push notifications.`,
+        message: t`Push worker updated! Be sure to quick-switch to each of your saved accounts at least once to automatically re-enable push notifications.`,
         closeable: true,
         autoCloseDelay: 0,
       });
