@@ -34,9 +34,15 @@ import {
 import { useModals } from "..";
 import { Modals } from "../types";
 
-let files: File[] | undefined;
+let files: File[] | undefined, isPending: boolean;
 
-export const isSharing = () => !!files;
+/** True if share intent is pending or ready */
+export const isSharing = () => isPending || !!files;
+
+/** Set pending share intent flag */
+export function setPendingShare() {
+  isPending = true;
+}
 
 export function ShareToModal(
   props: DialogProps & Modals & { type: "share_to" },
@@ -129,6 +135,8 @@ export function ShareToModal(
       }
     }, 50);
   }
+
+  isPending = false;
 
   return (
     <Dialog
