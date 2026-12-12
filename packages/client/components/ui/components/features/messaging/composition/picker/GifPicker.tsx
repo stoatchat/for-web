@@ -17,7 +17,11 @@ import {
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { createViewportObserver } from "@solid-primitives/intersection-observer";
 import { ImageEmbed, VideoEmbed, WebsiteEmbed } from "@stoat/lib";
-import { useInfiniteQuery, useQuery } from "@tanstack/solid-query";
+import {
+  useInfiniteQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/solid-query";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -200,6 +204,7 @@ export function GifPicker() {
   const [filter, setFilter] = createSignal("");
   const [debouncedFilter, setDebouncedFilter] = createSignal("");
   const [showFavourites, setShowFavourites] = createSignal(false);
+  const queryClient = useQueryClient();
 
   const clearFilter = () => {
     setFilter("");
@@ -212,6 +217,11 @@ export function GifPicker() {
   });
 
   const debouncedFilterLowercase = () => debouncedFilter().toLowerCase();
+
+  // Clear the search queries on unmount
+  onCleanup(() => {
+    queryClient.removeQueries({ queryKey: ["gifboxGifs"] });
+  });
 
   return (
     <Stack>
@@ -751,6 +761,7 @@ function GifSearch(props: { query: string }) {
       lastPage.nextCursor ?? undefined,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
+    refetchOnMount: false,
   }));
 
   const built = createMemo(() => {
