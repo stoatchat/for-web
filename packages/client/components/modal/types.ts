@@ -257,10 +257,6 @@ export type Modals =
     }
   // unimplemented: (modals.tsx#L58)
   | {
-      type: "report_success";
-      user?: User;
-    }
-  | {
       type: "out_of_date";
       version: string;
     }

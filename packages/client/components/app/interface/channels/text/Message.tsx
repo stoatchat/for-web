@@ -83,6 +83,11 @@ interface Props {
    * Whether this message is a link
    */
   isLink?: boolean | "hide";
+
+  /**
+   * Render only the author and text, with an icon in place of attachments / embeds
+   */
+  preview?: boolean;
 }
 
 interface MessageContextShape {
@@ -224,7 +229,7 @@ export function Message(props: Props) {
         isLink={props.isLink}
         tail={props.tail || state.settings.getValue("appearance:compact_mode")}
         header={
-          <For each={props.message.replyIds}>
+          <For each={props.preview ? [] : props.message.replyIds}>
             {(reply_id) => {
               // Keep the replied-to message from being trimmed while
               // this header is rendered
@@ -407,29 +412,54 @@ export function Message(props: Props) {
           <Match when={props.editing}>
             <EditMessage message={props.message} />
           </Match>
-          <Match when={props.message.content && !isOnlyGIF()}>
+          <Match
+            when={props.message.content && (props.preview || !isOnlyGIF())}
+          >
             <BreakText>
               <Markdown content={props.message.content!} />
             </BreakText>
           </Match>
         </Switch>
-        <For each={props.message.attachments}>
-          {(attachment) => (
-            <Attachment message={props.message} file={attachment} />
-          )}
-        </For>
-        <For each={props.message.embeds}>
-          {(embed) => <Embed embed={embed} />}
-        </For>
-        <Reactions
-          reactions={
-            props.message.reactions as never as Map<string, Set<string>>
+        <Show
+          when={!props.preview}
+          fallback={
+            <Show
+              when={
+                props.message.attachments?.length ||
+                props.message.embeds?.length
+              }
+            >
+              <Symbol
+                data-component="message"
+                data-part="media-icon"
+                size={20}
+                aria-label={t`Message has attachments or embeds`}
+              >
+                image
+              </Symbol>
+            </Show>
           }
-          interactions={props.message.interactions}
-          userId={client().user?.id}
-          addReaction={react}
-          removeReaction={unreact}
-        />
+        >
+          <For each={props.message.attachments}>
+            {(attachment) => (
+              <Attachment message={props.message} file={attachment} />
+            )}
+          </For>
+          <For each={props.message.embeds}>
+            {(embed) => <Embed embed={embed} />}
+          </For>
+        </Show>
+        <Show when={!props.preview}>
+          <Reactions
+            reactions={
+              props.message.reactions as never as Map<string, Set<string>>
+            }
+            interactions={props.message.interactions}
+            userId={client().user?.id}
+            addReaction={react}
+            removeReaction={unreact}
+          />
+        </Show>
       </MessageContainer>
     </MessageContext>
   );

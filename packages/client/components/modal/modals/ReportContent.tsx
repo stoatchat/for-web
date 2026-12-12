@@ -1,50 +1,23 @@
-import { createFormControl, createFormGroup } from "solid-forms";
-import { For, Match, Switch } from "solid-js";
+import { createSignal, Match, onCleanup, Switch } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Trans } from "@lingui/solid/macro";
 import { API, Message as MessageI, Server, User } from "@stoat/lib";
-import { cva } from "styled-system/css";
 
-import { Message } from "@revolt/app";
-import {
-  Avatar,
-  Column,
-  Dialog,
-  DialogProps,
-  Form2,
-  Initials,
-  MenuItem,
-} from "@revolt/ui";
+import { Dialog, DialogProps, Form2, HookScope } from "@revolt/ui";
 
 import { useModals } from "..";
 import { Modals } from "../types";
 
-const CONTENT_REPORT_REASONS: API.ContentReportReason[] = [
-  "Illegal",
-  "IllegalGoods",
-  "IllegalExtortion",
-  "IllegalPornography",
-  "IllegalHacking",
-  "ExtremeViolence",
-  "PromotesHarm",
-  "UnsolicitedSpam",
-  "Raid",
-  "SpamAbuse",
-  "ScamsFraud",
-  "Malware",
-  "Harassment",
-  "NoneSpecified",
-];
+import { ReportContentForm } from "./ReportContentForm";
+import {
+  CONTENT_REPORT_REASONS,
+  createReportForm,
+  ReportTarget,
+} from "./ReportContentShared";
+import { ReportContentSummary } from "./ReportContentSummary";
+import { ReportContentThanks } from "./ReportContentThanks";
 
-const USER_REPORT_REASONS: API.UserReportReason[] = [
-  "UnsolicitedSpam",
-  "SpamAbuse",
-  "InappropriateProfile",
-  "Impersonation",
-  "BanEvasion",
-  "Underage",
-  "NoneSpecified",
-];
+type Step = "form" | "confirm" | "done";
 
 /**
  * Modal to report content
@@ -52,81 +25,102 @@ const USER_REPORT_REASONS: API.UserReportReason[] = [
 export function ReportContentModal(
   props: DialogProps & Modals & { type: "report_content" },
 ) {
-  const { t } = useLingui();
   const { showError } = useModals();
 
-  const strings: Record<
-    API.ContentReportReason | API.UserReportReason,
-    string
-  > = {
-    Illegal: t`Content breaks one or more laws`,
-    IllegalGoods: t`Drugs or illegal goods`,
-    IllegalExtortion: t`Extortion or blackmail`,
-    IllegalPornography: t`Revenge or underage pornography`,
-    IllegalHacking: t`Illegal hacking or cracking`,
-    ExtremeViolence: t`Extreme violence, gore or animal cruelty`,
-    PromotesHarm: t`Promotes harm`,
-    UnsolicitedSpam: t`Unsolicited advertising or spam`,
-    Raid: t`Raid or spam attack`,
-    SpamAbuse: t`Spam or similar platform abuse`,
-    ScamsFraud: t`Scams or fraud`,
-    Malware: t`Malware or phishing`,
-    Harassment: t`Harassment or cyberbullying`,
-    NoneSpecified: t`Other`,
+  const group = createReportForm();
+  const [step, setStep] = createSignal<Step>("form");
+  const [submitting, setSubmitting] = createSignal(false);
 
-    InappropriateProfile: t`User's profile has inappropriate content`,
-    Impersonation: t`Impersonation`,
-    BanEvasion: t`Ban evasion`,
-    Underage: t`Not of minimum age to use the platform`,
+  // the target can change if the user chooses to report the message instead
+  // eslint-disable-next-line solid/reactivity
+  const [target, setTarget] = createSignal<ReportTarget>(props.target);
+
+  // Keep the reported message from being trimmed while the modal is open
+  // eslint-disable-next-line solid/reactivity
+  for (const message of [props.target, props.contextMessage]) {
+    if (!(message instanceof MessageI)) continue;
+
+    const { id } = message;
+    // eslint-disable-next-line solid/reactivity
+    const controller = props.client.messageController;
+    controller.protect(id);
+    onCleanup(() => controller.unprotect(id));
+  }
+
+  /**
+   * User responsible for the reported content, if any (and not ourselves)
+   */
+  const reportedUser = () => {
+    const current = target();
+    const user =
+      current instanceof User
+        ? current
+        : current instanceof MessageI
+          ? current.author
+          : undefined;
+
+    return user && !user.self ? user : undefined;
   };
 
-  const group = createFormGroup({
-    category: createFormControl("", { required: true }),
-    detail: createFormControl(""),
-  });
+  /**
+   * Report the context message instead of the user, keeping the reason if it still applies
+   */
+  function reportMessageInstead() {
+    if (!props.contextMessage) return;
 
-  const reasons =
-    // eslint-disable-next-line solid/reactivity
-    props.target instanceof User ? USER_REPORT_REASONS : CONTENT_REPORT_REASONS;
+    const category = group.controls.category.value;
+    if (!CONTENT_REPORT_REASONS.includes(category as API.ContentReportReason)) {
+      group.controls.category.setValue("");
+    }
+
+    setTarget(props.contextMessage);
+  }
+
+  function onNext() {
+    // a reason is required, but details are optional (even for "Other")
+    if (!group.controls.category.value) return;
+
+    setStep("confirm");
+  }
 
   async function onSubmit() {
+    setSubmitting(true);
+
     try {
       const category = group.controls.category.value;
       const detail = group.controls.detail.value;
-
-      if (!category || (category === "NoneSpecified" && !detail)) {
-        throw new Error("NoReasonProvided");
-      }
+      const current = target();
 
       await props.client.api.post("/safety/report", {
         content:
-          props.target instanceof User
+          current instanceof User
             ? {
                 type: "User",
-                id: props.target.id,
+                id: current.id,
                 report_reason: category as API.UserReportReason,
                 message_id: props.contextMessage?.id,
               }
-            : props.target instanceof Server
+            : current instanceof Server
               ? {
                   type: "Server",
-                  id: props.target.id,
+                  id: current.id,
                   report_reason: category as API.ContentReportReason,
                 }
               : {
                   type: "Message",
-                  id: props.target.id,
+                  id: current.id,
                   report_reason: category as API.ContentReportReason,
                 },
         additional_context: detail,
       });
-      props.onClose();
+
+      setStep("done");
     } catch (error) {
       showError(error);
+    } finally {
+      setSubmitting(false);
     }
   }
-
-  const submit = Form2.useSubmitHandler(group, onSubmit);
 
   return (
     <Dialog
@@ -134,86 +128,76 @@ export function ReportContentModal(
       onClose={props.onClose}
       title={
         <Switch>
-          <Match when={props.target instanceof User}>
+          <Match when={step() === "confirm"}>
+            <Trans>Report summary</Trans>
+          </Match>
+          <Match when={step() === "done"}>
+            <Trans>Thank you</Trans>
+          </Match>
+          <Match when={target() instanceof User}>
             <Trans>Tell us what's wrong with this user</Trans>
           </Match>
-          <Match when={props.target instanceof Server}>
+          <Match when={target() instanceof Server}>
             <Trans>Tell us what's wrong with this server</Trans>
           </Match>
-          <Match when={props.target instanceof MessageI}>
+          <Match when={target() instanceof MessageI}>
             <Trans>Tell us what's wrong with this message</Trans>
           </Match>
         </Switch>
       }
-      actions={[
-        { text: <Trans>Cancel</Trans> },
-        {
-          text: <Trans>Report</Trans>,
-          onClick: () => {
-            onSubmit();
-            return false;
-          },
-          isDisabled: !Form2.canSubmit(group),
-        },
-      ]}
-      isDisabled={group.isPending}
+      actions={
+        step() === "form"
+          ? [
+              { text: <Trans>Cancel</Trans> },
+              {
+                text: <Trans>Next</Trans>,
+                onClick: () => {
+                  onNext();
+                  return false;
+                },
+                isDisabled: !Form2.canSubmit(group),
+              },
+            ]
+          : step() === "confirm"
+            ? [
+                {
+                  text: <Trans>Back</Trans>,
+                  onClick: () => {
+                    setStep("form");
+                    return false;
+                  },
+                },
+                {
+                  text: <Trans>Submit Report</Trans>,
+                  onClick: () => {
+                    onSubmit();
+                    return false;
+                  },
+                },
+              ]
+            : [{ text: <Trans>Done</Trans> }]
+      }
+      isDisabled={group.isPending || submitting()}
     >
-      <form onSubmit={submit}>
-        <Column>
-          <div class={contentContainer()}>
-            {props.target instanceof User ? (
-              <Column align>
-                <Avatar src={props.target.animatedAvatarURL} size={64} />
-                {props.target.displayName}
-              </Column>
-            ) : props.target instanceof Server ? (
-              <Column align>
-                <Avatar
-                  src={props.target.animatedIconURL}
-                  fallback={<Initials input={props.target.name} />}
-                  size={64}
-                />
-                {props.target.name}
-              </Column>
-            ) : (
-              <Message message={props.target as never} />
-            )}
-          </div>
-
-          <Form2.Select
-            label={t`Reason for report`}
-            control={group.controls.category}
-          >
-            <MenuItem>
-              <Trans>Please select a reason</Trans>
-            </MenuItem>
-            <For each={reasons}>
-              {(value) => <MenuItem value={value}>{strings[value]}</MenuItem>}
-            </For>
-          </Form2.Select>
-
-          {/* TODO: use TextEditor? */}
-          <Form2.TextField
-            name="detail"
-            control={group.controls.detail}
-            label={t`Give us some detail`}
-          />
-        </Column>
-      </form>
+      <HookScope value="report-content">
+        <Switch>
+          <Match when={step() === "form"}>
+            <ReportContentForm
+              target={target()}
+              contextMessage={props.contextMessage}
+              group={group}
+              onNext={onNext}
+              onReportMessageInstead={reportMessageInstead}
+            />
+          </Match>
+          <Match when={step() === "confirm"}>
+            <ReportContentSummary target={target()} group={group} />
+          </Match>
+          <Match when={step() === "done"}>
+            <ReportContentThanks reportedUser={reportedUser()} />
+          </Match>
+        </Switch>
+      </HookScope>
     </Dialog>
   );
 }
-
-const contentContainer = cva({
-  base: {
-    maxWidth: "100%",
-    maxHeight: "80vh",
-    overflowY: "hidden",
-    "& > div": {
-      // more specific than the message's own group spacing
-      marginTop: "0",
-      pointerEvents: "none",
-      userSelect: "none",
-    },
-  },
-});
