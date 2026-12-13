@@ -1,6 +1,7 @@
 import { ComponentProps, splitProps } from "solid-js";
 
 import { useInstance } from "@revolt/instance";
+import { usePart } from "@revolt/ui/components/utils/selectorHooks";
 import { EmojiBase } from ".";
 
 /**
@@ -12,11 +13,14 @@ export function CustomEmoji(
     "loading" | "class" | "draggable" | "src"
   >,
 ) {
+  const part = usePart();
   const [local, remote] = splitProps(props, ["id"]);
   const { mediaUrl } = useInstance();
 
   return (
     <EmojiBase
+      {...part("emoji")}
+      data-kind="custom"
       {...remote}
       loading="lazy"
       class="emoji"

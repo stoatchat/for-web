@@ -1,6 +1,7 @@
 import { ComponentProps, splitProps } from "solid-js";
 
 import { useState } from "@revolt/state";
+import { usePart } from "@revolt/ui/components/utils/selectorHooks";
 import { EmojiBase, RE_UNICODE_EMOJI_REGIONAL_INDICATOR, toCodepoint } from ".";
 
 // openmoji is off due to incomplete implementation
@@ -73,11 +74,14 @@ export function UnicodeEmoji(
     "loading" | "class" | "alt" | "draggable" | "src"
   >,
 ) {
+  const part = usePart();
   const [local, remote] = splitProps(props, ["emoji"]);
   const state = useState();
 
   return (
     <EmojiBase
+      {...part("emoji")}
+      data-kind="unicode"
       {...remote}
       loading="lazy"
       class="emoji"
