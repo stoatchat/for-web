@@ -280,6 +280,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
       content: "",
       replies: [],
       files: [],
+      shares: undefined,
     });
   }
 
@@ -727,9 +728,11 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
     }
 
     if (draft.files?.length) {
-      this.setDraft(channelId, {
+      const newData: DraftData = {
         files: draft.files.slice(0, draft.files.length - 1),
-      });
+      };
+      if (draft.shares && !newData.files!.length) newData.shares = undefined;
+      this.setDraft(channelId, newData);
 
       return true;
     }
