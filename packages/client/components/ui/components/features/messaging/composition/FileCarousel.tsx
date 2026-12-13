@@ -70,7 +70,7 @@ export function FileCarousel(props: Props) {
 
   return (
     <Show when={props.files.length}>
-      <Container>
+      <Container data-component="composer" data-part="files">
         <div class={carousel()} use:scrollable={{ direction: "x" }}>
           <For each={props.files}>
             {(id, index) => {
@@ -100,7 +100,20 @@ export function FileCarousel(props: Props) {
                     <Divider />
                   </Show>
 
-                  <Entry ignored={index() >= limits().message_attachments}>
+                  <Entry
+                    data-component="composer"
+                    data-part="file"
+                    data-kind={
+                      ALLOWED_IMAGE_TYPES.includes(file().file.type)
+                        ? "image"
+                        : "file"
+                    }
+                    data-spoiler={spoiler() || undefined}
+                    data-ignored={
+                      index() >= limits().message_attachments || undefined
+                    }
+                    ignored={index() >= limits().message_attachments}
+                  >
                     <PreviewBox
                       image={ALLOWED_IMAGE_TYPES.includes(file().file.type)}
                     >
@@ -130,7 +143,12 @@ export function FileCarousel(props: Props) {
                       </Show>
 
                       <ActionBox>
-                        <ActionIcon onClick={onToggleSpoiler}>
+                        <ActionIcon
+                          data-component="composer"
+                          data-part="action"
+                          data-action="spoiler"
+                          onClick={onToggleSpoiler}
+                        >
                           <Switch
                             fallback={<Symbol size={16}>visibility</Symbol>}
                           >
@@ -139,7 +157,13 @@ export function FileCarousel(props: Props) {
                             </Match>
                           </Switch>
                         </ActionIcon>
-                        <ActionIcon danger onClick={onClick}>
+                        <ActionIcon
+                          data-component="composer"
+                          data-part="action"
+                          data-action="remove-file"
+                          danger
+                          onClick={onClick}
+                        >
                           <Symbol size={16}>delete</Symbol>
                         </ActionIcon>
                       </ActionBox>
@@ -153,7 +177,12 @@ export function FileCarousel(props: Props) {
               );
             }}
           </For>
-          <EmptyEntry onClick={props.addFile}>
+          <EmptyEntry
+            data-component="composer"
+            data-part="action"
+            data-action="add-file"
+            onClick={props.addFile}
+          >
             <Ripple />
             <Symbol size={48}>add</Symbol>
           </EmptyEntry>
@@ -176,8 +205,9 @@ const PreviewBox = styled("div", {
     overflow: "hidden",
     borderRadius: "var(--gap-md)",
 
-    fill: "white",
-    background: "var(--md-sys-color-surface-variant)",
+    fill: "var(--composer-file-overlay-color, white)",
+    background:
+      "var(--composer-file-background, var(--md-sys-color-surface-variant))",
 
     "& > *": {
       gridArea: "main",
@@ -250,7 +280,8 @@ const ActionBox = styled("div", {
 
     padding: "3px",
     borderRadius: "var(--borderRadius-md)",
-    background: "var(--md-sys-color-surface)",
+    background:
+      "var(--composer-file-actions-background, var(--md-sys-color-surface))",
   },
 });
 
@@ -281,7 +312,7 @@ const ActionIcon = styled("button", {
   variants: {
     danger: {
       true: {
-        color: "var(--md-sys-color-error)",
+        color: "var(--composer-file-remove-color, var(--md-sys-color-error))",
       },
     },
   },
@@ -302,8 +333,9 @@ const EmptyEntry = styled("div", {
 
     cursor: "pointer",
     borderRadius: "var(--gap-md)",
-    fill: "var(--md-sys-color-on-surface-variant)",
-    background: "var(--md-sys-color-surface-variant)",
+    fill: "var(--composer-file-icon-color, var(--md-sys-color-on-surface-variant))",
+    background:
+      "var(--composer-file-background, var(--md-sys-color-surface-variant))",
   },
 });
 
@@ -368,6 +400,9 @@ const carousel = cva({
     display: "flex",
     flexShrink: 0,
     flexDirection: "row",
+    // Left as is: redundant today, as the scrollable directive is used with
+    // direction "x" (overflow-x: auto). It only wins over the directive's
+    // default direction "y" (overflow-x: hidden), from before the Panda port.
     overflowX: "auto !important",
     gap: "var(--gap-md)",
   },
@@ -387,8 +422,10 @@ const Container = styled("div", {
     margin: "var(--gap-md) 0",
     borderRadius: "var(--borderRadius-lg)",
 
-    background: "var(--md-sys-color-primary-container)",
-    color: "var(--md-sys-color-on-primary-container)",
+    background:
+      "var(--composer-files-background, var(--md-sys-color-primary-container))",
+    color:
+      "var(--composer-files-foreground, var(--md-sys-color-on-primary-container))",
 
     "--preview-size": "100px",
   },

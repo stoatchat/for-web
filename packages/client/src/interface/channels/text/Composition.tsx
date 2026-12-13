@@ -23,6 +23,7 @@ import {
   FileCarousel,
   FileDropAnywhereCollector,
   FilePasteCollector,
+  HookScope,
   humanFileSize,
   IconButton,
   MessageBox,
@@ -339,7 +340,7 @@ export function MessageComposition(props: Props) {
   const searchSpace = useSearchSpace(() => props.channel, client);
 
   return (
-    <>
+    <HookScope value="composer">
       <Show when={state.draft.hasAdditionalElements(props.channel.id)}>
         <Keybind
           keybind={KeybindAction.CHAT_REMOVE_COMPOSITION_ELEMENT}
@@ -397,7 +398,12 @@ export function MessageComposition(props: Props) {
             fallback={<MessageBox.InlineIcon size="short" />}
           >
             <MessageBox.InlineIcon>
-              <IconButton onPress={addFile}>
+              <IconButton
+                data-component="composer"
+                data-part="action"
+                data-action="upload"
+                onPress={addFile}
+              >
                 <Symbol>add</Symbol>
               </IconButton>
             </MessageBox.InlineIcon>
@@ -407,6 +413,11 @@ export function MessageComposition(props: Props) {
           <MessageBox.ActionContainer column>
             <Show when={isAlmostTooLong()}>
               <MessageBox.FloatingAction
+                data-component="composer"
+                data-part="counter"
+                data-over-limit={
+                  messageLength() > maxMessageLength() || undefined
+                }
                 size="normal"
                 error={messageLength() > maxMessageLength()}
               >
@@ -429,13 +440,23 @@ export function MessageComposition(props: Props) {
                       }
                     >
                       <MessageBox.InlineIcon>
-                        <IconButton onPress={triggerProps.onClickGif}>
+                        <IconButton
+                          data-component="composer"
+                          data-part="action"
+                          data-action="gif"
+                          onPress={triggerProps.onClickGif}
+                        >
                           <Symbol>gif</Symbol>
                         </IconButton>
                       </MessageBox.InlineIcon>
                     </Show>
                     <MessageBox.InlineIcon>
-                      <IconButton onPress={triggerProps.onClickEmoji}>
+                      <IconButton
+                        data-component="composer"
+                        data-part="action"
+                        data-action="emoji"
+                        onPress={triggerProps.onClickEmoji}
+                      >
                         <Symbol>mood</Symbol>
                       </IconButton>
                     </MessageBox.InlineIcon>
@@ -470,6 +491,9 @@ export function MessageComposition(props: Props) {
         actionsAppend={
           <Show when={sendButtonEnabled()}>
             <IconButton
+              data-component="composer"
+              data-part="action"
+              data-action="send"
               _compositionSendMessage
               size="sm"
               variant="filled"
@@ -487,6 +511,6 @@ export function MessageComposition(props: Props) {
         <FilePasteCollector onFiles={onFiles} />
         <FileDropAnywhereCollector onFiles={onFiles} />
       </Show>
-    </>
+    </HookScope>
   );
 }

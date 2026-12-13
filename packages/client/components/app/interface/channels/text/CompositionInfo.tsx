@@ -10,7 +10,13 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useDurationFormat } from "@revolt/i18n/durations";
 import { useUsers } from "@revolt/markdown/users";
-import { Avatar, OverflowingText, Symbol, typography } from "@revolt/ui";
+import {
+  Avatar,
+  HookScope,
+  OverflowingText,
+  Symbol,
+  typography,
+} from "@revolt/ui";
 
 interface Props {
   channel: Channel;
@@ -114,58 +120,66 @@ export function CompositionInfo(props: Props) {
 
   return (
     <Show when={props.channel.slowmode || users().length || setBarRef()}>
-      <Bar ref={setBarRef}>
-        <Show when={users().length} fallback={<Dummy />}>
-          <Avatars>
-            <For each={users()}>
-              {(user, index) => (
-                <Avatar
-                  src={user!.avatar}
-                  size={15}
-                  holepunch={
-                    index() + 1 < users().length ? "overlap-subtle" : "none"
-                  }
-                />
-              )}
-            </For>
-          </Avatars>
-          <OverflowingText class={typography({ class: "body", size: "small" })}>
-            <Switch fallback={<Trans>Several people are typing…</Trans>}>
-              <Match when={users().length === 1}>
-                <Trans>{users()[0]!.username} is typing…</Trans>
-              </Match>
-              <Match when={users().length < 5}>
-                <Trans>
-                  {users()
-                    .slice(0, -1)
-                    .map((user) => user!.username)
-                    .join(", ")}{" "}
-                  and {users().slice(-1)[0]!.username} are typing…
-                </Trans>
-              </Match>
-            </Switch>
-          </OverflowingText>
-        </Show>
-        <Show when={props.channel.slowmode}>
-          <div
-            class={SlowmodeHolder()}
-            use:floating={{
-              tooltip: {
-                placement: "top",
-                content: t`Members can send one message every ${slowmodeWaitTime()}.`,
-              },
-            }}
-          >
-            <Symbol style={{ "font-size": "1rem" }}>schedule</Symbol>
-            <SlowmodeText>
-              <Switch fallback={t`Slowmode is enabled.`}>
-                <Match when={isSlowmodeExempt()}>{t`Slowmode Immune`}</Match>
-                <Match when={cooldownRemaining() > 0}>{slowmodeText()}</Match>
+      <HookScope value="typing-bar">
+        <Bar ref={setBarRef} data-component="typing-bar" data-part="root">
+          <Show when={users().length} fallback={<Dummy />}>
+            <Avatars data-component="typing-bar" data-part="typing-avatars">
+              <For each={users()}>
+                {(user, index) => (
+                  <Avatar
+                    src={user!.avatar}
+                    size={15}
+                    holepunch={
+                      index() + 1 < users().length ? "overlap-subtle" : "none"
+                    }
+                  />
+                )}
+              </For>
+            </Avatars>
+            <OverflowingText
+              class={typography({ class: "body", size: "small" })}
+              data-component="typing-bar"
+              data-part="typing"
+            >
+              <Switch fallback={<Trans>Several people are typing…</Trans>}>
+                <Match when={users().length === 1}>
+                  <Trans>{users()[0]!.username} is typing…</Trans>
+                </Match>
+                <Match when={users().length < 5}>
+                  <Trans>
+                    {users()
+                      .slice(0, -1)
+                      .map((user) => user!.username)
+                      .join(", ")}{" "}
+                    and {users().slice(-1)[0]!.username} are typing…
+                  </Trans>
+                </Match>
               </Switch>
-            </SlowmodeText>
-          </div>
-        </Show>
-      </Bar>
+            </OverflowingText>
+          </Show>
+          <Show when={props.channel.slowmode}>
+            <div
+              class={SlowmodeHolder()}
+              data-component="typing-bar"
+              data-part="slowmode"
+              use:floating={{
+                tooltip: {
+                  placement: "top",
+                  content: t`Members can send one message every ${slowmodeWaitTime()}.`,
+                },
+              }}
+            >
+              <Symbol fontSize="1rem">schedule</Symbol>
+              <SlowmodeText>
+                <Switch fallback={t`Slowmode is enabled.`}>
+                  <Match when={isSlowmodeExempt()}>{t`Slowmode Immune`}</Match>
+                  <Match when={cooldownRemaining() > 0}>{slowmodeText()}</Match>
+                </Switch>
+              </SlowmodeText>
+            </div>
+          </Show>
+        </Bar>
+      </HookScope>
     </Show>
   );
 }
@@ -201,8 +215,9 @@ const Bar = styled("div", {
     alignItems: "center",
     flexDirection: "row",
 
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-lowest)",
+    color: "var(--typing-bar-foreground, var(--md-sys-color-on-surface))",
+    background:
+      "var(--typing-bar-background, var(--md-sys-color-surface-container-lowest))",
   },
 });
 
@@ -219,7 +234,7 @@ const SlowmodeHolder = cva({
     alignItems: "center",
     marginLeft: "auto",
     gap: "var(--gap-sm)",
-    color: "var(--md-sys-color-outline)",
+    color: "var(--typing-bar-muted-color, var(--md-sys-color-outline))",
     flexShrink: 0,
   },
 });
