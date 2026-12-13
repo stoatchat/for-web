@@ -61,7 +61,7 @@ const MentionToggle = styled("a", {
   variants: {
     mention: {
       false: {
-        color: "var(--md-sys-color-outline)",
+        color: "var(--composer-reply-muted-color, var(--md-sys-color-outline))",
       },
     },
   },
@@ -88,10 +88,12 @@ const Base = styled(Row, {
 
     marginBlockEnd: "var(--gap-md)",
     padding: "var(--gap-md) var(--gap-lg)",
-    borderRadius: "var(--borderRadius-lg)",
+    borderRadius: "var(--composer-reply-radius, var(--borderRadius-lg))",
 
-    background: "var(--md-sys-color-primary-container)",
-    color: "var(--md-sys-color-on-primary-container)",
+    background:
+      "var(--composer-reply-background, var(--md-sys-color-primary-container))",
+    color:
+      "var(--composer-reply-foreground, var(--md-sys-color-on-primary-container))",
 
     "& a:hover": {
       filter: "brightness(1.2)",
@@ -104,14 +106,25 @@ const Base = styled(Row, {
  */
 export function MessageReplyPreview(props: Props) {
   return (
-    <Base gap="md" align>
+    <Base
+      data-component="composer"
+      data-part="reply-preview"
+      data-mention={props.mention || undefined}
+      gap="md"
+      align
+    >
       <ReplyTo>
         <Trans>Replying to</Trans>
       </ReplyTo>
       <MessageReply message={props.message} noDecorations preview />
       <Row gap="lg" align>
         <Show when={!props.self}>
-          <MentionToggle mention={props.mention} onClick={props.toggle}>
+          <MentionToggle
+            data-component="composer"
+            data-part="reply-preview-mention-toggle"
+            mention={props.mention}
+            onClick={props.toggle}
+          >
             <Symbol size={16}>alternate_email</Symbol>
             <Switch fallback={<Trans>Off</Trans>}>
               <Match when={props.mention}>
@@ -120,7 +133,11 @@ export function MessageReplyPreview(props: Props) {
             </Switch>
           </MentionToggle>
         </Show>
-        <Dismiss onClick={props.dismiss}>
+        <Dismiss
+          data-component="composer"
+          data-part="reply-preview-dismiss"
+          onClick={props.dismiss}
+        >
           <Symbol size={16} fill>
             cancel
           </Symbol>
