@@ -78,7 +78,22 @@ export type TypeTheme = {
    * Avatar radius
    */
   avatarRadius: number;
+
+  /**
+   * User-provided CSS injected after all other styles
+   */
+  customCss: string;
+
+  /**
+   * Whether custom CSS is applied
+   */
+  customCssEnabled: boolean;
 };
+
+/**
+ * Maximum length of custom CSS, in characters
+ */
+export const CUSTOM_CSS_MAX_LENGTH = 200_000;
 
 export type SelectedTheme = Pick<
   TypeTheme,
@@ -128,6 +143,7 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
       .addEventListener("change", (event) => setPrefersDark(event.matches));
 
     this.toggleBlur = this.toggleBlur.bind(this);
+    this.toggleCustomCss = this.toggleCustomCss.bind(this);
   }
 
   /**
@@ -156,6 +172,9 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
       messageSize: 14,
       messageGroupSpacing: 12,
       avatarRadius: 50,
+
+      customCss: "",
+      customCssEnabled: true,
     };
   }
 
@@ -228,6 +247,14 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
 
     if (typeof input.avatarRadius === "number") {
       data.avatarRadius = clamp(input.avatarRadius, 0, 50);
+    }
+
+    if (typeof input.customCss === "string") {
+      data.customCss = input.customCss.slice(0, CUSTOM_CSS_MAX_LENGTH);
+    }
+
+    if (typeof input.customCssEnabled === "boolean") {
+      data.customCssEnabled = input.customCssEnabled;
     }
 
     return data;
@@ -416,5 +443,33 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
    */
   set avatarRadius(radius: number) {
     this.set("avatarRadius", radius);
+  }
+
+  /**
+   * Get custom CSS
+   */
+  get customCss() {
+    return this.get().customCss;
+  }
+
+  /**
+   * Set custom CSS
+   */
+  set customCss(css: string) {
+    this.set("customCss", css.slice(0, CUSTOM_CSS_MAX_LENGTH));
+  }
+
+  /**
+   * Get whether custom CSS is applied
+   */
+  get customCssEnabled() {
+    return this.get().customCssEnabled;
+  }
+
+  /**
+   * Toggle whether custom CSS is applied
+   */
+  toggleCustomCss() {
+    this.set("customCssEnabled", !this.customCssEnabled);
   }
 }

@@ -10,6 +10,7 @@ import {
   createStoatWebVariables,
 } from ".";
 import { SlideState } from "../components/navigation/SlideDrawer";
+import { CustomCss } from "./CustomCss";
 import { Masks } from "./Masks";
 import { FONTS, MONOSPACE_FONTS } from "./fonts";
 import { legacyThemeUnsetShim } from "./legacyThemeGeneratorCode";
@@ -129,5 +130,11 @@ export function LoadTheme() {
     setBackground(`linear-gradient(${top} 50%, ${bottom} 50%) ${top}`);
   });
 
-  return <Masks />;
+  return (
+    <>
+      <Masks />
+      {/* mounted after the theme style so custom CSS comes later in <head> */}
+      <CustomCss />
+    </>
+  );
 }
