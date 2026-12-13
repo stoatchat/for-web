@@ -102,6 +102,7 @@ export type SelectedTheme = Pick<
   | "monospaceFont"
   | "messageSize"
   | "messageGroupSpacing"
+  | "avatarRadius"
 > & {
   preset: "you";
   darkMode: boolean;
@@ -274,6 +275,7 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
           monospaceFont: opts.monospaceFont,
           messageSize: opts.messageSize,
           messageGroupSpacing: opts.messageGroupSpacing,
+          avatarRadius: opts.avatarRadius,
           preset: "you",
           darkMode:
             opts.mode === "dark" ||
