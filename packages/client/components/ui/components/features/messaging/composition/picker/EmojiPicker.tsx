@@ -336,8 +336,10 @@ export function EmojiPicker(props: { channel?: Channel }) {
   });
 
   return (
-    <Stack>
+    <Stack data-component="emoji-picker" data-part="root">
       <TextField
+        data-component="emoji-picker"
+        data-part="search"
         autoFocus={!isMobile}
         variant="outlined"
         placeholder={t`Search for emojis...`}
@@ -413,7 +415,7 @@ export function EmojiPicker(props: { channel?: Channel }) {
           </VirtualContainer>
         </div>
 
-        <EmojiListColumn>
+        <EmojiListColumn data-component="emoji-picker" data-part="list">
           <div
             ref={emojiScrollTargetElement}
             use:invisibleScrollable={{
@@ -430,11 +432,11 @@ export function EmojiPicker(props: { channel?: Channel }) {
             </VirtualContainer>
           </div>
 
-          <EmojiPreviewBar>
+          <EmojiPreviewBar data-component="emoji-picker" data-part="preview">
             <Show when={hoveredItem()}>
               {(item) => (
                 <>
-                  <Row align gap="sm" style={{ flex: 1, "min-width": 0 }}>
+                  <Row align gap="sm" class={previewText}>
                     <PreviewEmoji>
                       <Switch>
                         <Match when={item().t === 2}>
@@ -577,6 +579,8 @@ const ServerItem = (props: {
 
   return (
     <ServerOption
+      data-component="emoji-picker"
+      data-part="server"
       style={props.style as never}
       tabIndex={props.tabIndex}
       role="listitem"
@@ -673,6 +677,35 @@ const PreviewFrom = styled("span", {
   },
 });
 
+/**
+ * Selector hooks for a row in the emoji list, by item type
+ * @param item List item
+ * @returns Data attributes (none for spacers)
+ */
+function optionHooks(item: Item) {
+  switch (item.t) {
+    case 0:
+    case 3:
+      return { "data-component": "emoji-picker", "data-part": "category" };
+    case 2:
+      return {
+        "data-component": "emoji-picker",
+        "data-part": "emoji",
+        "data-kind": "custom",
+        "data-favourited": item.favourited || undefined,
+      };
+    case 4:
+      return {
+        "data-component": "emoji-picker",
+        "data-part": "emoji",
+        "data-kind": "unicode",
+        "data-favourited": item.favourited || undefined,
+      };
+    default:
+      return {};
+  }
+}
+
 const EmojiItem = (props: { style: unknown; tabIndex: number; item: Item }) => {
   const { settings, favourites } = useState();
   const { onTextReplacement } = useContext(CompositionMediaPickerContext);
@@ -685,6 +718,7 @@ const EmojiItem = (props: { style: unknown; tabIndex: number; item: Item }) => {
 
   return (
     <EmojiOption
+      {...optionHooks(props.item)}
       style={props.style as never}
       type={props.item.t}
       tabIndex={props.tabIndex}
@@ -783,6 +817,8 @@ const EmojiOption = styled("div", {
       css: {
         position: "absolute",
         left: 0,
+        // Left as is: overrides the inline width VirtualContainer writes on
+        // each row, so headers span the whole list
         width: "100% !important",
         display: "flex",
         alignItems: "center",
@@ -822,3 +858,11 @@ function ServerHeader(props: { server: Server }) {
     </Row>
   );
 }
+
+/**
+ * Preview name and source, filling the preview bar
+ */
+const previewText = css({
+  flex: 1,
+  minWidth: 0,
+});
