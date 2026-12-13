@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { cva } from "styled-system/css";
+import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime, ulid } from "ulid";
 
@@ -216,7 +216,7 @@ export function TextChannel(props: ChannelPageProps) {
         />
       </Header>
       <Content>
-        <main class={main()}>
+        <main class={main()} data-component="channel" data-part="main">
           <Show
             when={canConnect()}
             fallback={
@@ -269,14 +269,19 @@ export function TextChannel(props: ChannelPageProps) {
         >
           <div
             ref={sidebarScrollTargetElement}
+            data-component="channel"
+            data-part="sidebar"
+            data-variant={
+              sidebarState().state === "default"
+                ? "members"
+                : sidebarState().state
+            }
             use:scrollable={{
               direction: "y",
               showOnHover: true,
               class: sidebar(),
             }}
-            style={{
-              width: sidebarState().state !== "default" ? "360px" : "",
-            }}
+            classList={{ [wideSidebar]: sidebarState().state !== "default" }}
           >
             <Switch
               fallback={
@@ -348,15 +353,19 @@ const HistoryHidden = styled("div", {
 /**
  * Main content row layout
  */
-const Content = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "row",
-    flexGrow: 1,
-    minWidth: 0,
-    minHeight: 0,
+const Content = styled(
+  "div",
+  {
+    base: {
+      display: "flex",
+      flexDirection: "row",
+      flexGrow: 1,
+      minWidth: 0,
+      minHeight: 0,
+    },
   },
-});
+  { defaultProps: { "data-component": "channel", "data-part": "body" } },
+);
 
 /**
  * Base styles
@@ -373,12 +382,19 @@ const sidebar = cva({
 });
 
 /**
+ * Width of the sidebar when showing search results or pins
+ */
+const wideSidebar = css({
+  width: "var(--layout-width-wide-sidebar, 360px)",
+});
+
+/**
  * Container styles
  */
 const WideSidebarContainer = styled("div", {
   base: {
     paddingRight: "var(--gap-md)",
-    width: "360px",
+    width: "var(--layout-width-wide-sidebar, 360px)",
   },
 });
 

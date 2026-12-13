@@ -46,12 +46,19 @@ export function Titlebar() {
           isDisconnected()
         }
       >
+        {/* animate rows rather than height so --titlebar-height applies */}
         <Motion.div
-          initial={{ height: 0 }}
-          animate={{ height: "29px" }}
-          exit={{ height: 0 }}
+          class={collapse}
+          initial={{ gridTemplateRows: "0fr" }}
+          animate={{ gridTemplateRows: "1fr" }}
+          exit={{ gridTemplateRows: "0fr" }}
         >
-          <Base disconnected={isDisconnected()}>
+          <Base
+            disconnected={isDisconnected()}
+            data-component="titlebar"
+            data-part="root"
+            data-disconnected={isDisconnected() ? "" : undefined}
+          >
             <Title
               macos={isMacOS}
               style={{
@@ -60,8 +67,10 @@ export function Titlebar() {
               }}
             >
               <Wordmark
+                data-component="titlebar"
+                data-part="wordmark"
                 class={css({
-                  height: "18px",
+                  height: "var(--titlebar-wordmark-height, 18px)",
                   marginBlockStart: "1px",
                 })}
               />{" "}
@@ -70,6 +79,8 @@ export function Titlebar() {
               </Show>
             </Title>
             <DragHandle
+              data-component="titlebar"
+              data-part="status"
               macos={isMacOS && isNative}
               style={{
                 "-webkit-user-select": "none",
@@ -114,6 +125,8 @@ export function Titlebar() {
               </Switch>
               <Show when={pendingUpdate()}>
                 <div
+                  data-component="titlebar"
+                  data-part="update"
                   style={{
                     "-webkit-app-region": "no-drag",
                   }}
@@ -130,7 +143,7 @@ export function Titlebar() {
                   >
                     <Symbol
                       size={16}
-                      style={{ color: "var(--md-sys-color-tertiary)" }}
+                      color="var(--titlebar-update-color, var(--md-sys-color-tertiary))"
                     >
                       update
                     </Symbol>
@@ -139,11 +152,21 @@ export function Titlebar() {
               </Show>
             </DragHandle>
             <Show when={isNative && !isMacOS}>
-              <Action onClick={window.native.minimise}>
+              <Action
+                data-component="titlebar"
+                data-part="action"
+                data-action="minimise"
+                onClick={window.native.minimise}
+              >
                 <Ripple />
                 <Symbol size={20}>minimize</Symbol>
               </Action>
-              <Action onClick={maximise}>
+              <Action
+                data-component="titlebar"
+                data-part="action"
+                data-action="maximise"
+                onClick={maximise}
+              >
                 <Ripple />
                 <Show
                   when={isMaximised()}
@@ -152,7 +175,12 @@ export function Titlebar() {
                   <Symbol size={20}>collapse_content</Symbol>
                 </Show>
               </Action>
-              <Action onClick={window.native.close}>
+              <Action
+                data-component="titlebar"
+                data-part="action"
+                data-action="close"
+                onClick={window.native.close}
+              >
                 <Ripple />
                 <Symbol size={20}>close</Symbol>
               </Action>
@@ -164,10 +192,22 @@ export function Titlebar() {
   );
 }
 
+/**
+ * Collapsible wrapper used to animate the titlebar in and out
+ *
+ * Clips the titlebar, which keeps its fixed height as the row shrinks
+ */
+const collapse = css({
+  display: "grid",
+  overflow: "hidden",
+});
+
 const Base = styled("div", {
   base: {
     flexShrink: 0,
-    height: "29px",
+    height: "var(--titlebar-height, 29px)",
+    minHeight: 0,
+    overflow: "hidden",
     userSelect: "none",
 
     display: "flex",
@@ -178,12 +218,15 @@ const Base = styled("div", {
   variants: {
     disconnected: {
       true: {
-        color: "var(--md-sys-color-on-primary-container)",
-        background: "var(--md-sys-color-primary-container)",
+        color:
+          "var(--app-disconnected-foreground, var(--md-sys-color-on-primary-container))",
+        background:
+          "var(--app-disconnected-background, var(--md-sys-color-primary-container))",
       },
       false: {
-        color: "var(--md-sys-color-outline)",
-        background: "var(--md-sys-color-surface-container-high)",
+        color: "var(--app-foreground, var(--md-sys-color-outline))",
+        background:
+          "var(--app-background, var(--md-sys-color-surface-container-high))",
       },
     },
   },
