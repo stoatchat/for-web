@@ -16,6 +16,7 @@ import { useLocation, useNavigate } from "@revolt/routing";
 import {
   Avatar,
   Deferred,
+  HookScope,
   MenuButton,
   OverflowingText,
   Tooltip,
@@ -66,135 +67,165 @@ export const HomeSidebar = (props: Props) => {
   });
 
   return (
-    <SidebarBase class="channel_bar home">
-      <div ref={scrollTargetElement} use:invisibleScrollable>
-        <List>
-          <Header>
-            <Trans>Conversations</Trans>
-          </Header>
+    <HookScope value="channel-list">
+      <SidebarBase class="channel_bar home" data-variant="home">
+        <div ref={scrollTargetElement} use:invisibleScrollable>
+          <List>
+            <Header data-component="channel-list" data-part="title">
+              <Trans>Conversations</Trans>
+            </Header>
 
-          <MenuButton
-            href="/app"
-            size="normal"
-            icon={<Symbol>home</Symbol>}
-            attention={
-              Instance.relPath(location.pathname) === "/app"
-                ? "selected"
-                : "normal"
-            }
-          >
-            <ButtonTitle>
-              <Trans>Home</Trans>
-            </ButtonTitle>
-          </MenuButton>
-
-          <div style={{ height: "5px" }} />
-
-          <MenuButton
-            href="/friends"
-            size="normal"
-            icon={<Symbol>group</Symbol>}
-            attention={
-              Instance.relPath(location.pathname) === "/friends"
-                ? "selected"
-                : "normal"
-            }
-          >
-            <ButtonTitle>
-              <Trans>Friends</Trans>
-              <div style={{ flex: "1 1 auto" }} />
-              <Show when={pendingRequests()}>
-                <PendingBadge>{pendingRequests()} requests</PendingBadge>
-              </Show>
-            </ButtonTitle>
-          </MenuButton>
-
-          <div style={{ height: "5px" }} />
-
-          <Switch
-            fallback={
-              <MenuButton
-                size="normal"
-                attention={"normal"}
-                icon={<Symbol>note_stack</Symbol>}
-                onClick={() => props.openSavedNotes(navigate)}
-              >
-                <ButtonTitle>
-                  <Trans>Saved Notes</Trans>
-                </ButtonTitle>
-              </MenuButton>
-            }
-          >
-            <Match when={savedNotesChannelId()}>
-              <MenuButton
-                href={`/channel/${savedNotesChannelId()}`}
-                size="normal"
-                icon={<Symbol>note_stack</Symbol>}
-                attention={
-                  props.channelId && savedNotesChannelId() === props.channelId
-                    ? "selected"
-                    : "normal"
-                }
-              >
-                <ButtonTitle>
-                  <Trans>Saved Notes</Trans>
-                </ButtonTitle>
-              </MenuButton>
-            </Match>
-          </Switch>
-
-          <Category>
-            Direct Messages
-            <a
-              class={css({ cursor: "pointer" })}
-              onClick={() =>
-                openModal({
-                  type: "create_group",
-                  client: client(),
-                })
+            <MenuButton
+              data-kind="home"
+              href="/app"
+              size="normal"
+              icon={
+                <Symbol data-component="channel-list" data-part="item-icon">
+                  home
+                </Symbol>
               }
-              use:floating={{
-                tooltip: {
-                  placement: "right",
-                  content: t`Create a new group`,
-                },
-              }}
+              attention={
+                Instance.relPath(location.pathname) === "/app"
+                  ? "selected"
+                  : "normal"
+              }
             >
-              <Symbol size={20} marginTop="2px">
-                add
-              </Symbol>
-            </a>
-          </Category>
+              <ButtonTitle>
+                <Trans>Home</Trans>
+              </ButtonTitle>
+            </MenuButton>
 
-          <Deferred>
-            <VirtualContainer
-              items={props.conversations()}
-              scrollTarget={scrollTargetElement}
-              itemSize={{ height: 48 }}
+            <div class={homeGap} />
+
+            <MenuButton
+              data-kind="friends"
+              href="/friends"
+              size="normal"
+              icon={
+                <Symbol data-component="channel-list" data-part="item-icon">
+                  group
+                </Symbol>
+              }
+              attention={
+                Instance.relPath(location.pathname) === "/friends"
+                  ? "selected"
+                  : "normal"
+              }
             >
-              {(item) => (
-                <div
-                  style={{
-                    ...item.style,
-                    width: "100%",
-                    "padding-block": "3px",
-                  }}
+              <ButtonTitle>
+                <Trans>Friends</Trans>
+                <div class={grow} />
+                <Show when={pendingRequests()}>
+                  <PendingBadge
+                    data-component="channel-list"
+                    data-part="pending-badge"
+                  >
+                    {pendingRequests()} requests
+                  </PendingBadge>
+                </Show>
+              </ButtonTitle>
+            </MenuButton>
+
+            <div class={homeGap} />
+
+            <Switch
+              fallback={
+                <MenuButton
+                  data-kind="saved-notes"
+                  size="normal"
+                  attention={"normal"}
+                  icon={
+                    <Symbol data-component="channel-list" data-part="item-icon">
+                      note_stack
+                    </Symbol>
+                  }
+                  onClick={() => props.openSavedNotes(navigate)}
                 >
-                  <Entry
-                    // @ts-expect-error missing type on Entry
-                    role="listitem"
-                    tabIndex={item.tabIndex}
-                    channel={item.item}
-                    active={item.item.id === props.channelId}
-                    isMobile={isMobile}
-                  />
-                </div>
-              )}
-            </VirtualContainer>
-          </Deferred>
-        </List>
-      </div>
-    </SidebarBase>
+                  <ButtonTitle>
+                    <Trans>Saved Notes</Trans>
+                  </ButtonTitle>
+                </MenuButton>
+              }
+            >
+              <Match when={savedNotesChannelId()}>
+                <MenuButton
+                  data-kind="saved-notes"
+                  href={`/channel/${savedNotesChannelId()}`}
+                  size="normal"
+                  icon={
+                    <Symbol data-component="channel-list" data-part="item-icon">
+                      note_stack
+                    </Symbol>
+                  }
+                  attention={
+                    props.channelId && savedNotesChannelId() === props.channelId
+                      ? "selected"
+                      : "normal"
+                  }
+                >
+                  <ButtonTitle>
+                    <Trans>Saved Notes</Trans>
+                  </ButtonTitle>
+                </MenuButton>
+              </Match>
+            </Switch>
+
+            <Category data-component="channel-list" data-part="category-title">
+              Direct Messages
+              <a
+                class={css({ cursor: "pointer" })}
+                data-component="channel-list"
+                data-part="action"
+                data-action="create-group"
+                onClick={() =>
+                  openModal({
+                    type: "create_group",
+                    client: client(),
+                  })
+                }
+                use:floating={{
+                  tooltip: {
+                    placement: "right",
+                    content: t`Create a new group`,
+                  },
+                }}
+              >
+                <Symbol size={20} marginTop="2px">
+                  add
+                </Symbol>
+              </a>
+            </Category>
+
+            <Deferred>
+              <VirtualContainer
+                items={props.conversations()}
+                scrollTarget={scrollTargetElement}
+                itemSize={{ height: 48 }}
+              >
+                {(item) => (
+                  <div
+                    class={conversationRow}
+                    style={{
+                      ...item.style,
+                      width: "100%",
+                    }}
+                  >
+                    <Entry
+                      // @ts-expect-error missing type on Entry
+                      role="listitem"
+                      tabIndex={item.tabIndex}
+                      channel={item.item}
+                      active={item.item.id === props.channelId}
+                      isMobile={isMobile}
+                    />
+                  </div>
+                )}
+              </VirtualContainer>
+            </Deferred>
+          </List>
+        </div>
+      </SidebarBase>
+    </HookScope>
   );
 };
 
@@ -211,8 +242,30 @@ export const Header = styled("div", {
     margin: "var(--gap-md)",
     marginLeft: "var(--gap-lg)",
     color: "var(--md-sys-color-on-surface)",
-    backgroundColor: "var(--md-sys-color-surface-variant)",
+    backgroundColor:
+      "var(--header-secondary-background, var(--md-sys-color-surface-variant))",
   },
+});
+
+/**
+ * Space between the fixed home entries
+ */
+const homeGap = css({
+  height: "var(--channel-list-home-gap, 5px)",
+});
+
+/**
+ * Push trailing content to the end of the row
+ */
+const grow = css({
+  flex: "1 1 auto",
+});
+
+/**
+ * Spacing around each virtualised conversation
+ */
+const conversationRow = css({
+  paddingBlock: "3px",
 });
 
 /**
@@ -231,8 +284,8 @@ const PendingBadge = styled("div", {
   base: {
     ...typography.raw({ class: "label", size: "small" }),
     padding: "var(--gap-sm) var(--gap-md)",
-    color: "var(--md-sys-color-on-error)",
-    background: "var(--md-sys-color-error)",
+    color: "var(--unread-badge-foreground, var(--md-sys-color-on-error))",
+    background: "var(--unread-badge-background, var(--md-sys-color-error))",
     borderRadius: "var(--borderRadius-md)",
   },
 });
@@ -247,7 +300,7 @@ const Category = styled("div", {
     paddingBottom: "var(--gap-md)",
 
     ...typography.raw({ class: "label", size: "small" }),
-    fontSize: "13px",
+    fontSize: "var(--channel-list-category-font-size, 13px)",
   },
 });
 
@@ -296,6 +349,9 @@ function Entry(
   return (
     <MenuButton
       {...remote}
+      data-kind={local.channel.type === "Group" ? "group" : "dm"}
+      data-unread={local.channel.unread || undefined}
+      data-mentioned={!!local.channel.mentions?.size || undefined}
       href={`/channel/${local.channel.id}`}
       size="normal"
       alert={
