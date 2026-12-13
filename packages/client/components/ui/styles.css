@@ -17,6 +17,13 @@ body {
   overscroll-behavior-y: none;
 }
 
+/* Colour override for a single ColouredText (e.g. a message author's name).
+   It must not inherit, so coloured text nested inside never picks it up */
+@property --_coloured-text-override {
+  syntax: "*";
+  inherits: false;
+}
+
 /* Usable area after safe areas, also for #floating */
 :root {
   --inset-top: env(safe-area-inset-top);

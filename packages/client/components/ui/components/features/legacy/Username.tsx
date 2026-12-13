@@ -13,6 +13,12 @@ type Props = {
    * Text colour
    */
   colour?: string;
+
+  /**
+   * Extra class for the coloured name itself, e.g. to set
+   * --_coloured-text-override (see ColouredText)
+   */
+  textClass?: string;
 };
 
 /**
@@ -21,11 +27,17 @@ type Props = {
  * @deprecated this seems unideal
  */
 export function Username(props: Props) {
-  const [local, remote] = splitProps(props, ["username", "colour"]);
+  const [local, remote] = splitProps(props, [
+    "username",
+    "colour",
+    "textClass",
+  ]);
 
   return (
     <span {...remote} class={typography({ class: "label", size: "large" })}>
-      <ColouredText colour={local.colour!}>{local.username}</ColouredText>
+      <ColouredText colour={local.colour!} class={local.textClass}>
+        {local.username}
+      </ColouredText>
     </span>
   );
 }
