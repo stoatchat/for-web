@@ -9,6 +9,7 @@ import { useDevice } from "@revolt/common";
 import { Ripple, typography } from "@revolt/ui/components/design";
 import { Column, Row } from "@revolt/ui/components/layout";
 import {
+  HookScope,
   NonBreakingText,
   OverflowingText,
   Symbol,
@@ -132,7 +133,7 @@ const base = cva({
 
     padding: "2px 0",
     background: "transparent",
-    borderRadius: "var(--borderRadius-md)",
+    borderRadius: "var(--message-radius, var(--borderRadius-md))",
     minHeight: "1em",
 
     transition: "background-color var(--transitions-fast)",
@@ -153,11 +154,14 @@ const base = cva({
     },
     mentioned: {
       true: {
-        background: "var(--md-sys-color-primary-container)",
-        color: "var(--md-sys-color-on-primary-container)",
+        background:
+          "var(--message-mention-background, var(--md-sys-color-primary-container))",
+        color:
+          "var(--message-mention-foreground, var(--md-sys-color-on-primary-container))",
 
         "& :is(.msginfo, .msgreply)": {
-          color: "var(--md-sys-color-on-primary-container)",
+          color:
+            "var(--message-mention-foreground, var(--md-sys-color-on-primary-container))",
           "&.msgreply::before": {
             borderInlineStartColor:
               "color-mix(in srgb, var(--md-sys-color-on-surface-variant), transparent 75%)",
@@ -178,13 +182,13 @@ const base = cva({
     },
     sendStatus: {
       failed: {
-        color: "var(--md-sys-color-error)",
+        color: "var(--message-failed-foreground, var(--md-sys-color-error))",
       },
       sending: {
-        color: "var(--md-sys-color-outline)",
+        color: "var(--message-sending-foreground, var(--md-sys-color-outline))",
       },
       sent: {
-        color: "var(--md-sys-color-on-surface)",
+        color: "var(--message-foreground, var(--md-sys-color-on-surface))",
       },
     },
     isLink: {
@@ -198,16 +202,20 @@ const base = cva({
         },
       },
       false: {
-        marginTop: "var(--message-group-spacing) !important",
+        marginTop: "var(--message-group-spacing)",
 
         "&:hover": {
-          background: "var(--md-sys-color-surface-container)",
-          color: "var(--md-sys-color-on-surface)",
+          background:
+            "var(--message-hover-background, var(--md-sys-color-surface-container))",
+          color:
+            "var(--message-hover-foreground, var(--md-sys-color-on-surface))",
           "& .msginfo": {
-            color: "var(--md-sys-color-outline)",
+            color:
+              "var(--message-info-foreground, var(--md-sys-color-outline))",
           },
           "& .msgreply": {
-            color: "var(--md-sys-color-on-surface)",
+            color:
+              "var(--message-hover-foreground, var(--md-sys-color-on-surface))",
           },
         },
       },
@@ -246,7 +254,7 @@ const Info = styled("div", {
     compact: {
       true: {},
       false: {
-        width: "54px",
+        width: "var(--message-avatar-column-width, 54px)",
       },
     },
   },
@@ -298,7 +306,7 @@ const infoText = cva({
     alignItems: "center",
     gap: "var(--gap-sm)",
 
-    color: "var(--md-sys-color-outline)",
+    color: "var(--message-info-foreground, var(--md-sys-color-outline))",
 
     ...typography.raw({ class: "body", size: "small" }),
   },
@@ -357,48 +365,118 @@ export function MessageContainer(props: Props) {
   const { isMobile, isIOSTouch } = useDevice();
 
   return (
-    <div
-      id={message?.id}
-      ref={props.ref}
-      onMouseEnter={() => props.onHover && props.onHover(true)}
-      onMouseLeave={() => props.onHover && props.onHover(false)}
-      class={
-        "group " +
-        base({
-          tail: props.tail,
-          mentioned: props.mentioned,
-          highlight: props.highlight,
-          sendStatus: props.sendStatus,
-          isLink: props.isLink,
-          iOSTouch: isIOSTouch,
-        })
-      }
-      use:floating={{ contextMenu: props.contextMenu }}
-    >
-      <Show
-        when={
-          !isMobile &&
-          message &&
-          props.isLink !== true &&
-          props.isLink !== "hide"
+    <HookScope value="message">
+      <div
+        id={message?.id}
+        ref={props.ref}
+        data-component="message"
+        data-part="root"
+        data-tail={props.tail || undefined}
+        data-compact={props.compact || undefined}
+        data-mentioned={props.mentioned || undefined}
+        data-highlight={props.highlight || undefined}
+        data-editing={props.editing || undefined}
+        data-send-status={props.sendStatus}
+        data-system={!!message?.systemMessage || undefined}
+        data-bot={!!message?.author?.bot || undefined}
+        data-webhook={!!message?.webhook || undefined}
+        data-own={message?.author?.self || undefined}
+        onMouseEnter={() => props.onHover && props.onHover(true)}
+        onMouseLeave={() => props.onHover && props.onHover(false)}
+        class={
+          "group " +
+          base({
+            tail: props.tail,
+            mentioned: props.mentioned,
+            highlight: props.highlight,
+            sendStatus: props.sendStatus,
+            isLink: props.isLink,
+            iOSTouch: isIOSTouch,
+          })
         }
+        use:floating={{ contextMenu: props.contextMenu }}
       >
-        <MessageToolbar />
-      </Show>
+        <Show
+          when={
+            !isMobile &&
+            message &&
+            props.isLink !== true &&
+            props.isLink !== "hide"
+          }
+        >
+          <MessageToolbar />
+        </Show>
 
-      <Show when={props.isLink}>
-        <Ripple />
-      </Show>
+        <Show when={props.isLink}>
+          <Ripple />
+        </Show>
 
-      {props.header}
-      <Row>
-        <Info tail={props.tail} compact={props.compact}>
-          <Switch fallback={props.avatar}>
-            {props.infoMatch ?? <Match when={false} children={null} />}
-            <Match when={props.compact}>
-              <CompactInfo gap="sm" align>
+        {props.header}
+        <Row>
+          <Info
+            data-component="message"
+            data-part="gutter"
+            tail={props.tail}
+            compact={props.compact}
+          >
+            <Switch fallback={props.avatar}>
+              {props.infoMatch ?? <Match when={false} children={null} />}
+              <Match when={props.compact}>
+                <CompactInfo gap="sm" align>
+                  <div
+                    class={"msginfo " + infoText()}
+                    data-component="message"
+                    data-part="timestamp"
+                    use:floating={{
+                      tooltip: {
+                        placement: "top",
+                        content: () => (
+                          <Column>
+                            <span>
+                              {t`Sent`}{" "}
+                              <Time
+                                format="datetime"
+                                value={props.timestamp}
+                                referenceTime={props._referenceTime}
+                              />
+                            </span>
+                            <Show when={props.edited}>
+                              <span>
+                                {t`Edited`}{" "}
+                                <Time
+                                  format="datetime"
+                                  value={props.edited}
+                                  referenceTime={props._referenceTime}
+                                />
+                              </span>
+                            </Show>
+                          </Column>
+                        ),
+                        aria: "",
+                      },
+                    }}
+                  >
+                    <Time
+                      format="time"
+                      value={props.timestamp}
+                      referenceTime={props._referenceTime}
+                    />
+                  </div>
+                  {props.username}
+                  {props.info}
+                  <Show when={props.edited}>
+                    <Symbol size={16}>edit</Symbol>
+                  </Show>
+                </CompactInfo>
+              </Match>
+              <Match when={props.tail}>
                 <div
-                  class={"msginfo " + infoText()}
+                  class={
+                    "msginfo " +
+                    infoText({ hidden: !props.edited, prefix: true })
+                  }
+                  data-component="message"
+                  data-part="timestamp"
                   use:floating={{
                     tooltip: {
                       placement: "top",
@@ -428,142 +506,108 @@ export function MessageContainer(props: Props) {
                     },
                   }}
                 >
-                  <Time
-                    format="time"
-                    value={props.timestamp}
-                    referenceTime={props._referenceTime}
-                  />
-                </div>
-                {props.username}
-                {props.info}
-                <Show when={props.edited}>
-                  <Symbol size={16}>edit</Symbol>
-                </Show>
-              </CompactInfo>
-            </Match>
-            <Match when={props.tail}>
-              <div
-                class={
-                  "msginfo " + infoText({ hidden: !props.edited, prefix: true })
-                }
-                use:floating={{
-                  tooltip: {
-                    placement: "top",
-                    content: () => (
-                      <Column>
-                        <span>
-                          {t`Sent`}{" "}
-                          <Time
-                            format="datetime"
-                            value={props.timestamp}
-                            referenceTime={props._referenceTime}
-                          />
-                        </span>
-                        <Show when={props.edited}>
-                          <span>
-                            {t`Edited`}{" "}
-                            <Time
-                              format="datetime"
-                              value={props.edited}
-                              referenceTime={props._referenceTime}
-                            />
-                          </span>
-                        </Show>
-                      </Column>
-                    ),
-                    aria: "",
-                  },
-                }}
-              >
-                <Show
-                  when={props.edited}
-                  fallback={
-                    <Time
-                      value={props.timestamp}
-                      format="time"
-                      referenceTime={props._referenceTime}
-                    />
-                  }
-                >
-                  (edited)
-                </Show>
-              </div>
-            </Match>
-          </Switch>
-        </Info>
-        <Body editing={props.editing}>
-          <Show when={!props.tail && !props.compact}>
-            <Row gap="sm" align>
-              <OverflowingText>{props.username}</OverflowingText>
-              <NonBreakingText class={"msginfo " + infoText()}>
-                {props.info}
-              </NonBreakingText>
-              <Show when={props.pronouns}>
-                <OverflowingText
-                  class={"msginfo " + infoText({ shrink: true })}
-                >
-                  <span>{props.pronouns}</span>
-                  <span>·</span>
-                </OverflowingText>
-              </Show>
-              <NonBreakingText class={"msginfo " + infoText()}>
-                <Show
-                  when={props.timestamp instanceof Date}
-                  fallback={props.timestamp as JSX.Element}
-                >
-                  <span
-                    use:floating={{
-                      tooltip: {
-                        placement: "top",
-                        content: () => (
-                          <>
-                            {t`Sent`}{" "}
-                            <Time
-                              format="datetime"
-                              value={props.timestamp}
-                              referenceTime={props._referenceTime}
-                            />
-                          </>
-                        ),
-                        aria: "",
-                      },
-                    }}
-                  >
-                    <Time
-                      format="calendar"
-                      value={props.timestamp}
-                      referenceTime={props._referenceTime}
-                    />
-                  </span>
-                </Show>
-                <Show when={props.edited}>
-                  <span
-                    use:floating={{
-                      tooltip: {
-                        placement: "top",
-                        content: () => (
-                          <>
-                            {t`Edited`}{" "}
-                            <Time
-                              format="datetime"
-                              value={props.edited}
-                              referenceTime={props._referenceTime}
-                            />
-                          </>
-                        ),
-                        aria: "",
-                      },
-                    }}
+                  <Show
+                    when={props.edited}
+                    fallback={
+                      <Time
+                        value={props.timestamp}
+                        format="time"
+                        referenceTime={props._referenceTime}
+                      />
+                    }
                   >
                     (edited)
-                  </span>
+                  </Show>
+                </div>
+              </Match>
+            </Switch>
+          </Info>
+          <Body editing={props.editing}>
+            <Show when={!props.tail && !props.compact}>
+              <Row gap="sm" align>
+                <OverflowingText>{props.username}</OverflowingText>
+                <NonBreakingText
+                  class={"msginfo " + infoText()}
+                  data-component="message"
+                  data-part="info"
+                >
+                  {props.info}
+                </NonBreakingText>
+                <Show when={props.pronouns}>
+                  <OverflowingText
+                    class={"msginfo " + infoText({ shrink: true })}
+                    data-component="message"
+                    data-part="pronouns"
+                  >
+                    <span>{props.pronouns}</span>
+                    <span>·</span>
+                  </OverflowingText>
                 </Show>
-              </NonBreakingText>
-            </Row>
-          </Show>
-          <Content>{props.children}</Content>
-        </Body>
-      </Row>
-    </div>
+                <NonBreakingText class={"msginfo " + infoText()}>
+                  <Show
+                    when={props.timestamp instanceof Date}
+                    fallback={props.timestamp as JSX.Element}
+                  >
+                    <span
+                      data-component="message"
+                      data-part="timestamp"
+                      use:floating={{
+                        tooltip: {
+                          placement: "top",
+                          content: () => (
+                            <>
+                              {t`Sent`}{" "}
+                              <Time
+                                format="datetime"
+                                value={props.timestamp}
+                                referenceTime={props._referenceTime}
+                              />
+                            </>
+                          ),
+                          aria: "",
+                        },
+                      }}
+                    >
+                      <Time
+                        format="calendar"
+                        value={props.timestamp}
+                        referenceTime={props._referenceTime}
+                      />
+                    </span>
+                  </Show>
+                  <Show when={props.edited}>
+                    <span
+                      data-component="message"
+                      data-part="edited"
+                      use:floating={{
+                        tooltip: {
+                          placement: "top",
+                          content: () => (
+                            <>
+                              {t`Edited`}{" "}
+                              <Time
+                                format="datetime"
+                                value={props.edited}
+                                referenceTime={props._referenceTime}
+                              />
+                            </>
+                          ),
+                          aria: "",
+                        },
+                      }}
+                    >
+                      (edited)
+                    </span>
+                  </Show>
+                </NonBreakingText>
+              </Row>
+            </Show>
+            <Content data-component="message" data-part="content">
+              {props.children}
+            </Content>
+          </Body>
+        </Row>
+      </div>
+    </HookScope>
   );
 }

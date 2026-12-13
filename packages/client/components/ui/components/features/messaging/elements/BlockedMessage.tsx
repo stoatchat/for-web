@@ -21,8 +21,8 @@ const Base = styled("div", {
     padding: "var(--gap-sm) var(--gap-xxl)",
 
     fontSize: "0.8em" /* TODO should be in typography */,
-    color: "var(--md-sys-color-outline)",
-    fill: "var(--md-sys-color-outline)",
+    color: "var(--message-blocked-foreground, var(--md-sys-color-outline))",
+    fill: "var(--message-blocked-foreground, var(--md-sys-color-outline))",
   },
 });
 
@@ -38,7 +38,7 @@ interface Props {
  */
 export function BlockedMessage(props: Props) {
   return (
-    <Base>
+    <Base data-component="blocked-messages" data-part="root">
       <Ripple />
       <Symbol size={16}>close</Symbol>{" "}
       <Plural

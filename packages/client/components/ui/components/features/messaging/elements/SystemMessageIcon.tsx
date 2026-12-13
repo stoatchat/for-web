@@ -34,7 +34,12 @@ export function SystemMessageIcon(props: {
   const dayjs = useTime();
 
   return (
-    <Base type={props.systemMessage.type}>
+    <Base
+      data-component="message"
+      data-part="system-icon"
+      data-type={props.systemMessage.type}
+      type={props.systemMessage.type}
+    >
       <Tooltip
         content={() => <Time format="relative" value={props.createdAt} />}
         aria={
@@ -113,46 +118,49 @@ const Base = styled("div", {
   variants: {
     type: {
       user_added: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       user_joined: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       channel_ownership_changed: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       user_left: {
-        color: "var(--md-sys-color-error)",
+        color:
+          "var(--system-message-icon-negative-color, var(--md-sys-color-error))",
       },
       user_kicked: {
-        color: "var(--md-sys-color-error)",
+        color:
+          "var(--system-message-icon-negative-color, var(--md-sys-color-error))",
       },
       user_banned: {
-        color: "var(--md-sys-color-error)",
+        color:
+          "var(--system-message-icon-negative-color, var(--md-sys-color-error))",
       },
       text: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       user_remove: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       channel_renamed: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       channel_description_changed: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       channel_icon_changed: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       message_pinned: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       message_unpinned: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
       call_started: {
-        color: "var(--md-sys-color-primary)",
+        color: "var(--system-message-icon-color, var(--md-sys-color-primary))",
       },
     },
   },
