@@ -33,8 +33,6 @@ const internalLink = cva({
     alignItems: "center",
     display: "inline-flex",
     textDecoration: "none",
-    // read by link hover rules elsewhere (e.g. messages), so internal links
-    // stay undecorated regardless of selector specificity
     "--_link-hover-decoration": "none",
 
     cursor: "pointer",
