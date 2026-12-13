@@ -281,7 +281,7 @@ export function GroupMemberSidebar(props: Props) {
         data-part="root"
         data-variant="group"
       >
-        <MemberTitle>
+        <MemberTitle data-component="member-list" data-part="title">
           <Row align>
             <Plural
               value={props.channel.recipientIds.size}
