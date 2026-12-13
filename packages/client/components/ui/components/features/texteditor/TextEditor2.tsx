@@ -8,6 +8,7 @@ import { css } from "styled-system/css";
 
 import { scrollableStyles } from "../../../directives/scrollable";
 import { AutoCompleteSearchSpace } from "../../utils/autoComplete";
+import { usePart } from "../../utils/selectorHooks";
 
 import { useDevice } from "@revolt/common";
 import { useState } from "@revolt/state";
@@ -80,8 +81,9 @@ export function TextEditor2(props: Props) {
   const codeMirror = document.createElement("div");
   codeMirror.className = editor;
 
-  //Custom CSS
-  codeMirror.style.minWidth = "0";
+  // the editor's own element is created by hand, so set its hooks here
+  for (const [name, value] of Object.entries(usePart()("input")))
+    if (value) codeMirror.setAttribute(name, value);
 
   /**
    * Handle 'Enter' key presses
@@ -272,6 +274,7 @@ export function TextEditor2(props: Props) {
 
 const editor = css({
   display: "inline-flex",
+  minWidth: 0,
   height: "100%",
   width: "100%",
   flexGrow: 1,
