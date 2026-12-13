@@ -210,7 +210,8 @@ const contentContainer = cva({
     maxHeight: "80vh",
     overflowY: "hidden",
     "& > div": {
-      marginTop: "0 !important",
+      // more specific than the message's own group spacing
+      marginTop: "0",
       pointerEvents: "none",
       userSelect: "none",
     },
