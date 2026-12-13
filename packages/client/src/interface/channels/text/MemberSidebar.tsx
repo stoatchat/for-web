@@ -401,7 +401,7 @@ function Member(props: {
           <OverflowingText>
             <Row align gap="xs">
               <Username username={user().username} colour={user().colour!} />
-              <Show when={timedOut() && moderationPerms}>
+              <Show when={timedOut() && moderationPerms()}>
                 <Tooltip
                   content={t`Timed out until ${props.member!.timeout!.toLocaleString()}`}
                   placement="top"
