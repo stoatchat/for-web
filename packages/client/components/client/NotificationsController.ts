@@ -9,9 +9,7 @@ import { useSnackbar } from "@revolt/ui";
 
 import { IS_DEV, useClient } from ".";
 
-console.log("BASE PATH", CONFIGURATION.BASE_PATH);
-
-const pwURL = CONFIGURATION.BASE_PATH + "pushWorker.js",
+const pwURL = CONFIGURATION.BASE_URL + "pushWorker.js",
   pushScope = (userId: string) => `${pwURL}@${userId}/`;
 
 export function useNotifications() {

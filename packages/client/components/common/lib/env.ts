@@ -54,7 +54,7 @@ export default {
   /** API URL of default instance */
   DEFAULT_API_URL,
   /** App base path */
-  BASE_PATH: getEnv("BASE_PATH"),
+  BASE_URL: import.meta.env.BASE_URL,
   /** WS server override for development */
   DEV_WS_URL: getEnv("VITE_DEV_WS_URL"),
   /** Media server override for development */
