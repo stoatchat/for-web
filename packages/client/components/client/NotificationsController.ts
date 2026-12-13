@@ -43,7 +43,7 @@ export function useNotifications() {
   };
 
   const initNotifications = async () => {
-    await clearOldWorkers();
+    if (navigator.serviceWorker) await clearOldWorkers();
 
     if (
       settings.desktopNotificationsState === "default" ||
