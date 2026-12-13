@@ -1,3 +1,5 @@
+import { ComponentProps, splitProps } from "solid-js";
+
 import { styled } from "styled-system/jsx";
 
 export interface Props {
@@ -9,79 +11,104 @@ export interface Props {
 
 /**
  * Header component
+ *
+ * Exposes its placement and image variants as data attributes for custom CSS
  */
-export const Header = styled("div", {
-  base: {
-    gap: "10px",
-    flex: "0 auto",
-    display: "flex",
-    flexShrink: 0,
-    alignItems: "center",
-    fontWeight: 600,
-    userSelect: "none",
-    overflow: "hidden",
-    height: "48px",
-    borderRadius: "var(--borderRadius-lg)",
+export function Header(props: ComponentProps<typeof HeaderBase>) {
+  const [variant, rest] = splitProps(props, ["placement", "image"]);
 
-    color: "var(--md-sys-color-on-surface)",
-    fill: "var(--md-sys-color-on-surface)",
+  return (
+    <HeaderBase
+      {...rest}
+      placement={variant.placement}
+      image={variant.image}
+      data-placement={variant.placement ?? "primary"}
+      data-image={variant.image ? "" : undefined}
+    />
+  );
+}
 
-    backgroundSize: "cover !important",
-    backgroundPosition: "center !important",
-    "& svg": {
+/**
+ * Header styles
+ */
+const HeaderBase = styled(
+  "div",
+  {
+    base: {
+      gap: "var(--header-gap, 10px)",
+      flex: "0 auto",
+      display: "flex",
       flexShrink: 0,
-    },
-  },
-  variants: {
-    placement: {
-      primary: {
-        margin: "var(--gap-md) var(--gap-md) var(--gap-md) 0",
-        _phone: { marginLeft: "var(--gap-lg)" },
-      },
-      secondary: {
-        margin: "var(--gap-md)",
-        backgroundColor: "var(--md-sys-color-surface-variant)",
-      },
-    },
-    image: {
-      true: {
-        color: "white",
-        fill: "white",
+      alignItems: "center",
+      fontWeight: "var(--header-font-weight, 600)",
+      userSelect: "none",
+      overflow: "hidden",
+      height: "var(--header-height, 48px)",
+      borderRadius: "var(--header-radius, var(--borderRadius-lg))",
 
-        alignItems: "flex-end",
-        justifyContent: "stretch",
-        textShadow: "0px 0px 1px var(--md-sys-color-shadow)",
-        height: "120px",
+      color: "var(--header-foreground, var(--md-sys-color-on-surface))",
+      fill: "var(--header-foreground, var(--md-sys-color-on-surface))",
 
-        "& > div": {
-          flexGrow: 1,
-          padding: "6px 14px",
-          background: "linear-gradient(0deg, black, transparent)",
+      backgroundSize: "cover !important",
+      backgroundPosition: "center !important",
+      "& svg": {
+        flexShrink: 0,
+      },
+    },
+    variants: {
+      placement: {
+        primary: {
+          margin: "var(--gap-md) var(--gap-md) var(--gap-md) 0",
+          _phone: { marginLeft: "var(--gap-lg)" },
+        },
+        secondary: {
+          margin: "var(--gap-md)",
+          backgroundColor: "var(--md-sys-color-surface-variant)",
+        },
+      },
+      image: {
+        true: {
+          color: "white",
+          fill: "white",
+
+          alignItems: "flex-end",
+          justifyContent: "stretch",
+          textShadow: "0px 0px 1px var(--md-sys-color-shadow)",
+          height: "120px",
+
+          "& > div": {
+            flexGrow: 1,
+            padding: "6px 14px",
+            background: "linear-gradient(0deg, black, transparent)",
+          },
+        },
+      },
+      transparent: {
+        true: {
+          width: "calc(100% - var(--gap-md))",
+          zIndex: "10",
         },
       },
     },
-    transparent: {
-      true: {
-        width: "calc(100% - var(--gap-md))",
-        zIndex: "10",
+    compoundVariants: [
+      {
+        placement: "secondary",
+        image: false,
+        css: {
+          marginLeft: "var(--gap-lg)",
+        },
       },
-    },
-  },
-  compoundVariants: [
-    {
-      placement: "secondary",
+    ],
+    defaultVariants: {
+      placement: "primary",
       image: false,
-      css: {
-        marginLeft: "var(--gap-lg)",
-      },
+      transparent: false,
     },
-  ],
-  defaultVariants: {
-    placement: "primary",
-    image: false,
-    transparent: false,
   },
-});
+  {
+    defaultProps: { "data-component": "header", "data-part": "root" },
+  },
+);
 
 /**
  * Position an element below a floating header

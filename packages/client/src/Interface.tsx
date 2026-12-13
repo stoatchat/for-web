@@ -125,7 +125,12 @@ const Interface = (props: { children: JSX.Element }) => {
 
   return (
     <MessageCache client={client()}>
-      <AppRoot ref={rootRef} class="app_root">
+      <AppRoot
+        ref={rootRef}
+        class="app_root"
+        data-component="app"
+        data-part="root"
+      >
         <Titlebar />
         <Switch fallback={<LoadingScreen />}>
           <Match when={!isLoggedIn()}>
@@ -149,7 +154,9 @@ const Interface = (props: { children: JSX.Element }) => {
             />
             <Layout
               disconnected={isDisconnected()}
-              style={{ "flex-grow": 1, "min-height": 0 }}
+              data-component="app"
+              data-part="layout"
+              data-disconnected={isDisconnected() ? "" : undefined}
               onDragOver={(e) => {
                 if (e.dataTransfer) e.dataTransfer.dropEffect = "none";
               }}
@@ -173,6 +180,16 @@ const Interface = (props: { children: JSX.Element }) => {
               <Content
                 ref={setContRef}
                 class="app_body"
+                data-component="app"
+                data-part="content"
+                data-sidebar-collapsed={
+                  state.layout.getSectionState(
+                    LAYOUT_SECTIONS.PRIMARY_SIDEBAR,
+                    true,
+                  )
+                    ? undefined
+                    : ""
+                }
                 sidebar={state.layout.getSectionState(
                   LAYOUT_SECTIONS.PRIMARY_SIDEBAR,
                   true,
@@ -204,23 +221,28 @@ const AppRoot = styled("div", {
 const Layout = styled("div", {
   base: {
     display: "flex",
+    flexGrow: 1,
     height: "100%",
     minWidth: 0,
+    minHeight: 0,
   },
   variants: {
     disconnected: {
       //Shadow paints the home indicator area below in the same colour
       true: {
-        color: "var(--md-sys-color-on-primary-container)",
-        background: "var(--md-sys-color-primary-container)",
+        color:
+          "var(--app-disconnected-foreground, var(--md-sys-color-on-primary-container))",
+        background:
+          "var(--app-disconnected-background, var(--md-sys-color-primary-container))",
         boxShadow:
-          "0 var(--inset-bottom) 0 0 var(--md-sys-color-primary-container)",
+          "0 var(--inset-bottom) 0 0 var(--app-disconnected-background, var(--md-sys-color-primary-container))",
       },
       false: {
-        color: "var(--md-sys-color-outline)",
-        background: "var(--md-sys-color-surface-container-high)",
+        color: "var(--app-foreground, var(--md-sys-color-outline))",
+        background:
+          "var(--app-background, var(--md-sys-color-surface-container-high))",
         boxShadow:
-          "0 var(--inset-bottom) 0 0 var(--md-sys-color-surface-container-high)",
+          "0 var(--inset-bottom) 0 0 var(--app-background, var(--md-sys-color-surface-container-high))",
       },
     },
   },
@@ -231,9 +253,10 @@ const Layout = styled("div", {
  */
 const Content = styled("div", {
   base: {
-    background: "var(--md-sys-color-surface-container-low)",
+    background:
+      "var(--app-content-background, var(--md-sys-color-surface-container-low))",
     boxShadow:
-      "0 var(--inset-bottom) 0 0 var(--md-sys-color-surface-container-lowest)",
+      "0 var(--inset-bottom) 0 0 var(--app-content-inset-background, var(--md-sys-color-surface-container-lowest))",
     display: "flex",
     width: "100%",
     minWidth: 0,
@@ -241,9 +264,11 @@ const Content = styled("div", {
   variants: {
     sidebar: {
       false: {
-        paddingLeft: "var(--gap-md)",
-        borderTopLeftRadius: "var(--borderRadius-lg)",
-        borderBottomLeftRadius: "var(--borderRadius-lg)",
+        paddingLeft: "var(--app-content-padding, var(--gap-md))",
+        borderTopLeftRadius:
+          "var(--app-content-radius, var(--borderRadius-lg))",
+        borderBottomLeftRadius:
+          "var(--app-content-radius, var(--borderRadius-lg))",
         overflow: "hidden",
 
         _tablet: {
