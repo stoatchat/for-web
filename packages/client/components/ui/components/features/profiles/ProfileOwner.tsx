@@ -38,7 +38,12 @@ export function ProfileOwner(props: { bot: { owner: string } }) {
   return (
     <>
       <Show when={props.bot.owner}>
-        <ProfileCard isLink onClick={OpenOwnerProfile}>
+        <ProfileCard
+          data-component="profile"
+          data-part="owner"
+          isLink
+          onClick={OpenOwnerProfile}
+        >
           <Ripple />
           <Text class="title" size="large">
             <Trans>Owner</Trans>
