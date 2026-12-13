@@ -3,6 +3,7 @@ import { createMemo, Match, Show, Switch } from "solid-js";
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { Channel, ServerMember, User } from "@stoat/lib";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { floatingUserMenus } from "@revolt/app/menus/UserContextMenu";
@@ -13,6 +14,7 @@ import { userInformation } from "@revolt/markdown/users";
 import {
   Avatar,
   Deferred,
+  HookScope,
   MenuButton,
   OverflowingText,
   Row,
@@ -71,7 +73,13 @@ export function ServerMemberSidebar(props: Props) {
   const { t } = useLingui();
 
   type MemberRoleElement =
-    | { t: 0; name: string; count: number; icon?: string | null }
+    | {
+        t: 0;
+        name: string;
+        count: number;
+        icon?: string | null;
+        kind: "role" | "online" | "offline";
+      }
     | { t: 1; member: ServerMember; icon?: never; isOnline: boolean };
 
   const elements = createMemo(() => {
@@ -158,6 +166,12 @@ export function ServerMemberSidebar(props: Props) {
         name: role.name,
         icon: role.icon,
         count: roleMembers.length,
+        kind:
+          role.id === "default"
+            ? "online"
+            : role.id === "offline"
+              ? "offline"
+              : "role",
       });
 
       for (const member of roleMembers) {
@@ -177,54 +191,82 @@ export function ServerMemberSidebar(props: Props) {
   );
 
   return (
-    <Container>
-      <Show when={!props.isLargeServer}>
-        <MemberTitle bottomMargin="yes">
-          <Row align>
-            <UserStatus size="0.7em" status="Online" />
-            <Trans>{onlineMembers()} members online</Trans>
-          </Row>
-        </MemberTitle>
-      </Show>
+    <HookScope value="member-list">
+      <Container
+        data-component="member-list"
+        data-part="root"
+        data-variant="server"
+        data-large={props.isLargeServer || undefined}
+      >
+        <Show when={!props.isLargeServer}>
+          <MemberTitle
+            data-component="member-list"
+            data-part="title"
+            bottomMargin="yes"
+          >
+            <Row align>
+              <UserStatus size="0.7em" status="Online" />
+              <Trans>{onlineMembers()} members online</Trans>
+            </Row>
+          </MemberTitle>
+        </Show>
 
-      <Deferred>
-        <VirtualContainer
-          items={elements()}
-          scrollTarget={props.scrollTargetElement}
-          itemSize={{ height: 42 }}
-        >
-          {(item) => (
-            <div
-              style={{
-                ...item.style,
-                width: "100%",
-              }}
-            >
-              <Switch
-                fallback={
-                  <CategoryTitle>
-                    <Show when={item.item.icon}>
-                      <RoleIcon src={item.item.icon!} alt="" />
-                    </Show>
-                    <span>{(item.item as { name: string }).name}</span>
-                    <span>
-                      {" – "}
-                      {(item.item as { count: number }).count}
-                    </span>
-                  </CategoryTitle>
-                }
+        <Deferred>
+          <VirtualContainer
+            items={elements()}
+            scrollTarget={props.scrollTargetElement}
+            itemSize={{ height: 42 }}
+          >
+            {(item) => (
+              <div
+                style={{
+                  ...item.style,
+                  width: "100%",
+                }}
               >
-                <Match when={item.item.t === 1}>
-                  <Member
-                    member={(item.item as { member: ServerMember }).member}
-                  />
-                </Match>
-              </Switch>
-            </div>
-          )}
-        </VirtualContainer>
-      </Deferred>
-    </Container>
+                <Switch
+                  fallback={
+                    <CategoryTitle
+                      data-component="member-list"
+                      data-part="category"
+                      data-kind={(item.item as { kind: string }).kind}
+                    >
+                      <Show when={item.item.icon}>
+                        <RoleIcon
+                          data-component="member-list"
+                          data-part="category-icon"
+                          src={item.item.icon!}
+                          alt=""
+                        />
+                      </Show>
+                      <span
+                        data-component="member-list"
+                        data-part="category-name"
+                      >
+                        {(item.item as { name: string }).name}
+                      </span>
+                      <span
+                        data-component="member-list"
+                        data-part="category-count"
+                      >
+                        {" – "}
+                        {(item.item as { count: number }).count}
+                      </span>
+                    </CategoryTitle>
+                  }
+                >
+                  <Match when={item.item.t === 1}>
+                    <Member
+                      member={(item.item as { member: ServerMember }).member}
+                    />
+                  </Match>
+                </Switch>
+              </div>
+            )}
+          </VirtualContainer>
+        </Deferred>
+      </Container>
+    </HookScope>
   );
 }
 
@@ -233,38 +275,44 @@ export function ServerMemberSidebar(props: Props) {
  */
 export function GroupMemberSidebar(props: Props) {
   return (
-    <Container>
-      <MemberTitle>
-        <Row align>
-          <Plural
-            value={props.channel.recipientIds.size}
-            one="# member"
-            other="# members"
-          />
-        </Row>
-      </MemberTitle>
+    <HookScope value="member-list">
+      <Container
+        data-component="member-list"
+        data-part="root"
+        data-variant="group"
+      >
+        <MemberTitle>
+          <Row align>
+            <Plural
+              value={props.channel.recipientIds.size}
+              one="# member"
+              other="# members"
+            />
+          </Row>
+        </MemberTitle>
 
-      <Deferred>
-        <VirtualContainer
-          items={props.channel.recipients.toSorted((a, b) =>
-            a.displayName.localeCompare(b.displayName),
-          )}
-          scrollTarget={props.scrollTargetElement}
-          itemSize={{ height: 42 }}
-        >
-          {(item) => (
-            <div
-              style={{
-                ...item.style,
-                width: "100%",
-              }}
-            >
-              <Member user={item.item} group={props.channel} />
-            </div>
-          )}
-        </VirtualContainer>
-      </Deferred>
-    </Container>
+        <Deferred>
+          <VirtualContainer
+            items={props.channel.recipients.toSorted((a, b) =>
+              a.displayName.localeCompare(b.displayName),
+            )}
+            scrollTarget={props.scrollTargetElement}
+            itemSize={{ height: 42 }}
+          >
+            {(item) => (
+              <div
+                style={{
+                  ...item.style,
+                  width: "100%",
+                }}
+              >
+                <Member user={item.item} group={props.channel} />
+              </div>
+            )}
+          </VirtualContainer>
+        </Deferred>
+      </Container>
+    </HookScope>
   );
 }
 
@@ -274,8 +322,26 @@ export function GroupMemberSidebar(props: Props) {
 const Container = styled("div", {
   base: {
     paddingRight: "var(--gap-md)",
-    width: "var(--layout-width-channel-sidebar)",
   },
+});
+
+/**
+ * Faded avatar for timed out members (shown to moderators)
+ */
+const timedOutAvatar = css({
+  opacity: "var(--member-list-timed-out-opacity, 0.5)",
+});
+
+/**
+ * Member name colour, the role colour unless overridden by custom CSS
+ *
+ * Set on the coloured name itself (see ColouredText), so that
+ * --member-list-name-color only affects member names, and
+ * --member-list-name-default-color only names without a role colour.
+ */
+const nameColour = css({
+  "--_coloured-text-override": "var(--member-list-name-color)",
+  "--_coloured-text-default": "var(--member-list-name-default-color)",
 });
 
 /**
@@ -283,8 +349,9 @@ const Container = styled("div", {
  */
 const CategoryTitle = styled("div", {
   base: {
-    padding: "28px 14px 0",
-    color: "var(--md-sys-color-on-surface)",
+    padding: "var(--member-list-category-spacing, 28px) 14px 0",
+    color:
+      "var(--member-list-category-foreground, var(--md-sys-color-on-surface))",
     display: "flex",
     alignItems: "center",
     gap: "6px",
@@ -295,9 +362,9 @@ const CategoryTitle = styled("div", {
 
 const RoleIcon = styled("img", {
   base: {
-    width: "16px",
-    height: "16px",
-    borderRadius: "var(--borderRadius-sm)",
+    width: "var(--member-list-role-icon-size, 16px)",
+    height: "var(--member-list-role-icon-size, 16px)",
+    borderRadius: "var(--member-list-role-icon-radius, var(--borderRadius-sm))",
     objectFit: "cover",
   },
 });
@@ -309,7 +376,8 @@ const MemberTitle = styled("div", {
   base: {
     marginTop: "12px",
     marginLeft: "14px",
-    color: "var(--md-sys-color-on-surface)",
+    color:
+      "var(--member-list-title-foreground, var(--md-sys-color-on-surface))",
 
     ...typography.raw({ class: "label", size: "small" }),
   },
@@ -381,14 +449,17 @@ function Member(props: {
       )}
     >
       <MenuButton
+        data-online={(props.user ?? props.member?.user)?.online || undefined}
+        data-bot={!!(props.user ?? props.member?.user)?.bot || undefined}
+        data-timed-out={(timedOut() && moderationPerms()) || undefined}
         size="normal"
         attention={
           (props.user ?? props.member?.user)?.online ? "active" : "muted"
         }
         icon={
           <div
-            style={{
-              opacity: timedOut() && moderationPerms() ? 0.5 : 1,
+            classList={{
+              [timedOutAvatar]: !!(timedOut() && moderationPerms()),
             }}
           >
             <Avatar
@@ -407,13 +478,25 @@ function Member(props: {
         <NameStatusStack>
           <OverflowingText>
             <Row align gap="xs">
-              <Username username={user().username} colour={user().colour!} />
+              <Username
+                data-component="member-list"
+                data-part="name"
+                username={user().username}
+                colour={user().colour!}
+                textClass={nameColour}
+              />
               <Show when={timedOut() && moderationPerms()}>
                 <Tooltip
                   content={t`Timed out until ${props.member!.timeout!.toLocaleString()}`}
                   placement="top"
                 >
-                  <Symbol size={14}>timer_off</Symbol>
+                  <Symbol
+                    data-component="member-list"
+                    data-part="timeout-icon"
+                    size={14}
+                  >
+                    timer_off
+                  </Symbol>
                 </Tooltip>
               </Show>
             </Row>
@@ -424,7 +507,11 @@ function Member(props: {
               placement="top-start"
               aria={status()!}
             >
-              <OverflowingText class={typography({ class: "_status" })}>
+              <OverflowingText
+                class={typography({ class: "_status" })}
+                data-component="member-list"
+                data-part="status"
+              >
                 <TextWithEmoji content={status()!} />
               </OverflowingText>
             </Tooltip>

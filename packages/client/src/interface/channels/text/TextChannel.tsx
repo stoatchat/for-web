@@ -281,7 +281,10 @@ export function TextChannel(props: ChannelPageProps) {
               showOnHover: true,
               class: sidebar(),
             }}
-            classList={{ [wideSidebar]: sidebarState().state !== "default" }}
+            classList={{
+              [membersSidebar]: sidebarState().state === "default",
+              [wideSidebar]: sidebarState().state !== "default",
+            }}
           >
             <Switch
               fallback={
@@ -373,12 +376,18 @@ const Content = styled(
 const sidebar = cva({
   base: {
     flexShrink: 0,
-    width: "var(--layout-width-channel-sidebar)",
     // margin: "var(--gap-md)",
     borderRadius: "var(--borderRadius-lg)",
     // color: "var(--colours-sidebar-channels-foreground)",
     // background: "var(--colours-sidebar-channels-background)",
   },
+});
+
+/**
+ * Width of the sidebar when showing the member list, which fills it
+ */
+const membersSidebar = css({
+  width: "var(--member-list-width, var(--layout-width-channel-sidebar))",
 });
 
 /**
