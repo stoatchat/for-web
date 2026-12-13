@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "prepare": "panda codegen",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "theming:reference": "node scripts/themingReference.mjs"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^2.0.2",
