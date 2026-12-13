@@ -139,7 +139,8 @@ const base = cva({
     transition: "background-color var(--transitions-fast)",
 
     "& a:hover": {
-      textDecoration: "underline",
+      // internal links opt out by setting --_link-hover-decoration: none
+      textDecoration: "var(--_link-hover-decoration, underline)",
     },
 
     "&:hover .Toolbar": {

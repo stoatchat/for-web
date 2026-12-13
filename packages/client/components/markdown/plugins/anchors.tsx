@@ -16,7 +16,7 @@ import { Invite } from "@revolt/ui/components/features/messaging/elements/Invite
 const link = cva({
   base: {
     cursor: "pointer",
-    color: "var(--md-sys-color-primary)",
+    color: "var(--markdown-link-color, var(--md-sys-color-primary))",
     _hover: {
       textDecorationColor: "currentColor",
     },
@@ -32,14 +32,19 @@ const internalLink = cva({
     paddingRight: "6px",
     alignItems: "center",
     display: "inline-flex",
-    textDecoration: "none !important",
+    textDecoration: "none",
+    // read by link hover rules elsewhere (e.g. messages), so internal links
+    // stay undecorated regardless of selector specificity
+    "--_link-hover-decoration": "none",
 
     cursor: "pointer",
     fontWeight: 600,
     borderRadius: "var(--borderRadius-lg)",
-    fill: "var(--md-sys-color-on-primary-fixed)",
-    color: "var(--md-sys-color-on-primary-fixed)",
-    background: "var(--md-sys-color-primary-fixed-dim)",
+    fill: "var(--markdown-internal-link-foreground, var(--md-sys-color-on-primary-fixed))",
+    color:
+      "var(--markdown-internal-link-foreground, var(--md-sys-color-on-primary-fixed))",
+    background:
+      "var(--markdown-internal-link-background, var(--md-sys-color-primary-fixed-dim))",
   },
 });
 
@@ -145,7 +150,12 @@ export function RenderAnchor(
           <Show
             when={remote || channel()}
             fallback={
-              <span class={internalLink()}>
+              <span
+                class={internalLink()}
+                data-component="markdown"
+                data-part="link"
+                data-kind="internal"
+              >
                 <Symbol>tag</Symbol>
                 <Trans>Private Channel</Trans>
               </span>
@@ -153,6 +163,9 @@ export function RenderAnchor(
           >
             <LinkComponent
               class={internalLink()}
+              data-component="markdown"
+              data-part="link"
+              data-kind="internal"
               disabled={props.disabled}
               href={internalUrl()}
               // HOTFIX: See above
@@ -188,7 +201,12 @@ export function RenderAnchor(
           <Show
             when={remote || server()}
             fallback={
-              <span class={internalLink()}>
+              <span
+                class={internalLink()}
+                data-component="markdown"
+                data-part="link"
+                data-kind="internal"
+              >
                 <Symbol size={14} position="relative" top="1px">
                   people
                 </Symbol>
@@ -198,6 +216,9 @@ export function RenderAnchor(
           >
             <LinkComponent
               class={internalLink()}
+              data-component="markdown"
+              data-part="link"
+              data-kind="internal"
               disabled={props.disabled}
               href={internalUrl()}
             >
@@ -233,6 +254,9 @@ export function RenderAnchor(
           <LinkComponent
             {...remoteProps}
             class={link() + (remoteProps.class ? ` ${remoteProps.class}` : "")}
+            data-component="markdown"
+            data-part="link"
+            data-kind="internal"
             disabled={localProps.disabled}
             href={internalUrl()}
             title={localProps.title ?? localProps.href}
@@ -267,6 +291,9 @@ export function RenderAnchor(
           <LinkComponent
             {...remoteProps}
             class={link() + (remoteProps.class ? ` ${remoteProps.class}` : "")}
+            data-component="markdown"
+            data-part="link"
+            data-kind="external"
             dest={localProps.href}
             disabled={localProps.disabled}
             onClick={onHandleWarning}
@@ -279,6 +306,9 @@ export function RenderAnchor(
         <LinkComponent
           {...remoteProps}
           class={link() + (remoteProps.class ? ` ${remoteProps.class}` : "")}
+          data-component="markdown"
+          data-part="link"
+          data-kind="external"
           disabled={localProps.disabled}
           dest={localProps.href}
           href={localProps.href}
@@ -300,12 +330,24 @@ function LinkComponent(
   props: {
     disabled?: boolean;
     dest?: string;
+    "data-component": string;
+    "data-part": string;
+    "data-kind": "internal" | "external";
   } & JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
 ) {
   const { message, reactPicker } = useMessage();
   const [localProps, remoteProps] = splitProps(props, ["disabled", "dest"]);
   if (localProps.disabled) {
-    return <span class={remoteProps.class}>{remoteProps.children}</span>;
+    return (
+      <span
+        class={remoteProps.class}
+        data-component={remoteProps["data-component"]}
+        data-part={remoteProps["data-part"]}
+        data-kind={remoteProps["data-kind"]}
+      >
+        {remoteProps.children}
+      </span>
+    );
   }
   return (
     <a
