@@ -9,6 +9,8 @@ export { ListView } from "./ListView";
 export { NonBreakingText } from "./NonBreakingText";
 export { OverflowingText } from "./OverflowingText";
 export { PreviewStack } from "./PreviewStack";
+export { HookScope, usePart } from "./selectorHooks";
+export type { SelectorHookProps } from "./selectorHooks";
 export { SizedContent } from "./SizedContent";
 export { Spacer } from "./Spacer";
 export { Spoiler } from "./Spoiler";
