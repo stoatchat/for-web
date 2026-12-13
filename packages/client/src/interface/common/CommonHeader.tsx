@@ -21,6 +21,8 @@ export function HeaderIcon(props: { children: JSX.Element }) {
   return (
     <div
       class={container}
+      data-component="header"
+      data-part="sidebar-toggle"
       onClick={() => {
         const ad = state.appDrawer();
         if (ad) ad.setShown(false);
