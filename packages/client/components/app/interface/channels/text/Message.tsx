@@ -30,6 +30,7 @@ import {
   Avatar,
   CompositionMediaPicker,
   Embed,
+  messageAuthorColour,
   MessageContainer,
   MessageReply,
   Reactions,
@@ -170,7 +171,11 @@ export function Message(props: Props) {
         ref={msgRef}
         onHover={setIsHovering}
         username={
-          <div use:floating={floatingUserMenusFromMessage(props.message)}>
+          <div
+            data-component="message"
+            data-part="author"
+            use:floating={floatingUserMenusFromMessage(props.message)}
+          >
             <Username
               username={
                 props.message.masquerade?.name ??
@@ -180,6 +185,7 @@ export function Message(props: Props) {
                 props.message.username
               }
               colour={props.message.roleColour!}
+              textClass={messageAuthorColour}
             />
           </div>
         }
@@ -246,6 +252,7 @@ export function Message(props: Props) {
             <Match when={props.message.iconRole}>
               <Tooltip content={props.message.iconRole!.name} placement="top">
                 <Avatar
+                  hookPart="role-icon"
                   size={16}
                   shape="rounded-square"
                   src={props.message.iconRole!.icon?.previewUrl}
@@ -296,7 +303,10 @@ export function Message(props: Props) {
                 content={t`Timed Out until ${props.message.member!.timeout!.toLocaleString()}`}
                 placement="top"
               >
-                <Symbol size={16} color="var(--md-sys-color-error)">
+                <Symbol
+                  size={16}
+                  color="var(--message-timeout-color, var(--md-sys-color-error))"
+                >
                   timer_off
                 </Symbol>
               </Tooltip>
@@ -424,7 +434,7 @@ export function Message(props: Props) {
  */
 const NewUser = styled("div", {
   base: {
-    fill: "var(--md-sys-color-primary)",
+    fill: "var(--message-new-user-color, var(--md-sys-color-primary))",
   },
 });
 
