@@ -16,9 +16,10 @@ const Codeblock = styled("pre", {
     wordWrap: "break-word",
     whiteSpace: "pre-wrap",
 
+    // the highlight theme is in the base layer, so this wins without !important
     "&> code": {
-      color: "inherit !important",
-      background: "transparent !important",
+      color: "inherit",
+      background: "transparent",
     },
   },
 });
