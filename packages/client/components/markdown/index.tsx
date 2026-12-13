@@ -13,6 +13,8 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { VFile } from "vfile";
 
+import { HookScope } from "@revolt/ui/components/utils/selectorHooks";
+
 import * as elements from "./elements";
 import { injectEmojiSize } from "./emoji/util";
 import { RenderCodeblock } from "./plugins/Codeblock";
@@ -316,17 +318,23 @@ export function renderSimpleMarkdown(content: string) {
     throw new TypeError("Expected a `root` node");
   }
 
-  return childrenToSolid(
-    {
-      options: {
-        ...defaults,
-        // @ts-expect-error it doesn't like the td component
-        components: replyComponents(),
-      },
-      schema: html,
-      listDepth: 0,
-    },
-    hastNode,
+  // rendered inside the scope so shared parts (emoji, mentions) report as
+  // markdown parts, the children are only created once the scope exists
+  return (
+    <HookScope value="markdown">
+      {childrenToSolid(
+        {
+          options: {
+            ...defaults,
+            // @ts-expect-error it doesn't like the td component
+            components: replyComponents(),
+          },
+          schema: html,
+          listDepth: 0,
+        },
+        hastNode,
+      )}
+    </HookScope>
   );
 }
 
@@ -340,24 +348,43 @@ export function renderChangelogMarkdown(content: string) {
     throw new TypeError("Expected a `root` node");
   }
 
-  return childrenToSolid(
-    {
-      options: {
-        ...defaults,
-        // @ts-expect-error it doesn't like the td component
-        components: changelogComponents(),
-      },
-      schema: html,
-      listDepth: 0,
-    },
-    hastNode,
+  return (
+    <HookScope value="markdown">
+      {childrenToSolid(
+        {
+          options: {
+            ...defaults,
+            // @ts-expect-error it doesn't like the td component
+            components: changelogComponents(),
+          },
+          schema: html,
+          listDepth: 0,
+        },
+        hastNode,
+      )}
+    </HookScope>
   );
 }
 
 /**
  * Remark renderer component
+ *
+ * Every element carries data-component="markdown", and shared parts inside
+ * (emoji, avatars) report under the markdown scope wherever it is hosted.
  */
 export function Markdown(props: MarkdownProps) {
+  return (
+    <HookScope value="markdown">
+      <MarkdownTree {...props} />
+    </HookScope>
+  );
+}
+
+/**
+ * Render the Markdown tree, inside the markdown scope so that components
+ * created while rendering (also on re-render) see it
+ */
+function MarkdownTree(props: MarkdownProps) {
   /**
    * Render some given Markdown content
    * @param content content
