@@ -49,8 +49,9 @@ const HeaderBase = styled(
       color: "var(--header-foreground, var(--md-sys-color-on-surface))",
       fill: "var(--header-foreground, var(--md-sys-color-on-surface))",
 
-      backgroundSize: "cover !important",
-      backgroundPosition: "center !important",
+      // banners are set as an inline background-image
+      backgroundSize: "cover",
+      backgroundPosition: "center",
       "& svg": {
         flexShrink: 0,
       },
@@ -63,23 +64,27 @@ const HeaderBase = styled(
         },
         secondary: {
           margin: "var(--gap-md)",
-          backgroundColor: "var(--md-sys-color-surface-variant)",
+          backgroundColor:
+            "var(--header-secondary-background, var(--md-sys-color-surface-variant))",
         },
       },
       image: {
         true: {
-          color: "white",
-          fill: "white",
+          // the banner covers the header, nothing should show behind it
+          "--header-secondary-background": "transparent",
+          color: "var(--header-banner-foreground, white)",
+          fill: "var(--header-banner-foreground, white)",
 
           alignItems: "flex-end",
           justifyContent: "stretch",
           textShadow: "0px 0px 1px var(--md-sys-color-shadow)",
-          height: "120px",
+          height: "var(--header-banner-height, 120px)",
 
           "& > div": {
             flexGrow: 1,
             padding: "6px 14px",
-            background: "linear-gradient(0deg, black, transparent)",
+            background:
+              "var(--header-banner-scrim, linear-gradient(0deg, black, transparent))",
           },
         },
       },

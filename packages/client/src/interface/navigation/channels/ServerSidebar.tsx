@@ -11,6 +11,7 @@ import {
 
 import { useLingui } from "@lingui/solid/macro";
 import type { Channel, Server, ServerFlags } from "@stoat/lib";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { getChannelIcon, useDevice } from "@revolt/common";
@@ -28,6 +29,7 @@ import {
   Column,
   Draggable,
   Header,
+  HookScope,
   IconButton,
   MenuButton,
   OverflowingText,
@@ -220,92 +222,103 @@ export const ServerSidebar = (props: Props) => {
   }
 
   return (
-    <SidebarBase
-      class="channel_bar server"
-      use:floating={props.menuGenerator(props.server)}
-    >
-      <Switch
-        fallback={
-          <Header placement="secondary">
-            <ServerInfo
-              server={props.server}
-              canManageServer={canManageServer()}
-              openServerInfo={props.openServerInfo}
-              openServerSettings={props.openServerSettings}
-            />
-          </Header>
-        }
+    <HookScope value="channel-list">
+      <SidebarBase
+        class="channel_bar server"
+        data-variant="server"
+        use:floating={props.menuGenerator(props.server)}
       >
-        <Match when={props.server.banner}>
-          <Header
-            image
-            placement="secondary"
-            style={{
-              background: `url('${props.server.bannerURL}')`,
-            }}
-          >
-            <ServerInfo
-              server={props.server}
-              canManageServer={canManageServer()}
-              openServerInfo={props.openServerInfo}
-              openServerSettings={props.openServerSettings}
-            />
-          </Header>
-        </Match>
-      </Switch>
-      <ViewAsBanner server={props.server} />
-      <ChannelList>
-        <UnreadCallout list={list} />
-        <div
-          ref={setList}
-          use:invisibleScrollable
-          style={{ height: "100%" }}
-          use:floating={props.menuGenerator(props.server)}
+        <Switch
+          fallback={
+            <Header placement="secondary">
+              <ServerInfo
+                server={props.server}
+                canManageServer={canManageServer()}
+                openServerInfo={props.openServerInfo}
+                openServerSettings={props.openServerSettings}
+              />
+            </Header>
+          }
         >
-          <Show
-            when={categories().find((category) => category.id === "default")}
-          >
-            {(category) => (
-              <Category
+          <Match when={props.server.banner}>
+            <Header
+              image
+              placement="secondary"
+              style={{
+                "background-image": `url('${props.server.bannerURL}')`,
+              }}
+            >
+              <ServerInfo
                 server={props.server}
-                category={category()}
-                channelId={props.channelId}
-                menuGenerator={props.menuGenerator}
-                dragDisabled={() => true}
-                setDragDisabled={() => void 0}
-                noOrdering={noOrdering}
-                handleOrdering={handleOrdering}
+                canManageServer={canManageServer()}
+                openServerInfo={props.openServerInfo}
+                openServerSettings={props.openServerSettings}
               />
-            )}
-          </Show>
-          <Draggable
-            dragHandles
-            dropIndicator
-            type="category"
-            //TODO - No channel ordering on mobile due to usability issue
-            //Consider adding a way to enable reordering with dragHandles in server settings
-            disabled={isMobile || hasCoarsePointer || noOrdering()}
-            items={categories().filter((category) => category.id !== "default")}
-            onChange={(ids) => handleOrdering({ type: "categories", ids })}
+            </Header>
+          </Match>
+        </Switch>
+        <ViewAsBanner server={props.server} />
+        <ChannelList>
+          <UnreadCallout list={list} />
+          <div
+            ref={setList}
+            // class must go through the directive, a class attribute would
+            // replace the scroll classes it adds
+            use:invisibleScrollable={{ class: fullHeight }}
+            use:floating={props.menuGenerator(props.server)}
           >
-            {(entry) => (
-              <Category
-                server={props.server}
-                category={entry.item}
-                channelId={props.channelId}
-                menuGenerator={props.menuGenerator}
-                dragDisabled={entry.dragDisabled}
-                setDragDisabled={entry.setDragDisabled}
-                noOrdering={noOrdering}
-                handleOrdering={handleOrdering}
-              />
-            )}
-          </Draggable>
-        </div>
-      </ChannelList>
-    </SidebarBase>
+            <Show
+              when={categories().find((category) => category.id === "default")}
+            >
+              {(category) => (
+                <Category
+                  server={props.server}
+                  category={category()}
+                  channelId={props.channelId}
+                  menuGenerator={props.menuGenerator}
+                  dragDisabled={() => true}
+                  setDragDisabled={() => void 0}
+                  noOrdering={noOrdering}
+                  handleOrdering={handleOrdering}
+                />
+              )}
+            </Show>
+            <Draggable
+              dragHandles
+              dropIndicator
+              type="category"
+              //TODO - No channel ordering on mobile due to usability issue
+              //Consider adding a way to enable reordering with dragHandles in server settings
+              disabled={isMobile || hasCoarsePointer || noOrdering()}
+              items={categories().filter(
+                (category) => category.id !== "default",
+              )}
+              onChange={(ids) => handleOrdering({ type: "categories", ids })}
+            >
+              {(entry) => (
+                <Category
+                  server={props.server}
+                  category={entry.item}
+                  channelId={props.channelId}
+                  menuGenerator={props.menuGenerator}
+                  dragDisabled={entry.dragDisabled}
+                  setDragDisabled={entry.setDragDisabled}
+                  noOrdering={noOrdering}
+                  handleOrdering={handleOrdering}
+                />
+              )}
+            </Draggable>
+          </div>
+        </ChannelList>
+      </SidebarBase>
+    </HookScope>
   );
 };
+
+/**
+ * Fill the channel list
+ */
+const fullHeight = css({ height: "100%" });
 
 const ChannelList = styled("div", {
   base: {
@@ -327,11 +340,18 @@ function ServerInfo(
   return (
     <Row align grow minWidth={0}>
       <ServerBadge flags={props.server.flags} />
-      <ServerName onClick={props.openServerInfo}>
+      <ServerName
+        data-component="header"
+        data-part="title"
+        onClick={props.openServerInfo}
+      >
         <TextWithEmoji content={props.server.name} />
       </ServerName>
       <Show when={props.canManageServer}>
         <IconButton
+          data-component="header"
+          data-part="action"
+          data-action="server-settings"
           size="xs"
           width="narrow"
           variant={props.server.banner ? "_header" : "standard"}
@@ -373,9 +393,17 @@ function ServerBadge(props: { flags: ServerFlags }) {
         placement="top"
       >
         {props.flags === 1 ? (
-          <BiSolidCheckCircle size={12} />
+          <BiSolidCheckCircle
+            size={12}
+            data-component="header"
+            data-part="badge"
+          />
         ) : (
-          <BiRegularCheckCircle size={12} />
+          <BiRegularCheckCircle
+            size={12}
+            data-component="header"
+            data-part="badge"
+          />
         )}
       </Tooltip>
     </Show>
@@ -412,10 +440,22 @@ function Category(
   );
 
   return (
-    <CategorySection>
+    <CategorySection
+      data-component="channel-list"
+      data-part="category"
+      data-state={
+        props.category.id === "default"
+          ? undefined
+          : isOpen()
+            ? "open"
+            : "closed"
+      }
+    >
       <Show when={props.category.id !== "default"}>
         <div use:floating={props.menuGenerator(props.category as never)}>
           <CategoryBase
+            data-component="channel-list"
+            data-part="category-title"
             open={isOpen()}
             onClick={() => {
               state.layout.toggleSectionState(props.category.id, true);
@@ -469,7 +509,8 @@ const CategorySection = styled("div", {
     flexDirection: "column",
     paddingBlock: "var(--gap-sm)",
     borderRadius: "var(--borderRadius-sm)",
-    background: "var(--md-sys-color-surface-container-low)",
+    background:
+      "var(--channel-list-category-background, var(--md-sys-color-surface-container-low))",
 
     "&:first-child": {
       paddingTop: 0,
@@ -494,15 +535,17 @@ const CategoryBase = styled("div", {
     userSelect: "none",
     transition: "var(--transitions-fast) all",
 
-    "--color": "var(--md-sys-color-on-surface)",
+    "--color":
+      "var(--channel-list-category-foreground, var(--md-sys-color-on-surface))",
     color: "var(--color)",
     fill: "var(--color)",
 
     ...typography.raw({ class: "label", size: "small" }),
-    fontSize: "13px",
+    fontSize: "var(--channel-list-category-font-size, 13px)",
 
     "&:hover": {
-      "--color": "var(--md-sys-color-on-surface-variant)",
+      "--color":
+        "var(--channel-list-category-foreground-hover, var(--md-sys-color-on-surface-variant))",
     },
 
     "& .material-symbols-outlined": {
@@ -584,18 +627,25 @@ function Entry(
         use:floating={props.menuGenerator(props.channel)}
         onDblClick={joinOnDoubleClick}
         size="normal"
+        data-kind="channel"
         data-unread={props.channel.unread ? "" : undefined}
+        // internal: read by UnreadCallout, not a stable selector hook
         data-mentions={props.channel.mentions?.size || undefined}
+        data-mentioned={!!props.channel.mentions?.size || undefined}
+        data-voice={props.channel.isVoice || undefined}
+        data-in-call={inCall() || undefined}
         alert={alertState()}
         attention={attentionState()}
         icon={
           <>
             <Symbol
+              data-component="channel-list"
+              data-part="item-icon"
               color={
                 inCall()
                   ? props.active
-                    ? "var(--md-sys-color-on-primary-container)"
-                    : "var(--md-sys-color-primary)"
+                    ? "var(--channel-list-in-call-selected-color, var(--md-sys-color-on-primary-container))"
+                    : "var(--channel-list-in-call-color, var(--md-sys-color-primary))"
                   : undefined
               }
             >
@@ -613,6 +663,9 @@ function Entry(
           <Show when={!isMobile}>
             <Show when={canInvite()}>
               <a
+                data-component="channel-list"
+                data-part="action"
+                data-action="create-invite"
                 use:floating={{
                   tooltip: { placement: "top", content: "Create Invite" },
                 }}
@@ -631,6 +684,9 @@ function Entry(
             </Show>
             <Show when={canEditChannel()}>
               <a
+                data-component="channel-list"
+                data-part="action"
+                data-action="channel-settings"
                 use:floating={{
                   tooltip: { placement: "top", content: "Edit Channel" },
                 }}
