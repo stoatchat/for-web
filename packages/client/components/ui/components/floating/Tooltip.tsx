@@ -9,8 +9,10 @@ import { typography } from "../design";
  */
 export const TooltipBase = styled("div", {
   base: {
-    color: "white",
-    background: "black",
+    // M3 plain tooltips use the inverse surface roles
+    // https://m3.material.io/components/tooltips/specs
+    color: "var(--md-sys-color-inverse-on-surface)",
+    background: "var(--md-sys-color-inverse-surface)",
     padding: "var(--gap-md)",
     borderRadius: "var(--borderRadius-md)",
 
