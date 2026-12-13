@@ -272,9 +272,8 @@ export const ServerList = (props: Props) => {
     <ServerListBase>
       <div use:invisibleScrollable={{ direction: "y", class: listBase() }}>
         <a
-          class={entryContainer({
-            indicator: !props.selectedServer() ? "selected" : undefined,
-          })}
+          class={entryContainer()}
+          data-selected={!props.selectedServer() || undefined}
           href="/app"
           use:floating={{
             tooltip: {
@@ -545,13 +544,11 @@ function ServerEntry(props: {
         onKeyDown={(e) => props.drag.keys(props.server.id, e)}
         class={entryContainer({
           indicator:
-            props.selectedServer() === props.server.id
-              ? "selected"
-              : props.server.unread &&
-                  !state.notifications.isMuted(props.server)
-                ? "alert"
-                : undefined,
+            props.server.unread && !state.notifications.isMuted(props.server)
+              ? "alert"
+              : undefined,
         })}
+        data-selected={props.selectedServer() === props.server.id || undefined}
         classList={{
           [railFolding]: isFoldTarget(props.drag, props.server.id),
           [railHeld]:
@@ -656,13 +653,9 @@ function FolderEntry(props: {
           onPointerDown={(e) => props.drag.press(props.entry.id, e)}
           onKeyDown={(e) => props.drag.keys(props.entry.id, e)}
           class={entryContainer({
-            indicator:
-              collapsed() && holdsSelected()
-                ? "selected"
-                : collapsed() && unread()
-                  ? "alert"
-                  : undefined,
+            indicator: collapsed() && unread() ? "alert" : undefined,
           })}
+          data-selected={(collapsed() && holdsSelected()) || undefined}
           classList={{
             [railFolding]: isFoldTarget(props.drag, props.entry.id),
             [railHeld]:
@@ -906,14 +899,20 @@ const entryContainer = cva({
     "&:hover:before": {
       height: "16px",
     },
+
+    _selected: {
+      "&:before": {
+        height: "32px",
+      },
+      // :hover:before is as specific as the rule above, so hovering (or a
+      // lingering tap on touch) would otherwise shrink the selected indicator
+      "&:hover:before": {
+        height: "32px",
+      },
+    },
   },
   variants: {
     indicator: {
-      selected: {
-        "&:before": {
-          height: "32px !important",
-        },
-      },
       alert: {
         "&:before": {
           height: "8px",
