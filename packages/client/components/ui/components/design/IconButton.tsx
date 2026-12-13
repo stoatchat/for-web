@@ -4,6 +4,7 @@ import { JSX } from "solid-js/jsx-runtime";
 import { AriaButtonProps, createButton } from "@solid-aria/button";
 import { cva } from "styled-system/css/cva";
 
+import { SELECTOR_HOOK_KEYS, SelectorHookProps } from "../utils/selectorHooks";
 import { Ripple } from "./Ripple";
 import { typography } from "./Text";
 
@@ -14,7 +15,8 @@ type Props = Omit<
     Pick<
       JSX.ButtonHTMLAttributes<HTMLButtonElement>,
       "role" | "tabIndex" | "aria-selected" | "style"
-    >,
+    > &
+    SelectorHookProps,
   "onClick" | "disabled"
 >;
 
@@ -29,6 +31,7 @@ export function IconButton(props: Props) {
     "tabIndex",
     "role",
     "style",
+    ...SELECTOR_HOOK_KEYS,
   ]);
 
   const [style, rest] = splitProps(propsRest, [
