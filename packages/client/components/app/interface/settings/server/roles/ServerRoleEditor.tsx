@@ -15,6 +15,7 @@ import {
   ColouredText,
   Column,
   Form2,
+  Notice,
   Text,
   typography,
 } from "@revolt/ui";
@@ -122,6 +123,11 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
       ) as ServerRole,
   );
 
+  const managedBy = () => {
+    const owner = role()?.owner;
+    return owner ? client().users.get(owner) : undefined;
+  };
+
   /* eslint-disable solid/reactivity */
   const editGroup = createFormGroup({
     name: createFormControl(role()?.name || ""),
@@ -183,6 +189,14 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
 
   return (
     <Column>
+      <Show when={role()?.owner}>
+        <Notice>
+          <Trans>
+            This role is managed by {managedBy()?.displayName ?? t`a bot`} and
+            can't be deleted. It goes away when the bot is kicked or deleted.
+          </Trans>
+        </Notice>
+      </Show>
       <form onSubmit={(event) => event.preventDefault()}>
         <Column gap="lg">
           <Form2.TextField
@@ -259,19 +273,21 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
             <Trans>View server as role</Trans>
           </CategoryButton>
         </Show>
-        <CategoryButton
-          action="chevron"
-          icon={<Symbol size={20}>delete</Symbol>}
-          onClick={() =>
-            openModal({
-              type: "delete_role",
-              role: role(),
-              cb: () => navigate("roles"),
-            })
-          }
-        >
-          <Trans>Delete Role</Trans>
-        </CategoryButton>
+        <Show when={!role()?.owner}>
+          <CategoryButton
+            action="chevron"
+            icon={<Symbol size={20}>delete</Symbol>}
+            onClick={() =>
+              openModal({
+                type: "delete_role",
+                role: role(),
+                cb: () => navigate("roles"),
+              })
+            }
+          >
+            <Trans>Delete Role</Trans>
+          </CategoryButton>
+        </Show>
       </Column>
     </Column>
   );
