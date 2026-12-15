@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-11-16 10:18+0000\n"
-"Last-Translator: ispik <ispik@team.stoat.chat>\n"
+"PO-Revision-Date: 2026-11-30 16:33+0000\n"
+"Last-Translator: G <res.only916@slmails.com>\n"
 "Language-Team: Turkish <https://translate.stoat.chat/projects/revolt/revolt-"
 "for-web/tr/>\n"
 "Language: tr\n"
@@ -443,10 +443,6 @@ msgstr "Bir hata oluştu."
 msgid "An internal error occurred. ({0})"
 msgstr "Bir sistem hatası oluştu. ({0})"
 
-#: src/Interface.tsx
-msgid "An update was downloaded and is ready to install."
-msgstr ""
-
 #: components/app/interface/settings/user/Sync.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Appearance"
@@ -824,10 +820,6 @@ msgstr "Tüm açıklamayı görmek için tıkla"
 #: components/ui/components/utils/Spoiler.tsx
 msgid "Click to show spoiler"
 msgstr "Spoiler'ı görmek için tıkla"
-
-#: components/app/interface/settings/user/_AccountCard.tsx
-msgid "Click to update to the latest version"
-msgstr ""
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Client Settings"
@@ -1910,10 +1902,6 @@ msgstr "Gelen"
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 msgid "Input Volume"
 msgstr "Giriş Sesi"
-
-#: src/Interface.tsx
-msgid "Install update"
-msgstr ""
 
 #: components/app/interface/settings/user/Native.tsx
 msgid "Instead of closing, Stoat will hide in your tray."
@@ -3750,14 +3738,6 @@ msgstr "İstenmeyen reklam veya spam"
 msgid "Until I turn it back on"
 msgstr "Ben tekrar açana kadar"
 
-#: components/app/interface/settings/user/_AccountCard.tsx
-msgid "Update available"
-msgstr ""
-
-#: components/app/interface/desktop/Titlebar.tsx
-msgid "Update available, click to reload"
-msgstr ""
-
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Upload Files"
 msgstr "Dosya Yükleme"
@@ -4270,175 +4250,199 @@ msgstr ""
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "{channel}, in category {category}, in server {serverName}"
-msgstr ""
+msgstr "{channel}, {category} kategorisinde, {serverName} sunucusunda"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "{channel}, in server {serverName}"
-msgstr ""
+msgstr "{channel}, {serverName} sunucusunda"
 
 #: components/modal/modals/AddFriend.tsx
 msgid "1234"
-msgstr ""
+msgstr "1234"
 
 #: components/markdown/plugins/customEmoji.tsx
 msgid "Alt+Click to yoink"
-msgstr ""
+msgstr "Kapmak için Alt + tıkla"
 
 #: components/modal/modals/AvatarRadius.tsx
 msgid "Choose radius"
-msgstr ""
+msgstr "Yarıçapı seç"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Circular"
-msgstr ""
+msgstr "Daire"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Click the star on GIFs to stash them here."
-msgstr ""
+msgstr "GIF’lerin üzerindeki yıldıza tıklayarak onları buraya kaydedin."
 
 #: components/app/menus/shared/GifboxContextMenu.tsx
 msgid "Copy link to GIF"
-msgstr ""
+msgstr "GIF bağlantısını kopyala"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Custom"
-msgstr ""
+msgstr "Özel"
 
 #: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
 msgid ""
 "Double-click a voice channel in the channel list to join it straight away."
 msgstr ""
+"Kanal listesindeki bir ses kanalına çift tıklayarak hemen o kanala "
+"katılabilirsiniz."
 
 #: components/app/menus/EmojiContextMenu.tsx
 msgid "Favourite emoji"
-msgstr ""
+msgstr "Favori emoji"
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
 msgid "Favourite GIF"
-msgstr ""
+msgstr "Favori GIF"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Favourites"
-msgstr ""
+msgstr "Favoriler"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Frequently Used"
-msgstr ""
+msgstr "Sık kullanılan"
 
 #: components/app/menus/shared/GifboxContextMenu.tsx
 msgid "Gifbox Admin Panel"
-msgstr ""
+msgstr "Gifbox Yönetici Paneli"
 
 #: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
 msgid "Join voice channels with a double click"
-msgstr ""
+msgstr "Çift tıklamayla ses kanallarına katıl"
 
 #: components/app/menus/ServerFolderContextMenu.tsx
 msgid "Mark folder as read"
-msgstr ""
+msgstr "Klasörü okundu olarak işaretle"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "No recent channels"
-msgstr ""
+msgstr "Son zamanlarda eklenen kanal yok"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "No results"
-msgstr ""
+msgstr "Sonuç yok"
 
 #: components/app/menus/shared/GifboxContextMenu.tsx
 msgid "Open in Gifbox"
-msgstr ""
+msgstr "Gifbox'da aç"
 
 #: components/modal/modals/AddFriend.tsx
 msgid "Please enter a username and a 4-digit tag."
-msgstr ""
+msgstr "Lütfen bir kullanıcı adı ve 4 basamaklı bir etiket girin."
 
 #: components/modal/modals/AddFriend.tsx
 msgid "Please enter a username."
-msgstr ""
+msgstr "Lütfen bir kullanıcı adı girin."
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "PREVIOUS CHANNELS"
-msgstr ""
+msgstr "GEÇMİŞ KANALLAR"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "Pro tip:"
-msgstr ""
+msgstr "İpucu:"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Profile Picture shape"
-msgstr ""
+msgstr "Profil resmi şekli"
 
 #: components/app/menus/shared/GifboxContextMenu.tsx
 msgid "Report GIF"
-msgstr ""
+msgstr "GIF'i bildir"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Rounded"
-msgstr ""
+msgstr "Yuvarlak"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "Search channels"
-msgstr ""
+msgstr "Kanalları ara"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Search for emojis..."
-msgstr ""
+msgstr "Emoji ara..."
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Search for GIFs..."
-msgstr ""
+msgstr "Gif ara..."
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "Server: {name}"
-msgstr ""
+msgstr "Sunucu: {name}"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Sharp"
-msgstr ""
+msgstr "Keskin"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid ""
 "Start searches with <0>@</0> <1>#</1> <2>!</2> <3>*</3> to narrow results."
 msgstr ""
+"Sonuçları daraltmak için aramalarınıza <0>@</0> <1>#</1> <2>!</2> <3>*</3> "
+"ile başlayın."
 
 #: components/modal/modals/AddFriend.tsx
 msgid "Tag"
-msgstr ""
+msgstr "Etiket"
 
 #: components/modal/modals/AddFriend.tsx
 msgid "The tag must be exactly 4 digits."
-msgstr ""
+msgstr "Etiket 4 haneli olmal."
 
 #: components/app/menus/EmojiContextMenu.tsx
 msgid "Unfavourite emoji"
-msgstr ""
+msgstr "Emojiyi favorilerden çıkar"
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
 msgid "Unfavourite GIF"
-msgstr ""
+msgstr "Gifi favorilerden çıkar"
 
 #: components/modal/modals/AvatarRadius.tsx
 msgid "Use"
-msgstr ""
+msgstr "Kullan"
 
 #: components/modal/modals/AddFriend.tsx
 msgid "username"
-msgstr ""
+msgstr "Kullanıcı adı"
 
 #: components/app/interface/settings/user/voice/VoiceChannelOptions.tsx
 msgid "Voice Channels"
-msgstr ""
+msgstr "Ses Kanalları"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "Where would you like to go?"
-msgstr ""
+msgstr "Nereye gitmek istersin?"
 
 #: components/markdown/plugins/customEmoji.tsx
 msgid "Alt+Click to favourite"
+msgstr "Alt+Tıklama ile favorilere ekle"
+
+#: src/Interface.tsx
+msgid "An update was downloaded and is ready to install."
+msgstr ""
+
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Click to update to the latest version"
+msgstr ""
+
+#: src/Interface.tsx
+msgid "Install update"
+msgstr ""
+
+#: components/app/interface/settings/user/_AccountCard.tsx
+msgid "Update available"
+msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Update available, click to reload"
 msgstr ""
 
 #~ msgid "{h} hours"
