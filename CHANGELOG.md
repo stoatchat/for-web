@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.19.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.3...stoat-for-web-v0.19.0) (2026-12-15)
+
+
+### Features
+
+* add expiration and max use options to Create Invite modal ([#1678](https://github.com/stoatchat/for-web/issues/1678)) ([bab5611](https://github.com/stoatchat/for-web/commit/bab5611eea75f7ef499c172bf4ca84899e71930b))
+* Add notices to the available design components ([#1898](https://github.com/stoatchat/for-web/issues/1898)) ([7af0e6a](https://github.com/stoatchat/for-web/commit/7af0e6a894dce24045d61689218eb116dcd0bad9))
+* embeded gifs on hover ([aeeed86](https://github.com/stoatchat/for-web/commit/aeeed8663a2daaaa74214aea5e17270b8d75484f))
+* gif embed play only on hover ([#1014](https://github.com/stoatchat/for-web/issues/1014)) ([aeeed86](https://github.com/stoatchat/for-web/commit/aeeed8663a2daaaa74214aea5e17270b8d75484f))
+* initial work on accessibility settings ([#579](https://github.com/stoatchat/for-web/issues/579)) ([3367007](https://github.com/stoatchat/for-web/commit/336700718a752c3f325563266db18adfd92d2753))
+* push to talk, push to mute and customisable keybinds ([#1857](https://github.com/stoatchat/for-web/issues/1857)) ([d5c3625](https://github.com/stoatchat/for-web/commit/d5c3625484a78e9ae6749201ca28d08276a33c2c))
+* Put the current server first in the emoji server list ([#1841](https://github.com/stoatchat/for-web/issues/1841)) ([07aa37b](https://github.com/stoatchat/for-web/commit/07aa37bd03c8e53a0343cd2e6ef07da7000ae7b8))
+* Slider2 component ([#1826](https://github.com/stoatchat/for-web/issues/1826)) ([28a7632](https://github.com/stoatchat/for-web/commit/28a7632faafe986fc11a98bf43b6834b0c6d28da))
+* TabGroup component ([#1828](https://github.com/stoatchat/for-web/issues/1828)) ([7e0ab52](https://github.com/stoatchat/for-web/commit/7e0ab52930c12de43fc67ed7e59caaae7811f301))
+* view server as role ([#1733](https://github.com/stoatchat/for-web/issues/1733)) ([7f852e7](https://github.com/stoatchat/for-web/commit/7f852e70e83587e521b99de1f5d7b63b7cc5af1e))
+
+
+### Bug Fixes
+
+* Gif picker won't jump anymore and fetch emojis on picker open ([#1899](https://github.com/stoatchat/for-web/issues/1899)) ([2943bdc](https://github.com/stoatchat/for-web/commit/2943bdcc5484c9c1acc6ea115e6f7f97f43bb779))
+* **i18n:** localise member list category names and member count ([#1906](https://github.com/stoatchat/for-web/issues/1906)) ([08e1128](https://github.com/stoatchat/for-web/commit/08e1128b452df16e92ab1684d718c56326650a03))
+* **member-list:** only show timeout icon to moderators ([1b44deb](https://github.com/stoatchat/for-web/commit/1b44deb986f87ccdfa9df774c5720cfd7821eed8))
+* only show timeout icon to moderators ([#1905](https://github.com/stoatchat/for-web/issues/1905)) ([1b44deb](https://github.com/stoatchat/for-web/commit/1b44deb986f87ccdfa9df774c5720cfd7821eed8))
+* role hierarchy enforcement ([#1897](https://github.com/stoatchat/for-web/issues/1897)) ([f8a398f](https://github.com/stoatchat/for-web/commit/f8a398f306bbd900f722f41c06360294fd3efc5f))
+* stop gif picker tiles from swapping places when loading more ([#1893](https://github.com/stoatchat/for-web/issues/1893)) ([fb55a74](https://github.com/stoatchat/for-web/commit/fb55a74e83573d18a77f70e4bcb1be58a732f87f))
+* Store favourite dates as strings instead of Dates to prevent wipe ([#1868](https://github.com/stoatchat/for-web/issues/1868)) ([1e9f18c](https://github.com/stoatchat/for-web/commit/1e9f18ceb4d408fe1ec5a7a2b9421a648ceeef74))
+* Unfavouriting a custom emoji no longer breaks the picker ([#1869](https://github.com/stoatchat/for-web/issues/1869)) ([a561c62](https://github.com/stoatchat/for-web/commit/a561c62336e2aedf8d415cb21dc51042fe35639c))
+* unload off-screen gifs in the gif picker ([#1892](https://github.com/stoatchat/for-web/issues/1892)) ([647115b](https://github.com/stoatchat/for-web/commit/647115b78ba064e912f14e4a4d918bcafe14e987))
+
 ## [0.18.3](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.2...stoat-for-web-v0.18.3) (2026-12-04)
 
 
