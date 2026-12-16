@@ -99,7 +99,7 @@ which may not match the mode chosen in the app.
 
 Most components read a variable of their own first and only fall back to a design token
 when it isn't set. For example, the composer's background is
-`var(--composer-background, var(--md-sys-color-surface-container))`. Setting the
+`var(--composer-background, var(--md-sys-color-surface-container-high))`. Setting the
 component variable changes just that component:
 
 ```css
@@ -132,7 +132,8 @@ can read them but you shouldn't set them:
   when none is sent, set `--embed-accent` instead.
 
 To change how role-coloured names look, set `--message-author-color` or
-`--member-list-name-color`.
+`--member-list-name-color`. These, and `--coloured-text-color`, only take solid
+colours: a gradient only shows on names whose role already has one.
 
 ### 3. Selector hooks
 
@@ -281,11 +282,8 @@ from elsewhere, if anything.
 
 ## Keeping your theme working
 
-Hooks, state attributes and variables in the reference are kept stable. A hook or
-variable that's renamed or removed is deprecated first and keeps working for at least
-two minor releases, and the reference marks it with its replacement.
-[Theming Changes](./changes.md) lists everything added, deprecated or removed in each
-release, and when each deprecated name can be removed. Check it when you update.
+Hooks, state attributes and variables in the reference are meant to stay stable, but
+custom CSS is new and some may still change between releases.
 
 When a theme stops working after an update:
 
