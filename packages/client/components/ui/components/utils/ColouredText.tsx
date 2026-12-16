@@ -21,9 +21,6 @@ import { css } from "styled-system/css";
 export function ColouredText(props: {
   colour?: string;
   children?: string | JSX.Element;
-  /**
-   * Extra class for this span, e.g. to set --_coloured-text-override
-   */
   class?: string;
 }) {
   return (
