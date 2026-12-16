@@ -73,12 +73,12 @@ export function ChannelHeader(props: Props) {
           }
         >
           <HeaderIcon>
-            <Symbol data-component="header" data-part="icon">
+            <Symbol data-component="channel-header" data-part="icon">
               {getChannelIcon(props.channel)}
             </Symbol>
           </HeaderIcon>
           <NonBreakingText
-            data-component="header"
+            data-component="channel-header"
             data-part="title"
             class={
               typography({ class: "title", size: "medium" }) +
@@ -95,10 +95,10 @@ export function ChannelHeader(props: Props) {
             <TextWithEmoji content={props.channel.name!} />
           </NonBreakingText>
           <Show when={layout() !== "phone" && props.channel.description}>
-            <Divider data-component="header" data-part="divider" />
+            <Divider data-component="channel-header" data-part="divider" />
             <a
               class={descriptionLink}
-              data-component="header"
+              data-component="channel-header"
               data-part="topic"
               onClick={() =>
                 openModal({
@@ -125,22 +125,22 @@ export function ChannelHeader(props: Props) {
         </Match>
         <Match when={props.channel.type === "DirectMessage"}>
           <HeaderIcon>
-            <Symbol data-component="header" data-part="icon">
+            <Symbol data-component="channel-header" data-part="icon">
               alternate_email
             </Symbol>
           </HeaderIcon>
-          <OverflowingText data-component="header" data-part="title">
+          <OverflowingText data-component="channel-header" data-part="title">
             <TextWithEmoji content={props.channel.recipient?.username} />
           </OverflowingText>
           <UserStatus status={props.channel.recipient?.presence} size="8px" />
         </Match>
         <Match when={props.channel.type === "SavedMessages"}>
           <HeaderIcon>
-            <Symbol data-component="header" data-part="icon">
+            <Symbol data-component="channel-header" data-part="icon">
               note_stack
             </Symbol>
           </HeaderIcon>
-          <span data-component="header" data-part="title">
+          <span data-component="channel-header" data-part="title">
             <Trans>Saved Notes</Trans>
           </span>
         </Match>
@@ -150,7 +150,7 @@ export function ChannelHeader(props: Props) {
 
       <Show when={props.channel.isVoice && !voice.showCard(props.channel)}>
         <IconButton
-          data-component="header"
+          data-component="channel-header"
           data-part="action"
           data-action="join-voice"
           onPress={() => voice.connect(props.channel)}
@@ -172,7 +172,7 @@ export function ChannelHeader(props: Props) {
         }
       >
         <IconButton
-          data-component="header"
+          data-component="channel-header"
           data-part="action"
           data-action="channel-settings"
           onPress={() =>
@@ -195,7 +195,7 @@ export function ChannelHeader(props: Props) {
 
       <Show when={props.channel.type === "Group"}>
         <Button
-          data-component="header"
+          data-component="channel-header"
           data-part="action"
           data-action="add-members"
           variant="text"
@@ -220,7 +220,7 @@ export function ChannelHeader(props: Props) {
 
       <Show when={props.sidebarState}>
         <IconButton
-          data-component="header"
+          data-component="channel-header"
           data-part="action"
           data-action="pins"
           use:floating={{
@@ -245,7 +245,7 @@ export function ChannelHeader(props: Props) {
 
       <Show when={props.sidebarState && canIHasSidebar(props.channel)}>
         <IconButton
-          data-component="header"
+          data-component="channel-header"
           data-part="action"
           data-action="members"
           onPress={() => {
@@ -284,7 +284,7 @@ export function ChannelHeader(props: Props) {
           }
           fallback={
             <IconButton
-              data-component="header"
+              data-component="channel-header"
               data-part="action"
               data-action="search"
               onPress={() =>
@@ -302,7 +302,7 @@ export function ChannelHeader(props: Props) {
           }
         >
           <SearchBox
-            data-component="header"
+            data-component="channel-header"
             data-part="search"
             placeholder="Search messages..."
             value={searchValue()!}

@@ -14,6 +14,7 @@ import {
   CategoryButton,
   Column,
   Header,
+  HookScope,
   main,
   Symbol,
 } from "@revolt/ui";
@@ -97,14 +98,16 @@ export function HomePage() {
 
   return (
     <Base>
-      <Header placement="primary">
-        <HeaderIcon>
-          <Symbol size={22} fill>
-            home
-          </Symbol>
-        </HeaderIcon>
-        <Trans>Home</Trans>
-      </Header>
+      <HookScope value="home-header">
+        <Header placement="primary">
+          <HeaderIcon>
+            <Symbol size={22} fill>
+              home
+            </Symbol>
+          </HeaderIcon>
+          <Trans>Home</Trans>
+        </Header>
+      </HookScope>
       <div use:scrollable={{ class: content() }}>
         <Column>
           <Wordmark
