@@ -58,10 +58,9 @@ const scopeTags = new Map();
 const scopeProviders = new Map();
 
 /**
- * Scopes provided in each file, and functions declared in each file
+ * Scopes provided in each file
  */
 const fileScopeMap = new Map();
-const fileFunctions = new Map();
 
 /**
  * Components each function renders (JSX tags and capitalised identifiers,
@@ -103,6 +102,12 @@ const fileReferences = new Map();
  * <Avatar hookPart="role-icon">
  */
 const hookPartSites = [];
+
+/**
+ * Shared components given state attributes by their caller (e.g.
+ * `<MenuButton data-unread>`), recorded under the caller's scopes
+ */
+const scopedPartSites = [];
 
 /**
  * Shared components that spread part("...") onto their root together with the
@@ -453,7 +458,7 @@ function scanFile(source, hooks, variables) {
         for (const name of staticValues(hookPart.initializer).values)
           hookPartSites.push({
             name,
-            file,
+            owner: enclosingFunction(node, file),
             at: location(node),
             nestedIn: enclosingScopes(node),
           });
@@ -462,16 +467,21 @@ function scanFile(source, hooks, variables) {
       const inherited = styledHooks.get(node.tagName.getText());
       const scopedPart = partComponents.get(node.tagName.getText());
       if (scopedPart && attributes.size && !attributes.has("data-component")) {
-        // a shared component taking this file's scope, e.g. <MenuButton>
-        if (fileScopes.length)
-          record(
-            new Map([
-              ["data-component", { values: fileScopes, dynamic: false }],
-              ["data-part", { values: [scopedPart], dynamic: false }],
-              ...attributes,
-            ]),
-            node,
-          );
+        // a shared component taking its caller's scope, e.g. <MenuButton>,
+        // resolved once render chains are known (see addScopedParts)
+        scopedPartSites.push({
+          owner: enclosingFunction(node, file),
+          nestedIn: enclosingScopes(node),
+          record: (scopeList) =>
+            record(
+              new Map([
+                ["data-component", { values: scopeList, dynamic: false }],
+                ["data-part", { values: [scopedPart], dynamic: false }],
+                ...attributes,
+              ]),
+              node,
+            ),
+        });
       } else if (inherited && attributes.size) {
         record(new Map([...inherited, ...attributes]), node);
       } else {
@@ -519,25 +529,21 @@ function scanFile(source, hooks, variables) {
     ts.forEachChild(node, findScopes);
   })(source);
 
-  // functions declared here, to find the scopes they are rendered in
-  const functions = new Set();
-  (function collectFunctions(node) {
-    if (ts.isFunctionDeclaration(node) && node.name)
-      functions.add(node.name.text);
-    ts.forEachChild(node, collectFunctions);
-  })(source);
-  fileFunctions.set(file, functions);
   fileScopeMap.set(file, fileScopes);
-  if (fileScopes.length) fileReferences.set(file, renderedNames(source));
+  // components used as values rather than tags (e.g. the Markdown component
+  // map) can't be traced to a scope, so take every scope in the file. Tags
+  // are traced precisely below, by nesting and render chains
+  if (fileScopes.length) fileReferences.set(file, valueReferences(source));
 
   // roots are kept with their file, so names resolve like that file does
 
-  // remember which components each scope renders: everything in a file
-  // providing a scope, plus anything nested inside a scope provider, e.g.
-  // <Avatar> inside <MessageContainer> in Message.tsx
+  // remember which components each scope renders: anything nested inside a
+  // scope provider, e.g. <Avatar> inside <MessageContainer> in Message.tsx.
+  // Not the whole file, which may provide several scopes or only scope a
+  // small part of what it renders (e.g. the header on the Friends page)
   (function findTags(node) {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-      for (const scope of [...fileScopes, ...enclosingScopes(node)]) {
+      for (const scope of enclosingScopes(node)) {
         const refs = scopeTags.get(scope) ?? new Set();
         refs.add(`${file}\u0001${node.tagName.getText()}`);
         scopeTags.set(scope, refs);
@@ -548,6 +554,53 @@ function scanFile(source, hooks, variables) {
 
   findStyled(source);
   visit(source);
+}
+
+/**
+ * The named function declaration a node is in, as `file#name`
+ * @param {ts.Node} node Node
+ * @param {string} file File the node is in
+ */
+function enclosingFunction(node, file) {
+  let fn = node.parent;
+  while (fn && !(ts.isFunctionDeclaration(fn) && fn.name)) fn = fn.parent;
+  return fn && `${file}#${fn.name.text}`;
+}
+
+/**
+ * Capitalised names used as values rather than rendered as tags or declared,
+ * e.g. RenderAnchor in `{ a: RenderAnchor }`
+ * @param {ts.Node} root Node to search
+ */
+function valueReferences(root) {
+  const names = new Set();
+  (function visit(node) {
+    if (
+      ts.isTypeNode(node) ||
+      ts.isImportDeclaration(node) ||
+      ts.isJsxClosingElement(node)
+    )
+      return;
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      ts.forEachChild(node.attributes, visit);
+      return;
+    }
+    if (ts.isIdentifier(node) && /^[A-Z][a-z]/.test(node.text)) {
+      const parent = node.parent;
+      const declared =
+        (ts.isFunctionDeclaration(parent) ||
+          ts.isVariableDeclaration(parent) ||
+          ts.isClassDeclaration(parent) ||
+          ts.isInterfaceDeclaration(parent) ||
+          ts.isTypeAliasDeclaration(parent) ||
+          ts.isPropertyAssignment(parent) ||
+          ts.isPropertyAccessExpression(parent)) &&
+        parent.name === node;
+      if (!declared) names.add(node.text);
+    }
+    ts.forEachChild(node, visit);
+  })(root);
+  return names;
 }
 
 /**
@@ -791,6 +844,8 @@ function enclosingScopes(node) {
     } else if (scopeProviders.has(tag)) {
       found.push(scopeProviders.get(tag));
     }
+    // the innermost provider wins, as with useContext
+    if (found.length) return found;
   }
   return found;
 }
@@ -931,16 +986,23 @@ function addScopedParts(hooks) {
     scopeFunctions.set(scope, visited);
   }
 
+  for (const { owner, nestedIn, record } of scopedPartSites) {
+    const scopeList = nestedIn.length
+      ? nestedIn
+      : [...scopes.keys()].filter(
+          (scope) => !!owner && scopeFunctions.get(scope)?.has(owner),
+        );
+    if (scopeList.length) record(scopeList);
+  }
+
   // named shared parts belong to the scopes they render under
-  for (const { name, file, at, nestedIn } of hookPartSites) {
+  for (const { name, owner, at, nestedIn } of hookPartSites) {
     for (const scope of scopes.keys()) {
-      // nested inside a scope provider: only that scope applies
+      // nested inside a scope provider: only that scope applies, otherwise
+      // the scopes the enclosing function is rendered in
       const rendered = nestedIn.length
         ? nestedIn.includes(scope)
-        : fileScopeMap.get(file)?.includes(scope) ||
-          [...(fileFunctions.get(file) ?? [])].some((fn) =>
-            scopeFunctions.get(scope)?.has(`${file}#${fn}`),
-          );
+        : !!owner && !!scopeFunctions.get(scope)?.has(owner);
       if (!rendered) continue;
 
       const key = `${scope}\u0000${name}`;
