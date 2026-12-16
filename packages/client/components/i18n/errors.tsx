@@ -1,10 +1,11 @@
 import { createMemo, Match, Switch } from "solid-js";
 
-import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@stoat/lib";
 
 import { AuthError } from "@revolt/state/stores/Auth";
+
+import { useDurationFormat } from "./durations";
 
 const RE_BREAK = /\s*\n\s*/g;
 
@@ -44,6 +45,7 @@ type KnownError =
  */
 export function useError() {
   const { t } = useLingui();
+  const duration = useDurationFormat();
 
   return (error: unknown, context?: string) => {
     error = cleanError(error);
@@ -60,14 +62,8 @@ export function useError() {
     ) {
       const retryAfter = (error as { retry_after: number }).retry_after;
       if (Number.isFinite(retryAfter) && retryAfter > 0) {
-        const seconds = Math.ceil(retryAfter / 1000);
-        return t`You are being rate limited. Please try again in ${plural(
-          seconds,
-          {
-            one: "# second",
-            other: "# seconds",
-          },
-        )}.`;
+        const time = duration({ seconds: Math.ceil(retryAfter / 1000) });
+        return t`You are being rate limited. Please try again in ${time}.`;
       }
       return t`You are being rate limited. Please try again later.`;
     }
