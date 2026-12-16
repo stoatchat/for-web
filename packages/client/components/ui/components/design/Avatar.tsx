@@ -74,7 +74,6 @@ export type Props = {
   /**
    * Selector hook part name, for avatars that aren't the main avatar of the
    * enclosing scope (e.g. a role icon next to a message author)
-   * @default avatar
    */
   hookPart?: string;
 };
@@ -199,7 +198,6 @@ export function Avatar(props: Props) {
  */
 const ParentBase = styled("svg", {
   base: {
-    // size is set per avatar, but kept out of inline styles for custom CSS
     width: "var(--avatar-size)",
     height: "var(--avatar-size)",
     flexShrink: 0,
@@ -231,7 +229,6 @@ const Shape = styled("div", {
   },
   variants: {
     shape: {
-      // user avatars follow the avatar shape setting
       user: {
         borderRadius: "var(--avatar-radius, 50%)",
       },
