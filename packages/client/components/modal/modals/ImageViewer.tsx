@@ -76,8 +76,18 @@ export function ImageViewerModal(
 
   // Zoom in on that spot, or back out if already zoomed
   function toggleZoom(e: PointerEvent) {
-    if (panzoom.getScale() > 1) panzoom.reset();
-    else panzoom.zoomToPoint(2.5, e);
+    if (panzoom.getScale() > 1) {
+      panzoom.reset();
+      return;
+    }
+
+    // zoomToPoint expects the image in the top left, but ours is centred
+    const image = ref()!;
+    const rect = image.getBoundingClientRect();
+    const moved = new DOMMatrix(getComputedStyle(image).transform);
+    const x = e.clientX - (rect.left + rect.width / 2 - moved.e);
+    const y = e.clientY - (rect.top + rect.height / 2 - moved.f);
+    panzoom.zoom(2.5, { focal: { x: x * 2.5, y: y * 2.5 } });
   }
 
   function onMouseWheel(event: WheelEvent) {
