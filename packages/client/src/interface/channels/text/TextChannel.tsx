@@ -22,6 +22,7 @@ import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import {
   BelowFloatingHeader,
   Header,
+  HookScope,
   NewMessages,
   Text,
   main,
@@ -208,13 +209,15 @@ export function TextChannel(props: ChannelPageProps) {
 
   return (
     <>
-      <Header placement="primary">
-        <ChannelHeader
-          channel={props.channel}
-          sidebarState={sidebarState}
-          setSidebarState={setSidebarState}
-        />
-      </Header>
+      <HookScope value="channel-header">
+        <Header placement="primary">
+          <ChannelHeader
+            channel={props.channel}
+            sidebarState={sidebarState}
+            setSidebarState={setSidebarState}
+          />
+        </Header>
+      </HookScope>
       <Content>
         <main class={main()} data-component="channel" data-part="main">
           <Show

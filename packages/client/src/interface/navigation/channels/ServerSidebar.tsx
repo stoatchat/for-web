@@ -228,35 +228,37 @@ export const ServerSidebar = (props: Props) => {
         data-variant="server"
         use:floating={props.menuGenerator(props.server)}
       >
-        <Switch
-          fallback={
-            <Header placement="secondary">
-              <ServerInfo
-                server={props.server}
-                canManageServer={canManageServer()}
-                openServerInfo={props.openServerInfo}
-                openServerSettings={props.openServerSettings}
-              />
-            </Header>
-          }
-        >
-          <Match when={props.server.banner}>
-            <Header
-              image
-              placement="secondary"
-              style={{
-                "background-image": `url('${props.server.bannerURL}')`,
-              }}
-            >
-              <ServerInfo
-                server={props.server}
-                canManageServer={canManageServer()}
-                openServerInfo={props.openServerInfo}
-                openServerSettings={props.openServerSettings}
-              />
-            </Header>
-          </Match>
-        </Switch>
+        <HookScope value="server-header">
+          <Switch
+            fallback={
+              <Header placement="secondary">
+                <ServerInfo
+                  server={props.server}
+                  canManageServer={canManageServer()}
+                  openServerInfo={props.openServerInfo}
+                  openServerSettings={props.openServerSettings}
+                />
+              </Header>
+            }
+          >
+            <Match when={props.server.banner}>
+              <Header
+                image
+                placement="secondary"
+                style={{
+                  "background-image": `url('${props.server.bannerURL}')`,
+                }}
+              >
+                <ServerInfo
+                  server={props.server}
+                  canManageServer={canManageServer()}
+                  openServerInfo={props.openServerInfo}
+                  openServerSettings={props.openServerSettings}
+                />
+              </Header>
+            </Match>
+          </Switch>
+        </HookScope>
         <ViewAsBanner server={props.server} />
         <ChannelList>
           <UnreadCallout list={list} />
@@ -341,7 +343,7 @@ function ServerInfo(
     <Row align grow minWidth={0}>
       <ServerBadge flags={props.server.flags} />
       <ServerName
-        data-component="header"
+        data-component="server-header"
         data-part="title"
         onClick={props.openServerInfo}
       >
@@ -349,7 +351,7 @@ function ServerInfo(
       </ServerName>
       <Show when={props.canManageServer}>
         <IconButton
-          data-component="header"
+          data-component="server-header"
           data-part="action"
           data-action="server-settings"
           size="xs"
@@ -395,13 +397,13 @@ function ServerBadge(props: { flags: ServerFlags }) {
         {props.flags === 1 ? (
           <BiSolidCheckCircle
             size={12}
-            data-component="header"
+            data-component="server-header"
             data-part="badge"
           />
         ) : (
           <BiRegularCheckCircle
             size={12}
-            data-component="header"
+            data-component="server-header"
             data-part="badge"
           />
         )}
