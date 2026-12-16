@@ -1,8 +1,12 @@
 import { Accessor, createEffect, on, onCleanup, onMount } from "solid-js";
 
-import { defaultKeymap, history } from "@codemirror/commands";
+import {
+  defaultKeymap,
+  history,
+  insertNewlineAndIndent,
+} from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, Prec } from "@codemirror/state";
 import { EditorView, keymap, placeholder } from "@codemirror/view";
 import { css } from "styled-system/css";
 
@@ -12,6 +16,10 @@ import { AutoCompleteSearchSpace } from "../../utils/autoComplete";
 import { useDevice } from "@revolt/common";
 import { useState } from "@revolt/state";
 import { codeMirrorAutoComplete } from "./codeMirrorAutoComplete";
+import {
+  exitEmptyBlockquote,
+  isLazyBlockquoteLine,
+} from "./codeMirrorBlockquote";
 import { isInFencedCodeBlock } from "./codeMirrorCommon";
 import { smartLineWrapping } from "./codeMirrorLineWrap";
 import { markPlugins } from "./codeMirrorMarks";
@@ -83,25 +91,23 @@ export function TextEditor2(props: Props) {
   //Custom CSS
   codeMirror.style.minWidth = "0";
 
-  /**
-   * Handle 'Enter' key presses
-   * Submit only if not currently in a code block
-   */
+  /** Submit if not in a code block */
+  const submit = (view: EditorView) => {
+    if (!props.onComplete) return false;
+
+    const cursor = view.state.selection.main;
+    if (isInFencedCodeBlock(view.state, cursor.from, cursor.to)) return false;
+
+    props.onComplete();
+    return true;
+  };
+
+  /** Submit on Enter (desktop) or Ctrl-Enter (mobile) */
   const enterKeymap = keymap.of([
     {
       key: isMobile ? "Ctrl-Enter" : "Enter",
       //TODO Ctrl-Enter is only detected on Firefox mobile, not Chrome mobile
-      run: (view) => {
-        if (!props.onComplete) return false;
-
-        const cursor = view.state.selection.main;
-        if (!isInFencedCodeBlock(view.state, cursor.from, cursor.to)) {
-          props.onComplete();
-          return true;
-        } else {
-          return false;
-        }
-      },
+      run: (view) => submit(view),
     },
   ]);
 
@@ -135,6 +141,24 @@ export function TextEditor2(props: Props) {
         }),
 
         /* Mount keymaps */
+        Prec.highest(
+          keymap.of([
+            {
+              key: "Enter",
+              run: (view) => {
+                if (exitEmptyBlockquote(view)) return true;
+
+                // Lazy quote line: submit or insert plain newline
+                if (isLazyBlockquoteLine(view.state)) {
+                  if (!isMobile && submit(view)) return true;
+                  return insertNewlineAndIndent(view);
+                }
+
+                return false;
+              },
+            },
+          ]),
+        ),
         enterKeymap,
         arrowUpKeymap,
         keymap.of(defaultKeymap as never), // required for atomic ranges to work: https://github.com/codemirror/dev/issues/923
