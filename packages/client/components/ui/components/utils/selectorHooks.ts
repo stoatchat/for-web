@@ -5,7 +5,7 @@ import { createContext, useContext } from "solid-js";
  *
  * Every hooked element carries both `data-component` and `data-part`, the root
  * of a component using `data-part="root"`, e.g.
- * `[data-component="header"][data-part="title"]`.
+ * `[data-component="channel-header"][data-part="title"]`.
  * `data-action` names what an interactive part does.
  */
 export type SelectorHookProps = {
