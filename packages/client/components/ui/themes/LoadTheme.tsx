@@ -70,14 +70,11 @@ export function LoadTheme() {
     MONOSPACE_FONTS[state.theme.monospaceFont].load();
   });
 
-  //Write CSS props, colour scheme and page background to the theme style
-  //(:root rather than html, to beat the :root rule in mdui.css)
   createEffect(() => {
     const declarations = Object.entries(getCssProps())
       .map(([key, value]) => `${key}:${value};`)
       .join("");
 
-    // match system UI (keyboard, form controls) to the theme
     const colorScheme = state.theme.activeTheme.darkMode ? "dark" : "light";
     const bg = background();
 
@@ -85,6 +82,15 @@ export function LoadTheme() {
       `:root{${declarations}color-scheme:${colorScheme};` +
       (bg ? `background:${bg};}body{background:${bg};}` : "}");
   });
+
+  //Expose light/dark to custom CSS as :root[data-theme-mode="light|dark"]
+  createEffect(() => {
+    document.documentElement.dataset.themeMode = state.theme.activeTheme
+      .darkMode
+      ? "dark"
+      : "light";
+  });
+  onCleanup(() => delete document.documentElement.dataset.themeMode);
 
   //Set PWA theme color
   let settledShown = false;
@@ -133,7 +139,6 @@ export function LoadTheme() {
   return (
     <>
       <Masks />
-      {/* mounted after the theme style so custom CSS comes later in <head> */}
       <CustomCss />
     </>
   );
