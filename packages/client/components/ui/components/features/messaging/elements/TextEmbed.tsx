@@ -18,19 +18,32 @@ import { SpecialEmbed } from "./SpecialEmbed";
 const Base = styled("div", {
   base: {
     width: "fit-content",
-
+    position: "relative",
     display: "flex",
     maxWidth: "calc(min(100%, 420px))",
     flexDirection: "row",
     gap: "var(--gap-md)",
-    padding: "var(--gap-md)",
+    padding:
+      "var(--gap-md) var(--gap-md) var(--gap-md) calc(var(--gap-md) * 1.5)",
     borderRadius: "var(--borderRadius-md)",
     color: "var(--embed-foreground, var(--md-sys-color-on-primary-container))",
     background:
       "var(--embed-background, var(--md-sys-color-primary-container))",
-    // the embed's own colour is passed in as --embed-color
-    borderInlineStart:
-      "var(--gap-sm) solid var(--embed-color, var(--embed-accent, var(--md-sys-color-primary)))",
+    overflow: "clip",
+    "&::before": {
+      display: "block",
+      position: "absolute",
+      content: "''",
+      flexShrink: 0,
+      top: "50%",
+      insetInlineStart: 0,
+      transform: "translateY(-50%)",
+      height: "calc(100% + (var(--gap-md) * 2))",
+      width: "var(--gap-sm)",
+      // the embed's own colour is passed in as --embed-color
+      backgroundColor:
+        "var(--embed-color, var(--embed-accent, var(--md-sys-color-primary)))",
+    },
   },
 });
 
