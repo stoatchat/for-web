@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.1](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.19.0...stoat-for-web-v0.19.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* handle discover request errors and rate limits ([#1896](https://github.com/stoatchat/for-web/issues/1896)) ([ea8fef8](https://github.com/stoatchat/for-web/commit/ea8fef876010cfea12a58313ac5f600d2ec5d8a7))
+* stop screen shares flashing when someone talks ([#1909](https://github.com/stoatchat/for-web/issues/1909)) ([3f15c8f](https://github.com/stoatchat/for-web/commit/3f15c8fb0fe59da07a8b6ec1dc48641f8ff7fa85))
+
 ## [0.19.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.18.3...stoat-for-web-v0.19.0) (2026-12-15)
 
 
