@@ -17,17 +17,29 @@ import { SpecialEmbed } from "./SpecialEmbed";
 
 const Base = styled("div", {
   base: {
+    "--colour": "var(--md-sys-color-primary)",
     width: "fit-content",
 
     display: "flex",
     maxWidth: "calc(min(100%, 420px))",
     flexDirection: "row",
     gap: "var(--gap-md)",
-    padding: "var(--gap-md)",
+    padding: "var(--gap-md) var(--gap-md) var(--gap-md) 0",
     borderRadius: "var(--borderRadius-md)",
     color: "var(--md-sys-color-on-primary-container)",
     background: "var(--md-sys-color-primary-container)",
-    borderInlineStart: "var(--gap-sm) solid var(--md-sys-color-primary)",
+    overflow: "clip",
+    "&::before": {
+      display: "block",
+      position: "relative",
+      content: "''",
+      flexShrink: 0,
+      top: "50%",
+      transform: "translateY(-50%)",
+      height: "calc(100% + (var(--gap-md) * 2))",
+      width: "var(--gap-sm)",
+      backgroundColor: "var(--colour)",
+    },
   },
 });
 
@@ -88,7 +100,7 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
   const { openModal } = useModals();
 
   return (
-    <Base style={{ "border-color": props.embed.colour }}>
+    <Base style={{ "--colour": props.embed.colour }}>
       <Content gap="md" grow>
         <Show
           when={
