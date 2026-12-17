@@ -23,14 +23,25 @@ const Base = styled("div", {
     maxWidth: "calc(min(100%, 420px))",
     flexDirection: "row",
     gap: "var(--gap-md)",
-    padding: "var(--gap-md)",
+    padding: "var(--gap-md) var(--gap-md) var(--gap-md) 0",
     borderRadius: "var(--borderRadius-md)",
     color: "var(--embed-foreground, var(--md-sys-color-on-primary-container))",
     background:
       "var(--embed-background, var(--md-sys-color-primary-container))",
-    // the embed's own colour is passed in as --embed-color
-    borderInlineStart:
-      "var(--gap-sm) solid var(--embed-color, var(--embed-accent, var(--md-sys-color-primary)))",
+    overflow: "clip",
+    "&::before": {
+      display: "block",
+      position: "relative",
+      content: "''",
+      flexShrink: 0,
+      top: "50%",
+      transform: "translateY(-50%)",
+      height: "calc(100% + (var(--gap-md) * 2))",
+      width: "var(--gap-sm)",
+      // the embed's own colour is passed in as --embed-color
+      backgroundColor:
+        "var(--embed-color, var(--embed-accent, var(--md-sys-color-primary)))",
+    },
   },
 });
 
