@@ -24,7 +24,14 @@ body {
   inherits: false;
 }
 
-/* The override above or --coloured-text-color, set by ColouredText itself */
+/* Colour for a single ColouredText without a colour of its own, set the same
+   way as the override above */
+@property --_coloured-text-default {
+  syntax: "*";
+  inherits: false;
+}
+
+/* --_coloured-text-override or --coloured-text-color, set by ColouredText */
 @property --_coloured-text-solid {
   syntax: "*";
   inherits: false;
