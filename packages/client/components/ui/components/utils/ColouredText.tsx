@@ -5,21 +5,9 @@ import { css } from "styled-system/css";
 /**
  * Coloured text
  *
- * The colour is only passed in as --role-color, so that custom CSS can
- * override it. In order of precedence, the text uses:
- * - --_coloured-text-override, which a host sets through `class` on this
- *   span itself (never a container, so nested coloured text such as mentions
- *   doesn't inherit it), e.g. message authors from --message-author-color
- * - --coloured-text-color
- * - the given colour
- *
- * Hosts should set the override to the theme variable alone, without
- * fallbacks, so that it's left unset when the theme doesn't set it.
- *
- * Overrides must be solid colours. Whether the text is painted with `color`
- * or as a clipped background follows the given colour, which CSS can't see,
- * so a gradient override on a solid or uncoloured role would be dropped.
- * A solid override replaces a gradient role entirely.
+ * The colour is passed in as --role-color so that custom CSS can override it.
+ * See "Adding Theming Hooks" in the developer docs for how hosts set overrides
+ * and defaults.
  */
 export function ColouredText(props: {
   colour?: string;
@@ -50,7 +38,8 @@ const override = {
  * Plain colours
  */
 const solid = css(override, {
-  color: "var(--_coloured-text-solid, var(--role-color))",
+  color:
+    "var(--_coloured-text-solid, var(--role-color, var(--_coloured-text-default)))",
 });
 
 /**
