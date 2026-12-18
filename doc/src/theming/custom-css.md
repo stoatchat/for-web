@@ -133,9 +133,20 @@ can read them but you shouldn't set them:
 - `--embed-color` is the colour an embed was sent with. To change the colour used
   when none is sent, set `--embed-accent` instead.
 
-To change how role-coloured names look, set `--message-author-color` or
-`--member-list-name-color`. These, and `--coloured-text-color`, only take solid
-colours: a gradient only shows on names whose role already has one.
+To change how role-coloured names look, set `--message-author-color` (message
+authors, including replies) or `--member-list-name-color`. These replace every role
+colour, gradients included.
+To colour only names without a role colour, set `--message-author-default-color`
+or `--member-list-name-default-color` instead. Role colours still show over them.
+All of these, and `--coloured-text-color`, only take solid colours: a gradient only
+shows on names whose role already has one.
+
+```css
+:root {
+  --message-author-default-color: #c4b5fd;
+  --member-list-name-default-color: #c4b5fd;
+}
+```
 
 #### See-through surfaces
 
