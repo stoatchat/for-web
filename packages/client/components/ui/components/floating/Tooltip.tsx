@@ -7,19 +7,23 @@ import { typography } from "../design";
 /**
  * Base element for the tooltip
  */
-export const TooltipBase = styled("div", {
-  base: {
-    color: "white",
-    background: "black",
-    padding: "var(--gap-md)",
-    borderRadius: "var(--borderRadius-md)",
+export const TooltipBase = styled(
+  "div",
+  {
+    base: {
+      color: "var(--tooltip-foreground, white)",
+      background: "var(--tooltip-background, black)",
+      padding: "var(--gap-md)",
+      borderRadius: "var(--tooltip-radius, var(--borderRadius-md))",
 
-    ...typography.raw({
-      class: "label",
-      size: "small",
-    }),
+      ...typography.raw({
+        class: "label",
+        size: "small",
+      }),
+    },
   },
-});
+  { defaultProps: { "data-component": "tooltip", "data-part": "root" } },
+);
 
 type Props = {
   /**

@@ -48,7 +48,7 @@ export const Sidebar = (props: {
   const location = useLocation();
 
   return (
-    <MainBar class="main_bar">
+    <MainBar class="main_bar" data-component="app" data-part="sidebar">
       <ServerList
         orderedServers={state.ordering.orderedServers(client())}
         orderedEntries={state.ordering.orderedEntries(client())}

@@ -159,6 +159,9 @@ export function ImageViewerModal(
                 <Match when={props.file}>
                   <img
                     class={Image()}
+                    data-component="dialog"
+                    data-part="media"
+                    data-kind="image"
                     use:floating={{
                       contextMenu: () => (
                         <MessageContextMenu file={props.file} />
@@ -177,6 +180,9 @@ export function ImageViewerModal(
                 <Match when={props.embed}>
                   <img
                     class={Image()}
+                    data-component="dialog"
+                    data-part="media"
+                    data-kind="image"
                     ref={setRef}
                     use:floating={{
                       contextMenu: () => (
@@ -197,6 +203,9 @@ export function ImageViewerModal(
                         {(video) => (
                           <video
                             class={Video()}
+                            data-component="dialog"
+                            data-part="media"
+                            data-kind="video"
                             ref={setRef}
                             use:floating={{
                               contextMenu: () => (
@@ -222,6 +231,9 @@ export function ImageViewerModal(
                         {(image) => (
                           <img
                             class={Image()}
+                            data-component="dialog"
+                            data-part="media"
+                            data-kind="image"
                             ref={setRef}
                             use:floating={{
                               contextMenu: () => (
@@ -258,7 +270,7 @@ const Image = cva({
     alignSelf: "center",
     objectFit: "contain",
 
-    background: "rgba(0, 0, 0, 0.6)",
+    background: "var(--image-viewer-media-background, rgba(0, 0, 0, 0.6))",
   },
 });
 
@@ -268,7 +280,7 @@ const Video = cva({
     alignSelf: "center",
     objectFit: "contain",
 
-    background: "rgba(0, 0, 0, 0.6)",
+    background: "var(--image-viewer-media-background, rgba(0, 0, 0, 0.6))",
   },
 });
 

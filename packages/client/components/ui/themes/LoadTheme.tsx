@@ -16,6 +16,16 @@ import { FONTS, MONOSPACE_FONTS } from "./fonts";
 import { legacyThemeUnsetShim } from "./legacyThemeGeneratorCode";
 
 /**
+ * App shell surface colours, matching those in Interface.tsx
+ */
+const APP_BACKGROUND =
+  "var(--app-background, var(--md-sys-color-surface-container-high))";
+const APP_CONTENT_BACKGROUND =
+  "var(--app-content-background, var(--md-sys-color-surface-container-low))";
+const APP_CONTENT_INSET_BACKGROUND =
+  "var(--app-content-inset-background, var(--md-sys-color-surface-container-lowest))";
+
+/**
  * Component for loading theme variables into root
  *
  * Variables are written to an unlayered `:root` rule in a style element rather
@@ -118,20 +128,10 @@ export function LoadTheme() {
       (meta as HTMLMetaElement).content = color;
 
     // Shows behind the status bar and home indicator, so match the app's top
-    // and bottom edges (the chat when open, otherwise the sidebar)
-    const props = getCssProps();
-    const top =
-      props[
-        drawerShown
-          ? "--md-sys-color-surface-container-low"
-          : "--md-sys-color-surface-container-high"
-      ];
-    const bottom =
-      props[
-        drawerShown
-          ? "--md-sys-color-surface-container-lowest"
-          : "--md-sys-color-surface-container-high"
-      ];
+    // and bottom edges (the chat when open, otherwise the sidebar), using the
+    // same variables as those surfaces so custom CSS overrides carry through
+    const top = drawerShown ? APP_CONTENT_BACKGROUND : APP_BACKGROUND;
+    const bottom = drawerShown ? APP_CONTENT_INSET_BACKGROUND : APP_BACKGROUND;
     // iOS takes the status bar from the background colour, gradients don't count
     setBackground(`linear-gradient(${top} 50%, ${bottom} 50%) ${top}`);
   });

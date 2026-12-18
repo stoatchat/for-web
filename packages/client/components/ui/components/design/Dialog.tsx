@@ -8,6 +8,7 @@ import { styled } from "styled-system/jsx";
 import { Layout, useDevice } from "@revolt/common";
 import { Symbol } from "@revolt/ui";
 import { cva } from "styled-system/css";
+import { HookScope } from "../utils/selectorHooks";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { typography } from "./Text";
@@ -62,143 +63,181 @@ export function Dialog(props: Props) {
 
   return (
     <Portal mount={document.getElementById("floating")!}>
-      <Dialog.Scrim
-        show={props.show}
-        onClick={props.onClose}
-        padding={!fullscreen()}
-        fullscreen={fullscreen()}
-        style={{
-          "--scrim": "rgba(from var(--md-sys-color-scrim) r g b / 0.32)",
-          "--background": props.scrimBackground
-            ? `url('${props.scrimBackground}'), var(--scrim)`
-            : "var(--scrim)",
-        }}
-      >
-        <Presence>
-          <Show when={props.show}>
-            <Motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3, easing: [0.05, 0.7, 0.1, 1.0] }}
-              class="dialog"
-            >
-              <Container
-                style={{
-                  "min-width":
-                    props.minWidth && !fullscreen()
-                      ? `${props.minWidth}px`
-                      : undefined,
-                  padding: props.padding ? `${props.padding}px` : undefined,
-                }}
-                fullscreen={fullscreen()}
-                onClick={(e) => e.stopPropagation()}
+      <HookScope value="dialog">
+        <Dialog.Scrim
+          show={props.show}
+          onClick={props.onClose}
+          padding={!fullscreen()}
+          fullscreen={fullscreen()}
+          style={{
+            // only the optional image is inline, the scrim colour is themeable
+            "--_dialog-scrim-image": props.scrimBackground
+              ? `url('${props.scrimBackground}'),`
+              : undefined,
+          }}
+        >
+          <Presence>
+            <Show when={props.show}>
+              <Motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3, easing: [0.05, 0.7, 0.1, 1.0] }}
+                class="dialog"
               >
-                <Show when={props.icon}>
-                  <Icon>{props.icon}</Icon>
-                </Show>
-                <Switch>
-                  <Match when={props.title && !fullscreen()}>
-                    <Title withIcon={typeof props.icon !== "undefined"}>
-                      {props.title}
-                    </Title>
-                  </Match>
-                  <Match when={fullscreen()}>
-                    <div
-                      role="region"
-                      aria-labelledby={modalTitleId}
-                      class={fsDialogHeader()}
-                    >
-                      <Show when={hasCancel()}>
-                        <IconButton onPress={props.onClose}>
-                          <Symbol>close</Symbol>
-                        </IconButton>
-                      </Show>
-                      <Show when={props.title}>
-                        <h2
-                          class={typography({
-                            class: "headline",
-                            size: "small",
-                          })}
-                          id={modalTitleId}
-                        >
-                          {props.title}
-                        </h2>
-                      </Show>{" "}
-                      <Show when={props.actions && fullscreen()}>
-                        <Actions fullscreen={fullscreen()}>
-                          <For each={props.actions}>
-                            {(action) => (
-                              <Show
-                                when={
-                                  !fullscreen() ||
-                                  (fullscreen() && action.onClick)
-                                }
-                              >
-                                <Button
-                                  variant="text"
-                                  size="sm"
-                                  onPress={() => {
-                                    if (action.isDisabled) return;
-
-                                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                    const value = action.onClick?.() as any;
-                                    if (value instanceof Promise) {
-                                      value.then(props.onClose).catch(() => {});
-                                    } else if (value !== false) {
-                                      props.onClose();
-                                    }
-                                  }}
-                                  isDisabled={
-                                    action.isDisabled || props.isDisabled
+                <Container
+                  data-component="dialog"
+                  data-part="root"
+                  data-fullscreen={fullscreen() || undefined}
+                  style={{
+                    // per-dialog sizes as variables, so custom CSS setting the
+                    // properties themselves still wins over them
+                    "--_dialog-min-width":
+                      props.minWidth && !fullscreen()
+                        ? `${props.minWidth}px`
+                        : undefined,
+                    "--_dialog-padding": props.padding
+                      ? `${props.padding}px`
+                      : undefined,
+                  }}
+                  fullscreen={fullscreen()}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Show when={props.icon}>
+                    <Icon data-component="dialog" data-part="icon">
+                      {props.icon}
+                    </Icon>
+                  </Show>
+                  <Switch>
+                    <Match when={props.title && !fullscreen()}>
+                      <Title
+                        data-component="dialog"
+                        data-part="title"
+                        withIcon={typeof props.icon !== "undefined"}
+                      >
+                        {props.title}
+                      </Title>
+                    </Match>
+                    <Match when={fullscreen()}>
+                      <div
+                        role="region"
+                        aria-labelledby={modalTitleId}
+                        class={fsDialogHeader()}
+                        data-component="dialog"
+                        data-part="header"
+                      >
+                        <Show when={hasCancel()}>
+                          <IconButton onPress={props.onClose}>
+                            <Symbol>close</Symbol>
+                          </IconButton>
+                        </Show>
+                        <Show when={props.title}>
+                          <h2
+                            class={typography({
+                              class: "headline",
+                              size: "small",
+                            })}
+                            id={modalTitleId}
+                            data-component="dialog"
+                            data-part="title"
+                          >
+                            {props.title}
+                          </h2>
+                        </Show>{" "}
+                        <Show when={props.actions && fullscreen()}>
+                          <Actions
+                            data-component="dialog"
+                            data-part="actions"
+                            fullscreen={fullscreen()}
+                          >
+                            <For each={props.actions}>
+                              {(action) => (
+                                <Show
+                                  when={
+                                    !fullscreen() ||
+                                    (fullscreen() && action.onClick)
                                   }
                                 >
-                                  {action.text}
-                                </Button>
-                              </Show>
-                            )}
-                          </For>
-                        </Actions>
-                      </Show>
-                    </div>
-                  </Match>
-                </Switch>
-                <ScrollContent fullscreen={fullscreen()}>
-                  <Content class={typography()} fullscreen={fullscreen()}>
-                    {props.children}
-                  </Content>
-                </ScrollContent>
-                <Show when={props.actions && !fullscreen()}>
-                  <Actions fullscreen={fullscreen()}>
-                    <For each={props.actions}>
-                      {(action) => (
-                        <Button
-                          variant="text"
-                          size="sm"
-                          onPress={() => {
-                            if (action.isDisabled) return;
+                                  <Button
+                                    data-component="dialog"
+                                    data-part="action"
+                                    variant="text"
+                                    size="sm"
+                                    onPress={() => {
+                                      if (action.isDisabled) return;
 
-                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                            const value = action.onClick?.() as any;
-                            if (value instanceof Promise) {
-                              value.then(props.onClose).catch(() => {});
-                            } else if (value !== false) {
-                              props.onClose();
-                            }
-                          }}
-                          isDisabled={action.isDisabled || props.isDisabled}
-                        >
-                          {action.text}
-                        </Button>
-                      )}
-                    </For>
-                  </Actions>
-                </Show>
-              </Container>
-            </Motion.div>
-          </Show>
-        </Presence>
-      </Dialog.Scrim>
+                                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                      const value = action.onClick?.() as any;
+                                      if (value instanceof Promise) {
+                                        value
+                                          .then(props.onClose)
+                                          .catch(() => {});
+                                      } else if (value !== false) {
+                                        props.onClose();
+                                      }
+                                    }}
+                                    isDisabled={
+                                      action.isDisabled || props.isDisabled
+                                    }
+                                  >
+                                    {action.text}
+                                  </Button>
+                                </Show>
+                              )}
+                            </For>
+                          </Actions>
+                        </Show>
+                      </div>
+                    </Match>
+                  </Switch>
+                  <ScrollContent fullscreen={fullscreen()}>
+                    <Content
+                      class={typography()}
+                      data-component="dialog"
+                      data-part="content"
+                      fullscreen={fullscreen()}
+                    >
+                      {props.children}
+                    </Content>
+                  </ScrollContent>
+                  <Show when={props.actions && !fullscreen()}>
+                    <Actions
+                      data-component="dialog"
+                      data-part="actions"
+                      fullscreen={fullscreen()}
+                    >
+                      <For each={props.actions}>
+                        {(action) => (
+                          <Button
+                            data-component="dialog"
+                            data-part="action"
+                            variant="text"
+                            size="sm"
+                            onPress={() => {
+                              if (action.isDisabled) return;
+
+                              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                              const value = action.onClick?.() as any;
+                              if (value instanceof Promise) {
+                                value.then(props.onClose).catch(() => {});
+                              } else if (value !== false) {
+                                props.onClose();
+                              }
+                            }}
+                            isDisabled={action.isDisabled || props.isDisabled}
+                          >
+                            {action.text}
+                          </Button>
+                        )}
+                      </For>
+                    </Actions>
+                  </Show>
+                </Container>
+              </Motion.div>
+            </Show>
+          </Presence>
+        </Dialog.Scrim>
+      </HookScope>
     </Portal>
   );
 }
@@ -221,7 +260,14 @@ Dialog.Scrim = (
   ]);
 
   return (
-    <Scrim {...remote} class="dialog_scrim" inert={!props.show}>
+    <Scrim
+      {...remote}
+      class="dialog_scrim"
+      data-component="dialog"
+      data-part="scrim"
+      data-state={props.show ? "open" : "closed"}
+      inert={!props.show}
+    >
       <ScrimSurface fullscreen={remote.fullscreen} {...local} />
     </Scrim>
   );
@@ -255,10 +301,13 @@ const Scrim = styled("div", {
     },
     dark: {
       true: {
-        "--background": "rgba(from var(--md-sys-color-scrim) r g b / 0.9)",
+        "--background":
+          "var(--dialog-scrim-dark, rgba(from var(--md-sys-color-scrim) r g b / 0.9))",
       },
       false: {
-        "--background": "rgba(from var(--md-sys-color-scrim) r g b / 0.32)",
+        // --_dialog-scrim-image (a banner, set inline) ends in a comma when set, adding an image layer
+        "--background":
+          "var(--_dialog-scrim-image,) var(--dialog-scrim, rgba(from var(--md-sys-color-scrim) r g b / 0.32))",
       },
     },
     fullscreen: {
@@ -322,16 +371,18 @@ const ScrimSurface = styled("div", {
 
 const Container = styled("div", {
   base: {
-    padding: "24px",
-    minWidth: "280px",
-    maxWidth: "560px",
-    borderRadius: "28px",
+    // --_dialog-* are the per-dialog minWidth / padding props
+    padding: "var(--_dialog-padding, var(--dialog-padding, 24px))",
+    minWidth: "var(--_dialog-min-width, var(--dialog-min-width, 280px))",
+    maxWidth: "var(--dialog-max-width, 560px)",
+    borderRadius: "var(--dialog-radius, 28px)",
 
     display: "flex",
     flexDirection: "column",
 
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-high)",
+    color: "var(--dialog-foreground, var(--md-sys-color-on-surface))",
+    background:
+      "var(--dialog-background, var(--md-sys-color-surface-container-high))",
   },
   variants: {
     fullscreen: {
@@ -341,7 +392,8 @@ const Container = styled("div", {
         maxWidth: "none",
         borderRadius: 0,
         overflow: "hidden",
-        padding: "0px",
+        // the padding prop applied in full screen too
+        padding: "var(--_dialog-padding, 0px)",
       },
       false: {},
     },
@@ -355,7 +407,7 @@ const Icon = styled("div", {
   base: {
     alignSelf: "center",
     marginBottom: "16px",
-    fill: "var(--md-sys-color-on-surface)",
+    fill: "var(--dialog-icon-color, var(--md-sys-color-on-surface))",
   },
 });
 
@@ -363,8 +415,9 @@ const fsDialogHeader = cva({
   base: {
     height: "3.5rem",
     marginLeft: "1rem",
-    background: "var(--md-sys-color-surface-container-high)",
-    color: "var(--md-sys-color-on-surface)",
+    background:
+      "var(--dialog-header-background, var(--md-sys-color-surface-container-high))",
+    color: "var(--dialog-header-foreground, var(--md-sys-color-on-surface))",
     display: "flex",
     gap: "1rem",
     alignItems: "center",
@@ -408,7 +461,8 @@ const ScrollContent = styled("div", {
 
 const Content = styled("div", {
   base: {
-    color: "var(--md-sys-color-on-surface-variant)",
+    color:
+      "var(--dialog-content-foreground, var(--md-sys-color-on-surface-variant))",
     flex: 1,
   },
   variants: {

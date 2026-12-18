@@ -36,12 +36,7 @@ export function UserProfileRolesModal(
             {(role) => (
               <Row align>
                 <RoleName>{role.name}</RoleName>
-                <RoleIcon
-                  style={{
-                    background:
-                      role.colour ?? "var(--md-sys-color-outline-variant)",
-                  }}
-                />
+                <RoleIcon style={{ "--role-color": role.colour }} />
               </Row>
             )}
           </For>
@@ -80,12 +75,7 @@ export function UserProfileRolesModal(
                 >
                   <Row align grow>
                     <RoleName>{role.name}</RoleName>
-                    <RoleIcon
-                      style={{
-                        background:
-                          role.colour ?? "var(--md-sys-color-outline-variant)",
-                      }}
-                    />
+                    <RoleIcon style={{ "--role-color": role.colour }} />
                   </Row>
                 </Checkbox>
               )}
@@ -112,5 +102,6 @@ const RoleIcon = styled("div", {
     height: "16px",
     aspectRatio: "1/1",
     borderRadius: "100%",
+    background: "var(--role-color, var(--md-sys-color-outline-variant))",
   },
 });
