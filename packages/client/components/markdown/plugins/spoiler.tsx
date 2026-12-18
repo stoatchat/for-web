@@ -14,13 +14,15 @@ const Spoiler = styled("span", {
   variants: {
     shown: {
       true: {
-        background: "var(--md-sys-color-inverse-on-surface)",
+        background:
+          "var(--spoiler-revealed-background, var(--md-sys-color-inverse-on-surface))",
       },
       false: {
         cursor: "pointer",
         userSelect: "none",
         color: "transparent",
-        background: "var(--md-sys-color-on-secondary-fixed-variant)",
+        background:
+          "var(--spoiler-background, var(--md-sys-color-on-secondary-fixed-variant))",
 
         "& *": {
           opacity: 0,
@@ -39,6 +41,9 @@ export function RenderSpoiler(props: {
 
   return (
     <Spoiler
+      data-component="markdown"
+      data-part="spoiler"
+      data-state={shown() ? "shown" : "hidden"}
       shown={shown()}
       onClick={props.disabled ? undefined : () => setShown(true)}
     >
