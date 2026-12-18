@@ -69,6 +69,8 @@ see the [design token reference](../components/ui/themes/reference.md) instead.
 The colours chosen in **Appearance** settings are written to a plain `:root` rule in a
 stylesheet (not inline styles), and your CSS loads after it, so your `:root` values
 win. If your theme only sets some roles, the others still follow the user's settings.
+Use `:root` rather than `html`: an `html` selector is less specific, so the app's
+`:root` rule beats it.
 
 #### Light and dark palettes
 
@@ -130,6 +132,35 @@ can read them but you shouldn't set them:
 To change how role-coloured names look, set `--message-author-color` or
 `--member-list-name-color`. These, and `--coloured-text-color`, only take solid
 colours: a gradient only shows on names whose role already has one.
+
+#### See-through surfaces
+
+To show a background image behind the app, put it on the app root and make the
+surfaces above it transparent or translucent. Each of these paints its own background:
+
+```css
+[data-component="app"][data-part="root"] {
+  background: url("https://example.com/wallpaper.jpg") center / cover;
+}
+
+:root {
+  --app-background: transparent; /* behind the server list and sidebar */
+  --app-content-background: rgb(0 0 0 / 40%); /* the chat area */
+  /* below the chat on phones */
+  --app-content-inset-background: rgb(0 0 0 / 40%);
+  --channel-list-background: rgb(0 0 0 / 25%);
+  --header-secondary-background: transparent; /* the server name header */
+}
+```
+
+Server channel lists also have `--channel-list-category-background`, transparent by
+default, and `--channel-list-category-dragged-background` for a category while it's
+being dragged, which needs to stay solid to be readable.
+
+On phones, `--app-content-inset-background` colours the strip behind the home
+indicator below the chat. Leave it out and that strip stays opaque. The area behind
+the status bar follows `--app-background` or `--app-content-background`, depending on
+whether the sidebar or the chat is showing.
 
 ### 3. Selector hooks
 
