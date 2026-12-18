@@ -62,3 +62,20 @@ Two transition speeds are specified (in format, `<time> <easing>`):
 
 - Fast: `var(--transitions-fast)`
 - Medium: `var(--transitions-medium)`
+
+## Message and avatar sizing
+
+These follow the user's **Appearance** settings. A theme that sets them replaces
+the user's choice.
+
+| Token                     | Setting               | Used for                                      |
+| ------------------------- | --------------------- | --------------------------------------------- |
+| `--message-size`          | Message Size          | Message text and the composer's font size     |
+| `--message-group-spacing` | Message Group Spacing | Space between groups of messages              |
+| `--avatar-radius`         | Profile Picture shape | Corner radius of profile pictures, e.g. `15%` |
+
+## Emoji
+
+- `var(--emoji-size)`: emoji in text, `1.4em` by default
+- `var(--emoji-size-medium)`: messages made only of several emoji, `48px`
+- `var(--emoji-size-large)`: messages made of a single emoji, `96px`
