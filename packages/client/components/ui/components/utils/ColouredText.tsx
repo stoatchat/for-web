@@ -12,9 +12,12 @@ import { css } from "styled-system/css";
  *   doesn't inherit it), e.g. message authors from --message-author-color
  * - --coloured-text-color
  * - the given colour
+ * - --_coloured-text-default, set by a host the same way as the override,
+ *   for text without a colour of its own
+ * - the inherited colour
  *
- * Hosts should set the override to the theme variable alone, without
- * fallbacks, so that it's left unset when the theme doesn't set it.
+ * Hosts should set these to the theme variable alone, without fallbacks, so
+ * that they're left unset when the theme doesn't set it.
  *
  * Overrides must be solid colours. Whether the text is painted with `color`
  * or as a clipped background follows the given colour, which CSS can't see,
@@ -50,7 +53,8 @@ const override = {
  * Plain colours
  */
 const solid = css(override, {
-  color: "var(--_coloured-text-solid, var(--role-color))",
+  color:
+    "var(--_coloured-text-solid, var(--role-color, var(--_coloured-text-default)))",
 });
 
 /**
