@@ -24,6 +24,12 @@ body {
   inherits: false;
 }
 
+/* The override above or --coloured-text-color, set by ColouredText itself */
+@property --_coloured-text-solid {
+  syntax: "*";
+  inherits: false;
+}
+
 /* Usable area after safe areas, also for #floating */
 :root {
   --inset-top: env(safe-area-inset-top);
