@@ -141,6 +141,17 @@ const IGNORED_VARIABLE_PREFIXES = [
   // private plumbing, e.g. --_message-author-color
   "--_",
 ];
+/**
+ * Variables read without a fallback, var(--name), into private plumbing, e.g.
+ * `"--_coloured-text-override": "var(--message-author-color)"`, so that the
+ * plumbing can tell whether they're set. Keyed by the private property, this
+ * describes what's used when the variable isn't set.
+ */
+const PLUMBED_FALLBACKS = {
+  "--_coloured-text-override": "`--coloured-text-color`, then the role colour",
+  "--_coloured-text-solid": "the role colour",
+  "--_coloured-text-default": "the inherited colour",
+};
 const IGNORED_VARIABLES = new Set([
   "--start-number",
   "--cm-left-padding",
@@ -357,6 +368,15 @@ function fallbackVariables(text) {
     });
   }
   return found;
+}
+
+/**
+ * Pull every var(--name) without a fallback out of a string
+ * @param {string} text Text
+ * @returns {string[]} Variable names
+ */
+function bareVariables(text) {
+  return [...text.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((m) => m[1]);
 }
 
 /**
@@ -581,15 +601,42 @@ function scanFile(source, hooks, variables, files) {
       ts.isTemplateMiddle(node) ||
       ts.isTemplateTail(node)
     ) {
-      for (const { name, fallback } of fallbackVariables(node.text)) {
-        if (!isThemeable(name)) continue;
+      const add = (name, fallback, described) => {
+        if (!isThemeable(name)) return;
         const entry = variables.get(name) ?? {
           fallbacks: new Set(),
+          described: new Set(),
           locations: new Set(),
         };
-        entry.fallbacks.add(fallback);
+        // a fallback to private plumbing alone, e.g. var(--_x), means
+        // nothing to a theme, so only the location is listed
+        if (!/^var\(\s*--_[\w-]+\s*\)$/.test(fallback))
+          entry[described ? "described" : "fallbacks"].add(fallback);
         entry.locations.add(location(node));
         variables.set(name, entry);
+      };
+
+      for (const { name, fallback } of fallbackVariables(node.text))
+        add(name, fallback, false);
+
+      // a theme variable fed into private plumbing, e.g.
+      // { "--_coloured-text-override": "var(--message-author-color)" }
+      const property =
+        ts.isPropertyAssignment(node.parent) &&
+        node.parent.initializer === node &&
+        ts.isStringLiteral(node.parent.name)
+          ? node.parent.name.text
+          : undefined;
+      if (property?.startsWith("--_")) {
+        for (const name of bareVariables(node.text)) {
+          if (!isThemeable(name)) continue;
+          const described = PLUMBED_FALLBACKS[property];
+          if (!described)
+            throw new Error(
+              `${location(node)}: ${name} is fed into ${property}, add it to PLUMBED_FALLBACKS`,
+            );
+          add(name, described, true);
+        }
       }
     }
 
@@ -1218,9 +1265,10 @@ function render(hooks, variables) {
     a.localeCompare(b),
   )) {
     lines.push(
-      `| \`${name}\` | ${codeList(entry.fallbacks)} | ${sortLocations(
-        entry.locations,
-      ).join("<br>")} |`,
+      `| \`${name}\` | ${[
+        ...(entry.fallbacks.size ? [codeList(entry.fallbacks)] : []),
+        ...[...entry.described].sort().map(cell),
+      ].join(", ")} | ${sortLocations(entry.locations).join("<br>")} |`,
     );
   }
 
@@ -1253,10 +1301,9 @@ addScopedParts(hooks);
 
 // a variable read with different fallbacks will look different per surface
 for (const [name, entry] of variables) {
-  if (entry.fallbacks.size > 1)
-    console.warn(
-      `[theming] ${name} has ${entry.fallbacks.size} different fallbacks`,
-    );
+  const count = entry.fallbacks.size + entry.described.size;
+  if (count > 1)
+    console.warn(`[theming] ${name} has ${count} different fallbacks`);
 }
 
 await mkdir(dirname(outputFile), { recursive: true });
