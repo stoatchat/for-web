@@ -13,10 +13,13 @@ import { css } from "styled-system/css";
  * - --coloured-text-color
  * - the given colour
  *
+ * Hosts should set the override to the theme variable alone, without
+ * fallbacks, so that it's left unset when the theme doesn't set it.
+ *
  * Overrides must be solid colours. Whether the text is painted with `color`
  * or as a clipped background follows the given colour, which CSS can't see,
  * so a gradient override on a solid or uncoloured role would be dropped.
- * A solid override works on gradient roles too.
+ * A solid override replaces a gradient role entirely.
  */
 export function ColouredText(props: {
   colour?: string;
@@ -36,20 +39,31 @@ export function ColouredText(props: {
 }
 
 /**
+ * Overrides, unset when neither is set
+ */
+const override = {
+  "--_coloured-text-solid":
+    "var(--_coloured-text-override, var(--coloured-text-color))",
+};
+
+/**
  * Plain colours
  */
-const solid = css({
-  color:
-    "var(--_coloured-text-override, var(--coloured-text-color, var(--role-color)))",
+const solid = css(override, {
+  color: "var(--_coloured-text-solid, var(--role-color))",
 });
 
 /**
  * Gradients, painted through the text
+ *
+ * When overridden, the text is painted with `color` instead. Appending the
+ * override to the gradient and `text` makes those declarations invalid, which
+ * resets them, while it's empty (and they're valid) when nothing is set.
  */
-const gradient = css({
-  background:
-    "var(--_coloured-text-override, var(--coloured-text-color, var(--role-color)))",
-  backgroundClip: "text",
-  WebkitTextFillColor: "transparent",
+const gradient = css(override, {
+  color: "var(--_coloured-text-solid)",
+  backgroundImage: "var(--role-color) var(--_coloured-text-solid, )",
+  backgroundClip: "text var(--_coloured-text-solid, )",
+  WebkitTextFillColor: "var(--_coloured-text-solid, transparent)",
   textDecoration: "none",
 });
