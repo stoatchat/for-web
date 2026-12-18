@@ -511,8 +511,15 @@ const CategorySection = styled("div", {
     flexDirection: "column",
     paddingBlock: "var(--gap-sm)",
     borderRadius: "var(--borderRadius-sm)",
-    background:
-      "var(--channel-list-category-background, var(--md-sys-color-surface-container-low))",
+    // the list behind already paints the surface, so themes only need to
+    // change --channel-list-background
+    background: "var(--channel-list-category-background, transparent)",
+
+    // the dragged copy is moved out of the list, so it needs its own surface
+    "&[data-dragged]": {
+      background:
+        "var(--channel-list-category-dragged-background, var(--md-sys-color-surface-container-low))",
+    },
 
     "&:first-child": {
       paddingTop: 0,
