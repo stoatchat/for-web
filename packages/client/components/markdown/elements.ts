@@ -131,25 +131,22 @@ export const orderedList = styled("ol", {
 export const blockquote = styled("blockquote", {
   base: {
     margin: "var(--gap-sm) 0",
-    padding: "var(--gap-sm) var(--gap-md)",
-    borderRadius: "var(--borderRadius-sm)",
-    borderInlineStart: "var(--gap-sm) solid var(--border)",
-
-    "&, & > blockquote > blockquote": {
-      color: "var(--md-sys-color-on-secondary-container)",
-      background: "var(--md-sys-color-secondary-container)",
-      "--border": "var(--md-sys-color-secondary)",
-    },
-
-    "& > blockquote, & > blockquote > blockquote > blockquote": {
-      color: "var(--md-sys-color-on-tertiary-container)",
-      background: "var(--md-sys-color-tertiary-container)",
-      "--border": "var(--md-sys-color-tertiary)",
-    },
-
-    "& blockquote": {
-      borderBlock: "1px solid var(--border)",
-      borderInlineEnd: "1px solid var(--border)",
+    paddingInlineStart: "calc(var(--gap-md) * 2)",
+    paddingBlock: "4px",
+    paddingInlineEnd: "var(--gap-md)",
+    position: "relative",
+    overflow: "clip",
+    "&::before": {
+      display: "block",
+      position: "absolute",
+      content: "''",
+      flexShrink: 0,
+      top: "50%",
+      insetInlineStart: 0,
+      transform: "translateY(-50%)",
+      height: "calc(100% + (var(--gap-sm) * 2))",
+      width: "2px",
+      backgroundColor: "currentColor",
     },
   },
 });
