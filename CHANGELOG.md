@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.2](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.19.1...stoat-for-web-v0.19.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* titlebar update indicator bleeding through on web ([#1920](https://github.com/stoatchat/for-web/issues/1920)) ([1ed6f2b](https://github.com/stoatchat/for-web/commit/1ed6f2bc3e5303f78c98092b0049005638ccf4d2))
+
 ## [0.19.1](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.19.0...stoat-for-web-v0.19.1) (2026-12-17)
 
 
