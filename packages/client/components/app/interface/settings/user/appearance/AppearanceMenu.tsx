@@ -12,6 +12,7 @@ import {
 } from "@revolt/markdown/emoji/UnicodeEmoji";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
+import { CUSTOM_CSS_MAX_LENGTH } from "@revolt/state/stores/Theme";
 import {
   Avatar,
   Button,
@@ -21,11 +22,14 @@ import {
   IconButton,
   MenuItem,
   MessageContainer,
+  Notice,
   Row,
   Slider2,
   Symbol,
   Text,
+  TextField,
 } from "@revolt/ui";
+import { exitSafeMode, isSafeMode } from "@revolt/ui/themes";
 import {
   FONT_KEYS,
   FONTS,
@@ -488,6 +492,57 @@ export function AppearanceMenu() {
           </For>
         </FloatingSelect>
       </Column>
+
+      <Column>
+        <Text class="title" size="small">
+          <Trans>Custom CSS</Trans>
+        </Text>
+
+        <Show when={isSafeMode}>
+          <Notice icon="shield">
+            <Trans>
+              Safe mode is on, so your custom CSS is not applied. You can still
+              edit it below.
+            </Trans>{" "}
+            <button
+              type="button"
+              class={inlineLink}
+              onClick={() => exitSafeMode(state)}
+            >
+              <Trans>Exit safe mode</Trans>
+            </button>
+          </Notice>
+        </Show>
+
+        <Notice icon="warning">
+          <Trans>
+            Only use CSS you trust. Custom CSS can load content from other
+            websites, which can reveal your IP address and details about what is
+            on screen, and it can hide or change parts of the app. If something
+            breaks, add ?safe to the end of the address to load without it.
+          </Trans>
+        </Notice>
+
+        <Checkbox
+          checked={state.theme.customCssEnabled}
+          onChange={state.theme.toggleCustomCss}
+        >
+          <Trans>Apply custom CSS</Trans>
+        </Checkbox>
+
+        <TextField
+          variant="outlined"
+          label={t`Custom CSS`}
+          rows={12}
+          maxlength={CUSTOM_CSS_MAX_LENGTH}
+          spellcheck={false}
+          autocapitalize="none"
+          autocorrect="off"
+          value={state.theme.customCss}
+          oninput={(e) => (state.theme.customCss = e.currentTarget.value)}
+          class={css({ fontFamily: "var(--fonts-monospace)" })}
+        />
+      </Column>
     </Column>
   );
 }
@@ -535,4 +590,15 @@ const MessagePreview = styled("div", {
     padding: "var(--gap-md)",
     gap: "var(--message-group-spacing)",
   },
+});
+
+const inlineLink = css({
+  display: "inline",
+  padding: 0,
+  border: "none",
+  background: "none",
+  font: "inherit",
+  color: "var(--md-sys-color-primary)",
+  textDecoration: "underline",
+  cursor: "pointer",
 });

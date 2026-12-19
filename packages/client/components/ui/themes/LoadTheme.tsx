@@ -1,4 +1,4 @@
-import { createEffect, createMemo } from "solid-js";
+import { createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
@@ -10,16 +10,27 @@ import {
   createStoatWebVariables,
 } from ".";
 import { SlideState } from "../components/navigation/SlideDrawer";
+import { CustomCss } from "./CustomCss";
 import { Masks } from "./Masks";
 import { FONTS, MONOSPACE_FONTS } from "./fonts";
 import { legacyThemeUnsetShim } from "./legacyThemeGeneratorCode";
 
 /**
  * Component for loading theme variables into root
+ *
+ * Variables are written to an unlayered `:root` rule in a style element rather
+ * than as inline styles, so that custom CSS placed after it can override them.
  */
 export function LoadTheme() {
   const state = useState();
   const { lifecycle } = useClientLifecycle();
+
+  const themeStyle = document.createElement("style");
+  themeStyle.id = "stoat-theme";
+  document.head.appendChild(themeStyle);
+  onCleanup(() => themeStyle.remove());
+
+  const [background, setBackground] = createSignal<string>();
 
   const bannerShown = createMemo(() =>
     [
@@ -53,15 +64,33 @@ export function LoadTheme() {
     };
   });
 
-  //Load fonts & update CSS props on body
+  //Load fonts
   createEffect(() => {
     FONTS[state.theme.interfaceFont].load();
     MONOSPACE_FONTS[state.theme.monospaceFont].load();
-
-    const cssProps = getCssProps();
-    for (const [key, value] of Object.entries(cssProps))
-      document.body.style.setProperty(key, value);
   });
+
+  createEffect(() => {
+    const declarations = Object.entries(getCssProps())
+      .map(([key, value]) => `${key}:${value};`)
+      .join("");
+
+    const colorScheme = state.theme.activeTheme.darkMode ? "dark" : "light";
+    const bg = background();
+
+    themeStyle.textContent =
+      `:root{${declarations}color-scheme:${colorScheme};` +
+      (bg ? `background:${bg};}body{background:${bg};}` : "}");
+  });
+
+  //Expose light/dark to custom CSS as :root[data-theme-mode="light|dark"]
+  createEffect(() => {
+    document.documentElement.dataset.themeMode = state.theme.activeTheme
+      .darkMode
+      ? "dark"
+      : "light";
+  });
+  onCleanup(() => delete document.documentElement.dataset.themeMode);
 
   //Set PWA theme color
   let settledShown = false;
@@ -104,17 +133,13 @@ export function LoadTheme() {
           : "--md-sys-color-surface-container-high"
       ];
     // iOS takes the status bar from the background colour, gradients don't count
-    document.documentElement.style.background =
-      document.body.style.background = `linear-gradient(${top} 50%, ${bottom} 50%) ${top}`;
+    setBackground(`linear-gradient(${top} 50%, ${bottom} 50%) ${top}`);
   });
 
-  //Match system UI (keyboard, form controls) to the theme
-  createEffect(() => {
-    document.documentElement.style.colorScheme = state.theme.activeTheme
-      .darkMode
-      ? "dark"
-      : "light";
-  });
-
-  return <Masks />;
+  return (
+    <>
+      <Masks />
+      <CustomCss />
+    </>
+  );
 }
