@@ -459,6 +459,7 @@ export function MessageComposition(props: Props) {
           !readOnly()
         }
         timeoutActive={isTimedOut()}
+        systemActive={props.channel.recipient?.isSystem}
         previewActive={
           readOnly() && props.channel.havePermission("SendMessage")
         }

@@ -388,7 +388,8 @@ export function MessageContextMenu(props: {
         </Show>
         <Show
           when={
-            props.message!.channel?.type === "DirectMessage" ||
+            (props.message!.channel?.type === "DirectMessage" &&
+              !props.message!.channel.recipient?.isSystem) ||
             props.message!.channel?.havePermission("ManageMessages")
           }
         >

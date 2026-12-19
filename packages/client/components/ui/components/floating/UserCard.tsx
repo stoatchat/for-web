@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/solid/macro";
 import { useQuery } from "@tanstack/solid-query";
 import { JSX, onMount, Show } from "solid-js";
 import { cva } from "styled-system/css";
@@ -35,6 +36,7 @@ export function UserCard(
 ) {
   const { isMobile } = useDevice();
   const { openModal } = useModals();
+  const { t } = useLingui();
   const query = useQuery(() => ({
     queryKey: ["profile", props.user.id],
     queryFn: () => props.user.fetchProfile(),
@@ -78,7 +80,14 @@ export function UserCard(
           <Show when={props.bot}>
             <Profile.Owner bot={props.bot!} />
           </Show>
-          <Profile.Bio content={query.data?.content} onClick={openFull} />
+          <Profile.Bio
+            content={
+              props.user.isSystem
+                ? t`Automated messages from the platform.`
+                : query.data?.content
+            }
+            onClick={openFull}
+          />
         </Grid>
       </div>
     </Show>

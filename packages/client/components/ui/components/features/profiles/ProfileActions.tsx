@@ -57,7 +57,13 @@ export function ProfileActions(props: {
 
   return (
     <Actions width={props.width}>
-      <Show when={props.user.relationship === "None" && !props.user.bot}>
+      <Show
+        when={
+          props.user.relationship === "None" &&
+          !props.user.bot &&
+          !props.user.isSystem
+        }
+      >
         <Button onPress={() => props.user.addFriend()}>Add Friend</Button>
       </Show>
       <Show when={props.user.relationship === "Incoming"}>

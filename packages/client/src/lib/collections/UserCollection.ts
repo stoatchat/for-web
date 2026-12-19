@@ -16,13 +16,15 @@ export class UserCollection extends ClassCollection<User, HydratedUser> {
   constructor(client: Client) {
     super(client);
 
+    // Stand-in until Ready sends the real user, partial so it gets replaced
     const SYSTEM_ID = "0".repeat(26);
-    this.getOrCreate(SYSTEM_ID, {
+    this.create(SYSTEM_ID, "user", new User(this, SYSTEM_ID), client, {
       _id: SYSTEM_ID,
-      username: "Revolt",
+      username: "Stoat",
       discriminator: "0000",
       online: true,
       relationship: "None",
+      partial: true,
     });
   }
 
