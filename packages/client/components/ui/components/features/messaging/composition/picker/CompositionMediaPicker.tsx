@@ -53,7 +53,7 @@ interface Props {
 }
 
 export const CompositionMediaPickerContext = createContext(
-  null as unknown as Pick<Props, "onMessage" | "onTextReplacement">,
+  null as unknown as Pick<Props, "onMessage" | "onTextReplacement" | "channel">,
 );
 
 export function CompositionMediaPicker(props: Props) {
