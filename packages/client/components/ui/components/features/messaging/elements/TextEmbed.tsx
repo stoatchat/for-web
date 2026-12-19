@@ -167,7 +167,8 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
             <Match
               when={
                 (props.embed as WebsiteEmbed).specialContent?.type &&
-                (props.embed as WebsiteEmbed).specialContent?.type !== "None"
+                (props.embed as WebsiteEmbed).specialContent?.type !== "None" &&
+                (props.embed as WebsiteEmbed).embedURL
               }
             >
               <SpecialEmbed embed={props.embed as WebsiteEmbed} />
