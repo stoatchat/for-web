@@ -519,7 +519,8 @@ export function AppearanceMenu() {
             Only use CSS you trust. Custom CSS can load content from other
             websites, which can reveal your IP address and details about what is
             on screen, and it can hide or change parts of the app. If something
-            breaks, add ?safe to the end of the address to load without it.
+            breaks, reload or restart the app three times within a minute to
+            turn it off.
           </Trans>
         </Notice>
 
