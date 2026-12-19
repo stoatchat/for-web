@@ -50,6 +50,7 @@ export function Titlebar() {
           initial={{ height: 0 }}
           animate={{ height: "29px" }}
           exit={{ height: 0 }}
+          style={{ overflow: "hidden" }}
         >
           <Base disconnected={isDisconnected()}>
             <Title
