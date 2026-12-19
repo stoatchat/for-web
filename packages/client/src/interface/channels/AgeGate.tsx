@@ -1,6 +1,7 @@
 import { JSXElement, Match, Suspense, Switch } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
+import { Channel } from "@stoat/lib";
 import { useQuery } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
 
@@ -16,19 +17,13 @@ type GeoBlock = {
 /**
  * Age gate filter for any content
  */
-export function AgeGate(props: {
-  enabled: boolean;
-  contentId: string;
-  contentName: string;
-  contentType: "channel";
-  children: JSXElement;
-}) {
+export function AgeGate(props: { channel: Channel; children: JSXElement }) {
   const state = useState();
 
   const confirmed = () =>
     state.layout.getSectionState(LAYOUT_SECTIONS.MATURE, false);
   const allowed = () =>
-    state.layout.getSectionState(props.contentId + "-nsfw", false);
+    state.layout.getSectionState(props.channel.id + "-nsfw", false);
 
   const geoQuery = useQuery(() => ({
     queryKey: ["geoblock"],
@@ -48,7 +43,7 @@ export function AgeGate(props: {
       <Switch fallback={props.children}>
         <Match
           when={
-            props.enabled &&
+            props.channel.mature &&
             (geoQuery.isLoading ||
               geoQuery.error ||
               (geoQuery.data && geoQuery.data.isAgeRestrictedGeo))
@@ -59,7 +54,7 @@ export function AgeGate(props: {
               warning
             </Symbol>
             <Text class="headline" size="large">
-              {props.contentName}
+              {"#" + props.channel.name}
             </Text>
 
             <Text class="body" size="large">
@@ -78,13 +73,13 @@ export function AgeGate(props: {
             </Button>
           </Base>
         </Match>
-        <Match when={props.enabled && (!confirmed() || !allowed())}>
+        <Match when={props.channel.mature && (!confirmed() || !allowed())}>
           <Base>
             <Symbol type="rounded" size={128}>
               warning
             </Symbol>
             <Text class="headline" size="large">
-              {props.contentName}
+              {"#" + props.channel.name}
             </Text>
 
             <Text class="body" size="large">
@@ -93,10 +88,7 @@ export function AgeGate(props: {
 
             <Confirmation>
               <Checkbox
-                checked={state.layout.getSectionState(
-                  LAYOUT_SECTIONS.MATURE,
-                  false,
-                )}
+                checked={confirmed()}
                 onChange={() =>
                   state.layout.toggleSectionState(LAYOUT_SECTIONS.MATURE, false)
                 }
@@ -112,9 +104,10 @@ export function AgeGate(props: {
               </Button>
               <Button
                 variant="filled"
+                isDisabled={!confirmed()}
                 onPress={() =>
                   confirmed() &&
-                  state.layout.setSectionState(props.contentId + "-nsfw", true)
+                  state.layout.setSectionState(props.channel.id + "-nsfw", true)
                 }
               >
                 <Trans>Enter Channel</Trans>
@@ -135,6 +128,7 @@ const Base = styled("div", {
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    textAlign: "center",
     padding: "var(--gap-lg)",
     userSelect: "none",
     overflowY: "auto",
