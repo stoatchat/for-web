@@ -4,7 +4,7 @@ import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
-import { Avatar, Column, Dialog, DialogProps, Searchbar } from "@revolt/ui";
+import { Avatar, Dialog, DialogProps, Searchbar } from "@revolt/ui";
 
 import { getChannelIcon } from "@revolt/common";
 import { useState } from "@revolt/state";
@@ -217,108 +217,106 @@ export function QuickSwitchModal(
       onClose={props.onClose}
       padding={12}
       minWidth={480}
+      minHeight={360}
+      hasScroll={true}
     >
-      <Column gap="none">
-        <PaddedTop onKeyDown={onKeyDown}>
-          <Searchbar
-            ref={(el) => (searchRef = el)}
-            value={query()}
-            onInput={setQuery}
-            placeholder={t`Where would you like to go?`}
-            leadingIcon={<Symbol size={20}>search</Symbol>}
-          />
-        </PaddedTop>
+      <PaddedTop onKeyDown={onKeyDown}>
+        <Searchbar
+          ref={(el) => (searchRef = el)}
+          value={query()}
+          onInput={setQuery}
+          placeholder={t`Where would you like to go?`}
+          leadingIcon={<Symbol size={20}>search</Symbol>}
+        />
+      </PaddedTop>
 
-        <Show when={!results().length}>
-          <EmptyState>
-            <Show when={query()} fallback={<Trans>No recent channels</Trans>}>
-              <Trans>No results</Trans>
-            </Show>
-          </EmptyState>
-        </Show>
+      <Show when={!results().length}>
+        <EmptyState>
+          <Show when={query()} fallback={<Trans>No recent channels</Trans>}>
+            <Trans>No results</Trans>
+          </Show>
+        </EmptyState>
+      </Show>
 
-        <Show when={!query() && results().length}>
-          <SectionLabel>
-            <Trans>PREVIOUS CHANNELS</Trans>
-          </SectionLabel>
-        </Show>
+      <Show when={!query() && results().length}>
+        <SectionLabel>
+          <Trans>PREVIOUS CHANNELS</Trans>
+        </SectionLabel>
+      </Show>
 
-        <Show when={results().length}>
-          <ResultList id="search-results" role="listbox">
-            <For each={results()}>
-              {(result, i) => (
-                <Row
-                  id={`search-opt-${i()}`}
-                  role="option"
-                  aria-label={rowAriaLabel(result)}
-                  aria-selected={selected() === i()}
-                  data-selected={selected() === i()}
-                  onMouseMove={() => setSelected(i())}
-                  onClick={() => select(result)}
-                >
-                  {result.type === "server" ? (
-                    <>
+      <Show when={results().length}>
+        <ResultList id="search-results" role="listbox">
+          <For each={results()}>
+            {(result, i) => (
+              <Row
+                id={`search-opt-${i()}`}
+                role="option"
+                aria-label={rowAriaLabel(result)}
+                aria-selected={selected() === i()}
+                data-selected={selected() === i()}
+                onMouseMove={() => setSelected(i())}
+                onClick={() => select(result)}
+              >
+                {result.type === "server" ? (
+                  <>
+                    <Avatar
+                      size={24}
+                      src={result.server.iconURL}
+                      fallback={result.server.name}
+                    />
+                    <RowText>
+                      <RowLabel>{result.server.name}</RowLabel>
+                    </RowText>
+                  </>
+                ) : (
+                  <>
+                    <Show
+                      when={isDM(result.channel)}
+                      fallback={
+                        <Symbol size={24}>
+                          {getChannelIcon(result.channel)}
+                        </Symbol>
+                      }
+                    >
                       <Avatar
                         size={24}
-                        src={result.server.iconURL}
-                        fallback={result.server.name}
+                        src={result.channel.iconURL}
+                        fallback={channelLabel(result.channel)}
                       />
-                      <RowText>
-                        <RowLabel>{result.server.name}</RowLabel>
-                      </RowText>
-                    </>
-                  ) : (
-                    <>
-                      <Show
-                        when={isDM(result.channel)}
-                        fallback={
-                          <Symbol size={24}>
-                            {getChannelIcon(result.channel)}
-                          </Symbol>
-                        }
-                      >
-                        <Avatar
-                          size={24}
-                          src={result.channel.iconURL}
-                          fallback={channelLabel(result.channel)}
-                        />
+                    </Show>
+                    <RowText>
+                      <RowLabel>{channelLabel(result.channel)}</RowLabel>
+                      <Show when={dmUsername(result.channel)}>
+                        <RowUsername>{dmUsername(result.channel)}</RowUsername>
                       </Show>
-                      <RowText>
-                        <RowLabel>{channelLabel(result.channel)}</RowLabel>
-                        <Show when={dmUsername(result.channel)}>
-                          <RowUsername>
-                            {dmUsername(result.channel)}
-                          </RowUsername>
-                        </Show>
-                        <Show when={channelCategory(result.channel)}>
-                          <RowCategory>
-                            {channelCategory(result.channel)}
-                          </RowCategory>
-                        </Show>
-                      </RowText>
-                      <Show when={result.channel.server?.name}>
-                        <RowServer>{result.channel.server?.name}</RowServer>
+                      <Show when={channelCategory(result.channel)}>
+                        <RowCategory>
+                          {channelCategory(result.channel)}
+                        </RowCategory>
                       </Show>
-                    </>
-                  )}
-                </Row>
-              )}
-            </For>
-          </ResultList>
-        </Show>
+                    </RowText>
+                    <Show when={result.channel.server?.name}>
+                      <RowServer>{result.channel.server?.name}</RowServer>
+                    </Show>
+                  </>
+                )}
+              </Row>
+            )}
+          </For>
+        </ResultList>
+      </Show>
 
-        <Protip>
-          <ProtipLabel>
-            <Trans>Pro tip:</Trans>
-          </ProtipLabel>
-          <span>
-            <Trans>
-              Start searches with <Kbd>@</Kbd> <Kbd>#</Kbd> <Kbd>!</Kbd>{" "}
-              <Kbd>*</Kbd> to narrow results.
-            </Trans>
-          </span>
-        </Protip>
-      </Column>
+      <Protip>
+        <ProtipLabel>
+          <Trans>Pro tip:</Trans>
+        </ProtipLabel>
+        <span>
+          <Trans>
+            Start searches with <Kbd>@</Kbd> <Kbd>#</Kbd> <Kbd>!</Kbd>{" "}
+            <Kbd>*</Kbd> to narrow results.
+          </Trans>
+        </span>
+      </Protip>
     </Dialog>
   );
 }
@@ -344,7 +342,6 @@ const ResultList = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    maxHeight: "360px",
     overflowY: "auto",
     paddingBottom: "8px",
     scrollbarWidth: "thin",

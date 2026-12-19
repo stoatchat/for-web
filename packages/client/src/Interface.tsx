@@ -18,6 +18,7 @@ import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { NotificationsWorker } from "@revolt/client/NotificationsWorker";
 import { useModals } from "@revolt/modal";
+import { isSharing, setPendingShare } from "@revolt/modal/modals/ShareToModal";
 import {
   Navigate,
   paramsFromPathname,
@@ -61,8 +62,12 @@ const Interface = (props: { children: JSX.Element }) => {
   });
 
   createEffect(() => {
-    if (!isLoggedIn() && !isSwapping()) {
+    const shareHash = location.hash === "#share";
+    if (isLoggedIn()) {
+      if (shareHash || isSharing()) openModal({ type: "share_to" });
+    } else if (!isSwapping()) {
       state.auth.setNextPath(pathname);
+      if (shareHash) setPendingShare();
     }
   });
 
