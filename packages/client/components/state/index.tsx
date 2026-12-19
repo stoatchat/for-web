@@ -21,6 +21,7 @@ import { SlideDrawer } from "@revolt/ui/components/navigation/SlideDrawer";
 import { AbstractStore, Store } from "./stores";
 import { Auth, TypeAuth } from "./stores/Auth";
 import { Draft } from "./stores/Draft";
+import { Encrypted } from "./stores/Encrypted";
 import { Experiments } from "./stores/Experiments";
 import { Favourites } from "./stores/Favourites";
 import { Keybinds } from "./stores/Keybinds";
@@ -102,6 +103,7 @@ export class State {
   theme = new Theme(this);
   voice = new Voice(this);
   sounds = new Sounds(this);
+  e2e = new Encrypted(this);
 
   /**
    * Iterate over all available stores

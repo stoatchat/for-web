@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Build WASM bundle"
+
+wasm-pack build packages/client/wasm --target web --release

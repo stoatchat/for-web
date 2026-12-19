@@ -6,6 +6,7 @@ declare let self: ServiceWorkerGlobalScope;
 interface ChannelPartial {
   channel_type: string;
   name?: string;
+  e2e?: boolean;
 }
 
 interface StoatPushNotification {
@@ -41,6 +42,10 @@ self.addEventListener("push", (event) => {
   //Redirect instance URL
   const url = notif.url && new URL(notif.url);
   notif.url = `${root}${url ? `/i/${url.host}${url.pathname}/` : "/app"}#uid=${userId}`;
+
+  if (notif.channel?.e2e) {
+    notif.body = "Sent an encrypted message";
+  }
 
   event.waitUntil(
     self.registration.showNotification(notif.title, {

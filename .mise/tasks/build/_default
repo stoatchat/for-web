@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Build web"
 #MISE depends=["install:assets", "lingui:compile"]
-#MISE wait_for=["build:deps"]
+#MISE wait_for=["build:deps", "build:wasm"]
 set -e
 
 # plugin-legacy's polyfill detection needs more than Node's default heap
