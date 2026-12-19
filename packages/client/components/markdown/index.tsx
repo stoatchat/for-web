@@ -29,6 +29,7 @@ import {
   mentionHandler,
   remarkMentions,
 } from "./plugins/mentions";
+import { remarkStrictBlockQuote } from "./plugins/micromarkStrictBlockquote";
 import { remarkLinkify } from "./plugins/remarkLinkify";
 import {
   RenderSpoiler,
@@ -213,6 +214,7 @@ const replyComponents = () => ({
  */
 export const unifiedPipeline = unified()
   .use(remarkParse)
+  .use(remarkStrictBlockQuote)
   .use(remarkBreaks)
   .use(remarkGfm)
   .use(remarkMath, {
@@ -273,6 +275,7 @@ const htmlPipeline = HTML_UNIFIED_PLUGINS.reduce(
 
 const replyPipeline = unified()
   .use(remarkParse)
+  .use(remarkStrictBlockQuote)
   .use(remarkBreaks)
   .use(remarkGfm)
   .use(remarkMentions)
