@@ -398,4 +398,7 @@ export type Modals =
   | {
       type: "view_as_role";
       server: Server;
+    }
+  | {
+      type: "share_to";
     };

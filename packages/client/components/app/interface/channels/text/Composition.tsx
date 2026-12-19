@@ -5,6 +5,7 @@ import {
   For,
   on,
   onCleanup,
+  Setter,
   Show,
 } from "solid-js";
 
@@ -41,6 +42,13 @@ interface Props {
    * Notify parent component when a message is sent
    */
   onMessageSend?: () => void;
+
+  setInfoText: Setter<string | undefined>;
+}
+
+/** Externally accessible methods */
+export interface Composer {
+  onFiles: (files: File[], shares?: Channel[]) => boolean;
 }
 
 /**
@@ -127,7 +135,6 @@ export function MessageComposition(props: Props) {
 
   // bind this composition instance to the global node replacement signal
   state.draft._setNodeReplacement = setNodeReplacement;
-  onCleanup(() => (state.draft._setNodeReplacement = undefined));
 
   createEffect(
     on(
@@ -204,16 +211,16 @@ export function MessageComposition(props: Props) {
    * @param useContent Content to send
    */
   async function sendMessage(useContent?: unknown) {
-    if (!canSend() && typeof useContent !== "string") {
+    if (
+      (!canSend() && typeof useContent !== "string") ||
+      props.channel.userSlowmode()
+    )
       return;
-    } else if (props.channel.userSlowmode()) {
-      return;
-    }
     stopTyping();
     props.onMessageSend?.();
 
+    const currentDraft = draft();
     if (typeof useContent === "string") {
-      const currentDraft = draft();
       if (
         currentDraft?.replies?.length &&
         !currentDraft.content &&
@@ -223,9 +230,19 @@ export function MessageComposition(props: Props) {
           ...currentDraft,
           content: useContent,
         });
-        return state.draft.sendDraft(client(), props.channel);
+      } else {
+        return props.channel.sendMessage(useContent);
       }
-      return props.channel.sendMessage(useContent);
+    } else if (currentDraft.shares) {
+      const chanId = currentDraft.shares[0].id;
+      const popDraft = state.draft.popDraft(chanId);
+      for (const chan of currentDraft.shares)
+        state.draft.sendDraft(client(), chan, popDraft);
+      //Clear files after sending
+      if (currentDraft.files)
+        for (const file of currentDraft.files)
+          state.draft.removeFile(chanId, file);
+      return;
     }
 
     state.draft.sendDraft(client(), props.channel);
@@ -243,19 +260,17 @@ export function MessageComposition(props: Props) {
    * Handle files being added to the draft.
    * @param files List of files
    */
-  function onFiles(files: File[]) {
-    if (!canUploadFiles()) return;
+  function onFiles(files: File[], shares?: Channel[]) {
+    if ((shares && props.channel.id !== shares[0].id) || !canUploadFiles())
+      return false;
+
     const rejectedFiles: File[] = [];
     const validFiles: File[] = [];
     const maxSize = limits().file_upload_size_limits.attachments;
 
     for (const file of files) {
-      if (file.size > maxSize) {
-        console.log("File too large:", file);
-        rejectedFiles.push(file);
-      } else {
-        validFiles.push(file);
-      }
+      if (file.size > maxSize) rejectedFiles.push(file);
+      else validFiles.push(file);
     }
 
     if (rejectedFiles.length > 0) {
@@ -277,9 +292,10 @@ export function MessageComposition(props: Props) {
       showError(error);
     }
 
-    for (const file of validFiles) {
-      state.draft.addFile(props.channel.id, file);
-    }
+    for (const file of validFiles) state.draft.addFile(props.channel.id, file);
+    if (validFiles.length && shares?.length) state.draft.setShares(shares);
+
+    return true;
   }
 
   /**
@@ -302,8 +318,7 @@ export function MessageComposition(props: Props) {
       input.remove();
 
       // Skip execution if no files specified
-      if (!files) return;
-      onFiles([...files]);
+      if (files) onFiles([...files]);
     });
 
     // iOS requires us to append the file input
@@ -337,6 +352,19 @@ export function MessageComposition(props: Props) {
   }
 
   const searchSpace = useSearchSpace(() => props.channel, client);
+
+  state.setComposer({ onFiles });
+  createEffect(() => {
+    const shares = draft().shares;
+    props.setInfoText(
+      shares ? t`Sharing to ${shares.length} users.` : undefined,
+    );
+  });
+
+  onCleanup(() => {
+    state.draft._setNodeReplacement = undefined;
+    state.setComposer();
+  });
 
   return (
     <>
@@ -386,7 +414,7 @@ export function MessageComposition(props: Props) {
       <MessageBox
         initialValue={initialValue()}
         nodeReplacement={nodeReplacement()}
-        onSendMessage={() => sendMessage()}
+        onSendMessage={sendMessage}
         onTyping={delayedStopTyping}
         onEditLastMessage={() => state.draft.setEditingMessage(true)}
         content={draft()?.content ?? ""}
