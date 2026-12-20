@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/solid/macro";
 import { useQuery } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
 
@@ -10,6 +11,7 @@ export function UserProfileModal(
   props: DialogProps & Modals & { type: "user_profile" },
 ) {
   const { openModal } = useModals();
+  const { t } = useLingui();
 
   const query = useQuery(() => ({
     queryKey: ["profile", props.user.id],
@@ -55,7 +57,14 @@ export function UserProfileModal(
         <Profile.Badges user={props.user} />
         <Profile.Joined user={props.user} member={props.member} />
         <Profile.Mutuals user={props.user} member={props.member} />
-        <Profile.Bio content={query.data?.content} full />
+        <Profile.Bio
+          content={
+            props.user.isSystem
+              ? t`Automated messages from the platform.`
+              : query.data?.content
+          }
+          full
+        />
       </Grid>
     </Dialog>
   );
