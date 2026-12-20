@@ -32,7 +32,7 @@ export class ChannelUnreadCollection extends ClassCollection<
    * Clear all unread data
    */
   reset(): void {
-    this.updateUnderlyingObject({});
+    super.reset();
   }
 
   /**

@@ -181,10 +181,17 @@ export abstract class StoreCollection<T, V> extends Collection<T> {
    */
   _clear(): boolean {
     if (!this.#closed) return false;
+    this.reset();
+    return true;
+  }
+
+  /**
+   * Reset this collection. This deletes all values inside the collection.
+   */
+  protected reset() {
     for (const id of [...this.#objects.keys()]) {
       this.delete(id);
     }
-    return true;
   }
 
   /**
