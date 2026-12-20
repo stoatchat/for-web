@@ -138,7 +138,13 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
 
         <Show when={props.embed.description}>
           <Description>
-            <Switch fallback={props.embed.description}>
+            <Switch
+              fallback={
+                <span class={css({ whiteSpace: "pre-line" })}>
+                  {props.embed.description}
+                </span>
+              }
+            >
               <Match when={props.embed.type === "Text"}>
                 <div
                   class={css({
