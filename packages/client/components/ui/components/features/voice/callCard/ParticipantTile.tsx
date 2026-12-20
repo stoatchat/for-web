@@ -35,7 +35,7 @@ export function ParticipantTile(props: TileProps) {
   const state = useState();
   const participant = useEnsureParticipant();
   const track = useTrackRefContext();
-  const user = useUser(participant.identity);
+  const user = useUser(participant().identity);
 
   let videoRef: HTMLVideoElement | undefined;
 
@@ -44,33 +44,30 @@ export function ParticipantTile(props: TileProps) {
     width: number;
   }>({ height: 0, width: 0 });
 
-  const isMuted = useIsMuted({
-    participant,
-    source: Track.Source.Microphone,
+  const getTrackRef = (source: Track.Source) => () => ({
+    participant: participant(),
+    source,
   });
 
-  const isScreenShareAudioMuted = useIsMuted({
-    participant,
-    source: Track.Source.ScreenShareAudio,
-  });
+  const isMuted = useIsMuted(getTrackRef(Track.Source.Microphone));
 
-  const isRemoteScreenShareMuted = useIsMuted({
-    participant,
-    source: Track.Source.ScreenShare,
-  });
+  const isScreenShareAudioMuted = useIsMuted(
+    getTrackRef(Track.Source.ScreenShareAudio),
+  );
+
+  const isRemoteScreenShareMuted = useIsMuted(
+    getTrackRef(Track.Source.ScreenShare),
+  );
 
   const isScreenShareAudioUserMuted = () =>
     !user().user!.self && state.voice.getScreenShareMuted(user().user!.id)
       ? "by-user"
       : isScreenShareAudioMuted() || false;
 
-  const isVideoMuted = useIsMuted({
-    participant,
-    source: Track.Source.Camera,
-  });
+  const isVideoMuted = useIsMuted(getTrackRef(Track.Source.Camera));
 
   const isVideo = () => !isVideoMuted();
-  const isScreenShare = () => track.source === Track.Source.ScreenShare;
+  const isScreenShare = () => track().source === Track.Source.ScreenShare;
   const isSpeaking = useIsSpeaking(participant);
 
   const getHeight = () => {
@@ -94,7 +91,7 @@ export function ParticipantTile(props: TileProps) {
             ...props,
           }) + (isScreenShare() ? " vc_tile group" : " vc_tile")
         }
-        onClick={() => voice.toggleFocus(track)}
+        onClick={() => voice.toggleFocus(track())}
         use:floating={{
           // TODO: Conflicts with focusing, maybe only show if clicking name itself
           //   userCard: {
@@ -133,7 +130,7 @@ export function ParticipantTile(props: TileProps) {
               height: "100%",
               overflow: "hidden",
             }}
-            trackRef={track as TrackReference}
+            trackRef={track() as TrackReference}
             manageSubscription={true}
             ref={videoRef}
             on:resize={() => {
@@ -163,7 +160,7 @@ export function ParticipantTile(props: TileProps) {
                 </Show>
               ) : (
                 <VoiceStatefulUserIcons
-                  userId={participant.identity}
+                  userId={participant().identity}
                   muted={isMuted()}
                   camera={isVideo()}
                 />

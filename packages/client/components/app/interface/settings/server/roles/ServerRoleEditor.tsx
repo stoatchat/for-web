@@ -1,4 +1,4 @@
-import { For, Show, createMemo } from "solid-js";
+import { For, Show, createEffect, createMemo } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API, Server, ServerRole } from "@stoat/lib";
@@ -15,6 +15,7 @@ import {
   ColouredText,
   Column,
   Form2,
+  Notice,
   Text,
   typography,
 } from "@revolt/ui";
@@ -28,6 +29,7 @@ import { ChannelPermissionsEditor } from "../../channel/permissions/ChannelPermi
 function RoleColourPicker(props: {
   colour: string | null;
   roleName: string;
+  disabled?: boolean;
   onChange: (colour: string | null) => void;
 }) {
   const { t } = useLingui();
@@ -60,6 +62,7 @@ function RoleColourPicker(props: {
         label={<Trans>Role Colour</Trans>}
         colour={props.colour}
         swatchLabel={(colour) => t`Set role colour to ${colour}`}
+        disabled={props.disabled}
         onChange={props.onChange}
       />
 
@@ -181,8 +184,24 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
 
   const submit = Form2.useSubmitHandler(editGroup, onSubmit, onReset);
 
+  /**
+   * Roles at or above our own highest role can only be viewed
+   */
+  const locked = () => !!role() && !role().canManageRole();
+
+  // disable rather than hide the fields so their values stay readable, including to screen readers
+  // the group's own markDisabled doesn't reach its fields, so mark the children directly
+  createEffect(() => editGroup.children.markDisabled(locked()));
+
   return (
     <Column>
+      <Show when={locked()}>
+        <Notice icon="lock">
+          <Trans>
+            You can't edit this role because it's at or above your highest role.
+          </Trans>
+        </Notice>
+      </Show>
       <form onSubmit={(event) => event.preventDefault()}>
         <Column gap="lg">
           <Form2.TextField
@@ -196,6 +215,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
           <RoleColourPicker
             colour={editGroup.controls.colour.value}
             roleName={editGroup.controls.name.value}
+            disabled={locked()}
             onChange={selectColour}
           />
 
@@ -230,6 +250,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
         type="server_role"
         context={props.context}
         roleId={props.roleId}
+        readOnly={locked()}
         saveLabel={t`Save`}
         additionalActions={{
           isDirty: () => editGroup.isDirty,
@@ -259,19 +280,21 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
             <Trans>View server as role</Trans>
           </CategoryButton>
         </Show>
-        <CategoryButton
-          action="chevron"
-          icon={<Symbol size={20}>delete</Symbol>}
-          onClick={() =>
-            openModal({
-              type: "delete_role",
-              role: role(),
-              cb: () => navigate("roles"),
-            })
-          }
-        >
-          <Trans>Delete Role</Trans>
-        </CategoryButton>
+        <Show when={!locked()}>
+          <CategoryButton
+            action="chevron"
+            icon={<Symbol size={20}>delete</Symbol>}
+            onClick={() =>
+              openModal({
+                type: "delete_role",
+                role: role(),
+                cb: () => navigate("roles"),
+              })
+            }
+          >
+            <Trans>Delete Role</Trans>
+          </CategoryButton>
+        </Show>
       </Column>
     </Column>
   );

@@ -24,7 +24,7 @@ export function I18nProvider(props: { children: JSX.Element }) {
 
 export { Language, Languages } from "./Languages";
 export { timeLocale, useTime } from "./dayjs";
-export { useError } from "./errors";
+export { cleanError, useError } from "./errors";
 
 export async function loadAndSwitchLocale(
   key: Language,

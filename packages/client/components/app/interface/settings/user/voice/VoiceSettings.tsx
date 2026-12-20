@@ -5,6 +5,7 @@ import { useInstance } from "@revolt/instance";
 import { isDoubleClickJoinAvailable } from "@revolt/rtc";
 import { Column } from "@revolt/ui";
 
+import { InputModeOptions } from "./InputModeOptions";
 import { ScreenShareOptions } from "./ScreenShareOptions";
 import { VoiceChannelOptions } from "./VoiceChannelOptions";
 import { VoiceInputOptions } from "./VoiceInputOptions";
@@ -20,6 +21,7 @@ export function VoiceSettings() {
   return (
     <Column gap="lg">
       <VoiceInputOptions />
+      <InputModeOptions />
       <VoiceProcessingOptions />
       <Show when={isDoubleClickJoinAvailable(device)}>
         <VoiceChannelOptions />

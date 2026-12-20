@@ -2,6 +2,7 @@ import { createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import type { NativeVoiceKeys } from "@revolt/rtc";
 import { CategoryButton, Checkbox, Column } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -42,6 +43,7 @@ declare global {
       ): void;
       screenPickerCallback(idx: number, audio: boolean): void;
       isWayland?(): Promise<boolean>;
+      voiceKeys?: NativeVoiceKeys;
     };
 
     desktopConfig: {

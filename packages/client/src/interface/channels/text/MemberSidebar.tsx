@@ -1,6 +1,6 @@
 import { createMemo, Match, Show, Switch } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { Channel, ServerMember, User } from "@stoat/lib";
 import { styled } from "styled-system/jsx";
@@ -68,6 +68,7 @@ export function MemberSidebar(props: Props) {
  */
 export function ServerMemberSidebar(props: Props) {
   const client = useClient();
+  const { t } = useLingui();
 
   type MemberRoleElement =
     | { t: 0; name: string; count: number; icon?: string | null }
@@ -140,8 +141,8 @@ export function ServerMemberSidebar(props: Props) {
         icon: role.icon?.previewUrl,
       });
     }
-    roles.push({ id: "default", name: "Online" });
-    roles.push({ id: "offline", name: "Offline" });
+    roles.push({ id: "default", name: t`Online` });
+    roles.push({ id: "offline", name: t`Offline` });
 
     for (const role of roles) {
       const roleMembers = byRole
@@ -234,7 +235,13 @@ export function GroupMemberSidebar(props: Props) {
   return (
     <Container>
       <MemberTitle>
-        <Row align>{props.channel.recipientIds.size} members</Row>
+        <Row align>
+          <Plural
+            value={props.channel.recipientIds.size}
+            one="# member"
+            other="# members"
+          />
+        </Row>
       </MemberTitle>
 
       <Deferred>
@@ -401,7 +408,7 @@ function Member(props: {
           <OverflowingText>
             <Row align gap="xs">
               <Username username={user().username} colour={user().colour!} />
-              <Show when={timedOut() && moderationPerms}>
+              <Show when={timedOut() && moderationPerms()}>
                 <Tooltip
                   content={t`Timed out until ${props.member!.timeout!.toLocaleString()}`}
                   placement="top"

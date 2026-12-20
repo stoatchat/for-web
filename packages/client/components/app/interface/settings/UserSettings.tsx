@@ -15,11 +15,13 @@ import pkg from "../../../../../../package.json";
 
 import { SettingsConfiguration } from ".";
 import { AccountCard, BackCard, UpdateCard } from "./user/_AccountCard";
+import Accessibility from "./user/Accessibility";
 import { MyAccount } from "./user/Account";
 import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
 import { MyBots, ViewBot } from "./user/bots";
 import { Feedback } from "./user/Feedback";
+import { KeybindSettings } from "./user/keybinds/Keybinds";
 import { LanguageSettings } from "./user/Language";
 import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
@@ -66,6 +68,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <AppearanceMenu />;
       case "advanced":
         return <AdvancedSettings />;
+      case "accessibility":
+        return <Accessibility />;
       case "profile":
         return <EditProfile />;
       case "sessions":
@@ -84,6 +88,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <VoiceSettings />;
       case "notifications":
         return <Notifications isDesktop={!!window.native} />;
+      case "keybinds":
+        return <KeybindSettings />;
       default:
         return null;
     }
@@ -257,11 +263,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <Symbol size={20}>palette</Symbol>,
               title: <Trans>Appearance</Trans>,
             },
-            // {
-            //   id: "accessibility",
-            //   icon: <Symbol size={20}>accessibility</Symbol>,
-            //   title: t("app.settings.pages.accessibility.title"),
-            // },
+            {
+              id: "accessibility",
+              icon: <Symbol size={20}>accessibility</Symbol>,
+              title: <Trans>Accessibility</Trans>,
+            },
             // {
             //   id: "plugins",
             //   icon: <Symbol size={20}>extension</Symbol>,
@@ -273,11 +279,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <Symbol size={20}>notifications</Symbol>,
               title: <Trans>Notifications</Trans>,
             },
-            // {
-            //   id: "keybinds",
-            //   icon: <Symbol size={20}>keyboard</Symbol>,
-            //   title: t("app.settings.pages.keybinds.title"),
-            // },
+            {
+              id: "keybinds",
+              icon: <Symbol size={20}>keyboard</Symbol>,
+              title: <Trans>Keybinds</Trans>,
+            },
             {
               id: "language",
               icon: <Symbol size={20}>language</Symbol>,

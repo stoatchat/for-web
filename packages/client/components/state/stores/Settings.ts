@@ -58,7 +58,12 @@ interface SettingsDefinition {
   /**
    * Show message send button
    */
-  "appearance:show_send_button": boolean;
+  "accessibility:show_send_button": boolean;
+
+  /**
+   * Show unread conversations in server list
+   */
+  "accessibility:show_unread_conversations": boolean;
 
   /**
    * Whether to render messages in compact mode
@@ -80,45 +85,63 @@ interface SettingsDefinition {
    * Whether to include admin panel links in context menus
    */
   "advanced:admin_panel": boolean;
+
+  /**
+   * Whether to only autoplay GIFs on hover
+   */
+  "accessibility:autoplay_gif_on_hover": boolean;
+}
+
+/** Needed for migrations from old keys/kv pairs to new schemas */
+interface LegacyOptions {
+  "appearance:show_send_button": boolean;
 }
 
 /**
  * Map actual type to JavaScript type OR function to clean the value.
  */
-type ValueType<T extends keyof SettingsDefinition> =
-  SettingsDefinition[T] extends boolean
-    ? "boolean"
-    : SettingsDefinition[T] extends number
-      ? "number"
-      : SettingsDefinition[T] extends string
-        ? "string"
-        : (
-            v: Partial<SettingsDefinition[T]>,
-          ) => SettingsDefinition[T] | undefined;
+type ValueType<S, T extends keyof S> = S[T] extends boolean
+  ? "boolean"
+  : S[T] extends number
+    ? "number"
+    : S[T] extends string
+      ? "string"
+      : (v: Partial<S[T]>) => S[T] | undefined;
 
 /**
  * Expected types of settings keys, enforce some sort of validation is present for all keys.
  * If we cannot validate the value as a primitive, clean it up using a function.
  */
-const EXPECTED_TYPES: { [K in keyof SettingsDefinition]: ValueType<K> } = {
+const EXPECTED_TYPES: {
+  [K in keyof SettingsDefinition | keyof LegacyOptions]: ValueType<
+    SettingsDefinition & LegacyOptions,
+    K
+  >;
+} = {
   "notifications:desktop": "string",
   "notifications:push": "string",
   "appearance:unicode_emoji": "string",
-  "appearance:show_send_button": "boolean",
+  "accessibility:show_send_button": "boolean",
+  "accessibility:show_unread_conversations": "boolean",
   "appearance:compact_mode": "boolean",
   "advanced:copy_id": "boolean",
   "advanced:admin_panel": "boolean",
+  "accessibility:autoplay_gif_on_hover": "boolean",
+  "appearance:show_send_button": "boolean",
 };
 
 /**
  * In reality, this is a partial so we map it accordingly here.
  */
-export type TypeSettings = Partial<SettingsDefinition>;
+export type TypeSettings = Partial<SettingsDefinition & LegacyOptions>;
 
 /**
  * Default values for settings, if applicable.
  */
-const DEFAULT_VALUES: TypeSettings = {};
+const DEFAULT_VALUES: TypeSettings = {
+  "accessibility:show_send_button": true,
+  "accessibility:show_unread_conversations": true,
+};
 
 /**
  * Settings store
@@ -147,10 +170,12 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
       "notifications:desktop": "default",
       "notifications:push": "default",
       "appearance:unicode_emoji": "fluent-3d",
-      "appearance:show_send_button": true,
+      "accessibility:show_send_button": true,
+      "accessibility:show_unread_conversations": true,
       "appearance:compact_mode": false,
       "advanced:copy_id": false,
       "advanced:admin_panel": false,
+      "accessibility:autoplay_gif_on_hover": false,
     };
   }
 
@@ -159,6 +184,16 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
    */
   clean(input: Partial<TypeSettings>): TypeSettings {
     const settings: TypeSettings = this.default();
+
+    // Migrate show_send_button to new key category
+    if (
+      "appearance:show_send_button" in input &&
+      !("accessibility:show_send_button" in input) &&
+      typeof input["appearance:show_send_button"] === "boolean"
+    ) {
+      settings["accessibility:show_send_button"] =
+        input["appearance:show_send_button"];
+    }
 
     for (const key of Object.keys(input) as (keyof TypeSettings)[]) {
       const expectedType = EXPECTED_TYPES[key];
@@ -170,6 +205,13 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
         if (cleanedValue) {
           settings[key] = cleanedValue as never;
         }
+      } else if (key === "accessibility:show_send_button") {
+        // Ignore if not valid
+        if (typeof input[key] !== "boolean") continue;
+        settings[key] = input[key];
+      } else if (key === "appearance:show_send_button") {
+        // just drop the key since it's already migrated by the time we get here
+        continue;
       } else if (key === "appearance:unicode_emoji") {
         if (UNICODE_EMOJI_PACKS.includes(input[key] as never)) {
           settings[key] = input[key];
@@ -204,7 +246,7 @@ export class Settings extends AbstractStore<"settings", TypeSettings> {
    * @param key Colon-divided key
    * @returns Value at key or default value
    */
-  getValue<T extends keyof TypeSettings>(key: T) {
+  getValue<T extends keyof TypeSettings>(key: T): TypeSettings[T] {
     return this.get()[key] ?? DEFAULT_VALUES[key];
   }
 

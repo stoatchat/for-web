@@ -25,3 +25,24 @@ describe("Voice store: joinOnDoubleClick", () => {
     ).toBe(true);
   });
 });
+
+describe("Voice store: push to talk", () => {
+  const store = new Voice({} as State);
+
+  test("defaults to voice activity with a short release delay", () => {
+    expect(store.clean({}).inputMode).toBe("voice_activity");
+    expect(store.clean({}).pushToTalkReleaseDelay).toBe(200);
+  });
+
+  test("keeps valid values and drops bad ones", () => {
+    expect(store.clean({ inputMode: "push_to_talk" }).inputMode).toBe(
+      "push_to_talk",
+    );
+    expect(store.clean({ inputMode: "always" as never }).inputMode).toBe(
+      "voice_activity",
+    );
+    expect(
+      store.clean({ pushToTalkReleaseDelay: -5 }).pushToTalkReleaseDelay,
+    ).toBe(200);
+  });
+});

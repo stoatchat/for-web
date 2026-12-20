@@ -1,5 +1,6 @@
 import {
   For,
+  Index,
   Match,
   Setter,
   Show,
@@ -9,12 +10,18 @@ import {
   createMemo,
   createSignal,
   onCleanup,
+  onMount,
   useContext,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { createViewportObserver } from "@solid-primitives/intersection-observer";
 import { ImageEmbed, VideoEmbed, WebsiteEmbed } from "@stoat/lib";
-import { useInfiniteQuery, useQuery } from "@tanstack/solid-query";
+import {
+  useInfiniteQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/solid-query";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -39,7 +46,7 @@ import {
   TextField,
   typography,
 } from "@revolt/ui/components/design";
-import { Gif } from "@revolt/ui/components/utils/GifEmbed";
+import { Gif, releaseVideo } from "@revolt/ui/components/utils/GifEmbed";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 import { CompositionMediaPickerContext } from "./CompositionMediaPicker";
@@ -68,6 +75,24 @@ const FEATURED_FILTER = "trending";
  * Number of GIFs to request per page
  */
 const PAGE_SIZE = 30;
+
+/**
+ * Tallest a tile may be relative to its width, very tall GIFs get cropped so
+ * they don't take over a masonry column
+ */
+const MAX_TILE_HEIGHT_RATIO = 2;
+
+/**
+ * Number of columns in the GIF masonry
+ */
+const MASONRY_COLUMNS = 2;
+
+/**
+ * Space under each tile (4px --gap-sm) as a fraction of a column's width
+ * (~190px in the 400px picker), so columns of many short GIFs aren't
+ * underestimated
+ */
+const TILE_GAP_RATIO = 0.02;
 
 /**
  * GIF shown in the picker grid
@@ -103,6 +128,60 @@ type PickerGif = {
 type TilePreview = { type: "video" | "image"; url: string; poster?: string };
 
 /**
+ * Shared observer for everything inside one scroller
+ */
+type ScrollerObserver = ReturnType<typeof createViewportObserver>;
+
+/**
+ * Observe which elements are near the visible part of a scroller
+ * @param root Scroll container, must already exist as the root is fixed on creation
+ */
+function createScrollerObserver(root: Element): ScrollerObserver {
+  // load a bit ahead of time so scrolling doesn't show empty tiles
+  return createViewportObserver({ root, rootMargin: "400px 0px" });
+}
+
+/**
+ * Call a function whenever an element comes near the visible part of a scroller
+ * @param observer Scroller observer
+ * @param element Element to watch
+ * @param listener Called with the latest intersection entry
+ */
+function observeElement(
+  [add, { remove }]: ScrollerObserver,
+  element: Element,
+  listener: (entry: IntersectionObserverEntry) => void,
+) {
+  add(element, (entry) => void listener(entry));
+  onCleanup(() => remove(element));
+}
+
+/**
+ * Whether a tile should currently have its media loaded
+ * @param observer Scroller observer
+ * @returns ref callback, visibility and the height to hold while unloaded
+ */
+function useTileVisibility(observer: ScrollerObserver) {
+  const [visible, setVisible] = createSignal(false);
+  const [height, setHeight] = createSignal<number>();
+
+  let element: HTMLElement | undefined;
+  onMount(() =>
+    observeElement(observer, element!, (entry) => {
+      const lastHeight = entry.boundingClientRect.height;
+      if (lastHeight) setHeight(lastHeight);
+      setVisible(entry.isIntersecting);
+    }),
+  );
+
+  return {
+    ref: (el: HTMLElement) => (element = el),
+    visible,
+    height,
+  };
+}
+
+/**
  * Gifbox client for this instance: the generic picker API when an API key is
  * configured, otherwise the Stoat picker API with the user's session
  */
@@ -125,6 +204,7 @@ export function GifPicker() {
   const [filter, setFilter] = createSignal("");
   const [debouncedFilter, setDebouncedFilter] = createSignal("");
   const [showFavourites, setShowFavourites] = createSignal(false);
+  const queryClient = useQueryClient();
 
   const clearFilter = () => {
     setFilter("");
@@ -137,6 +217,11 @@ export function GifPicker() {
   });
 
   const debouncedFilterLowercase = () => debouncedFilter().toLowerCase();
+
+  // Clear the search queries on unmount
+  onCleanup(() => {
+    queryClient.removeQueries({ queryKey: ["gifboxGifs"] });
+  });
 
   return (
     <Stack>
@@ -457,49 +542,60 @@ function Categories(props: {
       ] as CategoryItem[],
   );
 
+  const [scroller, setScroller] = createSignal<HTMLDivElement>();
+
   return (
-    <Scroller>
-      <CategoryGrid role="list">
-        <For each={items()}>
-          {(item) => {
-            // favourites show the most recent favourite, categories their top
-            // result and the featured tile the top featured GIF
-            const preview = (): TilePreview | undefined => {
-              if (item.t === 2) {
-                const gif = favourites.mostRecentGif();
-                return (
-                  gif && {
-                    type: gif.image ? "image" : "video",
-                    url: gif.preview,
-                  }
-                );
-              }
+    <Scroller ref={setScroller}>
+      <Show when={scroller()}>
+        {(root) => {
+          const observer = createScrollerObserver(root());
 
-              const media =
-                item.t === 0
-                  ? item.category.preview
-                  : categoryList.data?.featured?.preview;
-              const best = gifboxPreviewMedia(media);
-              return (
-                best && {
-                  type: best.type,
-                  url: best.media.url,
-                  poster: gifboxPosterUrl(media),
-                }
-              );
-            };
+          return (
+            <CategoryGrid role="list">
+              <For each={items()}>
+                {(item) => {
+                  // favourites show the most recent favourite, categories their top
+                  // result and the featured tile the top featured GIF
+                  const preview = (): TilePreview | undefined => {
+                    if (item.t === 2) {
+                      const gif = favourites.mostRecentGif();
+                      return (
+                        gif && {
+                          type: gif.image ? "image" : "video",
+                          url: gif.preview,
+                        }
+                      );
+                    }
 
-            return (
-              <Category
-                item={item}
-                setFilter={props.setFilter}
-                setShowFavourites={props.setShowFavourites}
-                preview={preview()}
-              />
-            );
-          }}
-        </For>
-      </CategoryGrid>
+                    const media =
+                      item.t === 0
+                        ? item.category.preview
+                        : categoryList.data?.featured?.preview;
+                    const best = gifboxPreviewMedia(media);
+                    return (
+                      best && {
+                        type: best.type,
+                        url: best.media.url,
+                        poster: gifboxPosterUrl(media),
+                      }
+                    );
+                  };
+
+                  return (
+                    <Category
+                      item={item}
+                      setFilter={props.setFilter}
+                      setShowFavourites={props.setShowFavourites}
+                      preview={preview()}
+                      observer={observer}
+                    />
+                  );
+                }}
+              </For>
+            </CategoryGrid>
+          );
+        }}
+      </Show>
     </Scroller>
   );
 }
@@ -509,9 +605,15 @@ function Category(props: {
   setFilter: Setter<string>;
   setShowFavourites: Setter<boolean>;
   preview?: TilePreview;
+  observer: ScrollerObserver;
 }) {
+  // tiles have a fixed aspect ratio, so no need to hold the height
+  // eslint-disable-next-line solid/reactivity -- observer never changes
+  const tile = useTileVisibility(props.observer);
+
   return (
     <CategoryBox
+      ref={tile.ref}
       trending={props.item.t === 1 && !props.preview}
       role="listitem"
       tabIndex={0}
@@ -532,8 +634,18 @@ function Category(props: {
         {(preview) => (
           <>
             <Switch>
+              <Match when={!tile.visible() && preview().poster}>
+                <img
+                  class={tileMedia}
+                  loading="lazy"
+                  alt=""
+                  src={preview().poster}
+                />
+              </Match>
+              <Match when={!tile.visible()}>{null}</Match>
               <Match when={preview().type === "video"}>
                 <video
+                  ref={(el) => onCleanup(() => releaseVideo(el))}
                   class={tileMedia}
                   playsinline
                   loop
@@ -649,32 +761,45 @@ function GifSearch(props: { query: string }) {
       lastPage.nextCursor ?? undefined,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
+    refetchOnMount: false,
   }));
 
-  const gifs = createMemo(
-    () =>
+  const built = createMemo(() => {
+    void props.query; // start over for every new search
+    return new Map<string, PickerGif>();
+  });
+
+  const gifs = createMemo(() => {
+    const cache = built();
+
+    return (
       search.data?.pages
         .flatMap((page) => page.results)
         .flatMap((gif): PickerGif[] => {
+          const cached = cache.get(gif.id);
+          if (cached) return [cached];
+
           const preview = gifboxPreviewMedia(gif.media);
-          return preview
-            ? [
-                {
-                  url: gif.url,
-                  id: gif.id,
-                  title: gif.title,
-                  poster: gifboxPosterUrl(gif.media),
-                  preview: {
-                    type: preview.type,
-                    url: preview.media.url,
-                    width: preview.media.width,
-                    height: preview.media.height,
-                  },
-                },
-              ]
-            : [];
-        }) ?? [],
-  );
+          if (!preview) return [];
+
+          const entry: PickerGif = {
+            url: gif.url,
+            id: gif.id,
+            title: gif.title,
+            poster: gifboxPosterUrl(gif.media),
+            preview: {
+              type: preview.type,
+              url: preview.media.url,
+              width: preview.media.width,
+              height: preview.media.height,
+            },
+          };
+
+          cache.set(gif.id, entry);
+          return [entry];
+        }) ?? []
+    );
+  });
 
   return (
     <Show
@@ -743,73 +868,137 @@ function GifLayout(props: {
     if (gif.id) gifbox.share(gif.id).catch(() => {});
   }
 
-  function observeEnd(element: HTMLDivElement) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) props.onEndReached?.();
-      },
-      { rootMargin: "200px" },
+  const [scroller, setScroller] = createSignal<HTMLDivElement>();
+
+  const columns = createMemo(() => {
+    const columns: PickerGif[][] = Array.from(
+      { length: MASONRY_COLUMNS },
+      () => [],
     );
 
-    observer.observe(element);
-    onCleanup(() => observer.disconnect());
-  }
+    // heights relative to column width, unknown sizes are assumed square
+    const heights: number[] = new Array(MASONRY_COLUMNS).fill(0);
+
+    for (const gif of props.data) {
+      const ratio =
+        gif.preview.width && gif.preview.height
+          ? gif.preview.height / gif.preview.width
+          : 1;
+
+      const shortest = heights.indexOf(Math.min(...heights));
+      columns[shortest].push(gif);
+      heights[shortest] +=
+        Math.min(ratio, MAX_TILE_HEIGHT_RATIO) + TILE_GAP_RATIO;
+    }
+
+    return columns;
+  });
 
   return (
-    <Scroller>
-      <Masonry role="list">
-        <For each={props.data}>
-          {(gif) => (
-            <GifTile
-              role="listitem"
-              tabIndex={0}
-              title={gif.title}
-              style={
-                gif.preview.width && gif.preview.height
-                  ? {
-                      "aspect-ratio": `${gif.preview.width} / ${gif.preview.height}`,
-                    }
-                  : undefined
-              }
-              onClick={() => sendGif(gif)}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                e.stopImmediatePropagation();
-              }}
-            >
-              <Gif
-                gif={
-                  new WebsiteEmbed(client(), {
-                    original_url: gif.url,
-                    ...(gif.preview.type === "image"
-                      ? {
-                          image: new ImageEmbed(client(), {
-                            url: gif.preview.url,
-                            width: gif.preview.width,
-                            height: gif.preview.height,
-                            size: "Preview",
-                          }),
-                        }
-                      : {
-                          video: new VideoEmbed(client(), {
-                            url: gif.preview.url,
-                            width: gif.preview.width,
-                            height: gif.preview.height,
-                          }),
-                        }),
-                  })
-                }
-                preSized
-                noModal
-                poster={gif.poster}
-              />
-            </GifTile>
-          )}
-        </For>
-      </Masonry>
-      <Show when={props.onEndReached}>
-        <div ref={observeEnd} />
+    <Scroller ref={setScroller}>
+      <Show when={scroller()}>
+        {(root) => {
+          const observer = createScrollerObserver(root());
+
+          return (
+            <>
+              <Masonry role="list">
+                <Index each={columns()}>
+                  {(column) => (
+                    <MasonryColumn>
+                      <For each={column()}>
+                        {(gif) => {
+                          const tile = useTileVisibility(observer);
+                          const hasSize = !!(
+                            gif.preview.width && gif.preview.height
+                          );
+
+                          const embed = new WebsiteEmbed(client(), {
+                            original_url: gif.url,
+                            ...(gif.preview.type === "image"
+                              ? {
+                                  image: new ImageEmbed(client(), {
+                                    url: gif.preview.url,
+                                    width: gif.preview.width,
+                                    height: gif.preview.height,
+                                    size: "Preview",
+                                  }),
+                                }
+                              : {
+                                  video: new VideoEmbed(client(), {
+                                    url: gif.preview.url,
+                                    width: gif.preview.width,
+                                    height: gif.preview.height,
+                                  }),
+                                }),
+                          });
+
+                          return (
+                            <GifTile
+                              ref={tile.ref}
+                              role="listitem"
+                              tabIndex={0}
+                              title={gif.title}
+                              style={
+                                hasSize
+                                  ? {
+                                      "aspect-ratio": `${gif.preview.width} / ${Math.min(
+                                        gif.preview.height,
+                                        gif.preview.width *
+                                          MAX_TILE_HEIGHT_RATIO,
+                                      )}`,
+                                    }
+                                  : {
+                                      // only while unloaded, loaded GIFs size themselves
+                                      "min-height": tile.visible()
+                                        ? undefined
+                                        : `${tile.height() ?? 120}px`,
+                                    }
+                              }
+                              onClick={() => sendGif(gif)}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                e.stopImmediatePropagation();
+                              }}
+                            >
+                              <Show
+                                when={tile.visible()}
+                                fallback={
+                                  <Show when={gif.poster}>
+                                    <img
+                                      loading="lazy"
+                                      alt=""
+                                      src={gif.poster}
+                                    />
+                                  </Show>
+                                }
+                              >
+                                <Gif gif={embed} picker poster={gif.poster} />
+                              </Show>
+                            </GifTile>
+                          );
+                        }}
+                      </For>
+                    </MasonryColumn>
+                  )}
+                </Index>
+              </Masonry>
+              <Show when={props.onEndReached}>
+                <div
+                  ref={(el) =>
+                    onMount(() =>
+                      // eslint-disable-next-line solid/reactivity -- observer callback, read on each intersection
+                      observeElement(observer, el, (entry) => {
+                        if (entry.isIntersecting) props.onEndReached?.();
+                      }),
+                    )
+                  }
+                />
+              </Show>
+            </>
+          );
+        }}
       </Show>
       <Show when={props.loadingMore}>
         <Loader />
@@ -866,13 +1055,23 @@ const EndOfResults = styled("div", {
 });
 
 /**
- * CSS column masonry — keeps each GIF's natural aspect ratio
+ * Masonry of GIF columns — keeps each GIF's natural aspect ratio
  */
 const Masonry = styled("div", {
   base: {
-    columnCount: 2,
-    columnGap: "var(--gap-sm)",
+    display: "flex",
+    alignItems: "start",
+    gap: "var(--gap-sm)",
     paddingBlock: "var(--gap-sm)",
+  },
+});
+
+const MasonryColumn = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
   },
 });
 
@@ -882,11 +1081,15 @@ const GifTile = styled("div", {
 
     width: "100%",
     marginBottom: "var(--gap-sm)",
-    breakInside: "avoid",
+    // lets media size itself against the tile width (cqw) below
+    containerType: "inline-size",
 
     "& video, & img": {
       width: "100%",
       height: "100%",
+      // caps GIFs without a known size (favourites), keep in sync with
+      // MAX_TILE_HEIGHT_RATIO
+      maxHeight: "200cqw",
       objectFit: "cover",
       display: "block",
     },

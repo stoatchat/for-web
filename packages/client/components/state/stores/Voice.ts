@@ -27,6 +27,14 @@ export const ScreenShareQualityNames: ScreenShareQualityName[] = [
   "text",
 ];
 
+/**
+ * How the microphone decides when to send audio
+ */
+export type InputMode = "voice_activity" | "push_to_talk";
+
+/** Valid input modes */
+const InputModes: InputMode[] = ["voice_activity", "push_to_talk"];
+
 export interface TypeVoice {
   preferredAudioInputDevice?: string;
   preferredAudioOutputDevice?: string;
@@ -44,6 +52,9 @@ export interface TypeVoice {
   outputVolume: number;
   deafen: boolean;
   micOn: boolean;
+
+  inputMode: InputMode;
+  pushToTalkReleaseDelay: number;
 
   userVolumes: Record<string, number>;
   userMutes: Record<string, boolean>;
@@ -88,6 +99,8 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
       outputVolume: 1.0,
       deafen: false,
       micOn: true,
+      inputMode: "voice_activity",
+      pushToTalkReleaseDelay: 200,
       userVolumes: {},
       userMutes: {},
       screenShareVolumes: {},
@@ -163,6 +176,18 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
 
     if (typeof input.micOn === "boolean") {
       data.micOn = input.micOn;
+    }
+
+    if (input.inputMode && InputModes.includes(input.inputMode)) {
+      data.inputMode = input.inputMode;
+    }
+
+    if (
+      typeof input.pushToTalkReleaseDelay === "number" &&
+      input.pushToTalkReleaseDelay >= 0 &&
+      input.pushToTalkReleaseDelay <= 2000
+    ) {
+      data.pushToTalkReleaseDelay = input.pushToTalkReleaseDelay;
     }
 
     if (typeof input.userVolumes === "object") {
@@ -472,5 +497,33 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
    */
   get joinOnDoubleClick(): boolean {
     return this.get().joinOnDoubleClick;
+  }
+
+  /**
+   * Set input mode
+   */
+  set inputMode(value: InputMode) {
+    this.set("inputMode", value);
+  }
+
+  /**
+   * Get input mode
+   */
+  get inputMode(): InputMode {
+    return this.get().inputMode;
+  }
+
+  /**
+   * Set how long to keep sending audio after letting go of push to talk, in ms
+   */
+  set pushToTalkReleaseDelay(value: number) {
+    this.set("pushToTalkReleaseDelay", value);
+  }
+
+  /**
+   * Get how long to keep sending audio after letting go of push to talk, in ms
+   */
+  get pushToTalkReleaseDelay(): number {
+    return this.get().pushToTalkReleaseDelay;
   }
 }
