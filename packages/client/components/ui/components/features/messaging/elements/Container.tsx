@@ -235,7 +235,7 @@ const Info = styled("div", {
     display: "flex",
     flexShrink: 0,
     justifyContent: "end",
-    padding: "2px var(--gap-sm)",
+    padding: "2px 5px",
   },
   variants: {
     tail: {
@@ -363,7 +363,7 @@ export function MessageContainer(props: Props) {
       onMouseEnter={() => props.onHover && props.onHover(true)}
       onMouseLeave={() => props.onHover && props.onHover(false)}
       class={
-        "group " +
+        "message group " +
         base({
           tail: props.tail,
           mentioned: props.mentioned,
