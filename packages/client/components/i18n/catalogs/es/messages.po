@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-12-07 18:20+0000\n"
+"PO-Revision-Date: 2026-12-21 01:12+0000\n"
 "Last-Translator: World170_ <world170_@users.noreply.translate.stoat.chat>\n"
 "Language-Team: Spanish <https://translate.stoat.chat/projects/revolt/revolt-"
 "for-web/es/>\n"
@@ -4455,264 +4455,277 @@ msgid ""
 "be a full picture} other {# channels you can't access aren't included, so "
 "this may not be a full picture}}"
 msgstr ""
+"{0, plural, one {No se incluye # canal al que no tienes acceso, por lo que "
+"la información puede estar incompleta} other {No se incluyen # canales a los "
+"que no tienes acceso, por lo que la información puede estar incompleta}}"
 
 #. placeholder {0}: props.channel.recipientIds.size
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0, plural, one {# member} other {# members}}"
-msgstr ""
+msgstr "{0, plural, one {# miembro} other {# miembros}}"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Accessibility"
-msgstr ""
+msgstr "Accesibilidad"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Allow keybinds in other apps"
-msgstr ""
+msgstr "Permitir atajos en otras aplicaciones"
 
 #. placeholder {0}: conflicts() .map((action) => label(action)) .join(", ")
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Also used by {0}"
-msgstr ""
+msgstr "También lo usa: {0}"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Always show Send Message button"
-msgstr ""
+msgstr "Mostrar siempre el botón de enviar mensaje"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Change roles"
-msgstr ""
+msgstr "Cambiar roles"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Chat"
-msgstr ""
+msgstr "Chat"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Don't play GIFs automatically"
-msgstr ""
+msgstr "No reproducir GIFs automáticamente"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid ""
 "Embedded GIFs will only play when the mouse hovers over them or in the image "
 "modal."
 msgstr ""
+"Los GIFs solo se reproducirán al pasar el ratón por encima del GIF o del "
+"mensaje."
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Expire After"
-msgstr ""
+msgstr "Caduca tras"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Expires"
-msgstr ""
+msgstr "Caduca"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "If disabled, the Send Message button will only appear on mobile"
-msgstr ""
+msgstr "Si está desactivado, el botón de enviar mensaje solo aparecerá en móvil"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Input mode"
-msgstr ""
+msgstr "Modo de entrada"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Input Mode"
-msgstr ""
+msgstr "Modo de entrada"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Jump to latest messages"
-msgstr ""
+msgstr "Ir a los mensajes más recientes"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Keybinds"
-msgstr ""
+msgstr "Atajos"
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Locked role"
-msgstr ""
+msgstr "Rol bloqueado"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Mark server as read"
-msgstr ""
+msgstr "Marcar servidor como leído"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Max Uses"
-msgstr ""
+msgstr "Usos máximos"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Navigation"
-msgstr ""
+msgstr "Navegación"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 #: components/modal/modals/CreateInvite.tsx
 msgid "Never"
-msgstr ""
+msgstr "Nunca"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next channel"
-msgstr ""
+msgstr "Siguiente canal"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next server"
-msgstr ""
+msgstr "Siguiente servidor"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "No limit"
-msgstr ""
+msgstr "Sin límite"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "not set"
-msgstr ""
+msgstr "sin asignar"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Not set"
-msgstr ""
+msgstr "Sin asignar"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Not set, pick a key in Keybinds"
-msgstr ""
+msgstr "Sin asignar, elige una tecla en Atajos"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Not set, your mic stays off until you pick a key in Keybinds"
 msgstr ""
+"Sin asignar, el micrófono permanecerá apagado hasta que elijas una tecla en "
+"Atajos"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Only send audio while you hold a key down"
-msgstr ""
+msgstr "Solo envía audio mientras mantienes pulsada una tecla"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Press a key, Escape to cancel or Backspace to clear"
-msgstr ""
+msgstr "Pulsa una tecla, Escape para cancelar o Retroceso para borrar"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Press a key…"
-msgstr ""
+msgstr "Pulsa una tecla…"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Previous channel"
-msgstr ""
+msgstr "Canal previo"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Previous server"
-msgstr ""
+msgstr "Servidor previo"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Push to mute"
-msgstr ""
+msgstr "Pulsar para silenciar"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Push to talk"
-msgstr ""
+msgstr "Pulsar para hablar"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Push to Talk"
-msgstr ""
+msgstr "Pulsar para hablar"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid ""
 "Push to talk only works while Stoat is focused until you allow Accessibility "
 "access"
 msgstr ""
+"Pulsar para hablar solo funciona mientras Stoat está en primer plano hasta "
+"que permitas el acceso de Accesibilidad"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Push to Talk Release Delay"
-msgstr ""
+msgstr "Retraso al soltar: Pulsar para hablar"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Quick switcher"
-msgstr ""
+msgstr "Buscador rápido"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Reduced Motion"
-msgstr ""
+msgstr "Movimiento reducido"
 
 #. placeholder {0}: defaultSequence(props.action).length ? formatSequence(defaultSequence(props.action), isMac) : t`not set`
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Reset to {0}"
-msgstr ""
+msgstr "Restablecer a {0}"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Select input mode"
-msgstr ""
+msgstr "Seleccionar modo de entrada"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Show unread conversations in server list"
-msgstr ""
+msgstr "Mostrar conversaciones no leídas en la lista de servidores"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Stop viewing"
-msgstr ""
+msgstr "Dejar de ver"
 
 #: src/interface/channels/text/TextChannel.tsx
 msgid "This role can't read the message history in this channel."
-msgstr ""
+msgstr "Este rol no puede leer el historial de mensajes de este canal."
 
 #: src/interface/ServerHome.tsx
 msgid "This role can't see any channels."
-msgstr ""
+msgstr "Este rol no puede ver ningún canal."
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Toggle deafen"
-msgstr ""
+msgstr "Alternar ensordecimiento"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Toggle mute"
-msgstr ""
+msgstr "Alternar silencio"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Uses"
-msgstr ""
+msgstr "Usos"
 
 #: components/modal/modals/ViewAsRole.tsx
 msgid "View"
-msgstr ""
+msgstr "Ver"
 
 #: components/modal/modals/ViewAsRole.tsx
 msgid "View server as"
-msgstr ""
+msgstr "Ver servidor como"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "View server as role"
-msgstr ""
+msgstr "Ver servidor como el rol"
 
 #. placeholder {0}: names()
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Viewing as {0}"
-msgstr ""
+msgstr "Viendo como {0}"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Viewing as no roles"
-msgstr ""
+msgstr "Viendo sin roles"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Voice Activity"
-msgstr ""
+msgstr "Micrófono abierto"
 
 #: components/i18n/errors.tsx
 msgid "You are being rate limited. Please try again in {time}."
-msgstr ""
+msgstr "Estás enviando demasiadas solicitudes. Vuelve a intentarlo en {time}."
 
 #: components/i18n/errors.tsx
 msgid "You are being rate limited. Please try again later."
-msgstr ""
+msgstr "Estás enviando demasiadas solicitudes. Vuelve a intentarlo más tarde."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "You can't edit this role because it's at or above your highest role."
 msgstr ""
+"No puedes editar este rol porque está al mismo nivel o por encima de tu rol "
+"más alto."
 
 #: components/i18n/errors.tsx
 msgid "You can't make changes while viewing as a role."
-msgstr ""
+msgstr "No puedes realizar cambios mientras estás en la vista previa de un rol."
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid ""
 "You can't move or edit roles at or above your highest role, but you can view "
 "them."
 msgstr ""
+"No puedes mover ni editar los roles que estén al mismo nivel o por encima de "
+"tu rol más alto, pero puedes verlos."
 
 #: components/ui/components/features/messaging/composition/MessageBox.tsx
 msgid "You're viewing as a role, so messages can't be sent."
-msgstr ""
+msgstr "Estás previsualizando un rol, por lo que no puedes enviar mensajes."
 
 #~ msgid "{h} hours"
 #~ msgstr "{h} horas"
