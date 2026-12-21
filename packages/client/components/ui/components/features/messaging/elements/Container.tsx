@@ -230,9 +230,7 @@ const base = cva({
   },
   compoundVariants: [
     {
-      // only here, as group spacing from `isLink: false` takes precedence
       tail: true,
-      isLink: [true, "hide"],
       css: {
         marginTop: 0,
       },
