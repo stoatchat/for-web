@@ -11,8 +11,10 @@ export const TooltipBase = styled(
   "div",
   {
     base: {
-      color: "var(--tooltip-foreground, white)",
-      background: "var(--tooltip-background, black)",
+      color:
+        "var(--tooltip-foreground, var(--md-sys-color-inverse-on-surface))",
+      background:
+        "var(--tooltip-background, var(--md-sys-color-inverse-surface))",
       padding: "var(--gap-md)",
       borderRadius: "var(--tooltip-radius, var(--borderRadius-md))",
 
