@@ -22,6 +22,7 @@ import {
   Badge,
   Deferred,
   Header,
+  HookScope,
   IconButton,
   List,
   ListItem,
@@ -104,12 +105,14 @@ export function Friends() {
 
   return (
     <Base>
-      <Header placement="primary">
-        <HeaderIcon>
-          <Symbol>group</Symbol>
-        </HeaderIcon>
-        <Trans>Friends</Trans>
-      </Header>
+      <HookScope value="friends-header">
+        <Header placement="primary">
+          <HeaderIcon>
+            <Symbol>group</Symbol>
+          </HeaderIcon>
+          <Trans>Friends</Trans>
+        </Header>
+      </HookScope>
 
       <main class={main()}>
         <div

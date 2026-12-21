@@ -135,6 +135,8 @@ export function ActionSheet(props: {
   return (
     <Portal mount={document.getElementById("floating")!}>
       <Scrim
+        data-component="action-sheet"
+        data-part="scrim"
         onPointerDown={(e) => e.stopImmediatePropagation()}
         onClick={(e) => {
           e.stopPropagation();
@@ -162,10 +164,14 @@ export function ActionSheet(props: {
           >
             <Sheet
               class="action_sheet"
+              data-component="action-sheet"
+              data-part="root"
               onClick={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopImmediatePropagation()}
             >
               <Grabber
+                data-component="action-sheet"
+                data-part="grabber"
                 aria-hidden="true"
                 onClick={(e) => e.stopImmediatePropagation()}
                 onPointerDown={onPointerDown}
@@ -186,6 +192,8 @@ export function ActionSheet(props: {
                     {(p) => (
                       <>
                         <BackRow
+                          data-component="action-sheet"
+                          data-part="back"
                           onClick={(e) => {
                             e.stopImmediatePropagation(); // don't hit the document click-dismiss
                             pop();
@@ -226,7 +234,8 @@ const Scrim = styled("div", {
       "max(var(--inset-bottom), env(keyboard-inset-height, 0px))",
     paddingBottom: "var(--sheet-bottom)",
 
-    "--background": "rgba(from var(--md-sys-color-scrim) r g b / 0.4)",
+    "--background":
+      "var(--action-sheet-scrim, rgba(from var(--md-sys-color-scrim) r g b / 0.4))",
     animationName: "scrimFadeIn",
     animationDuration: "0.1s",
     animationFillMode: "forwards",
@@ -247,10 +256,12 @@ const Sheet = styled("div", {
     flexDirection: "column",
     padding: "var(--gap-sm) 0 var(--gap-lg) 0",
 
-    borderRadius: "var(--borderRadius-lg) var(--borderRadius-lg) 0 0",
-    background: "var(--md-sys-color-surface-container-high)",
-    color: "var(--md-sys-color-on-surface)",
-    fill: "var(--md-sys-color-on-surface)",
+    borderRadius:
+      "var(--action-sheet-radius, var(--borderRadius-lg)) var(--action-sheet-radius, var(--borderRadius-lg)) 0 0",
+    background:
+      "var(--action-sheet-background, var(--md-sys-color-surface-container-high))",
+    color: "var(--action-sheet-foreground, var(--md-sys-color-on-surface))",
+    fill: "var(--action-sheet-foreground, var(--md-sys-color-on-surface))",
     boxShadow: "var(--md-sys-elevation-1)",
 
     userSelect: "none",
@@ -300,7 +311,8 @@ const Grabber = styled("div", {
       width: "32px",
       height: "4px",
       borderRadius: "var(--borderRadius-full)",
-      background: "var(--md-sys-color-outline-variant)",
+      background:
+        "var(--action-sheet-grabber-color, var(--md-sys-color-outline-variant))",
     },
   },
 });

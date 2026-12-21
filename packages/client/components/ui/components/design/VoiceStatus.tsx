@@ -35,7 +35,12 @@ function VoiceGraphic(props: Props) {
   return (
     <Switch>
       <Match when={props.status === "voice"}>
-        <circle cx="27" cy="27" r="5" fill="var(--md-sys-color-surface)" />
+        <circle
+          cx="27"
+          cy="27"
+          r="5"
+          fill="var(--voice-status-background, var(--md-sys-color-surface))"
+        />
         <foreignObject x="22" y="22" width="10" height="10">
           <VoiceStatusSymbol>
             <Symbol size={10}>volume_up</Symbol>
@@ -43,7 +48,12 @@ function VoiceGraphic(props: Props) {
         </foreignObject>
       </Match>
       <Match when={props.status === "video"}>
-        <circle cx="27" cy="27" r="5" fill="var(--md-sys-color-surface)" />
+        <circle
+          cx="27"
+          cy="27"
+          r="5"
+          fill="var(--voice-status-background, var(--md-sys-color-surface))"
+        />
         <foreignObject x="22" y="22" width="10" height="10">
           <VoiceStatusSymbol>
             <Symbol size={10}>video_call</Symbol>
@@ -51,7 +61,12 @@ function VoiceGraphic(props: Props) {
         </foreignObject>
       </Match>
       <Match when={props.status === "screenshare"}>
-        <circle cx="27" cy="27" r="5" fill="var(--md-sys-color-surface)" />
+        <circle
+          cx="27"
+          cy="27"
+          r="5"
+          fill="var(--voice-status-background, var(--md-sys-color-surface))"
+        />
         <foreignObject x="22" y="22" width="10" height="10">
           <VoiceStatusSymbol>
             <Symbol size={10}>screen_share</Symbol>

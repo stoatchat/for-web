@@ -19,6 +19,7 @@ import { styled } from "styled-system/jsx";
 
 import { useDevice } from "@revolt/common";
 import { TabGroup } from "@revolt/ui/components/design";
+import { HookScope } from "@revolt/ui/components/utils/selectorHooks";
 
 import { EmojiPicker } from "./EmojiPicker";
 import { GifPicker } from "./GifPicker";
@@ -156,37 +157,42 @@ function Picker(
   });
 
   return (
-    <Base
-      ref={setFloating}
-      style={
-        fixed()
-          ? { position: "absolute", bottom: 0, right: 0 }
-          : {
-              position: position.strategy,
-              top: `${position.y ?? 0}px`,
-              left: `${position.x ?? 0}px`,
-            }
-      }
-    >
-      <Container>
-        <TabGroup
-          currentPage={props.show}
-          onChange={(page) => props.setShow(page)}
-          pages={{
-            gif: {
-              title: "GIFs",
-              hidden:
-                props.channel && !props.channel?.havePermission("SendEmbeds"),
-              children: () => <GifPicker />,
-            },
-            emoji: {
-              title: "Emoji",
-              children: () => <EmojiPicker channel={props.channel} />,
-            },
-          }}
-        />
-      </Container>
-    </Base>
+    <HookScope value="media-picker">
+      <Base
+        ref={setFloating}
+        data-component="media-picker"
+        data-part="root"
+        data-tab={props.show}
+        style={
+          fixed()
+            ? { position: "absolute", bottom: 0, right: 0 }
+            : {
+                position: position.strategy,
+                top: `${position.y ?? 0}px`,
+                left: `${position.x ?? 0}px`,
+              }
+        }
+      >
+        <Container>
+          <TabGroup
+            currentPage={props.show}
+            onChange={(page) => props.setShow(page)}
+            pages={{
+              gif: {
+                title: "GIFs",
+                hidden:
+                  props.channel && !props.channel?.havePermission("SendEmbeds"),
+                children: () => <GifPicker />,
+              },
+              emoji: {
+                title: "Emoji",
+                children: () => <EmojiPicker channel={props.channel} />,
+              },
+            }}
+          />
+        </Container>
+      </Base>
+    </HookScope>
   );
 }
 
@@ -195,8 +201,8 @@ function Picker(
  */
 const Base = styled("div", {
   base: {
-    width: "400px",
-    height: "400px",
+    width: "var(--media-picker-width, 400px)",
+    height: "var(--media-picker-height, 400px)",
     maxWidth: "100%",
     maxHeight: "calc(100% - max(env(keyboard-inset-height), 72px))",
     marginBottom: "env(keyboard-inset-height)",
@@ -222,10 +228,11 @@ const Container = styled("div", {
     overflow: "hidden",
 
     borderRadius: "var(--borderRadius-lg)",
-    color: "var(--md-sys-color-on-surface)",
-    fill: "var(--md-sys-color-on-surface)",
+    color: "var(--media-picker-foreground, var(--md-sys-color-on-surface))",
+    fill: "var(--media-picker-foreground, var(--md-sys-color-on-surface))",
     boxShadow: "0 0 3px var(--md-sys-color-shadow)",
-    background: "var(--md-sys-color-surface-container)",
+    background:
+      "var(--media-picker-background, var(--md-sys-color-surface-container))",
   },
 });
 

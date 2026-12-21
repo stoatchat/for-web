@@ -26,7 +26,13 @@ export function RenderMention(props: {
         />
       </Match>
       <Match when={props.mentions === "everyone"}>
-        <span class={mention()}>
+        <span
+          class={mention()}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="everyone"
+          data-valid
+        >
           <Symbol size={16} position="relative" top="1px">
             alternate_email
           </Symbol>
@@ -34,7 +40,13 @@ export function RenderMention(props: {
         </span>
       </Match>
       <Match when={props.mentions === "online"}>
-        <span class={mention()}>
+        <span
+          class={mention()}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="online"
+          data-valid
+        >
           <Symbol size={16} position="relative" top="1px">
             alternate_email
           </Symbol>
@@ -53,11 +65,24 @@ export function UserMention(props: { userId: string; disabled?: boolean }) {
 
   return (
     <Switch
-      fallback={<span class={mention({ valid: false })}>Unknown User</span>}
+      fallback={
+        <span
+          class={mention({ valid: false })}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="user"
+        >
+          Unknown User
+        </span>
+      }
     >
       <Match when={user().user}>
         <div
           class={mention({ isLink: true })}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="user"
+          data-valid
           use:floating={
             props.disabled
               ? undefined
@@ -78,6 +103,7 @@ export function UserMention(props: { userId: string; disabled?: boolean }) {
           }
         >
           <Avatar
+            hookPart="mention-avatar"
             shape="circle"
             size={16}
             src={user().avatar}
@@ -99,16 +125,26 @@ export function RoleMention(props: { roleId: string }) {
 
   return (
     <Switch
-      fallback={<span class={mention({ valid: false })}>Unknown Role</span>}
+      fallback={
+        <span
+          class={mention({ valid: false })}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="role"
+        >
+          Unknown Role
+        </span>
+      }
     >
       <Match when={role()}>
-        <div class={mention()}>
-          <RoleIcon
-            style={{
-              background:
-                role()!.colour ?? "var(--md-sys-color-outline-variant)",
-            }}
-          />
+        <div
+          class={mention()}
+          data-component="markdown"
+          data-part="mention"
+          data-kind="role"
+          data-valid
+        >
+          <RoleIcon style={{ "--role-color": role()!.colour }} />
           <ColouredText colour={role()!.colour!}>{role()!.name}</ColouredText>
         </div>
       </Match>
@@ -123,6 +159,7 @@ const RoleIcon = styled("div", {
     height: "14px",
     aspectRatio: "1/1",
     borderRadius: "100%",
+    background: "var(--role-color, var(--md-sys-color-outline-variant))",
   },
 });
 
@@ -196,10 +233,12 @@ export const mention = cva({
     display: "inline-flex",
 
     fontWeight: 600,
-    borderRadius: "var(--borderRadius-lg)",
+    borderRadius: "var(--mention-radius, var(--borderRadius-lg))",
 
-    color: "var(--md-sys-color-on-primary-container)",
-    background: "var(--md-sys-color-primary-container)",
+    color:
+      "var(--mention-foreground, var(--md-sys-color-on-primary-container))",
+    background:
+      "var(--mention-background, var(--md-sys-color-primary-container))",
   },
   variants: {
     isLink: {
@@ -215,8 +254,10 @@ export const mention = cva({
     },
     inEditor: {
       true: {
-        color: "var(--md-sys-color-on-primary-fixed)",
-        background: "var(--md-sys-color-primary-fixed-dim)",
+        color:
+          "var(--mention-editor-foreground, var(--mention-foreground, var(--md-sys-color-on-primary-fixed)))",
+        background:
+          "var(--mention-editor-background, var(--mention-background, var(--md-sys-color-primary-fixed-dim)))",
 
         "& img": {
           width: "16px",

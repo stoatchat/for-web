@@ -18,6 +18,7 @@ import { InRoom } from "@revolt/rtc";
 
 import { Avatar, Ripple, typography } from "../../design";
 import { Row } from "../../layout";
+import { HookScope } from "../../utils/selectorHooks";
 
 import { VoiceStatefulUserIcons } from "./VoiceStatefulUserIcons";
 
@@ -28,12 +29,16 @@ import { VoiceStatefulUserIcons } from "./VoiceStatefulUserIcons";
  */
 export function VoiceChannelPreview(props: { channel: Channel }) {
   return (
-    <InRoom
-      channelId={props.channel.id}
-      fallback={<VariantPreview channel={props.channel} />}
-    >
-      <VariantLive />
-    </InRoom>
+    // clear the enclosing scope so shared parts inside (avatars) aren't
+    // reported as parts of the channel list, until the voice surface pass
+    <HookScope value={undefined}>
+      <InRoom
+        channelId={props.channel.id}
+        fallback={<VariantPreview channel={props.channel} />}
+      >
+        <VariantLive />
+      </InRoom>
+    </HookScope>
   );
 }
 
@@ -158,21 +163,30 @@ function CommonUser(props: {
   );
 }
 
-const Base = styled("div", {
-  base: {
-    minWidth: 0,
-    display: "flex",
-    flexDirection: "column",
+const Base = styled(
+  "div",
+  {
+    base: {
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
 
-    marginBlock: "var(--gap-sm)",
-    marginInlineStart: "var(--gap-xl)",
-    marginInlineEnd: "var(--gap-md)",
+      marginBlock: "var(--gap-sm)",
+      marginInlineStart: "var(--gap-xl)",
+      marginInlineEnd: "var(--gap-md)",
 
-    color: "var(--md-sys-color-outline)",
+      color: "var(--md-sys-color-outline)",
 
-    borderRadius: "var(--borderRadius-md)",
+      borderRadius: "var(--borderRadius-md)",
+    },
   },
-});
+  {
+    defaultProps: {
+      "data-component": "voice-channel-preview",
+      "data-part": "root",
+    },
+  },
+);
 
 const previewUser = cva({
   base: {

@@ -928,10 +928,11 @@ export function Messages(props: Props) {
 
       // Add date to list, retrieve if it exists in the cache
       if (date) {
+        const dateKey = dayjs(date).format("LL");
         messagesWithTail.push(
-          objectCache.get(date) ?? {
+          objectCache.get(dateKey) ?? {
             t: 1,
-            date: dayjs(date).format("LL"),
+            date: dateKey,
           },
         );
       }

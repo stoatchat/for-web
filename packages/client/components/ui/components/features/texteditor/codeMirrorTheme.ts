@@ -6,23 +6,31 @@ export const baseTheme = EditorView.theme({
   "&": {
     background: "transparent",
   },
+  // CodeMirror's own style is unlayered, so its focus outline is removed
+  // here rather than with !important from our layered styles
+  "&.cm-focused": {
+    outline: "none",
+  },
   ".cm-line": {
     padding: "0px 2px 0px 6px",
     "--cm-left-padding": "6px",
   },
   ".cm-content": {
     fontFamily: "inherit",
-    color: "var(--md-sys-color-on-surface)",
+    color: "var(--composer-text-color, var(--md-sys-color-on-surface))",
     background: "transparent",
-    caretColor: "var(--md-sys-color-on-surface)",
+    caretColor: "var(--composer-caret-color, var(--md-sys-color-on-surface))",
   },
   ".cm-cursor, .cm-dropCursor": {
-    borderLeftColor: "var(--md-sys-color-on-surface)",
+    borderLeftColor:
+      "var(--composer-caret-color, var(--md-sys-color-on-surface))",
   },
   "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
     {
-      color: "var(--md-sys-color-on-primary-container)",
-      backgroundColor: "var(--md-sys-color-primary-container)",
+      color:
+        "var(--composer-selection-foreground, var(--md-sys-color-on-primary-container))",
+      backgroundColor:
+        "var(--composer-selection-background, var(--md-sys-color-primary-container))",
     },
   ".cm-scroller": {
     fontFamily: "inherit",

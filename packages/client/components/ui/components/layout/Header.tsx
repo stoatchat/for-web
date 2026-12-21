@@ -1,4 +1,8 @@
+import { ComponentProps, splitProps } from "solid-js";
+
 import { styled } from "styled-system/jsx";
+
+import { usePart } from "../utils/selectorHooks";
 
 export interface Props {
   readonly placement: "primary" | "secondary";
@@ -9,25 +13,50 @@ export interface Props {
 
 /**
  * Header component
+ *
+ * Exposes its placement and image variants as data attributes for custom CSS.
+ * Its selector hooks take the caller's scope, e.g. inside
+ * `<HookScope value="channel-header">` the root is
+ * `[data-component="channel-header"][data-part="root"]`.
  */
-export const Header = styled("div", {
+export function Header(props: ComponentProps<typeof HeaderBase>) {
+  const [variant, rest] = splitProps(props, ["placement", "image"]);
+  const part = usePart();
+
+  return (
+    <HeaderBase
+      {...part("root")}
+      {...rest}
+      placement={variant.placement}
+      image={variant.image}
+      data-placement={variant.placement ?? "primary"}
+      data-image={variant.image ? "" : undefined}
+    />
+  );
+}
+
+/**
+ * Header styles
+ */
+const HeaderBase = styled("div", {
   base: {
-    gap: "10px",
+    gap: "var(--header-gap, 10px)",
     flex: "0 auto",
     display: "flex",
     flexShrink: 0,
     alignItems: "center",
-    fontWeight: 600,
+    fontWeight: "var(--header-font-weight, 600)",
     userSelect: "none",
     overflow: "hidden",
-    height: "48px",
-    borderRadius: "var(--borderRadius-lg)",
+    height: "var(--header-height, 48px)",
+    borderRadius: "var(--header-radius, var(--borderRadius-lg))",
 
-    color: "var(--md-sys-color-on-surface)",
-    fill: "var(--md-sys-color-on-surface)",
+    color: "var(--header-foreground, var(--md-sys-color-on-surface))",
+    fill: "var(--header-foreground, var(--md-sys-color-on-surface))",
 
-    backgroundSize: "cover !important",
-    backgroundPosition: "center !important",
+    // banners are set as an inline background-image
+    backgroundSize: "cover",
+    backgroundPosition: "center",
     "& svg": {
       flexShrink: 0,
     },
@@ -40,23 +69,27 @@ export const Header = styled("div", {
       },
       secondary: {
         margin: "var(--gap-md)",
-        backgroundColor: "var(--md-sys-color-surface-variant)",
+        backgroundColor:
+          "var(--header-secondary-background, var(--md-sys-color-surface-variant))",
       },
     },
     image: {
       true: {
-        color: "white",
-        fill: "white",
+        // the banner covers the header, nothing should show behind it
+        "--header-secondary-background": "transparent",
+        color: "var(--header-banner-foreground, white)",
+        fill: "var(--header-banner-foreground, white)",
 
         alignItems: "flex-end",
         justifyContent: "stretch",
         textShadow: "0px 0px 1px var(--md-sys-color-shadow)",
-        height: "120px",
+        height: "var(--header-banner-height, 120px)",
 
         "& > div": {
           flexGrow: 1,
           padding: "6px 14px",
-          background: "linear-gradient(0deg, black, transparent)",
+          background:
+            "var(--header-banner-scrim, linear-gradient(0deg, black, transparent))",
         },
       },
     },
