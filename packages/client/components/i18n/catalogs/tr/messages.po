@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-29 18:29-0500\n"
-"PO-Revision-Date: 2026-11-30 16:33+0000\n"
-"Last-Translator: G <res.only916@slmails.com>\n"
+"PO-Revision-Date: 2026-12-21 22:35+0000\n"
+"Last-Translator: ispik <ispik@team.stoat.chat>\n"
 "Language-Team: Turkish <https://translate.stoat.chat/projects/revolt/revolt-"
 "for-web/tr/>\n"
 "Language: tr\n"
@@ -4300,12 +4300,12 @@ msgstr ""
 
 #: components/app/menus/EmojiContextMenu.tsx
 msgid "Favourite emoji"
-msgstr "Favori emoji"
+msgstr "Emojiyi favorilere ekle"
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
 msgid "Favourite GIF"
-msgstr "Favori GIF"
+msgstr "GIF'i favorilere ekle"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
@@ -4314,7 +4314,7 @@ msgstr "Favoriler"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Frequently Used"
-msgstr "Sık kullanılan"
+msgstr "Sık Kullanılan"
 
 #: components/app/menus/shared/GifboxContextMenu.tsx
 msgid "Gifbox Admin Panel"
@@ -4330,7 +4330,7 @@ msgstr "Klasörü okundu olarak işaretle"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "No recent channels"
-msgstr "Son zamanlarda eklenen kanal yok"
+msgstr "Son ziyaret edilen kanal yok"
 
 #: components/modal/modals/QuickSwitch.tsx
 msgid "No results"
@@ -4410,7 +4410,7 @@ msgstr "Emojiyi favorilerden çıkar"
 #: components/app/menus/MessageContextMenu.tsx
 #: components/ui/components/utils/GifEmbed.tsx
 msgid "Unfavourite GIF"
-msgstr "Gifi favorilerden çıkar"
+msgstr "GIF'i favorilerden çıkar"
 
 #: components/modal/modals/AvatarRadius.tsx
 msgid "Use"
@@ -4434,23 +4434,23 @@ msgstr "Alt+Tıklama ile favorilere ekle"
 
 #: src/Interface.tsx
 msgid "An update was downloaded and is ready to install."
-msgstr ""
+msgstr "Bir güncelleme indirildi ve yüklenmeye hazır."
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 msgid "Click to update to the latest version"
-msgstr ""
+msgstr "En son sürüme güncellemek için tıklayın"
 
 #: src/Interface.tsx
 msgid "Install update"
-msgstr ""
+msgstr "Güncellemeyi yükle"
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 msgid "Update available"
-msgstr ""
+msgstr "Güncelleme mevcut"
 
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Update available, click to reload"
-msgstr ""
+msgstr "Güncelleme mevcut, yeniden yüklemek için tıklayın"
 
 #. placeholder {0}: hidden()
 #: src/interface/navigation/channels/ViewAsBanner.tsx
@@ -4459,264 +4459,281 @@ msgid ""
 "be a full picture} other {# channels you can't access aren't included, so "
 "this may not be a full picture}}"
 msgstr ""
+"Erişiminiz olmayan {0} kanal gösterilmiyor, bu yüzden bu önizleme eksik "
+"olabilir"
 
 #. placeholder {0}: props.channel.recipientIds.size
 #: src/interface/channels/text/MemberSidebar.tsx
 msgid "{0, plural, one {# member} other {# members}}"
-msgstr ""
+msgstr "{0} üye"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Accessibility"
-msgstr ""
+msgstr "Erişilebilirlik"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Allow keybinds in other apps"
-msgstr ""
+msgstr "Diğer uygulamalarda tuş atamalarına izin ver"
 
 #. placeholder {0}: conflicts() .map((action) => label(action)) .join(", ")
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Also used by {0}"
-msgstr ""
+msgstr "Aynı kısayolu kullanan: {0}"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Always show Send Message button"
-msgstr ""
+msgstr "“Mesaj Gönder” düğmesini her zaman göster"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Change roles"
-msgstr ""
+msgstr "Rolleri değiştir"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Chat"
-msgstr ""
+msgstr "Sohbet"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Don't play GIFs automatically"
-msgstr ""
+msgstr "GIF'leri otomatik olarak oynatma"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid ""
 "Embedded GIFs will only play when the mouse hovers over them or in the image "
 "modal."
 msgstr ""
+"Gömülü GIF’ler yalnızca fare imleci üzerlerine getirildiğinde veya resim "
+"penceresi açıldığında oynatılır."
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Expire After"
-msgstr ""
+msgstr "Sona Erme Tarihi"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Expires"
-msgstr ""
+msgstr "Geçerlilik Süresi"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "If disabled, the Send Message button will only appear on mobile"
 msgstr ""
+"Bu seçenek devre dışı bırakıldığında, “Mesaj Gönder” düğmesi yalnızca mobil "
+"cihazlarda görünecektir"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Input mode"
-msgstr ""
+msgstr "Giriş modu"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Input Mode"
-msgstr ""
+msgstr "Giriş Modu"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Jump to latest messages"
-msgstr ""
+msgstr "En son mesajlara git"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Keybinds"
-msgstr ""
+msgstr "Tuş atamaları"
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Locked role"
-msgstr ""
+msgstr "Kilitli rol"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Mark server as read"
-msgstr ""
+msgstr "Sunucuyu okundu olarak işaretle"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Max Uses"
-msgstr ""
+msgstr "Maksimum Kullanım Sayısı"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 msgid "Navigation"
-msgstr ""
+msgstr "Navigasyon"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 #: components/modal/modals/CreateInvite.tsx
 msgid "Never"
-msgstr ""
+msgstr "Asla"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next channel"
-msgstr ""
+msgstr "Sonraki kanal"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next server"
-msgstr ""
+msgstr "Sonraki sunucu"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "No limit"
-msgstr ""
+msgstr "Sınırsız"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "not set"
-msgstr ""
+msgstr "ayarlanmamış"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Not set"
-msgstr ""
+msgstr "Ayarlanmamış"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Not set, pick a key in Keybinds"
-msgstr ""
+msgstr "Ayarlanmamış; Tuş Atamaları'ndan bir tuş seçin"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Not set, your mic stays off until you pick a key in Keybinds"
 msgstr ""
+"Ayarlanmamış; “Tuş Atamaları” bölümünden bir tuş seçene kadar mikrofonunuz "
+"kapalı kalır"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Only send audio while you hold a key down"
-msgstr ""
+msgstr "Yalnızca bir tuşu basılı tuttuğunuz sürece ses gönderin"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Press a key, Escape to cancel or Backspace to clear"
 msgstr ""
+"Bir tuşa basın; iptal etmek için Escape tuşuna, silmek için Backspace tuşuna "
+"basın"
 
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Press a key…"
-msgstr ""
+msgstr "Bir tuşa basın…"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Previous channel"
-msgstr ""
+msgstr "Önceki kanal"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Previous server"
-msgstr ""
+msgstr "Önceki sunucu"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Push to mute"
-msgstr ""
+msgstr "Bas-Sus"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Push to talk"
-msgstr ""
+msgstr "Bas-Konuş"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Push to Talk"
-msgstr ""
+msgstr "Bas-Konuş"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid ""
 "Push to talk only works while Stoat is focused until you allow Accessibility "
 "access"
 msgstr ""
+"Erişilebilirlik izni verene kadar Bas-Konuş yalnızca Stoat ön plandayken "
+"çalışır"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Push to Talk Release Delay"
-msgstr ""
+msgstr "Bas-Konuş bırakma gecikmesi"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Quick switcher"
-msgstr ""
+msgstr "Hızlı geçiş"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Reduced Motion"
-msgstr ""
+msgstr "Azaltılmış Hareketlilik"
 
 #. placeholder {0}: defaultSequence(props.action).length ? formatSequence(defaultSequence(props.action), isMac) : t`not set`
 #: components/app/interface/settings/user/keybinds/KeybindRow.tsx
 msgid "Reset to {0}"
-msgstr ""
+msgstr "{0} olarak sıfırla"
 
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Select input mode"
-msgstr ""
+msgstr "Giriş modunu seçin"
 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Show unread conversations in server list"
-msgstr ""
+msgstr "Sunucu listesinde okunmamış sohbetleri göster"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Stop viewing"
-msgstr ""
+msgstr "Görüntülemeyi durdur"
 
 #: src/interface/channels/text/TextChannel.tsx
 msgid "This role can't read the message history in this channel."
-msgstr ""
+msgstr "Bu rol, bu kanaldaki mesaj geçmişini okuyamaz."
 
 #: src/interface/ServerHome.tsx
 msgid "This role can't see any channels."
-msgstr ""
+msgstr "Bu rol, hiçbir kanalı göremez."
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Toggle deafen"
-msgstr ""
+msgstr "Sağırlaştırmayı aç/kapat"
 
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Toggle mute"
-msgstr ""
+msgstr "Susturmayı aç/kapat"
 
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Uses"
-msgstr ""
+msgstr "Kullanımlar"
 
 #: components/modal/modals/ViewAsRole.tsx
 msgid "View"
-msgstr ""
+msgstr "Görüntüle"
 
 #: components/modal/modals/ViewAsRole.tsx
 msgid "View server as"
-msgstr ""
+msgstr "Sunucuyu rol olarak görüntüle"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "View server as role"
-msgstr ""
+msgstr "Sunucuyu bu rol olarak görüntüle"
 
 #. placeholder {0}: names()
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Viewing as {0}"
-msgstr ""
+msgstr "{0} olarak görüntülüyorsunuz"
 
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Viewing as no roles"
-msgstr ""
+msgstr "Hiçbir rol olmadan görüntülüyorsunuz"
 
 #: components/app/interface/settings/user/keybinds/Keybinds.tsx
 #: components/app/interface/settings/user/voice/InputModeOptions.tsx
 msgid "Voice Activity"
-msgstr ""
+msgstr "Ses Etkinliği"
 
 #: components/i18n/errors.tsx
 msgid "You are being rate limited. Please try again in {time}."
-msgstr ""
+msgstr "Hız sınırına ulaştınız. Lütfen {time} sonra tekrar deneyin."
 
 #: components/i18n/errors.tsx
 msgid "You are being rate limited. Please try again later."
 msgstr ""
+"Hız sınırlamasına tabi tutuluyorsunuz. Lütfen daha sonra tekrar deneyin."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "You can't edit this role because it's at or above your highest role."
 msgstr ""
+"Bu rol en yüksek rolünüzle aynı seviyede veya daha üstte olduğundan "
+"düzenleyemezsiniz."
 
 #: components/i18n/errors.tsx
 msgid "You can't make changes while viewing as a role."
-msgstr ""
+msgstr "Bir rol olarak görüntüleme yaparken değişiklik yapamazsınız."
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid ""
 "You can't move or edit roles at or above your highest role, but you can view "
 "them."
 msgstr ""
+"En yüksek rolünüzle aynı seviyede veya daha üstte olan rolleri taşıyamaz ya "
+"da düzenleyemezsiniz, ancak görüntüleyebilirsiniz."
 
 #: components/ui/components/features/messaging/composition/MessageBox.tsx
 msgid "You're viewing as a role, so messages can't be sent."
-msgstr ""
+msgstr "Bir rol olarak görüntülediğiniz için mesaj gönderilemez."
 
 #~ msgid "{h} hours"
 #~ msgstr "{h} saat"
