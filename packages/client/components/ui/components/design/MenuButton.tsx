@@ -6,6 +6,7 @@ import { styled } from "styled-system/jsx";
 
 import { useState } from "@revolt/state";
 import { SlideState } from "../navigation/SlideDrawer";
+import { usePart } from "../utils/selectorHooks";
 import { Ripple } from "./Ripple";
 import { Unreads } from "./Unreads";
 
@@ -65,6 +66,16 @@ export function MenuButton(
     "actions",
   ]);
   let ripple: MdRipple | undefined;
+  const part = usePart();
+
+  /**
+   * Selector hooks for the root, with the attention state as attributes
+   */
+  const rootHooks = () => ({
+    ...part("item"),
+    "data-selected": local.attention === "selected" || undefined,
+    "data-muted": local.attention === "muted" || undefined,
+  });
 
   createEffect(() => {
     const sPos = appDrawer()?.state;
@@ -105,9 +116,9 @@ export function MenuButton(
     <>
       <Ripple ref={ripple} />
       {local.icon}
-      <Content>{local.children}</Content>
+      <Content {...part("item-label")}>{local.children}</Content>
       <Show when={local.alert}>
-        <span class="hover-hide">
+        <span class="hover-hide" {...part("item-badge")}>
           <Unreads
             count={typeof local.alert === "number" ? local.alert : 0}
             size={typeof local.alert === "number" ? "0.85rem" : "0.4rem"}
@@ -116,7 +127,11 @@ export function MenuButton(
         </span>
       </Show>
       {local.actions && (
-        <Actions class="hover-show" onClick={(e) => e.stopPropagation()}>
+        <Actions
+          class="hover-show"
+          {...part("item-actions")}
+          onClick={(e) => e.stopPropagation()}
+        >
           {local.actions}
         </Actions>
       )}
@@ -129,6 +144,7 @@ export function MenuButton(
       when={other.href}
       fallback={
         <div
+          {...rootHooks()}
           {...other}
           onClick={onClick}
           classList={{
@@ -144,6 +160,7 @@ export function MenuButton(
       }
     >
       <a
+        {...rootHooks()}
         {...other}
         onClick={onClick}
         classList={{
@@ -179,7 +196,7 @@ const base = cva({
     alignItems: "center",
     margin: "0 var(--gap-md)",
     padding: "0 var(--gap-md)",
-    borderRadius: "var(--borderRadius-xl)",
+    borderRadius: "var(--menu-button-radius, var(--borderRadius-xl))",
 
     color: "var(--color)",
     fill: "var(--color)",
@@ -196,7 +213,7 @@ const base = cva({
   variants: {
     size: {
       normal: {
-        height: "42px",
+        height: "var(--menu-button-height, 42px)",
         gap: "var(--gap-md)",
       },
       thin: {
@@ -209,12 +226,12 @@ const base = cva({
     },
     attention: {
       normal: {
-        "--color": "var(--md-sys-color-outline)",
+        "--color": "var(--menu-button-foreground, var(--md-sys-color-outline))",
         background: "transparent",
       },
       muted: {
         "--color":
-          "color-mix(in srgb, var(--md-sys-color-outline-variant), transparent 38%)",
+          "var(--menu-button-foreground-muted, color-mix(in srgb, var(--md-sys-color-outline-variant), transparent 38%))",
         background: "transparent",
 
         "& img": {
@@ -222,12 +239,15 @@ const base = cva({
         },
       },
       active: {
-        "--color": "var(--md-sys-color-on-surface)",
+        "--color":
+          "var(--menu-button-foreground-unread, var(--md-sys-color-on-surface))",
         background: "transparent",
       },
       selected: {
-        "--color": "var(--md-sys-color-on-primary-container)",
-        background: "var(--md-sys-color-primary-container)",
+        "--color":
+          "var(--menu-button-selected-foreground, var(--md-sys-color-on-primary-container))",
+        background:
+          "var(--menu-button-selected-background, var(--md-sys-color-primary-container))",
       },
     },
   },
