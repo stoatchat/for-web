@@ -74,16 +74,21 @@ const Actions = styled("div", {
   },
 });
 
-const Base = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "var(--gap-sm)",
-    margin: "var(--gap-md)",
-    padding: "var(--gap-md)",
-    borderRadius: "var(--borderRadius-md)",
-    color: "var(--md-sys-color-on-surface)",
-    backgroundColor: "var(--md-sys-color-surface-variant)",
+const Base = styled(
+  "div",
+  {
+    base: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-start",
+      gap: "var(--gap-sm)",
+      margin: "var(--gap-md)",
+      padding: "var(--gap-md)",
+      borderRadius: "var(--borderRadius-md)",
+      color: "var(--view-as-banner-foreground, var(--md-sys-color-on-surface))",
+      backgroundColor:
+        "var(--view-as-banner-background, var(--md-sys-color-surface-variant))",
+    },
   },
-});
+  { defaultProps: { "data-component": "view-as-banner", "data-part": "root" } },
+);

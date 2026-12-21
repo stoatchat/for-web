@@ -10,9 +10,11 @@ import { floatingUserMenusFromMessage } from "@revolt/app/menus/UserContextMenu"
 import { renderSimpleMarkdown } from "@revolt/markdown";
 import { truncateKeepingEmoji } from "@revolt/markdown/emoji/util";
 import { Avatar, typography } from "@revolt/ui/components/design";
-import { NonBreakingText } from "@revolt/ui/components/utils";
+import { NonBreakingText, usePart } from "@revolt/ui/components/utils";
 
 import { Username } from "../../legacy";
+
+import { messageAuthorColour } from "./authorColour";
 
 interface Props {
   /**
@@ -57,8 +59,10 @@ export const Base = styled("div", {
       flexShrink: 0,
       alignSelf: "flex-end",
       borderStartStartRadius: "4px",
-      borderInlineStart: "2px solid var(--md-sys-color-outline-variant)",
-      borderTop: "2px solid var(--md-sys-color-outline-variant)",
+      borderInlineStart:
+        "2px solid var(--message-reply-line-color, var(--md-sys-color-outline-variant))",
+      borderTop:
+        "2px solid var(--message-reply-line-color, var(--md-sys-color-outline-variant))",
     },
   },
   variants: {
@@ -118,6 +122,7 @@ const Link = styled("a", {
  * Message being replied to
  */
 export function MessageReply(props: Props) {
+  const part = usePart();
   const renderReplyContent = (content: string) => {
     if (content.length > 128) {
       content = truncateKeepingEmoji(content, 128) + "...";
@@ -128,6 +133,7 @@ export function MessageReply(props: Props) {
 
   return (
     <Base
+      {...part("reply")}
       class="msgreply"
       noDecorations={props.noDecorations}
       preview={props.preview}
@@ -138,13 +144,19 @@ export function MessageReply(props: Props) {
         </Match>
         <Match when={props.message}>
           <div
+            {...part("reply-author")}
             class={user()}
             use:floating={floatingUserMenusFromMessage(props.message!)}
           >
-            <Avatar src={props.message!.avatarURL} size={14} />
+            <Avatar
+              hookPart="reply-avatar"
+              src={props.message!.avatarURL}
+              size={14}
+            />
             <NonBreakingText>
               <Username
                 colour={props.message!.roleColour!}
+                textClass={messageAuthorColour}
                 username={
                   (props.mention ? "@" : "") +
                   (props.message!.masquerade?.name ??
@@ -155,7 +167,7 @@ export function MessageReply(props: Props) {
               />
             </NonBreakingText>
           </div>
-          <Link href={props.message!.path}>
+          <Link {...part("reply-content")} href={props.message!.path}>
             <Show when={props.message!.attachments}>
               <Attachments>
                 <BiSolidFile size={16} />

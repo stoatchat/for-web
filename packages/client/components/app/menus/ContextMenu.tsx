@@ -4,25 +4,31 @@ import { Portal } from "solid-js/web";
 import { Motion, Presence } from "solid-motionone";
 
 import { autoUpdate, offset, shift } from "@floating-ui/dom";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Symbol, Text, useActionSheet } from "@revolt/ui";
 
-const Base = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    padding: "var(--gap-md) 0",
-    overflow: "hidden",
-    borderRadius: "var(--borderRadius-xs)",
-    background: "var(--md-sys-color-surface-container)",
-    color: "var(--md-sys-color-on-surface)",
-    fill: "var(--md-sys-color-on-surface)",
-    boxShadow: "var(--md-sys-elevation-2)",
+const Base = styled(
+  "div",
+  {
+    base: {
+      display: "flex",
+      flexDirection: "column",
+      padding: "var(--gap-md) 0",
+      overflow: "hidden",
+      borderRadius: "var(--context-menu-radius, var(--borderRadius-xs))",
+      background:
+        "var(--context-menu-background, var(--md-sys-color-surface-container))",
+      color: "var(--context-menu-foreground, var(--md-sys-color-on-surface))",
+      fill: "var(--context-menu-foreground, var(--md-sys-color-on-surface))",
+      boxShadow: "var(--context-menu-shadow, var(--md-sys-elevation-2))",
 
-    userSelect: "none",
+      userSelect: "none",
+    },
   },
-});
+  { defaultProps: { "data-component": "context-menu", "data-part": "root" } },
+);
 
 export function ContextMenu(props: ComponentProps<typeof Base>) {
   return (
@@ -36,15 +42,42 @@ export function ContextMenu(props: ComponentProps<typeof Base>) {
   );
 }
 
-export const ContextMenuDivider = styled("div", {
-  base: {
-    height: "1px",
-    margin: "var(--gap-sm) 0",
-    background: "var(--md-sys-color-outline-variant)",
+export const ContextMenuDivider = styled(
+  "div",
+  {
+    base: {
+      height: "1px",
+      margin: "var(--gap-sm) 0",
+      background:
+        "var(--context-menu-divider-color, var(--md-sys-color-outline-variant))",
+    },
   },
-});
+  {
+    defaultProps: { "data-component": "context-menu", "data-part": "divider" },
+  },
+);
 
-export const ContextMenuItem = styled("a", {
+/**
+ * Context menu entry
+ *
+ * Exposes its selected and destructive variants as data attributes for
+ * custom CSS
+ */
+export function ContextMenuItem(
+  props: ComponentProps<typeof ContextMenuItemBase>,
+) {
+  return (
+    <ContextMenuItemBase
+      {...props}
+      data-component="context-menu"
+      data-part="item"
+      data-selected={props.selected || undefined}
+      data-destructive={props.destructive || undefined}
+    />
+  );
+}
+
+const ContextMenuItemBase = styled("a", {
   base: {
     display: "flex",
     gap: "var(--gap-md)",
@@ -53,13 +86,13 @@ export const ContextMenuItem = styled("a", {
 
     "&:hover": {
       background:
-        "color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent)",
+        "var(--context-menu-item-hover-background, color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent))",
     },
 
     // Touch devices have no hover, so provide feedback while pressing
     "&:active": {
       background:
-        "color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent)",
+        "var(--context-menu-item-active-background, color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent))",
     },
 
     // let the label fill the row, but not <Symbol> icons (also spans)
@@ -71,7 +104,7 @@ export const ContextMenuItem = styled("a", {
     selected: {
       true: {
         background:
-          "color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent)",
+          "var(--context-menu-item-selected-background, color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent))",
       },
       false: {},
     },
@@ -97,8 +130,9 @@ export const ContextMenuItem = styled("a", {
     },
     destructive: {
       true: {
-        fill: "var(--md-sys-color-error)",
-        color: "var(--md-sys-color-error)",
+        fill: "var(--context-menu-destructive-color, var(--md-sys-color-error))",
+        color:
+          "var(--context-menu-destructive-color, var(--md-sys-color-error))",
       },
     },
   },
@@ -129,7 +163,9 @@ export function ContextMenuButton(props: ButtonProps) {
   return (
     <ContextMenuItem button {...remote}>
       {local.icon}
-      <Text>{local.children}</Text>
+      <Text data-component="context-menu" data-part="item-label">
+        {local.children}
+      </Text>
       {local.actionIcon}
     </ContextMenuItem>
   );
@@ -170,6 +206,7 @@ export function ContextMenuSubMenu(
     <>
       <ContextMenuButton
         ref={setAnchor}
+        data-submenu-trigger
         selected={isShowing()}
         actionIcon={<Symbol>chevron_right</Symbol>}
         onpointerdown={(e) => {
@@ -215,9 +252,7 @@ export function ContextMenuSubMenu(
         when={!sheet}
         fallback={
           <Show when={isShowing()}>
-            <div style={{ "padding-inline-start": "var(--gap-lg)" }}>
-              {local.children}
-            </div>
+            <div class={sheetSubmenu}>{local.children}</div>
           </Show>
         }
       >
@@ -263,7 +298,7 @@ export function ContextMenuSubMenu(
                     cursor: "pointer",
                   }}
                 />
-                <ContextMenu>{local.children}</ContextMenu>
+                <ContextMenu data-submenu>{local.children}</ContextMenu>
               </Motion>
             </Show>
           </Presence>
@@ -272,3 +307,10 @@ export function ContextMenuSubMenu(
     </>
   );
 }
+
+/**
+ * Indent submenus shown inline in the mobile action sheet
+ */
+const sheetSubmenu = css({
+  paddingInlineStart: "var(--gap-lg)",
+});

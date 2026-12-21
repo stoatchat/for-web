@@ -54,7 +54,7 @@ export function SystemMessage(props: Props) {
   const sm = props.systemMessage;
 
   return (
-    <Base>
+    <Base data-component="message" data-part="system-content">
       <Switch fallback={sm.type}>
         <Match when={sm.type === "user_added"}>
           <Trans>

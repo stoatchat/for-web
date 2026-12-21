@@ -50,6 +50,7 @@ export function Invite(props: Props) {
     <Base>
       <Suspense fallback={<CircularProgress />}>
         <Avatar
+          hookPart="invite-icon"
           size={42}
           src={
             query.data instanceof ServerPublicInvite

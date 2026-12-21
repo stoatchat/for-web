@@ -28,7 +28,12 @@ export function ProfileRoles(props: { member?: ServerMember }) {
 
   return (
     <Show when={visibleRoles().length}>
-      <ProfileCard isLink onClick={openRoles}>
+      <ProfileCard
+        data-component="profile"
+        data-part="roles"
+        isLink
+        onClick={openRoles}
+      >
         <Ripple />
 
         <Text class="title" size="large">
@@ -37,14 +42,9 @@ export function ProfileRoles(props: { member?: ServerMember }) {
         <div use:invisibleScrollable>
           <For each={visibleRoles().toReversed()}>
             {(role) => (
-              <Row align>
+              <Row align data-component="profile" data-part="role">
                 <Role>{role.name}</Role>
-                <RoleIcon
-                  style={{
-                    background:
-                      role.colour ?? "var(--md-sys-color-outline-variant)",
-                  }}
-                />
+                <RoleIcon style={{ "--role-color": role.colour }} />
               </Row>
             )}
           </For>
@@ -70,5 +70,6 @@ const RoleIcon = styled("div", {
     height: "8px",
     aspectRatio: "1/1",
     borderRadius: "100%",
+    background: "var(--role-color, var(--md-sys-color-outline-variant))",
   },
 });

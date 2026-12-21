@@ -224,9 +224,9 @@ export function GifPicker() {
   });
 
   return (
-    <Stack>
+    <Stack data-component="gif-picker" data-part="root">
       <GifboxExplainer />
-      <SearchArea>
+      <SearchArea data-component="gif-picker" data-part="search">
         <Show when={filter() || showFavourites()}>
           <span
             onMouseDown={(e) => {
@@ -319,6 +319,8 @@ function GifboxExplainer() {
   return (
     <Show when={!dismissed()}>
       <Explainer
+        data-component="gif-picker"
+        data-part="explainer"
         onMouseDown={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -372,7 +374,8 @@ const Explainer = styled("div", {
     padding: "var(--gap-l)",
 
     borderRadius: "var(--borderRadius-md)",
-    background: "var(--md-sys-color-surface-container-high)",
+    background:
+      "var(--gif-picker-explainer-background, var(--md-sys-color-surface-container-high))",
     color: "var(--md-sys-color-on-surface)",
   },
 });
@@ -462,7 +465,8 @@ const tileInteractive = {
   overflow: "hidden",
   cursor: "pointer",
 
-  backgroundColor: "var(--md-sys-color-surface-container-highest)",
+  backgroundColor:
+    "var(--gif-picker-tile-background, var(--md-sys-color-surface-container-highest))",
 
   transition: "transform 200ms cubic-bezier(0.2, 0, 0, 1)",
 
@@ -481,7 +485,8 @@ const tileInteractive = {
   },
 
   "&:focus-visible": {
-    outline: "2px solid var(--md-sys-color-primary)",
+    outline:
+      "2px solid var(--gif-picker-focus-color, var(--md-sys-color-primary))",
     outlineOffset: "2px",
   },
 
@@ -551,7 +556,11 @@ function Categories(props: {
           const observer = createScrollerObserver(root());
 
           return (
-            <CategoryGrid role="list">
+            <CategoryGrid
+              data-component="gif-picker"
+              data-part="categories"
+              role="list"
+            >
               <For each={items()}>
                 {(item) => {
                   // favourites show the most recent favourite, categories their top
@@ -613,6 +622,8 @@ function Category(props: {
 
   return (
     <CategoryBox
+      data-component="gif-picker"
+      data-part="category"
       ref={tile.ref}
       trending={props.item.t === 1 && !props.preview}
       role="listitem"
@@ -707,7 +718,7 @@ const CategoryBox = styled("div", {
     trending: {
       true: {
         background:
-          "linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary))",
+          "var(--gif-picker-trending-background, linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary)))",
       },
       false: {},
     },
@@ -734,7 +745,8 @@ const Scrim = styled("div", {
     position: "absolute",
     inset: 0,
     pointerEvents: "none",
-    boxShadow: "inset 0 -56px 48px -16px rgba(0, 0, 0, 0.7)",
+    boxShadow:
+      "inset 0 -56px 48px -16px var(--gif-picker-label-scrim, rgba(0, 0, 0, 0.7))",
   },
 });
 
@@ -935,6 +947,8 @@ function GifLayout(props: {
 
                           return (
                             <GifTile
+                              data-component="gif-picker"
+                              data-part="tile"
                               ref={tile.ref}
                               role="listitem"
                               tabIndex={0}
