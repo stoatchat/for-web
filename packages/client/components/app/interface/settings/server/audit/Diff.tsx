@@ -118,12 +118,27 @@ function ObjectDiff(props: { action: ObjectEditAction }) {
       </Show>
       <For each={Object.entries(changes())}>
         {([name, change]) => (
-          <DiffField
-            key={name}
-            before={change.before}
-            after={change.after}
-            context={context()}
-          />
+          <Show
+            when={name === "default_permissions"}
+            fallback={
+              <DiffField
+                key={name}
+                before={change.before}
+                after={change.after}
+                context={context()}
+              />
+            }
+          >
+            <li>
+              <Trans>Changed default permissions</Trans>
+              <ul class={css({ listStyleType: "disc", paddingLeft: "1em" })}>
+                <OverrideDiff
+                  before={toOverride(change.before)}
+                  after={toOverride(change.after)}
+                />
+              </ul>
+            </li>
+          </Show>
         )}
       </For>
     </DiffList>
@@ -201,7 +216,10 @@ function translateFieldName(
 ): string {
   const { t } = useLingui();
   const translationMap: WeakRecord<ValidFieldNames, string> = {
-    description: t`the server description`,
+    description:
+      context === "channel"
+        ? t`the channel description`
+        : t`the server description`,
     name:
       context === "server"
         ? t`the server name`
@@ -212,11 +230,8 @@ function translateFieldName(
             : t`the name`,
     banner: t`the server banner`,
     colour: t`the role colour`,
-    hoist: t`display role separately in members list`,
-    discoverable: t`discoverable`,
     nickname: t`their nickname`,
     pronouns: t`their pronouns`,
-    nsfw: t`not safe for work`,
     slowmode: t`the slowmode duration`,
     icon:
       context === "server"
@@ -270,6 +285,60 @@ type FormatValueProps<T> = {
 function fileUrl(file: API.File): string {
   const instance = useInstance();
   return `${instance.mediaUrl}/${file.tag}/${file._id}`;
+}
+
+/**
+ * Describe a setting which was turned on or off
+ */
+function ToggleChange(props: { key: string; enabled: boolean }) {
+  return (
+    <Switch
+      fallback={
+        <Show
+          when={props.enabled}
+          fallback={<Trans>Turned off {props.key}</Trans>}
+        >
+          <Trans>Turned on {props.key}</Trans>
+        </Show>
+      }
+    >
+      <Match when={props.key === "nsfw"}>
+        <Show when={props.enabled} fallback={<Trans>Unmarked as mature</Trans>}>
+          <Trans>Marked as mature</Trans>
+        </Show>
+      </Match>
+      <Match when={props.key === "hoist"}>
+        <Show
+          when={props.enabled}
+          fallback={
+            <Trans>
+              Stopped displaying this role separately in the member list
+            </Trans>
+          }
+        >
+          <Trans>Displayed this role separately in the member list</Trans>
+        </Show>
+      </Match>
+      <Match when={props.key === "discoverable"}>
+        <Show
+          when={props.enabled}
+          fallback={<Trans>Removed this server from Discover</Trans>}
+        >
+          <Trans>Listed this server on Discover</Trans>
+        </Show>
+      </Match>
+      <Match when={props.key === "can_publish"}>
+        <Show when={props.enabled} fallback={<Trans>Muted in voice</Trans>}>
+          <Trans>Unmuted in voice</Trans>
+        </Show>
+      </Match>
+      <Match when={props.key === "can_receive"}>
+        <Show when={props.enabled} fallback={<Trans>Deafened in voice</Trans>}>
+          <Trans>Undeafened in voice</Trans>
+        </Show>
+      </Match>
+    </Switch>
+  );
 }
 
 /**
@@ -358,6 +427,14 @@ function DiffField<T>(props: FormatValueProps<T>) {
           </Show>
         }
       >
+        <Match
+          when={
+            typeof props.before === "boolean" ||
+            typeof props.after === "boolean"
+          }
+        >
+          <ToggleChange key={props.key} enabled={!!props.after} />
+        </Match>
         <Match when={props.before && !props.after}>
           <Show
             when={computedContext() === "datetime" && props.key === "timeout"}
@@ -401,13 +478,24 @@ function ChannelRolePermissionsDiff(props: {
     deny: diffPerms(0n, BigInt(props.action.permissions.deny)),
   }));
 
+  // Only the resulting permissions are recorded, not what they were before.
   return (
     <DiffList>
+      <Show
+        when={
+          permissions().allow.after.size === 0 &&
+          permissions().deny.after.size === 0
+        }
+      >
+        <li>
+          <Trans>No permissions allowed or denied after this change</Trans>
+        </li>
+      </Show>
       <PermissionDiff variant="allow" permissions={permissions().allow.after}>
-        <Trans>Allowed permissions</Trans>
+        <Trans>Allowed after this change</Trans>
       </PermissionDiff>
       <PermissionDiff variant="deny" permissions={permissions().deny.after}>
-        <Trans>Denied permissions</Trans>
+        <Trans>Denied after this change</Trans>
       </PermissionDiff>
     </DiffList>
   );
@@ -550,17 +638,27 @@ function PermissionDiff(props: {
   );
 }
 
-function RoleEditDiff<
-  T extends API.AuditLogEntryAction & { type: "RoleEdit" },
->(props: { action: T }) {
+/**
+ * Server defaults are a plain value, channel and role permissions an override
+ */
+function toOverride(value: unknown): API.OverrideField | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === "object") return value as API.OverrideField;
+  return { a: value as number, d: 0 };
+}
+
+function OverrideDiff(props: {
+  before?: API.OverrideField | null;
+  after?: API.OverrideField | null;
+}) {
   const permsDiff = createMemo(() => {
     const a = diffPerms(
-      BigInt(props.action.before.permissions?.a ?? 0),
-      BigInt(props.action.after.permissions?.a ?? 0),
+      BigInt(props.before?.a ?? 0),
+      BigInt(props.after?.a ?? 0),
     );
     const d = diffPerms(
-      BigInt(props.action.before.permissions?.d ?? 0),
-      BigInt(props.action.after.permissions?.d ?? 0),
+      BigInt(props.before?.d ?? 0),
+      BigInt(props.after?.d ?? 0),
     );
     return {
       allow: {
@@ -574,6 +672,27 @@ function RoleEditDiff<
     };
   });
 
+  return (
+    <>
+      <PermissionDiff variant="allow" permissions={permsDiff().allow.added}>
+        <Trans>Allowed permissions</Trans>
+      </PermissionDiff>
+      <PermissionDiff variant="allow" permissions={permsDiff().allow.removed}>
+        <Trans>Removed allowed permissions</Trans>
+      </PermissionDiff>
+      <PermissionDiff variant="deny" permissions={permsDiff().deny.added}>
+        <Trans>Denied permissions</Trans>
+      </PermissionDiff>
+      <PermissionDiff variant="deny" permissions={permsDiff().deny.removed}>
+        <Trans>Removed denied permissions</Trans>
+      </PermissionDiff>
+    </>
+  );
+}
+
+function RoleEditDiff<
+  T extends API.AuditLogEntryAction & { type: "RoleEdit" },
+>(props: { action: T }) {
   const metaDiff = createMemo(() => {
     const { before: a_before, after: a_after } = props.action;
     const { permissions: _p1, ...before } = a_before;
@@ -595,18 +714,10 @@ function RoleEditDiff<
           );
         }}
       </For>
-      <PermissionDiff variant="allow" permissions={permsDiff().allow.added}>
-        <Trans>Allowed permissions</Trans>
-      </PermissionDiff>
-      <PermissionDiff variant="allow" permissions={permsDiff().allow.removed}>
-        <Trans>Removed allowed permissions</Trans>
-      </PermissionDiff>
-      <PermissionDiff variant="deny" permissions={permsDiff().deny.added}>
-        <Trans>Denied permissions</Trans>
-      </PermissionDiff>
-      <PermissionDiff variant="deny" permissions={permsDiff().deny.removed}>
-        <Trans>Removed denied permissions</Trans>
-      </PermissionDiff>
+      <OverrideDiff
+        before={props.action.before.permissions}
+        after={props.action.after.permissions}
+      />
     </DiffList>
   );
 }

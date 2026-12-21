@@ -188,6 +188,16 @@ export function ListAuditLogs(props: Props) {
     }, retryIn * 1e3);
   }
 
+  /**
+   * Let ListView2 fetch again, so that it commits the retried results itself.
+   */
+  function resumeFetching() {
+    batch(() => {
+      setFailure(false);
+      setFetching();
+    });
+  }
+
   onCleanup(() => {
     preempt();
     clearRetry();
@@ -284,7 +294,7 @@ export function ListAuditLogs(props: Props) {
     } catch {
       if (preempted()) return;
       setFailure(true);
-      scheduleRetry(caseFetchTop, preempted);
+      scheduleRetry(resumeFetching, preempted);
     }
   }
 
@@ -338,7 +348,7 @@ export function ListAuditLogs(props: Props) {
     } catch {
       if (preempted()) return;
       setFailure(true);
-      scheduleRetry(caseFetchBottom, preempted);
+      scheduleRetry(resumeFetching, preempted);
     }
   }
 

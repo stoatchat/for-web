@@ -1,4 +1,4 @@
-import { plural, select } from "@lingui/core/macro";
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 import { useClient } from "@revolt/client";
 import { useUser } from "@revolt/markdown/users";
@@ -101,31 +101,13 @@ function useActionTranslation() {
   const client = useClient();
 
   const friendlyChannelName = (channel?: Channel): string =>
-    select(
-      { channel_name: channel?.name ?? "unknown" },
-      {
-        other: `#${channel?.name ?? channel?.id}`,
-        unknown: `a deleted/hidden channel`,
-      },
-    );
+    channel ? `#${channel.name ?? channel.id}` : t`a deleted/hidden channel`;
 
   const friendlyUsername = (user?: User): string =>
-    select(
-      { username: user?.username ?? "unknown" },
-      {
-        other: `@${user?.username ?? user?.id}`,
-        unknown: "Unknown User",
-      },
-    );
+    user ? `@${user.username ?? user.id}` : t`Unknown User`;
 
   const friendlyRoleName = (role?: ServerRole): string =>
-    select(
-      { role_name: role?.name ?? "unknown" },
-      {
-        other: `${role?.name ?? role?.id}`,
-        unknown: "missing/deleted role",
-      },
-    );
+    role ? (role.name ?? role.id) : t`missing/deleted role`;
 
   return (entry: API.AuditLogEntry) => {
     const user = client().users.get(entry.user);
@@ -188,11 +170,11 @@ function useActionTranslation() {
           return t`${friendlyUsername(user)} changed their server identity`;
         }
 
-        return t`${friendlyUsername(user)} edited @${member?.username}`;
+        return t`${friendlyUsername(user)} edited ${friendlyUsername(member)}`;
       }
       case "MemberKick": {
         const kickedUser = client().users.get(action.user);
-        return t`${friendlyUsername(user)} kicked ${kickedUser?.username}`;
+        return t`${friendlyUsername(user)} kicked ${friendlyUsername(kickedUser)}`;
       }
       case "ServerEdit":
         return t`${friendlyUsername(user)} edited this server`;
@@ -212,7 +194,7 @@ function useActionTranslation() {
         const name = (
           entry.action as { type: "RoleDelete" } & API.AuditLogEntryAction
         ).name;
-        return t`${friendlyUsername(user)} deleted the "${name}"" role`;
+        return t`${friendlyUsername(user)} deleted the "${name}" role`;
       }
       case "RolesReorder":
         return t`${friendlyUsername(user)} reorganized roles`;

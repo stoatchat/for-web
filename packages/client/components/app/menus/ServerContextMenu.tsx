@@ -140,7 +140,8 @@ export function ServerContextMenu(props: { server: Server }) {
     props.server.havePermission("ManagePermissions") ||
     props.server.havePermission("ManageRole") ||
     props.server.havePermission("ManageServer") ||
-    props.server.havePermission("ManageWebhooks");
+    props.server.havePermission("ManageWebhooks") ||
+    props.server.havePermission("ViewAuditLogs");
 
   return (
     <ContextMenu>
