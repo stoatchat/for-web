@@ -78,12 +78,13 @@ const markPlugin = ViewPlugin.fromClass(
 
 const markTheme = EditorView.theme({
   ".cm-spoiler-mark": {
-    color: "var(--md-sys-color-outline)",
+    color: "var(--composer-spoiler-mark-color, var(--md-sys-color-outline))",
     fontFamily: "var(--fonts-monospace)",
   },
   ".cm-spoiler-text": {
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-lowest)",
+    color: "var(--composer-text-color, var(--md-sys-color-on-surface))",
+    background:
+      "var(--composer-spoiler-background, var(--md-sys-color-surface-container-lowest))",
   },
   ".cm-timestamp": {
     borderRadius: "var(--borderRadius-md)",

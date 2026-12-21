@@ -131,10 +131,12 @@ const widgetsTheme = EditorView.theme({
     height: "1.4em", // same as line-height
 
     "font-weight": 600,
-    "border-radius": "var(--borderRadius-lg)",
+    "border-radius": "var(--mention-radius, var(--borderRadius-lg))",
 
-    color: "var(--md-sys-color-on-primary-container)",
-    background: "var(--md-sys-color-primary-container)",
+    color:
+      "var(--mention-editor-foreground, var(--mention-foreground, var(--md-sys-color-on-primary-container)))",
+    background:
+      "var(--mention-editor-background, var(--mention-background, var(--md-sys-color-primary-container)))",
   },
 
   ".cm-mention-widget img": {

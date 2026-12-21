@@ -45,6 +45,9 @@ export function RenderTimestamp(props: { format: string; date: Dayjs }) {
   return (
     <time
       class={Time()}
+      data-component="markdown"
+      data-part="timestamp"
+      data-format={props.format}
       use:floating={{
         tooltip: {
           placement: "top",
