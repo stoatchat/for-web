@@ -125,6 +125,11 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
       ) as ServerRole,
   );
 
+  const managedBy = () => {
+    const owner = role()?.owner;
+    return owner ? client().users.get(owner) : undefined;
+  };
+
   /* eslint-disable solid/reactivity */
   const editGroup = createFormGroup({
     name: createFormControl(role()?.name || ""),
@@ -199,6 +204,14 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
         <Notice icon="lock">
           <Trans>
             You can't edit this role because it's at or above your highest role.
+          </Trans>
+        </Notice>
+      </Show>
+      <Show when={role()?.owner}>
+        <Notice>
+          <Trans>
+            This role is managed by {managedBy()?.displayName ?? t`a bot`} and
+            can't be deleted. It goes away when the bot is kicked or deleted.
           </Trans>
         </Notice>
       </Show>
@@ -280,7 +293,7 @@ export function ServerRoleEditor(props: { context: Server; roleId: string }) {
             <Trans>View server as role</Trans>
           </CategoryButton>
         </Show>
-        <Show when={!locked()}>
+        <Show when={!locked() && !role()?.owner}>
           <CategoryButton
             action="chevron"
             icon={<Symbol size={20}>delete</Symbol>}
