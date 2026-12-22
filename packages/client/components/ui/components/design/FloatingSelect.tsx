@@ -59,7 +59,13 @@ export function FloatingSelect(props: FloatingSelectProps) {
     const selected = items.find((item: MenuItem) => {
       return !!item.value && item.value === local.value;
     });
-    return selected?.textContent || selected?.innerText || "";
+    if (!selected) return "";
+
+    // Icons are text too, so leave them out of the label
+    return [...selected.childNodes]
+      .filter((node) => !(node instanceof Element && node.slot))
+      .map((node) => node.textContent)
+      .join("");
   };
 
   const position = useFloating(anchor, dropdown, {

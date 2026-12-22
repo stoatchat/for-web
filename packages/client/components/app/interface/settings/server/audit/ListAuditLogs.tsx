@@ -24,7 +24,7 @@ import {
   onCleanup,
 } from "solid-js";
 import { css } from "styled-system/css";
-import { EntryRenderer } from "./LogEntryRenderer";
+import { EntryRenderer, Icon } from "./LogEntryRenderer";
 import { UserFilter } from "./UserFilter";
 
 type Props = {
@@ -385,7 +385,12 @@ export function ListAuditLogs(props: Props) {
               <Trans>All actions</Trans>
             </MenuItem>
             <For each={ACTION_TYPES}>
-              {(type) => <MenuItem value={type}>{actionLabel(type)}</MenuItem>}
+              {(type) => (
+                <MenuItem value={type}>
+                  <Icon slot="icon" type={type} />
+                  {actionLabel(type)}
+                </MenuItem>
+              )}
             </For>
           </FloatingSelect>
         </div>

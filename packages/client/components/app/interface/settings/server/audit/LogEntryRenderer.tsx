@@ -222,7 +222,7 @@ type ActionIconProps = {
 /**
  * Show the proper icon for the passed action
  */
-function Icon(props: ActionIconProps) {
+export function Icon(props: ActionIconProps) {
   return (
     <div slot={props.slot}>
       <Switch fallback={<Symbol>question_mark</Symbol>}>
