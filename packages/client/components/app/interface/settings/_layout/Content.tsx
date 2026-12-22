@@ -29,7 +29,13 @@ export function SettingsContent(props: {
   return (
     <div ref={props.ref} use:scrollable={{ class: base }}>
       <Show when={props.page()}>
-        <InnerContent class="settings_cont">
+        <InnerContent
+          class="settings_cont"
+          style={
+            // The audit log scrolls by itself, so let it reach the bottom edge
+            props.page() === "audit" ? { "padding-block-end": 0 } : undefined
+          }
+        >
           <InnerColumn
             style={
               props.page() === "audit"

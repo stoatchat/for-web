@@ -25,6 +25,7 @@ import {
 } from "solid-js";
 import { css } from "styled-system/css";
 import { EntryRenderer } from "./LogEntryRenderer";
+import { UserFilter } from "./UserFilter";
 
 type Props = {
   server: Server;
@@ -77,6 +78,7 @@ export function ListAuditLogs(props: Props) {
   const [actionFilter, setActionFilter] =
     createSignal<API.AuditLogEntryAction["type"]>();
   const [userFilter, setUserFilter] = createSignal<string>();
+  const [targetFilter, setTargetFilter] = createSignal<string>();
 
   const actionLabel = useActionLabel();
 
@@ -92,6 +94,7 @@ export function ListAuditLogs(props: Props) {
     return {
       ...(actionFilter() ? { type: [actionFilter()!] } : {}),
       ...(userFilter() ? { user: userFilter()! } : {}),
+      ...(targetFilter() ? { target: targetFilter()! } : {}),
     };
   }
 
@@ -111,19 +114,10 @@ export function ListAuditLogs(props: Props) {
 
     // Users who have since left the server may still appear in the logs.
     for (const entry of logs()) {
-      if (users.has(entry.user)) continue;
-
-      const user = client().users.get(entry.user);
-      users.set(entry.user, user?.displayName ?? entry.user);
-    }
-
-    // Keep the current selection visible even if the user isn't cached.
-    const selected = userFilter();
-    if (selected && !users.has(selected)) {
-      users.set(
-        selected,
-        client().users.get(selected)?.displayName ?? selected,
-      );
+      for (const id of [entry.user, entry.target]) {
+        if (!id || users.has(id)) continue;
+        users.set(id, client().users.get(id)?.displayName ?? id);
+      }
     }
 
     return [...users.entries()]
@@ -353,7 +347,7 @@ export function ListAuditLogs(props: Props) {
   }
 
   createEffect(
-    on([actionFilter, userFilter], () => {
+    on([actionFilter, userFilter, targetFilter], () => {
       resetRetry();
       caseInitialLoad();
     }),
@@ -373,8 +367,8 @@ export function ListAuditLogs(props: Props) {
           <Trans>Audit Log</Trans>
         </Text>
       </div>
-      <Row gap="md" class={css({ flexShrink: 0, pb: "8px" })}>
-        <div class={css({ flex: 1 })}>
+      <Row gap="md" wrap class={css({ flexShrink: 0, pb: "8px" })}>
+        <div class={css({ flex: 1, minWidth: "140px" })}>
           <FloatingSelect
             label={t`Action`}
             value={actionFilter() ?? "all"}
@@ -395,22 +389,23 @@ export function ListAuditLogs(props: Props) {
             </For>
           </FloatingSelect>
         </div>
-        <div class={css({ flex: 1 })}>
-          <FloatingSelect
-            label={t`User`}
-            value={userFilter() ?? "all"}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              setUserFilter(value === "all" ? undefined : value);
-            }}
-          >
-            <MenuItem value="all">
-              <Trans>All users</Trans>
-            </MenuItem>
-            <For each={userOptions()}>
-              {(user) => <MenuItem value={user.id}>{user.name}</MenuItem>}
-            </For>
-          </FloatingSelect>
+        <div class={css({ flex: 1, minWidth: "140px" })}>
+          <UserFilter
+            server={props.server}
+            label={t`Done by`}
+            users={userOptions()}
+            value={userFilter()}
+            onChange={setUserFilter}
+          />
+        </div>
+        <div class={css({ flex: 1, minWidth: "140px" })}>
+          <UserFilter
+            server={props.server}
+            label={t`Done to`}
+            users={userOptions()}
+            value={targetFilter()}
+            onChange={setTargetFilter}
+          />
         </div>
       </Row>
       <div class={css({ flex: 1, minHeight: 0 })}>
@@ -420,9 +415,10 @@ export function ListAuditLogs(props: Props) {
           atStart={atStart}
           atEnd={atEnd}
           permitFetching={() => typeof fetching() !== "string"}
+          alignTop
         >
           <Deferred>
-            <div ref={setListRef}>
+            <div ref={setListRef} class={css({ pb: "32px" })}>
               <List>
                 <Collapse accordion>
                   <For each={logs()}>

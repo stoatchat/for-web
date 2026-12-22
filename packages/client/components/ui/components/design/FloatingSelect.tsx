@@ -79,6 +79,15 @@ export function FloatingSelect(props: FloatingSelectProps) {
     ],
   });
 
+  // Set the position here instead of through Motion's style prop.
+  // Otherwise the menu goes invisible whenever it moves.
+  createEffect(() => {
+    const menu = dropdown();
+    if (!menu) return;
+    menu.style.top = `${position.y ?? 0}px`;
+    menu.style.left = `${position.x ?? 0}px`;
+  });
+
   function handleClickOutside(e: MouseEvent) {
     if (!isOpen()) return;
 
@@ -151,9 +160,7 @@ export function FloatingSelect(props: FloatingSelectProps) {
             <Motion
               ref={setDropdown}
               style={{
-                position: position.strategy,
-                top: `${position.y ?? 0}px`,
-                left: `${position.x ?? 0}px`,
+                position: "absolute",
                 "z-index": "1000",
               }}
               initial={{ opacity: 0, y: -8 }}

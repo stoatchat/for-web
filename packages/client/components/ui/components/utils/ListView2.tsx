@@ -56,6 +56,11 @@ interface Props {
    * Whether the skeletons should be listening
    */
   permitFetching: Accessor<boolean>;
+
+  /**
+   * Keep short lists at the top instead of the bottom
+   */
+  alignTop?: boolean;
 }
 
 const SCROLL_SETTLE_MS = 150;
@@ -157,7 +162,7 @@ export function ListView2(props: Props) {
         }
       }}
     >
-      <div class={container()}>
+      <div class={container({ alignTop: props.alignTop })}>
         <div>
           <Show when={!props.atStart()}>
             <Skeleton
@@ -324,6 +329,11 @@ const container = cva({
         minHeight: 0,
         flexGrow: 1,
         overscrollBehaviorY: "contain",
+      },
+    },
+    alignTop: {
+      true: {
+        marginBottom: "auto",
       },
     },
   },
