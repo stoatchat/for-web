@@ -250,18 +250,15 @@ export function Messages(props: Props) {
    *
    * Must be called after the view list has been updated.
    */
-  function trimMessages() {
+  function trimMessages(channelId: string = props.channel.id) {
     const current = messages();
     if (!current.length) return;
     const controller = client().messageController;
     if (isAtEnd()) {
       // Newest-keep already covers the view; drop the focus window
-      controller.clearFocus(props.channel.id);
+      controller.clearFocus(channelId);
     } else {
-      controller.trim(
-        props.channel.id,
-        current[Math.floor(current.length / 2)].id,
-      );
+      controller.trim(channelId, current[Math.floor(current.length / 2)].id);
     }
   }
 
@@ -741,7 +738,7 @@ export function Messages(props: Props) {
           preempt();
 
           if (!wasInitial && channel.havePermission("ReadMessageHistory")) {
-            trimMessages();
+            trimMessages(channel.id);
             cache!.manage(channel, {
               messages: messages(),
               atStart: atStart(),
