@@ -1,5 +1,6 @@
 import { Accessor, createSignal } from "solid-js";
 
+import { BUILTIN_PRESET_IDS } from "@revolt/ui/themes/builtinPresets";
 import {
   FONT_KEYS,
   Fonts,
@@ -80,6 +81,11 @@ export type TypeTheme = {
   avatarRadius: number;
 
   /**
+   * Ids of enabled built-in theme presets
+   */
+  enabledPresets: string[];
+
+  /**
    * User-provided CSS injected after all other styles
    */
   customCss: string;
@@ -145,6 +151,7 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
 
     this.toggleBlur = this.toggleBlur.bind(this);
     this.toggleCustomCss = this.toggleCustomCss.bind(this);
+    this.togglePreset = this.togglePreset.bind(this);
   }
 
   /**
@@ -174,6 +181,7 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
       messageGroupSpacing: 12,
       avatarRadius: 50,
 
+      enabledPresets: [],
       customCss: "",
       customCssEnabled: true,
     };
@@ -248,6 +256,12 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
 
     if (typeof input.avatarRadius === "number") {
       data.avatarRadius = clamp(input.avatarRadius, 0, 50);
+    }
+
+    if (Array.isArray(input.enabledPresets)) {
+      data.enabledPresets = [...new Set(input.enabledPresets)].filter((id) =>
+        BUILTIN_PRESET_IDS.includes(id),
+      );
     }
 
     if (typeof input.customCss === "string") {
@@ -445,6 +459,28 @@ export class Theme extends AbstractStore<"theme", TypeTheme> {
    */
   set avatarRadius(radius: number) {
     this.set("avatarRadius", radius);
+  }
+
+  /**
+   * Get the enabled built-in preset ids
+   */
+  get enabledPresets() {
+    return this.get().enabledPresets;
+  }
+
+  /**
+   * Toggle a built-in theme preset
+   */
+  togglePreset(id: string) {
+    if (!BUILTIN_PRESET_IDS.includes(id)) return;
+
+    const enabled = this.enabledPresets;
+    this.set(
+      "enabledPresets",
+      enabled.includes(id)
+        ? enabled.filter((preset) => preset !== id)
+        : [...enabled, id],
+    );
   }
 
   /**

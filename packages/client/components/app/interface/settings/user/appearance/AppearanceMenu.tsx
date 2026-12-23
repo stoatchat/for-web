@@ -28,7 +28,12 @@ import {
   Symbol,
   Text,
 } from "@revolt/ui";
-import { CssEditor, exitSafeMode, isSafeMode } from "@revolt/ui/themes";
+import {
+  BUILTIN_PRESETS,
+  CssEditor,
+  exitSafeMode,
+  isSafeMode,
+} from "@revolt/ui/themes";
 import {
   FONT_KEYS,
   FONTS,
@@ -527,6 +532,26 @@ export function AppearanceMenu() {
 
       <Column>
         <Text class="title" size="small">
+          <Trans>Theme Presets</Trans>
+        </Text>
+
+        <For each={BUILTIN_PRESETS}>
+          {(preset) => (
+            <Column gap="xs">
+              <Checkbox
+                checked={state.theme.enabledPresets.includes(preset.id)}
+                onChange={() => state.theme.togglePreset(preset.id)}
+              >
+                {preset.name}
+              </Checkbox>
+              <span class={presetDescription}>{preset.description}</span>
+            </Column>
+          )}
+        </For>
+      </Column>
+
+      <Column>
+        <Text class="title" size="small">
           <Trans>Custom CSS</Trans>
         </Text>
 
@@ -653,4 +678,9 @@ const inlineLink = css({
   color: "var(--md-sys-color-primary)",
   textDecoration: "underline",
   cursor: "pointer",
+});
+
+const presetDescription = css({
+  color: "var(--md-sys-color-on-surface-variant)",
+  fontSize: "sm",
 });

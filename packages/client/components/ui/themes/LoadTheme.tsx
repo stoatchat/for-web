@@ -5,9 +5,11 @@ import { State } from "@revolt/client/Controller";
 import { useState } from "@revolt/state";
 
 import {
+  BUILTIN_PRESETS,
   createMaterialColourVariables,
   createMduiColourTriplets,
   createStoatWebVariables,
+  getEnabledPresetRules,
 } from ".";
 import { SlideState } from "../components/navigation/SlideDrawer";
 import { CustomCss } from "./CustomCss";
@@ -53,6 +55,7 @@ export function LoadTheme() {
 
   const getCssProps = createMemo(() => {
     const activeTheme = state.theme.activeTheme;
+    const enabledPresets = state.theme.enabledPresets;
 
     return {
       // create unset variables to indicate where colours need replacing
@@ -71,6 +74,10 @@ export function LoadTheme() {
       ...createMaterialColourVariables(activeTheme, "--md-sys-color-"),
       // mount --mdui-color triplet variables
       ...createMduiColourTriplets(activeTheme, "--mdui-color-"),
+      // apply enabled built-in presets in registry order
+      ...BUILTIN_PRESETS.filter((preset) =>
+        enabledPresets.includes(preset.id),
+      ).reduce((vars, preset) => ({ ...vars, ...preset.variables }), {}),
     };
   });
 
@@ -90,7 +97,8 @@ export function LoadTheme() {
 
     themeStyle.textContent =
       `:root{${declarations}color-scheme:${colorScheme};` +
-      (bg ? `background:${bg};}body{background:${bg};}` : "}");
+      (bg ? `background:${bg};}body{background:${bg};}` : "}") +
+      getEnabledPresetRules(state.theme.enabledPresets);
   });
 
   //Expose light/dark to custom CSS as :root[data-theme-mode="light|dark"]
