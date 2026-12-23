@@ -137,8 +137,8 @@ export class MessageController {
       }
     }
 
-    for (const id of this.#protected.keys()) {
-      if (ids.includes(id)) keep.add(id);
+    for (const id of ids) {
+      if (this.#protected.has(id)) keep.add(id);
     }
 
     batch(() => {
