@@ -218,12 +218,7 @@ export function ServerMemberSidebar(props: Props) {
             itemSize={{ height: 42 }}
           >
             {(item) => (
-              <div
-                style={{
-                  ...item.style,
-                  width: "100%",
-                }}
-              >
+              <div style={item.style} class={css({ width: "100%" })}>
                 <Switch
                   fallback={
                     <CategoryTitle
@@ -300,12 +295,7 @@ export function GroupMemberSidebar(props: Props) {
             itemSize={{ height: 42 }}
           >
             {(item) => (
-              <div
-                style={{
-                  ...item.style,
-                  width: "100%",
-                }}
-              >
+              <div style={item.style} class={css({ width: "100%" })}>
                 <Member user={item.item} group={props.channel} />
               </div>
             )}
