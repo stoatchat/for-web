@@ -27,9 +27,8 @@ import {
   Slider2,
   Symbol,
   Text,
-  TextField,
 } from "@revolt/ui";
-import { exitSafeMode, isSafeMode } from "@revolt/ui/themes";
+import { CssEditor, exitSafeMode, isSafeMode } from "@revolt/ui/themes";
 import {
   FONT_KEYS,
   FONTS,
@@ -61,6 +60,39 @@ export function AppearanceMenu() {
   function loadMonoFonts() {
     for (const f in MONOSPACE_FONTS)
       MONOSPACE_FONTS[f as MonospaceFonts].load();
+  }
+
+  let cssFileInput: HTMLInputElement | undefined;
+
+  /** Download the current custom CSS as a .css file */
+  function exportCss() {
+    const blob = new Blob([state.theme.customCss], { type: "text/css" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "appearance.css";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  /** Read a .css file and apply it as the custom CSS */
+  async function importCss(event: Event & { currentTarget: HTMLInputElement }) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    // allow selecting the same file again later
+    input.value = "";
+    if (!file) return;
+
+    const text = await file.text();
+    if (
+      state.theme.customCss &&
+      !confirm(t`Replace the current custom CSS with this file?`)
+    )
+      return;
+
+    state.theme.customCss = text.slice(0, CUSTOM_CSS_MAX_LENGTH);
   }
 
   return (
@@ -531,18 +563,37 @@ export function AppearanceMenu() {
           <Trans>Apply custom CSS</Trans>
         </Checkbox>
 
-        <TextField
-          variant="outlined"
-          label={t`Custom CSS`}
-          rows={12}
-          maxlength={CUSTOM_CSS_MAX_LENGTH}
-          spellcheck={false}
-          autocapitalize="none"
-          autocorrect="off"
+        <CssEditor
           value={state.theme.customCss}
-          oninput={(e) => (state.theme.customCss = e.currentTarget.value)}
-          class={css({ fontFamily: "var(--fonts-monospace)" })}
+          onChange={(value) => (state.theme.customCss = value)}
         />
+
+        <Row gap="sm">
+          <Button
+            size="sm"
+            variant="tonal"
+            onPress={() => cssFileInput?.click()}
+          >
+            <Symbol>upload</Symbol>
+            <Trans>Import CSS</Trans>
+          </Button>
+          <Button
+            size="sm"
+            variant="tonal"
+            isDisabled={!state.theme.customCss}
+            onPress={exportCss}
+          >
+            <Symbol>download</Symbol>
+            <Trans>Export CSS</Trans>
+          </Button>
+          <input
+            ref={cssFileInput}
+            type="file"
+            accept=".css,text/css"
+            style={{ display: "none" }}
+            onChange={importCss}
+          />
+        </Row>
       </Column>
     </Column>
   );

@@ -1,3 +1,4 @@
+export { CssEditor } from "./CssEditor";
 export { CustomCss, exitSafeMode, isSafeMode } from "./CustomCss";
 export { LoadTheme } from "./LoadTheme";
 export {
