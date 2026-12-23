@@ -24,6 +24,11 @@ export default defineConfig({
     codegenPlugin(),
     babelMacrosPlugin(),
     solidPlugin({
+      solid: {
+        // otherwise the width after `...item.style` gets dropped,
+        // so rows in the DM and member lists end up 0px wide
+        inlineStyles: false,
+      },
       babel: {
         plugins: ["@lingui/babel-plugin-lingui-macro"],
       },
