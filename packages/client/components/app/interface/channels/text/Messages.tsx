@@ -225,6 +225,11 @@ export function Messages(props: Props) {
         ? nextMessages.slice(nextMessages.length - DISPLAY_LIMIT)
         : nextMessages.slice(0, DISPLAY_LIMIT);
     });
+
+    // Dropping from the end removes the oldest rows, so the view no
+    // longer shows the start of the conversation
+    if (trimmed && !trimFromStart) setStart(false);
+
     return trimmed;
   }
 
@@ -519,10 +524,7 @@ export function Messages(props: Props) {
             // The list may hold off committing until scrolling settles
             if (preempted()) return;
 
-            // Trimming drops the oldest messages, so we are no longer at the start
-            if (setMessages([...result.messages.reverse(), ...messages()])) {
-              setStart(false);
-            }
+            setMessages([...result.messages.reverse(), ...messages()]);
 
             trimMessages();
 
