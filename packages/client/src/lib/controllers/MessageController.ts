@@ -23,7 +23,8 @@ export const MESSAGE_TRIM_LATEST_KEEP = 150;
  */
 export class MessageController {
   #focus = new Map<string, { anchorId: string; count: number }>();
-  #protected = new Set<string>();
+  // Refcounted: several holders may protect the same id at once
+  #protected = new Map<string, number>();
 
   constructor(private client: Client) {}
 
@@ -75,15 +76,17 @@ export class MessageController {
    * @param id Message id
    */
   protect(id: string): void {
-    this.#protected.add(id);
+    this.#protected.set(id, (this.#protected.get(id) ?? 0) + 1);
   }
 
   /**
-   * Stop protecting this message id.
+   * Stop protecting this message id. Each call undoes one {@link protect}.
    * @param id Message id
    */
   unprotect(id: string): void {
-    this.#protected.delete(id);
+    const count = (this.#protected.get(id) ?? 0) - 1;
+    if (count <= 0) this.#protected.delete(id);
+    else this.#protected.set(id, count);
   }
 
   /**
@@ -134,8 +137,8 @@ export class MessageController {
       }
     }
 
-    for (const id of ids) {
-      if (this.#protected.has(id)) keep.add(id);
+    for (const id of this.#protected.keys()) {
+      if (ids.includes(id)) keep.add(id);
     }
 
     batch(() => {

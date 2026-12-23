@@ -787,6 +787,27 @@ export function Messages(props: Props) {
     ),
   );
 
+  /**
+   * Protect the message being edited from trimming while it is edited
+   */
+  let protectedEditingId: string | undefined;
+  createEffect(
+    on(
+      () => state.draft.editingMessageId,
+      (editingId) => {
+        const controller = client().messageController;
+        if (protectedEditingId) {
+          controller.unprotect(protectedEditingId);
+          protectedEditingId = undefined;
+        }
+        if (typeof editingId === "string") {
+          protectedEditingId = editingId;
+          controller.protect(editingId);
+        }
+      },
+    ),
+  );
+
   /*
    * Recover when permissions change
    */

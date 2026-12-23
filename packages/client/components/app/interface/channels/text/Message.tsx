@@ -6,6 +6,7 @@ import {
   For,
   JSX,
   Match,
+  onCleanup,
   onMount,
   Show,
   Switch,
@@ -225,6 +226,11 @@ export function Message(props: Props) {
         header={
           <For each={props.message.replyIds}>
             {(reply_id) => {
+              // Keep the replied-to message from being trimmed while
+              // this header is rendered
+              client().messageController.protect(reply_id);
+              onCleanup(() => client().messageController.unprotect(reply_id));
+
               /**
                * Signal the actual message
                */

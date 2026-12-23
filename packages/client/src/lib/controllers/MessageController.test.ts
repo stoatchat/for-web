@@ -61,6 +61,19 @@ describe("MessageController", () => {
     expect(store.has(id(50))).toBe(false);
   });
 
+  test("protection is refcounted across holders", () => {
+    const { controller, store } = setup();
+    controller.protect(id(50));
+    controller.protect(id(50));
+    controller.unprotect(id(50));
+    controller.trim("c1", id(100), 20);
+    expect(store.has(id(50))).toBe(true);
+
+    controller.unprotect(id(50));
+    controller.trimOnReceive("c1");
+    expect(store.has(id(50))).toBe(false);
+  });
+
   test("clearFocus drops the window and keeps newest 150 only", () => {
     const { controller, store } = setup();
     controller.trim("c1", id(100), 20);
