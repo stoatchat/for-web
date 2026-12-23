@@ -103,7 +103,7 @@ export function Messages(props: Props) {
   /**
    * Loaded messages
    */
-  const [messages, setMessages] = createSignal<MessageInterface[]>([]);
+  const [messages, setMessagesRaw] = createSignal<MessageInterface[]>([]);
 
   /**
    * Whether we've reached the start of the conversation
@@ -202,13 +202,67 @@ export function Messages(props: Props) {
   }
 
   /**
+   * Update messages, capping the list at DISPLAY_LIMIT
+   *
+   * By default the oldest messages are dropped. Pass trimFromStart to drop the
+   * newest instead.
+   * @param next New message list, or an updater receiving the previous list
+   * @param trimFromStart Drop from the start (newest) instead of the end (oldest)
+   * @returns Whether the list was trimmed to the display limit
+   */
+  function setMessages(
+    next:
+      | MessageInterface[]
+      | ((prev: MessageInterface[]) => MessageInterface[]),
+    trimFromStart = false,
+  ) {
+    let trimmed = false;
+    setMessagesRaw((prev) => {
+      const nextMessages = typeof next === "function" ? next(prev) : next;
+      if (nextMessages.length <= DISPLAY_LIMIT) return nextMessages;
+      trimmed = true;
+      return trimFromStart
+        ? nextMessages.slice(nextMessages.length - DISPLAY_LIMIT)
+        : nextMessages.slice(0, DISPLAY_LIMIT);
+    });
+    return trimmed;
+  }
+
+  /**
    * Safely update messages by applying consistency checks
    * @param messagesArr Array of message arrays
+   * @param trimFromStart Drop from the start (newest) instead of the end (oldest)
+   * @returns Whether the list was trimmed to the display limit
    */
-  function setMessagesSafely(...messagesArr: MessageInterface[][]) {
-    setMessages(
+  function setMessagesSafely(
+    messagesArr: MessageInterface[][],
+    trimFromStart = false,
+  ) {
+    return setMessages(
       messagesArr.flat().toSorted((a, b) => b.id.localeCompare(a.id)),
+      trimFromStart,
     );
+  }
+
+  /**
+   * Execute a trim in the message controller around the middle of the current
+   * view.
+   *
+   * Must be called after the view list has been updated.
+   */
+  function trimMessages() {
+    const current = messages();
+    if (!current.length) return;
+    const controller = client().messageController;
+    if (isAtEnd()) {
+      // Newest-keep already covers the view; drop the focus window
+      controller.clearFocus(props.channel.id);
+    } else {
+      controller.trim(
+        props.channel.id,
+        current[Math.floor(current.length / 2)].id,
+      );
+    }
   }
 
   /**
@@ -310,10 +364,10 @@ export function Messages(props: Props) {
       // Merge list with any new ones that have come in if we are at the end
       if (isAtEnd()) {
         const knownIds = new Set(collected.map((x) => x.id));
-        setMessagesSafely(
+        setMessagesSafely([
           collected,
           messages.filter((x) => !knownIds.has(x.id)),
-        );
+        ]);
       }
       // Otherwise just replace the whole list
       else {
@@ -322,6 +376,8 @@ export function Messages(props: Props) {
 
       // Stop collecting messages
       if (collectedMessages === collected) collectedMessages = undefined;
+
+      trimMessages();
 
       // Mark as fetching has ended
       setFetching();
@@ -392,17 +448,6 @@ export function Messages(props: Props) {
 
       // Prepend messages if we received any
       if (result.messages.length) {
-        // Calculate how much we need to cut off the other end
-        const tooManyBy = Math.max(
-          0,
-          result.messages.length + messages().length - DISPLAY_LIMIT,
-        );
-
-        // If it's at least one element, we are no longer at the end
-        if (tooManyBy > 0) {
-          setAtEndFor("");
-        }
-
         const msgs = messages();
         return {
           scrollAnchorId: msgs[msgs.length - 1].id,
@@ -410,13 +455,12 @@ export function Messages(props: Props) {
             // The list may hold off committing until scrolling settles
             if (preempted()) return;
 
-            setMessagesSafely(messages(), result.messages);
-
-            if (tooManyBy) {
-              setMessages((prev) => {
-                return prev.slice(tooManyBy);
-              });
+            // Trimming drops the newest messages, so we are no longer at the end
+            if (setMessagesSafely([messages(), result.messages], true)) {
+              setAtEndFor("");
             }
+
+            trimMessages();
 
             setFetching();
           },
@@ -472,30 +516,18 @@ export function Messages(props: Props) {
 
       // If we received any messages at all, append them to the bottom
       if (result.messages.length) {
-        // Calculate how much we need to cut off the other end
-        const tooManyBy = Math.max(
-          0,
-          result.messages.length + messages().length - DISPLAY_LIMIT,
-        );
-
-        // If it's at least one element, we are no longer at the start
-        if (tooManyBy > 0) {
-          setStart(false);
-        }
-
         return {
           scrollAnchorId: messages()[0].id,
           commitToDOM() {
             // The list may hold off committing until scrolling settles
             if (preempted()) return;
 
-            setMessages(() => {
-              return [...result.messages.reverse(), ...messages()];
-            });
-
-            if (tooManyBy) {
-              setMessages((prev) => prev.slice(0, -tooManyBy));
+            // Trimming drops the oldest messages, so we are no longer at the start
+            if (setMessages([...result.messages.reverse(), ...messages()])) {
+              setStart(false);
             }
+
+            trimMessages();
 
             setFetching();
           },
@@ -565,13 +597,15 @@ export function Messages(props: Props) {
 
         // Merge list with any new ones that have come in
         const knownIds = new Set(collected.map((x) => x.id));
-        setMessagesSafely(
+        setMessagesSafely([
           collected,
           messages.filter((x) => !knownIds.has(x.id)),
-        );
+        ]);
 
         // Stop collecting messages
         if (collectedMessages === collected) collectedMessages = undefined;
+
+        trimMessages();
 
         // Animate scroll to bottom
         setTimeout(() => {
@@ -665,7 +699,9 @@ export function Messages(props: Props) {
       setAtEndFor("");
 
       // Replace the messages
-      setMessagesSafely(messages);
+      setMessagesSafely([messages]);
+
+      trimMessages();
 
       setTimeout(() => {
         // Scroll to the message
@@ -705,6 +741,7 @@ export function Messages(props: Props) {
           preempt();
 
           if (!wasInitial && channel.havePermission("ReadMessageHistory")) {
+            trimMessages();
             cache!.manage(channel, {
               messages: messages(),
               atStart: atStart(),
@@ -728,6 +765,24 @@ export function Messages(props: Props) {
         if (messageId && messages()) {
           caseJumpToMessage(messageId);
         }
+      },
+    ),
+  );
+
+  /**
+   * Protect the highlighted message from trimming while it is highlighted
+   */
+  let protectedHighlightedId: string | undefined;
+  createEffect(
+    on(
+      () => props.highlightedMessageId(),
+      (messageId) => {
+        const controller = client().messageController;
+        if (protectedHighlightedId) {
+          controller.unprotect(protectedHighlightedId);
+        }
+        protectedHighlightedId = messageId;
+        if (messageId) controller.protect(messageId);
       },
     ),
   );
@@ -758,6 +813,7 @@ export function Messages(props: Props) {
       }
       if (isAtEnd()) {
         setMessages([message, ...messages()]);
+        trimMessages();
       }
     }
   }
