@@ -50,142 +50,144 @@ export function Titlebar() {
         <Motion.div
           class={collapse}
           initial={{ gridTemplateRows: "0fr" }}
-          animate={{ gridTemplateRows: "1fr" }}
-          exit={{ gridTemplateRows: "0fr" }}
+          animate={{ gridTemplateRows: ["0fr", "1fr"] }}
+          exit={{ gridTemplateRows: ["1fr", "0fr"] }}
         >
-          <Base
-            disconnected={isDisconnected()}
-            data-component="titlebar"
-            data-part="root"
-            data-disconnected={isDisconnected() ? "" : undefined}
-          >
-            <Title
-              macos={isMacOS}
-              style={{
-                "-webkit-user-select": "none",
-                "-webkit-app-region": "drag",
-              }}
-            >
-              <Wordmark
-                data-component="titlebar"
-                data-part="wordmark"
-                class={css({
-                  height: "var(--titlebar-wordmark-height, 18px)",
-                  marginBlockStart: "1px",
-                })}
-              />{" "}
-              <Show when={import.meta.env.DEV}>
-                <Symbol size={16}>build</Symbol>
-              </Show>
-            </Title>
-            <DragHandle
+          <div class={css({ minHeight: 0, overflow: "hidden" })}>
+            <Base
+              disconnected={isDisconnected()}
               data-component="titlebar"
-              data-part="status"
-              macos={isMacOS && isNative}
-              style={{
-                "-webkit-user-select": "none",
-                "-webkit-app-region": "drag",
-              }}
+              data-part="root"
+              data-disconnected={isDisconnected() ? "" : undefined}
             >
-              <Switch>
-                <Match when={lifecycle.state() === State.Connecting}>
-                  Connecting
-                </Match>
-                {/* <Match when={lifecycle.state() === State.Connected}>Connected</Match> */}
-                <Match when={lifecycle.state() === State.Disconnected}>
-                  Disconnected
-                  <a
-                    onClick={() =>
-                      lifecycle.transition({
-                        type: TransitionType.Retry,
-                      })
-                    }
-                  >
-                    <strong> (reconnect now)</strong>
-                  </a>
-                </Match>
-                <Match when={lifecycle.state() === State.Reconnecting}>
-                  Reconnecting
-                </Match>
-                <Match when={lifecycle.state() === State.Offline}>
-                  Device is offline
-                  <a
-                    onClick={() =>
-                      lifecycle.transition({
-                        type: TransitionType.Retry,
-                      })
-                    }
+              <Title
+                macos={isMacOS}
+                style={{
+                  "-webkit-user-select": "none",
+                  "-webkit-app-region": "drag",
+                }}
+              >
+                <Wordmark
+                  data-component="titlebar"
+                  data-part="wordmark"
+                  class={css({
+                    height: "var(--titlebar-wordmark-height, 18px)",
+                    marginBlockStart: "1px",
+                  })}
+                />{" "}
+                <Show when={import.meta.env.DEV}>
+                  <Symbol size={16}>build</Symbol>
+                </Show>
+              </Title>
+              <DragHandle
+                data-component="titlebar"
+                data-part="status"
+                macos={isMacOS && isNative}
+                style={{
+                  "-webkit-user-select": "none",
+                  "-webkit-app-region": "drag",
+                }}
+              >
+                <Switch>
+                  <Match when={lifecycle.state() === State.Connecting}>
+                    Connecting
+                  </Match>
+                  {/* <Match when={lifecycle.state() === State.Connected}>Connected</Match> */}
+                  <Match when={lifecycle.state() === State.Disconnected}>
+                    Disconnected
+                    <a
+                      onClick={() =>
+                        lifecycle.transition({
+                          type: TransitionType.Retry,
+                        })
+                      }
+                    >
+                      <strong> (reconnect now)</strong>
+                    </a>
+                  </Match>
+                  <Match when={lifecycle.state() === State.Reconnecting}>
+                    Reconnecting
+                  </Match>
+                  <Match when={lifecycle.state() === State.Offline}>
+                    Device is offline
+                    <a
+                      onClick={() =>
+                        lifecycle.transition({
+                          type: TransitionType.Retry,
+                        })
+                      }
+                      style={{
+                        "-webkit-app-region": "no-drag",
+                      }}
+                    >
+                      <strong> (reconnect now)</strong>
+                    </a>
+                  </Match>
+                </Switch>
+                <Show when={pendingUpdate()}>
+                  <div
+                    data-component="titlebar"
+                    data-part="update"
                     style={{
                       "-webkit-app-region": "no-drag",
                     }}
                   >
-                    <strong> (reconnect now)</strong>
-                  </a>
-                </Match>
-              </Switch>
-              <Show when={pendingUpdate()}>
-                <div
-                  data-component="titlebar"
-                  data-part="update"
-                  style={{
-                    "-webkit-app-region": "no-drag",
-                  }}
-                >
-                  <IconButton
-                    onPress={pendingUpdate()}
-                    aria-label={t`Update available, click to reload`}
-                    use:floating={{
-                      tooltip: {
-                        placement: "bottom",
-                        content: t`Update available, click to reload`,
-                      },
-                    }}
-                  >
-                    <Symbol
-                      size={16}
-                      color="var(--titlebar-update-color, var(--md-sys-color-tertiary))"
+                    <IconButton
+                      onPress={pendingUpdate()}
+                      aria-label={t`Update available, click to reload`}
+                      use:floating={{
+                        tooltip: {
+                          placement: "bottom",
+                          content: t`Update available, click to reload`,
+                        },
+                      }}
                     >
-                      update
-                    </Symbol>
-                  </IconButton>
-                </div>
-              </Show>
-            </DragHandle>
-            <Show when={isNative && !isMacOS}>
-              <Action
-                data-component="titlebar"
-                data-part="action"
-                data-action="minimise"
-                onClick={window.native.minimise}
-              >
-                <Ripple />
-                <Symbol size={20}>minimize</Symbol>
-              </Action>
-              <Action
-                data-component="titlebar"
-                data-part="action"
-                data-action="maximise"
-                onClick={maximise}
-              >
-                <Ripple />
-                <Show
-                  when={isMaximised()}
-                  fallback={<Symbol size={20}>expand_content</Symbol>}
-                >
-                  <Symbol size={20}>collapse_content</Symbol>
+                      <Symbol
+                        size={16}
+                        color="var(--titlebar-update-color, var(--md-sys-color-tertiary))"
+                      >
+                        update
+                      </Symbol>
+                    </IconButton>
+                  </div>
                 </Show>
-              </Action>
-              <Action
-                data-component="titlebar"
-                data-part="action"
-                data-action="close"
-                onClick={window.native.close}
-              >
-                <Ripple />
-                <Symbol size={20}>close</Symbol>
-              </Action>
-            </Show>
-          </Base>
+              </DragHandle>
+              <Show when={isNative && !isMacOS}>
+                <Action
+                  data-component="titlebar"
+                  data-part="action"
+                  data-action="minimise"
+                  onClick={window.native.minimise}
+                >
+                  <Ripple />
+                  <Symbol size={20}>minimize</Symbol>
+                </Action>
+                <Action
+                  data-component="titlebar"
+                  data-part="action"
+                  data-action="maximise"
+                  onClick={maximise}
+                >
+                  <Ripple />
+                  <Show
+                    when={isMaximised()}
+                    fallback={<Symbol size={20}>expand_content</Symbol>}
+                  >
+                    <Symbol size={20}>collapse_content</Symbol>
+                  </Show>
+                </Action>
+                <Action
+                  data-component="titlebar"
+                  data-part="action"
+                  data-action="close"
+                  onClick={window.native.close}
+                >
+                  <Ripple />
+                  <Symbol size={20}>close</Symbol>
+                </Action>
+              </Show>
+            </Base>
+          </div>
         </Motion.div>
       </Show>
     </Presence>
