@@ -254,7 +254,7 @@ export function Messages(props: Props) {
     const current = messages();
     if (!current.length) return;
     const controller = client().messageController;
-    if (isAtEnd()) {
+    if (atEndFor() === channelId) {
       // Newest-keep already covers the view; drop the focus window
       controller.clearFocus(channelId);
     } else {
@@ -769,17 +769,14 @@ export function Messages(props: Props) {
   /**
    * Protect the highlighted message from trimming while it is highlighted
    */
-  let protectedHighlightedId: string | undefined;
   createEffect(
     on(
       () => props.highlightedMessageId(),
       (messageId) => {
+        if (!messageId) return;
         const controller = client().messageController;
-        if (protectedHighlightedId) {
-          controller.unprotect(protectedHighlightedId);
-        }
-        protectedHighlightedId = messageId;
-        if (messageId) controller.protect(messageId);
+        controller.protect(messageId);
+        onCleanup(() => controller.unprotect(messageId));
       },
     ),
   );
@@ -787,20 +784,14 @@ export function Messages(props: Props) {
   /**
    * Protect the message being edited from trimming while it is edited
    */
-  let protectedEditingId: string | undefined;
   createEffect(
     on(
       () => state.draft.editingMessageId,
       (editingId) => {
+        if (typeof editingId !== "string") return;
         const controller = client().messageController;
-        if (protectedEditingId) {
-          controller.unprotect(protectedEditingId);
-          protectedEditingId = undefined;
-        }
-        if (typeof editingId === "string") {
-          protectedEditingId = editingId;
-          controller.protect(editingId);
-        }
+        controller.protect(editingId);
+        onCleanup(() => controller.unprotect(editingId));
       },
     ),
   );
