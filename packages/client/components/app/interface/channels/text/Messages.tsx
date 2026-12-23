@@ -450,12 +450,24 @@ export function Messages(props: Props) {
 
       // Prepend messages if we received any
       if (result.messages.length) {
+        // Keep the fetched page from being trimmed before it is displayed;
+        // commitToDOM may be deferred until scrolling settles
+        const pendingIds = result.messages.map((message) => message.id);
+        for (const id of pendingIds) {
+          client().messageController.protect(id);
+        }
+
         const msgs = messages();
         return {
           scrollAnchorId: msgs[msgs.length - 1].id,
           commitToDOM() {
             // The list may hold off committing until scrolling settles
-            if (preempted()) return;
+            if (preempted()) {
+              for (const id of pendingIds) {
+                client().messageController.unprotect(id);
+              }
+              return;
+            }
 
             // Trimming drops the newest messages, so we are no longer at the end
             if (setMessagesSafely([messages(), result.messages], true)) {
@@ -463,6 +475,10 @@ export function Messages(props: Props) {
             }
 
             trimMessages();
+
+            for (const id of pendingIds) {
+              client().messageController.unprotect(id);
+            }
 
             setFetching();
           },
@@ -518,15 +534,31 @@ export function Messages(props: Props) {
 
       // If we received any messages at all, append them to the bottom
       if (result.messages.length) {
+        // Keep the fetched page from being trimmed before it is displayed;
+        // commitToDOM may be deferred until scrolling settles
+        const pendingIds = result.messages.map((message) => message.id);
+        for (const id of pendingIds) {
+          client().messageController.protect(id);
+        }
+
         return {
           scrollAnchorId: messages()[0].id,
           commitToDOM() {
             // The list may hold off committing until scrolling settles
-            if (preempted()) return;
+            if (preempted()) {
+              for (const id of pendingIds) {
+                client().messageController.unprotect(id);
+              }
+              return;
+            }
 
             setMessages([...result.messages.reverse(), ...messages()]);
 
             trimMessages();
+
+            for (const id of pendingIds) {
+              client().messageController.unprotect(id);
+            }
 
             setFetching();
           },
