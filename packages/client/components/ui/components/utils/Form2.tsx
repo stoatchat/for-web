@@ -373,10 +373,8 @@ function FormVirtualSelect<K, T>(props: {
       >
         {(item) => (
           <div
-            style={{
-              ...item.style,
-              width: "100%",
-            }}
+            style={item.style}
+            class={css({ width: "100%" })}
             onClick={() => {
               if (!props.multiple) {
                 props.control.setValue(
