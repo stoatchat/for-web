@@ -48,7 +48,7 @@ To update the catalogs, one must run:
 mise lingui
 ```
 
-This runs `mise lingui:extract` followed by `mise lingui:compile`.
+This runs `mise lingui:extract-template`, then `mise lingui:extract` followed by `mise lingui:compile`. The source template lives at `packages/client/components/i18n/catalogs/messages.pot` and is tracked; `lingui extract` adds new message ids to every locale's `.po` file, so the template and catalogs are kept in sync after merge.
 
 **NB. don't run this yourself!** \
 A maintainer will do this regularly & after merge down to `main`!

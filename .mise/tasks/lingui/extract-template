@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Extract i18n message template (POT) from source code"
+set -e
+
+pnpm --filter client exec lingui extract-template
