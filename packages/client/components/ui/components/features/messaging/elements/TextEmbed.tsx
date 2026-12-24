@@ -191,7 +191,8 @@ const PlayButton = styled("div", {
       left: "17px",
       borderStyle: "solid",
       borderWidth: "10px 0 10px 16px",
-      borderColor: "transparent transparent transparent rgba(255, 255, 255, 0.9)",
+      borderColor:
+        "transparent transparent transparent rgba(255, 255, 255, 0.9)",
     },
   },
 });
@@ -246,10 +247,13 @@ const isGifVideo = (url?: string) => !!url && url.includes("/tweet_video/");
 
 /** Reddit post text arrives as Markdown (Discord renders it), so render it here too */
 const isRedditPost = (embed: TextEmbedClass | WebsiteEmbed) => {
-  const url = embed.type === "Website" ? ((embed as WebsiteEmbed).url ?? "") : "";
-  return ["https://www.reddit.com/", "https://old.reddit.com/", "https://reddit.com/"].some(
-    (prefix) => url.startsWith(prefix),
-  );
+  const url =
+    embed.type === "Website" ? ((embed as WebsiteEmbed).url ?? "") : "";
+  return [
+    "https://www.reddit.com/",
+    "https://old.reddit.com/",
+    "https://reddit.com/",
+  ].some((prefix) => url.startsWith(prefix));
 };
 
 const Content = styled(Column, {
@@ -340,7 +344,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                 </span>
               }
             >
-              <Match when={props.embed.type === "Text" || isRedditPost(props.embed)}>
+              <Match
+                when={props.embed.type === "Text" || isRedditPost(props.embed)}
+              >
                 <div
                   class={css({
                     "& a": {
@@ -382,10 +388,16 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                     <GalleryRow>
                       <For each={row}>
                         {(video) => {
-                          const index = () => (props.embed as WebsiteEmbed).videos!.indexOf(video);
-                          const poster = () => (props.embed as WebsiteEmbed).images?.[index()];
+                          const index = () =>
+                            (props.embed as WebsiteEmbed).videos!.indexOf(
+                              video,
+                            );
+                          const poster = () =>
+                            (props.embed as WebsiteEmbed).images?.[index()];
                           const ratio = () =>
-                            row.length === 1 ? Math.max(videoAspect(video), 1) : videoAspect(video);
+                            row.length === 1
+                              ? Math.max(videoAspect(video), 1)
+                              : videoAspect(video);
                           return (
                             <VideoCell
                               style={{
@@ -405,7 +417,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                                           playsinline
                                           preload="metadata"
                                           src={videoSrc(video.proxiedURL)}
-                                          onClick={() => setPlayingVideo(index())}
+                                          onClick={() =>
+                                            setPlayingVideo(index())
+                                          }
                                         />
                                       }
                                     >
@@ -425,7 +439,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                                   autoplay
                                   playsinline
                                   use:floating={{
-                                    contextMenu: () => <MessageContextMenu file={video} />,
+                                    contextMenu: () => (
+                                      <MessageContextMenu file={video} />
+                                    ),
                                   }}
                                   src={videoSrc(video.proxiedURL)}
                                 />
@@ -445,10 +461,14 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                 height={(props.embed as WebsiteEmbed).video!.height}
               >
                 <video
-                  controls={!isGifVideo((props.embed as WebsiteEmbed).video!.url)}
+                  controls={
+                    !isGifVideo((props.embed as WebsiteEmbed).video!.url)
+                  }
                   loop={isGifVideo((props.embed as WebsiteEmbed).video!.url)}
                   muted={isGifVideo((props.embed as WebsiteEmbed).video!.url)}
-                  autoplay={isGifVideo((props.embed as WebsiteEmbed).video!.url)}
+                  autoplay={isGifVideo(
+                    (props.embed as WebsiteEmbed).video!.url,
+                  )}
                   playsinline
                   preload="metadata"
                   use:floating={{
@@ -459,7 +479,9 @@ export function TextEmbed(props: { embed: TextEmbedClass | WebsiteEmbed }) {
                     ),
                   }}
                   poster={(props.embed as WebsiteEmbed).image?.proxiedURL}
-                  src={videoSrc((props.embed as WebsiteEmbed).video!.proxiedURL)}
+                  src={videoSrc(
+                    (props.embed as WebsiteEmbed).video!.proxiedURL,
+                  )}
                 />
               </SizedContent>
             </Match>

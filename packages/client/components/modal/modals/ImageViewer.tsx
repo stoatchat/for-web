@@ -82,7 +82,10 @@ export function ImageViewerModal(
       if (!res.ok) throw new Error(String(res.status));
       const blob = await res.blob();
       const ext =
-        (blob.type.split("/")[1] ?? "").split(";")[0].replace(/[^a-z0-9]/gi, "").replace("jpeg", "jpg") || "jpg";
+        (blob.type.split("/")[1] ?? "")
+          .split(";")[0]
+          .replace(/[^a-z0-9]/gi, "")
+          .replace("jpeg", "jpg") || "jpg";
       const base =
         (image.url.split("?")[0].split("/").pop() ?? "")
           .replace(/\.[A-Za-z0-9]{1,5}$/, "")
@@ -230,9 +233,7 @@ export function ImageViewerModal(
                         target="_blank"
                         rel="noreferrer"
                         href={
-                          props.originalUrl ||
-                          current()?.url ||
-                          props.gif?.url
+                          props.originalUrl || current()?.url || props.gif?.url
                         }
                       >
                         <IconButton>
@@ -367,12 +368,18 @@ export function ImageViewerModal(
                     )}
                   </For>
                 </Thumbs>
-                <Arrow style={{ left: "8px" }} onClick={(e) => e.stopPropagation()}>
+                <Arrow
+                  style={{ left: "8px" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <IconButton onPress={() => go(-1)}>
                     <Symbol>chevron_left</Symbol>
                   </IconButton>
                 </Arrow>
-                <Arrow style={{ right: "8px" }} onClick={(e) => e.stopPropagation()}>
+                <Arrow
+                  style={{ right: "8px" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <IconButton onPress={() => go(1)}>
                     <Symbol>chevron_right</Symbol>
                   </IconButton>
