@@ -27,6 +27,7 @@ import { ServerCollection } from "./collections/ServerCollection.js";
 import { ServerMemberCollection } from "./collections/ServerMemberCollection.js";
 import { SessionCollection } from "./collections/SessionCollection.js";
 import { UserCollection } from "./collections/UserCollection.js";
+import { MessageController } from "./controllers/MessageController.js";
 import {
   type EventClientOptions,
   ConnectionState,
@@ -190,6 +191,8 @@ export class Client extends AsyncEventEmitter<Events> {
   readonly sessions;
   readonly users;
 
+  readonly messageController: MessageController;
+
   readonly api: API;
   readonly options: ClientOptions;
   readonly events: EventClient<1>;
@@ -313,6 +316,8 @@ export class Client extends AsyncEventEmitter<Events> {
     this.serverMembers = new ServerMemberCollection(this);
     this.sessions = new SessionCollection(this);
     this.users = new UserCollection(this);
+
+    this.messageController = new MessageController(this);
 
     this.events = new EventClient(1, "json", this.options);
     this.events.on("error", (error) =>
@@ -571,6 +576,8 @@ export class Client extends AsyncEventEmitter<Events> {
     this.user = undefined;
     this.#session = undefined;
     this.#updateHeaders();
+
+    this.messageController.dispose();
 
     const collections = [
       this.bots,

@@ -3,7 +3,7 @@ import { Match, Show, Switch, createMemo, splitProps } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
 import { Channel } from "@stoat/lib";
-import { css } from "styled-system/css";
+import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
@@ -204,11 +204,8 @@ export const HomeSidebar = (props: Props) => {
               >
                 {(item) => (
                   <div
-                    class={conversationRow}
-                    style={{
-                      ...item.style,
-                      width: "100%",
-                    }}
+                    style={item.style}
+                    class={cx(conversationRow, css({ width: "100%" }))}
                   >
                     <Entry
                       // @ts-expect-error missing type on Entry

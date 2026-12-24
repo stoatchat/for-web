@@ -1,10 +1,11 @@
-import { For, Show, Suspense, createSignal } from "solid-js";
+import { For, Show, Suspense, createSignal, onCleanup } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { API, Channel } from "@stoat/lib";
 import { useQuery } from "@tanstack/solid-query";
 
 import { Message } from "@revolt/app";
+import { useClient } from "@revolt/client";
 import { Button, CircularProgress, Row } from "@revolt/ui";
 
 /**
@@ -14,6 +15,7 @@ export function TextSearchSidebar(props: {
   channel: Channel;
   query: Omit<API.DataMessageSearch, "include_users">;
 }) {
+  const client = useClient();
   const [sort, setSort] = createSignal<API.DataMessageSearch["sort"]>("Latest");
 
   const query = useQuery(() => ({
@@ -60,11 +62,18 @@ export function TextSearchSidebar(props: {
       </Show>
       <Suspense fallback={<CircularProgress />}>
         <For each={query.data}>
-          {(message) => (
-            <a href={message.path}>
-              <Message message={message} isLink />
-            </a>
-          )}
+          {(message) => {
+            // Keep displayed results from being trimmed while the
+            // sidebar is open
+            client().messageController.protect(message.id);
+            onCleanup(() => client().messageController.unprotect(message.id));
+
+            return (
+              <a href={message.path}>
+                <Message message={message} isLink />
+              </a>
+            );
+          }}
         </For>
       </Suspense>
     </>

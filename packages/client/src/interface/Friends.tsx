@@ -246,11 +246,7 @@ function People(props: {
         // width: 100% needs to be removed from listentry below for this to work ^^^
       >
         {(item) => (
-          <ContainerListEntry
-            style={{
-              ...item.style,
-            }}
-          >
+          <ContainerListEntry style={item.style}>
             <Entry
               role="listitem"
               tabIndex={item.tabIndex}
