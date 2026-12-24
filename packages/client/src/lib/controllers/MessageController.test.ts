@@ -94,6 +94,20 @@ describe("MessageController", () => {
     expect(store.has(id(250))).toBe(true);
   });
 
+  test("deleted anchor falls back to nearest remaining message", () => {
+    const { controller, store } = setup();
+    controller.trim("c1", id(100), 20); // radius 10: keeps 90..110
+    store.delete(id(100)); // anchor deleted before next receive
+
+    store.set(id(400), { channelId: "c1" });
+    controller.trimOnReceive("c1");
+
+    // Window recentres on the nearest survivor, id(101): keeps 91..111
+    expect(store.has(id(95))).toBe(true);
+    expect(store.has(id(50))).toBe(false);
+    expect(store.size).toBe(171); // 21 in window + 150 newest
+  });
+
   test("trim only affects the given channel", () => {
     const { controller, store } = setup(10, "c1");
     store.set(id(900), { channelId: "c2" });

@@ -122,18 +122,21 @@ export class MessageController {
 
     const focus = this.#focus.get(channelId);
     if (focus) {
-      const index = ids.indexOf(focus.anchorId);
+      // The anchor may have been deleted since the focus was recorded;
+      // fall back to the nearest remaining message.
+      let index = ids.indexOf(focus.anchorId);
       if (index === -1) {
-        this.#focus.delete(channelId);
-      } else {
-        const radius = Math.floor(focus.count / 2);
-        for (
-          let i = Math.max(0, index - radius);
-          i <= Math.min(ids.length - 1, index + radius);
-          i++
-        ) {
-          keep.add(ids[i]);
-        }
+        index = ids.findIndex((id) => id.localeCompare(focus.anchorId) >= 0);
+        if (index === -1) index = ids.length - 1;
+      }
+
+      const radius = Math.floor(focus.count / 2);
+      for (
+        let i = Math.max(0, index - radius);
+        i <= Math.min(ids.length - 1, index + radius);
+        i++
+      ) {
+        keep.add(ids[i]);
       }
     }
 

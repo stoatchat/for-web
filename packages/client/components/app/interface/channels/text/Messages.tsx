@@ -432,6 +432,17 @@ export function Messages(props: Props) {
     // Handle incoming pre-emptions
     const preempted = newPreempted();
 
+    // Protect the currently displayed rows until the commit
+    const displayedIds = messages().map((message) => message.id);
+    for (const id of displayedIds) {
+      client().messageController.protect(id);
+    }
+    const releaseDisplayed = () => {
+      for (const id of displayedIds) {
+        client().messageController.unprotect(id);
+      }
+    };
+
     try {
       // Fetch messages for channel
       const result = await props.channel.fetchMessagesWithUsers({
@@ -441,7 +452,10 @@ export function Messages(props: Props) {
       });
 
       // Cancel if we've been pre-empted
-      if (preempted()) return;
+      if (preempted()) {
+        releaseDisplayed();
+        return;
+      }
 
       // If it's less than we expected, we are at the start
       if (result.messages.length < FETCH_LIMIT) {
@@ -466,6 +480,7 @@ export function Messages(props: Props) {
               for (const id of pendingIds) {
                 client().messageController.unprotect(id);
               }
+              releaseDisplayed();
               return;
             }
 
@@ -480,13 +495,17 @@ export function Messages(props: Props) {
               client().messageController.unprotect(id);
             }
 
+            releaseDisplayed();
+
             setFetching();
           },
         };
       } else {
+        releaseDisplayed();
         setFetching();
       }
     } catch {
+      releaseDisplayed();
       if (preempted()) return;
 
       // Keep track of any failures (and allow retry / other actions)
@@ -855,7 +874,12 @@ export function Messages(props: Props) {
         return;
       }
       if (isAtEnd()) {
-        setMessages([message, ...messages()]);
+        if (fetching() === "upwards") {
+          // Keep the oldest rows until the pending upward fetch commits
+          setMessagesRaw([message, ...messages()]);
+        } else {
+          setMessages([message, ...messages()]);
+        }
         trimMessages();
       }
     }
