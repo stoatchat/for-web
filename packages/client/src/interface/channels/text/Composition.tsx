@@ -75,6 +75,18 @@ export function MessageComposition(props: Props) {
     return state.draft.getDraft(props.channel.id);
   }
 
+  // Keep replied-to messages from being trimmed while their preview is
+  // shown; the cleanup unprotects them as replies are removed or the
+  // composer unmounts
+  createEffect(() => {
+    const ids = (draft().replies ?? []).map((reply) => reply.id);
+    const controller = client().messageController;
+    for (const id of ids) controller.protect(id);
+    onCleanup(() => {
+      for (const id of ids) controller.unprotect(id);
+    });
+  });
+
   const messageLength = () => draft().content?.length ?? 0;
   const maxMessageLength = () => limits().message_length;
   const isAlmostTooLong = () => messageLength() > maxMessageLength() - 200;

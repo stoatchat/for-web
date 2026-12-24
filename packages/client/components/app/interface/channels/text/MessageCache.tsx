@@ -20,6 +20,28 @@ type ChannelState = {
   scrollTop?: number;
 };
 
+/**
+ * Maximum number of channels kept in the message cache
+ */
+export const MAX_CACHE_CHANNELS = 20;
+
+/**
+ * Drop the oldest cached channels until the cache is within the cap,
+ * notifying the caller for each evicted channel
+ * @param cache Cache keyed by channel id, in least-recently-used order
+ * @param onEvict Callback invoked with each evicted channel id
+ */
+export function evictOldest(
+  cache: Record<string, ChannelState>,
+  onEvict: (channelId: string) => void,
+): void {
+  while (Object.keys(cache).length > MAX_CACHE_CHANNELS) {
+    const oldest = Object.keys(cache)[0];
+    delete cache[oldest];
+    onEvict(oldest);
+  }
+}
+
 const CacheContext = createContext<{
   manage(channel: Channel, state: ChannelState): void;
   unmanage(channel: Channel): ChannelState | void;
@@ -84,7 +106,15 @@ export function MessageCache(props: { client: Client; children: JSX.Element }) {
     <CacheContext.Provider
       value={{
         manage(channel, state) {
+          // Refresh recency so re-caching a channel makes it newest
+          delete cache[channel.id];
           cache[channel.id] = state;
+
+          // Evicted channels no longer have a focus
+          // eslint-disable-next-line solid/reactivity -- client is stable for the component's lifetime
+          evictOldest(cache, (channelId) =>
+            props.client.messageController.clearFocus(channelId),
+          );
         },
         unmanage(channel) {
           if (cache[channel.id]) {
