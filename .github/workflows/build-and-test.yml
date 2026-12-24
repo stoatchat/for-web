@@ -36,13 +36,14 @@ jobs:
 
       - run: mise install:frozen
       - run: mise build:deps
-      - run: mise lingui
+      - run: mise lingui:extract-template
+      - run: mise lingui:compile
 
       - name: Check for uncommitted i18n changes
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "::warning::i18n catalog is out of date"
-            git diff packages/client/components/i18n/catalogs/messages.pot packages/client/components/i18n/catalogs/en/messages.po
+          if [ -n "$(git status --porcelain -- packages/client/components/i18n/catalogs/messages.pot)" ]; then
+            echo "::warning::i18n template is out of date"
+            git diff packages/client/components/i18n/catalogs/messages.pot
           fi
 
   typecheck:
