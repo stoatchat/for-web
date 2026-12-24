@@ -47,12 +47,13 @@ export function ProfileActions(props: {
    * Open edit menu
    */
   function openEdit() {
+    const member = props.member;
     openModal(
-      props.member
-        ? { type: "server_identity", member: props.member }
+      member
+        ? { type: "server_identity", member }
         : { type: "settings", config: "user" },
     );
-    if (!props.member) props.onClose();
+    if (!member) props.onClose();
   }
 
   return (

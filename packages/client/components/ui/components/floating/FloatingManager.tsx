@@ -205,27 +205,38 @@ function Floating(props: FloatingElement & { mouseX: number; mouseY: number }) {
         >
           <Switch>
             <Match when={props.show()?.tooltip}>
-              <TooltipBase>
-                {typeof props.show()!.tooltip!.content === "function"
-                  ? (props.show()!.tooltip!.content as (arg1: object) => void)(
-                      {},
-                    )
-                  : props.show()!.tooltip!.content}
-              </TooltipBase>
+              {(tooltip) => {
+                const current = tooltip();
+                return (
+                  <TooltipBase>
+                    {typeof current.content === "function"
+                      ? (current.content as (arg1: object) => void)({})
+                      : current.content}
+                  </TooltipBase>
+                );
+              }}
             </Match>
             <Match when={props.show()?.userCard}>
-              <UserCard
-                user={props.show()!.userCard!.user}
-                member={props.show()!.userCard!.member}
-                bot={props.show()!.userCard!.bot}
-                onClose={props.hide}
-              />
+              {(userCard) => {
+                const card = userCard();
+                return (
+                  <UserCard
+                    user={card.user}
+                    member={card.member}
+                    bot={card.bot}
+                    onClose={props.hide}
+                  />
+                );
+              }}
             </Match>
             <Match when={props.show()?.contextMenu}>
-              {props.show()!.contextMenu!({})}
+              {(contextMenu) => contextMenu()({})}
             </Match>
             <Match when={props.show()?.autoComplete}>
-              <AutoComplete {...props.show()!.autoComplete!} />
+              {(autoComplete) => {
+                const current = autoComplete();
+                return <AutoComplete {...current} />;
+              }}
             </Match>
           </Switch>
         </div>
