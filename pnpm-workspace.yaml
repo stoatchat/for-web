@@ -20,6 +20,8 @@ overrides:
   # newer versions support scrolling ancestors in DOM
   # future todo: drop or fork solid-dnd-directive
   "svelte-dnd-action": "^0.9.79"
+  # Override for codemirror and highlighting, mismatched versions can cause issues
+  "@lezer/common": "1.5.7"
 
 patchedDependencies:
   livekit-client: patches/livekit-client.patch
