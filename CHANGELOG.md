@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.20.0](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.19.1...stoat-for-web-v0.20.0) (2026-12-25)
+
+
+### Features
+
+* custom css core ([#1911](https://github.com/stoatchat/for-web/issues/1911)) ([4de1a49](https://github.com/stoatchat/for-web/commit/4de1a49ab94d82dc97e33ab37879cfe2c96a0e86))
+* custom css markdown ([#1914](https://github.com/stoatchat/for-web/issues/1914)) ([588ab16](https://github.com/stoatchat/for-web/commit/588ab16a2d937742214f4dad0e0c28b58f758a20))
+* custom css surfaces ([#1912](https://github.com/stoatchat/for-web/issues/1912)) ([36bb7eb](https://github.com/stoatchat/for-web/commit/36bb7eb24761e9931440933b3cb45e663fda7dee))
+* managed bot roles and permissions  ([#1787](https://github.com/stoatchat/for-web/issues/1787)) ([b61744b](https://github.com/stoatchat/for-web/commit/b61744b250112a7b55d85ce00e32dd42d50790b5))
+* Message controller to help manage message cache memory usage ([#1941](https://github.com/stoatchat/for-web/issues/1941)) ([90a00d1](https://github.com/stoatchat/for-web/commit/90a00d10e1bec2c749c871ea08678af997873f55))
+
+
+### Bug Fixes
+
+* Don't reload embeds that appear after a date divider ([#1927](https://github.com/stoatchat/for-web/issues/1927)) ([938cfa4](https://github.com/stoatchat/for-web/commit/938cfa439ae41e21d89489bd7649e8d2fd2d8fcd))
+* fall back to image/video for special embeds without a player ([#1924](https://github.com/stoatchat/for-web/issues/1924)) ([de28fcd](https://github.com/stoatchat/for-web/commit/de28fcdfeaaae77f07fbd40037be8e420480ad79))
+* Few small audio context bugs ([#1921](https://github.com/stoatchat/for-web/issues/1921)) ([9ae488d](https://github.com/stoatchat/for-web/commit/9ae488d6850adbe26c34ab0644f94add78885455))
+* Make timestamps render in locale, or 24hr/12hr time setting ([#1943](https://github.com/stoatchat/for-web/issues/1943)) ([0b81f3f](https://github.com/stoatchat/for-web/commit/0b81f3fdeeee7e47942d6fe3470f1d5e49b452a1))
+* Make virtual container width a class instead of inline styling ([#1942](https://github.com/stoatchat/for-web/issues/1942)) ([1c8e119](https://github.com/stoatchat/for-web/commit/1c8e1193ce565a7c989120453c3cafb4043ad989))
+* No error in console when editing a user ([#1949](https://github.com/stoatchat/for-web/issues/1949)) ([016c8ee](https://github.com/stoatchat/for-web/commit/016c8eefff8b724fe80d1ca901b9136700d6d4ff))
+* Pin lezer to prevent codemirror crash ([#1950](https://github.com/stoatchat/for-web/issues/1950)) ([679627c](https://github.com/stoatchat/for-web/commit/679627c824b780d4eabb2c76686b062d1af07875))
+* Remove group spacing from trailing messages ([#1932](https://github.com/stoatchat/for-web/issues/1932)) ([958921c](https://github.com/stoatchat/for-web/commit/958921cf1e2e7bb73ee74fd51f362cf052e00a99))
+* Restore newline visibility in embeds ([#1929](https://github.com/stoatchat/for-web/issues/1929)) ([8470299](https://github.com/stoatchat/for-web/commit/8470299be770289ac9ebb59be2bf7536c6992ae8))
+* some embed links fail to be called properly. ([de28fcd](https://github.com/stoatchat/for-web/commit/de28fcdfeaaae77f07fbd40037be8e420480ad79))
+* Titlebar doesn't duplicate now ([#1945](https://github.com/stoatchat/for-web/issues/1945)) ([57037da](https://github.com/stoatchat/for-web/commit/57037dab7570c66eb9b505c6e8dd9829875239c5))
+* titlebar update indicator bleeding through on web ([#1920](https://github.com/stoatchat/for-web/issues/1920)) ([1ed6f2b](https://github.com/stoatchat/for-web/commit/1ed6f2bc3e5303f78c98092b0049005638ccf4d2))
+* **ui:** use M3 inverse surface colours for tooltips ([#1931](https://github.com/stoatchat/for-web/issues/1931)) ([8f400ba](https://github.com/stoatchat/for-web/commit/8f400ba501310da07490645d85a2e4bc6fede89a))
+
 ## [0.19.1](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.19.0...stoat-for-web-v0.19.1) (2026-12-17)
 
 
