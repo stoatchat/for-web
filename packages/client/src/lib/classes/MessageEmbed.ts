@@ -119,6 +119,10 @@ export class WebsiteEmbed extends MessageEmbed {
   readonly description?: string;
   readonly image?: ImageEmbed;
   readonly video?: VideoEmbed;
+  /** Every image of a multi-image post (only set when there is more than one) */
+  readonly images?: ImageEmbed[];
+  /** Every video of a post with several videos (only set when there is more than one) */
+  readonly videos?: VideoEmbed[];
   readonly siteName?: string;
   readonly iconUrl?: string;
   readonly colour?: string;
@@ -141,6 +145,26 @@ export class WebsiteEmbed extends MessageEmbed {
     this.description = embed.description!;
     this.image = embed.image ? new ImageEmbed(client, embed.image) : undefined;
     this.video = embed.video ? new VideoEmbed(client, embed.video) : undefined;
+    // `images` is not in the published API types yet, so read it loosely
+    const extraImages = (
+      embed as unknown as {
+        images?: ConstructorParameters<typeof ImageEmbed>[1][];
+      }
+    ).images;
+    this.images =
+      extraImages && extraImages.length > 1
+        ? extraImages.slice(0, 20).map((image) => new ImageEmbed(client, image))
+        : undefined;
+    // `videos` is not in the published API types yet, so read it loosely
+    const extraVideos = (
+      embed as unknown as {
+        videos?: ConstructorParameters<typeof VideoEmbed>[1][];
+      }
+    ).videos;
+    this.videos =
+      extraVideos && extraVideos.length > 1
+        ? extraVideos.slice(0, 20).map((video) => new VideoEmbed(client, video))
+        : undefined;
     this.siteName = embed.site_name!;
     this.iconUrl = embed.icon_url!;
     this.colour = embed.colour!;
