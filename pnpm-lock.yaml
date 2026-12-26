@@ -178,7 +178,7 @@ importers:
         version: 0.30.1(solid-js@1.9.20)
       '@solid-primitives/date':
         specifier: ^2.1.6
-        version: 2.1.6(solid-js@1.9.20)
+        version: 2.1.13(solid-js@1.9.20)
       '@solid-primitives/i18n':
         specifier: ^2.2.1
         version: 2.2.1(solid-js@1.9.20)
@@ -3233,8 +3233,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/date@2.1.6':
-    resolution: {integrity: sha512-lKNdQHr4B6q1a1iw3F1o3Sx2eyj6TAZ2S8fp+LQ/Lt/tSg7QQiLCM9WO32X9AxEZ6ZWmGjlGnWDq1AVKfbsJPA==}
+  '@solid-primitives/date@2.1.13':
+    resolution: {integrity: sha512-dNXUU9DvnAzgAdmtTt/hPx1OwfMZU0MaifAF9StZ68bZWCcXqDX+txNPPnO8xkpkBAdtXJdr3dh0v+rgsGmc5w==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3298,8 +3298,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/memo@1.4.5':
-    resolution: {integrity: sha512-dMfFShNsyX5virETyDv/Uoy2HP+PL4k8cUTTLb2r4TfoqJb010KIaOuURqp/Qbdznp4ZkDuP57b28d45kaOueQ==}
+  '@solid-primitives/memo@1.5.4':
+    resolution: {integrity: sha512-zfhlY5PWtd6EFpLB64wTR5fARBxxHtYs2KDfAWmzetTmamStbskxiBfO/ZmeSxVz+x/orhdURb2LC3VhT32f7w==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3393,13 +3393,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/timer@1.4.1':
-    resolution: {integrity: sha512-M7xrZ/rIq2qEas3fZHLoKQjvseRgNH5IGOl7ZkDxlSJDa5RxAcnzdNPmJiMZH/9+PWrViCrnO0RxLs8w/YIOpg==}
-    peerDependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/timer@1.4.4':
-    resolution: {integrity: sha512-Ayjyb3+v1hyU92vuLUN0tVHq2mmTCPGxSDLGJMsDydRqx9ZfJIc9xj6cxK4XvdY3pif3ps2mIv52pjgToybEpQ==}
+  '@solid-primitives/timer@1.5.1':
+    resolution: {integrity: sha512-rUr2bBNHm35qeEUKvvj7uVzGHHk5nRCTVXamN7SuVYSNZ9cG8Vi4K87OSfbMSntxSup8/5nyiREPKdMFENI5Ew==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3440,11 +3435,6 @@ packages:
 
   '@solid-primitives/utils@6.3.2':
     resolution: {integrity: sha512-hZ/M/qr25QOCcwDPOHtGjxTD8w2mNyVAYvcfgwzBHq2RwNqHNdDNsMZYap20+ruRwW4A3Cdkczyoz0TSxLCAPQ==}
-    peerDependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/utils@6.4.0':
-    resolution: {integrity: sha512-AeGTBg8Wtkh/0s+evyLtP8piQoS4wyqqQaAFs2HJcFMMjYAtUgo+ZPduRXLjPlqKVc2ejeR544oeqpbn8Egn8A==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -10205,7 +10195,7 @@ snapshots:
       '@solid-devtools/theme': 0.0.1
       '@solid-primitives/context': 0.2.3(solid-js@1.9.20)
       '@solid-primitives/cursor': 0.0.112(solid-js@1.9.20)
-      '@solid-primitives/date': 2.1.6(solid-js@1.9.20)
+      '@solid-primitives/date': 2.1.13(solid-js@1.9.20)
       '@solid-primitives/event-bus': 1.1.1(solid-js@1.9.20)
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/jsx-tokenizer': 1.1.1(solid-js@1.9.20)
@@ -10219,8 +10209,8 @@ snapshots:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.20)
-      '@solid-primitives/timer': 1.4.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/timer': 1.5.1(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       clsx: 2.1.1
       solid-headless: 0.13.1(solid-js@1.9.20)
       solid-js: 1.9.20
@@ -10260,7 +10250,7 @@ snapshots:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-devtools/theme@0.0.1':
@@ -10291,7 +10281,7 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/resize-observer': 2.1.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/context@0.2.3(solid-js@1.9.20)':
@@ -10305,14 +10295,14 @@ snapshots:
 
   '@solid-primitives/cursor@0.0.112(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/date@2.1.6(solid-js@1.9.20)':
+  '@solid-primitives/date@2.1.13(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/memo': 1.4.5(solid-js@1.9.20)
-      '@solid-primitives/timer': 1.4.4(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.0(solid-js@1.9.20)
+      '@solid-primitives/memo': 1.5.4(solid-js@1.9.20)
+      '@solid-primitives/timer': 1.5.1(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/event-bus@0.1.6(solid-js@1.9.20)':
@@ -10323,12 +10313,12 @@ snapshots:
 
   '@solid-primitives/event-bus@1.1.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/event-listener@2.4.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/i18n@2.2.1(solid-js@1.9.20)':
@@ -10352,14 +10342,14 @@ snapshots:
 
   '@solid-primitives/jsx-tokenizer@1.1.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/keyboard@1.3.1(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/keyed@1.5.3(solid-js@1.9.20)':
@@ -10376,13 +10366,13 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.1.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/memo@1.4.5(solid-js@1.9.20)':
+  '@solid-primitives/memo@1.5.4(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.0(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/mouse@2.1.2(solid-js@1.9.20)':
@@ -10390,7 +10380,7 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.1.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/platform@0.0.100(solid-js@1.9.20)':
@@ -10417,7 +10407,7 @@ snapshots:
 
   '@solid-primitives/range@0.1.18(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/refs@0.3.7(solid-js@1.9.20)':
@@ -10442,7 +10432,7 @@ snapshots:
 
   '@solid-primitives/rootless@1.5.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/scheduled@1.5.4(solid-js@1.9.20)':
@@ -10460,7 +10450,7 @@ snapshots:
 
   '@solid-primitives/static-store@0.0.5(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/static-store@0.1.1(solid-js@1.9.20)':
@@ -10476,14 +10466,10 @@ snapshots:
   '@solid-primitives/styles@0.0.111(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/timer@1.4.1(solid-js@1.9.20)':
-    dependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/timer@1.4.4(solid-js@1.9.20)':
+  '@solid-primitives/timer@1.5.1(solid-js@1.9.20)':
     dependencies:
       solid-js: 1.9.20
 
@@ -10517,10 +10503,6 @@ snapshots:
       solid-js: 1.9.20
 
   '@solid-primitives/utils@6.3.2(solid-js@1.9.20)':
-    dependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/utils@6.4.0(solid-js@1.9.20)':
     dependencies:
       solid-js: 1.9.20
 
