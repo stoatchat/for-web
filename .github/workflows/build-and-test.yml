@@ -42,7 +42,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             echo "::warning::i18n catalog is out of date"
-            git diff packages/client/components/i18n/catalogs/en/messages.po
+            git diff packages/client/components/i18n/catalogs/messages.pot packages/client/components/i18n/catalogs/en/messages.po
           fi
 
   typecheck:
