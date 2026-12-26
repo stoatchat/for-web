@@ -25,6 +25,11 @@ export type Props = {
   src?: string;
 
   /**
+   * Only load the image once it's near the screen, for long lists
+   */
+  lazy?: boolean;
+
+  /**
    * Fallback if no source
    */
   fallback?: string | JSXElement;
@@ -183,7 +188,11 @@ export function Avatar(props: Props) {
                 </FallbackBase>
               }
             >
-              <Image src={props.src} draggable={false} />
+              <Image
+                loading={props.lazy ? "lazy" : undefined}
+                src={props.src}
+                draggable={false}
+              />
             </Show>
           </Shape>
         </foreignObject>
