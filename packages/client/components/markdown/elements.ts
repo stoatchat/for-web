@@ -221,30 +221,22 @@ export const blockquote = styled(
   {
     base: {
       margin: "var(--gap-sm) 0",
-      padding: "var(--gap-sm) var(--gap-md)",
-      borderRadius: "var(--borderRadius-sm)",
-      borderInlineStart: "var(--gap-sm) solid var(--border)",
-
-      "&, & > blockquote > blockquote": {
-        color:
-          "var(--blockquote-foreground, var(--md-sys-color-on-secondary-container))",
-        background:
-          "var(--blockquote-background, var(--md-sys-color-secondary-container))",
-        "--border": "var(--blockquote-border, var(--md-sys-color-secondary))",
-      },
-
-      "& > blockquote, & > blockquote > blockquote > blockquote": {
-        color:
-          "var(--blockquote-alt-foreground, var(--md-sys-color-on-tertiary-container))",
-        background:
-          "var(--blockquote-alt-background, var(--md-sys-color-tertiary-container))",
-        "--border":
-          "var(--blockquote-alt-border, var(--md-sys-color-tertiary))",
-      },
-
-      "& blockquote": {
-        borderBlock: "1px solid var(--border)",
-        borderInlineEnd: "1px solid var(--border)",
+      paddingInlineStart: "calc(var(--gap-md) * 2)",
+      paddingBlock: "4px",
+      paddingInlineEnd: "var(--gap-md)",
+      position: "relative",
+      overflow: "clip",
+      "&::before": {
+        display: "block",
+        position: "absolute",
+        content: "''",
+        flexShrink: 0,
+        top: "50%",
+        insetInlineStart: 0,
+        transform: "translateY(-50%)",
+        height: "calc(100% + (var(--gap-sm) * 2))",
+        width: "2px",
+        backgroundColor: "currentColor",
       },
     },
   },
