@@ -9,7 +9,7 @@ import { useClient } from "@revolt/client";
 import { KeybindAction, createKeybind } from "@revolt/keybinds";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
-import { Text } from "@revolt/ui";
+import { HookScope, Text } from "@revolt/ui";
 import { TextEditor2 } from "@revolt/ui/components/features/texteditor/TextEditor2";
 import { useSearchSpace } from "@revolt/ui/components/utils/autoComplete";
 
@@ -57,8 +57,12 @@ export function EditMessage(props: { message: Message }) {
   const searchSpace = useSearchSpace(() => props.message, client);
 
   return (
-    <>
-      <EditorBox class={css({ flexGrow: 1 })}>
+    <HookScope value="message-edit">
+      <EditorBox
+        class={css({ flexGrow: 1 })}
+        data-component="message-edit"
+        data-part="root"
+      >
         <TextEditor2
           autoFocus
           onComplete={saveMessage}
@@ -72,10 +76,23 @@ export function EditMessage(props: { message: Message }) {
         fallback={
           <Text size="small">
             escape to{" "}
-            <Action onClick={() => state.draft.setEditingMessage(undefined)}>
+            <Action
+              data-component="message-edit"
+              data-part="action"
+              data-action="cancel"
+              onClick={() => state.draft.setEditingMessage(undefined)}
+            >
               cancel
             </Action>{" "}
-            &middot; enter to <Action onClick={saveMessage}>save</Action>
+            &middot; enter to{" "}
+            <Action
+              data-component="message-edit"
+              data-part="action"
+              data-action="save"
+              onClick={saveMessage}
+            >
+              save
+            </Action>
           </Text>
         }
       >
@@ -83,14 +100,16 @@ export function EditMessage(props: { message: Message }) {
           <Text size="small">Saving message...</Text>
         </Match>
       </Switch>
-    </>
+    </HookScope>
   );
 }
 
 const EditorBox = styled("div", {
   base: {
-    background: "var(--md-sys-color-surface-container-highest)",
-    color: "var(--md-sys-color-on-surface-container)",
+    background:
+      "var(--message-edit-background, var(--md-sys-color-surface-container-highest))",
+    color:
+      "var(--message-edit-foreground, var(--md-sys-color-on-surface-container))",
     borderRadius: "var(--borderRadius-sm)",
     padding: "var(--gap-md)",
   },
@@ -100,6 +119,6 @@ const Action = styled("span", {
   base: {
     fontWeight: 600,
     cursor: "pointer",
-    color: "var(--md-sys-color-primary)",
+    color: "var(--message-edit-hint-color, var(--md-sys-color-primary))",
   },
 });

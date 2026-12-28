@@ -1,4 +1,4 @@
-import { For, Match, Show, Switch } from "solid-js";
+import { For, Match, Show, Switch, createEffect, onCleanup } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import type { Channel } from "@stoat/lib";
@@ -34,6 +34,17 @@ export function DraftMessage(props: Props) {
   const state = useState();
   const client = useClient();
   const userInfo = () => userInformation(user(), props.channel.server?.member);
+
+  // Keep replied-to messages from being trimmed while this pending
+  // draft's preview is shown
+  createEffect(() => {
+    const replies = props.draft.replies ?? [];
+    const controller = client().messageController;
+    for (const reply of replies) controller.protect(reply.id);
+    onCleanup(() => {
+      for (const reply of replies) controller.unprotect(reply.id);
+    });
+  });
 
   return (
     <MessageContainer

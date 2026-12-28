@@ -1,5 +1,13 @@
 import { useLingui } from "@lingui/solid/macro";
-import { createEffect, createSignal, JSX, Match, Show, Switch } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  JSX,
+  Match,
+  onCleanup,
+  Show,
+  Switch,
+} from "solid-js";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
@@ -9,6 +17,21 @@ import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { SizedContent, Symbol } from "@revolt/ui/components/utils";
+
+/**
+ * Free a video's media player straight away instead of waiting for GC,
+ * browsers cap how many can exist at once (Chrome's WebMediaPlayer limit)
+ * @param video Video that is being removed
+ */
+export function releaseVideo(video: HTMLVideoElement) {
+  try {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  } catch {
+    // swallow
+  }
+}
 
 export function Gif(props: {
   gif: WebsiteEmbed;
@@ -56,6 +79,11 @@ export function Gif(props: {
       return;
     }
     r.play().catch(() => {});
+  });
+
+  onCleanup(() => {
+    const r = videoRef();
+    if (r) releaseVideo(r);
   });
 
   return (

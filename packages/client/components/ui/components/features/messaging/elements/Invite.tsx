@@ -15,6 +15,7 @@ import {
   Text,
 } from "@revolt/ui/components/design";
 import { Column } from "@revolt/ui/components/layout";
+import { usePart } from "@revolt/ui/components/utils/selectorHooks";
 
 interface Props {
   code: string;
@@ -24,6 +25,7 @@ export function Invite(props: Props) {
   const client = useClient();
   const navigate = useNavigate();
   const { showError } = useModals();
+  const part = usePart();
 
   const query = useQuery(() => ({
     queryKey: ["invite", props.code],
@@ -47,9 +49,10 @@ export function Invite(props: Props) {
   }));
 
   return (
-    <Base>
+    <Base {...part("invite")}>
       <Suspense fallback={<CircularProgress />}>
         <Avatar
+          hookPart="invite-icon"
           size={42}
           src={
             query.data instanceof ServerPublicInvite

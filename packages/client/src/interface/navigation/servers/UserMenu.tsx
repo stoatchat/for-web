@@ -25,7 +25,15 @@ import {
 import { useClient, useUser } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
-import { Avatar, Column, Row, Symbol, Text, UserStatus } from "@revolt/ui";
+import {
+  Avatar,
+  Column,
+  HookScope,
+  Row,
+  Symbol,
+  Text,
+  UserStatus,
+} from "@revolt/ui";
 
 interface Props {
   anchor: Accessor<HTMLDivElement | undefined>;
@@ -100,171 +108,177 @@ export function UserMenu(props: Props) {
 
   return (
     <Portal mount={document.getElementById("floating")!}>
-      <Presence>
-        <Show when={show()}>
-          <Motion
-            ref={setRef}
-            style={{
-              position: position.strategy,
-              top: `${position.y ?? 0}px`,
-              left: `${position.x ?? 0}px`,
-            }}
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, easing: [0.87, 0, 0.13, 1] }}
-          >
-            <ContextMenu>
-              <ContextMenuItem
-                onClick={() => openModal({ type: "settings", config: "user" })}
-                action
-              >
-                <Row align>
-                  <Avatar
-                    size={32}
-                    fallback={user()?.username}
-                    src={user()?.animatedAvatarURL}
-                  />
-                  <Column gap="none">
-                    <Text>{user()?.displayName}</Text>
-                    <Text class="label">
-                      {user()?.username}#{user()?.discriminator}
-                    </Text>
-                  </Column>
-                </Row>
-              </ContextMenuItem>
-              <Show when={state.auth.hasMultiSession()}>
-                <ContextMenuButton
-                  icon={<Symbol size={16}>autorenew</Symbol>}
-                  onClick={() => openModal({ type: "swap_user" })}
+      <HookScope value="user-menu">
+        <Presence>
+          <Show when={show()}>
+            <Motion
+              ref={setRef}
+              data-component="user-menu"
+              data-part="root"
+              style={{
+                position: position.strategy,
+                top: `${position.y ?? 0}px`,
+                left: `${position.x ?? 0}px`,
+              }}
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, easing: [0.87, 0, 0.13, 1] }}
+            >
+              <ContextMenu>
+                <ContextMenuItem
+                  onClick={() =>
+                    openModal({ type: "settings", config: "user" })
+                  }
+                  action
                 >
-                  <Trans>Switch Accounts</Trans>
+                  <Row align>
+                    <Avatar
+                      size={32}
+                      fallback={user()?.username}
+                      src={user()?.animatedAvatarURL}
+                    />
+                    <Column gap="none">
+                      <Text>{user()?.displayName}</Text>
+                      <Text class="label">
+                        {user()?.username}#{user()?.discriminator}
+                      </Text>
+                    </Column>
+                  </Row>
+                </ContextMenuItem>
+                <Show when={state.auth.hasMultiSession()}>
+                  <ContextMenuButton
+                    icon={<Symbol size={16}>autorenew</Symbol>}
+                    onClick={() => openModal({ type: "swap_user" })}
+                  >
+                    <Trans>Switch Accounts</Trans>
+                  </ContextMenuButton>
+                </Show>
+
+                <ContextMenuDivider />
+
+                <ContextMenuButton
+                  icon={
+                    <Status>
+                      <UserStatus size="10" status="Online" />
+                    </Status>
+                  }
+                  onClick={() => setPresence("Online")}
+                >
+                  <Trans>Online</Trans>
                 </ContextMenuButton>
-              </Show>
+                <ContextMenuButton
+                  icon={
+                    <Status>
+                      <UserStatus size="10" status="Idle" />
+                    </Status>
+                  }
+                  onClick={() => setPresence("Idle")}
+                >
+                  <Trans>Idle</Trans>
+                </ContextMenuButton>
+                <ContextMenuButton
+                  icon={
+                    <Status>
+                      <UserStatus size="10" status="Focus" />
+                    </Status>
+                  }
+                  onClick={() => setPresence("Focus")}
+                >
+                  <Row align gap="sm">
+                    <Trans>Focus</Trans>{" "}
+                    <div
+                      use:floating={{
+                        tooltip: {
+                          placement: "top",
+                          content: t`Only mentions will notify you`,
+                        },
+                      }}
+                    >
+                      <Symbol size={12}>info</Symbol>
+                    </div>
+                  </Row>
+                </ContextMenuButton>
+                <ContextMenuButton
+                  icon={
+                    <Status>
+                      <UserStatus size="10" status="Busy" />
+                    </Status>
+                  }
+                  onClick={() => setPresence("Busy")}
+                >
+                  <Row align gap="sm">
+                    <Trans>Do Not Disturb</Trans>{" "}
+                    <div
+                      use:floating={{
+                        tooltip: {
+                          placement: "top",
+                          content: t`You will not receive any notifications`,
+                        },
+                      }}
+                    >
+                      <Symbol size={12}>notifications_off</Symbol>
+                    </div>
+                  </Row>
+                </ContextMenuButton>
+                <ContextMenuButton
+                  icon={
+                    <Status>
+                      <UserStatus size="10" status="Invisible" />
+                    </Status>
+                  }
+                  onClick={() => setPresence("Invisible")}
+                >
+                  <Trans>Invisible</Trans>
+                </ContextMenuButton>
 
-              <ContextMenuDivider />
+                <ContextMenuDivider />
 
-              <ContextMenuButton
-                icon={
-                  <Status>
-                    <UserStatus size="10" status="Online" />
-                  </Status>
-                }
-                onClick={() => setPresence("Online")}
-              >
-                <Trans>Online</Trans>
-              </ContextMenuButton>
-              <ContextMenuButton
-                icon={
-                  <Status>
-                    <UserStatus size="10" status="Idle" />
-                  </Status>
-                }
-                onClick={() => setPresence("Idle")}
-              >
-                <Trans>Idle</Trans>
-              </ContextMenuButton>
-              <ContextMenuButton
-                icon={
-                  <Status>
-                    <UserStatus size="10" status="Focus" />
-                  </Status>
-                }
-                onClick={() => setPresence("Focus")}
-              >
-                <Row align gap="sm">
-                  <Trans>Focus</Trans>{" "}
-                  <div
-                    use:floating={{
-                      tooltip: {
-                        placement: "top",
-                        content: t`Only mentions will notify you`,
-                      },
-                    }}
-                  >
-                    <Symbol size={12}>info</Symbol>
-                  </div>
-                </Row>
-              </ContextMenuButton>
-              <ContextMenuButton
-                icon={
-                  <Status>
-                    <UserStatus size="10" status="Busy" />
-                  </Status>
-                }
-                onClick={() => setPresence("Busy")}
-              >
-                <Row align gap="sm">
-                  <Trans>Do Not Disturb</Trans>{" "}
-                  <div
-                    use:floating={{
-                      tooltip: {
-                        placement: "top",
-                        content: t`You will not receive any notifications`,
-                      },
-                    }}
-                  >
-                    <Symbol size={12}>notifications_off</Symbol>
-                  </div>
-                </Row>
-              </ContextMenuButton>
-              <ContextMenuButton
-                icon={
-                  <Status>
-                    <UserStatus size="10" status="Invisible" />
-                  </Status>
-                }
-                onClick={() => setPresence("Invisible")}
-              >
-                <Trans>Invisible</Trans>
-              </ContextMenuButton>
-
-              <ContextMenuDivider />
-
-              <Show
-                when={user()?.status?.text}
-                fallback={
+                <Show
+                  when={user()?.status?.text}
+                  fallback={
+                    <ContextMenuButton
+                      icon={<Symbol size={16}>edit_note</Symbol>}
+                      onClick={() =>
+                        openModal({ type: "custom_status", client: client() })
+                      }
+                    >
+                      <Trans>Add status text</Trans>
+                    </ContextMenuButton>
+                  }
+                >
                   <ContextMenuButton
                     icon={<Symbol size={16}>edit_note</Symbol>}
                     onClick={() =>
                       openModal({ type: "custom_status", client: client() })
                     }
+                    _titleCase={false}
                   >
-                    <Trans>Add status text</Trans>
+                    <TruncatedStatusText>
+                      {user()!.status!.text}
+                    </TruncatedStatusText>
                   </ContextMenuButton>
-                }
-              >
-                <ContextMenuButton
-                  icon={<Symbol size={16}>edit_note</Symbol>}
-                  onClick={() =>
-                    openModal({ type: "custom_status", client: client() })
-                  }
-                  _titleCase={false}
-                >
-                  <TruncatedStatusText>
-                    {user()!.status!.text}
-                  </TruncatedStatusText>
-                </ContextMenuButton>
-                <ContextMenuButton
-                  icon={<Symbol size={16}>delete</Symbol>}
-                  onClick={() => user()?.edit({ remove: ["StatusText"] })}
-                >
-                  <Trans>Clear status</Trans>
-                </ContextMenuButton>
-              </Show>
+                  <ContextMenuButton
+                    icon={<Symbol size={16}>delete</Symbol>}
+                    onClick={() => user()?.edit({ remove: ["StatusText"] })}
+                  >
+                    <Trans>Clear status</Trans>
+                  </ContextMenuButton>
+                </Show>
 
-              <Show when={state.settings.getValue("advanced:copy_id")}>
-                <ContextMenuButton
-                  icon={<Symbol size={16}>contact_page</Symbol>}
-                  onClick={copyId}
-                >
-                  <Trans>Copy user ID</Trans>
-                </ContextMenuButton>
-              </Show>
-            </ContextMenu>
-          </Motion>
-        </Show>
-      </Presence>
+                <Show when={state.settings.getValue("advanced:copy_id")}>
+                  <ContextMenuButton
+                    icon={<Symbol size={16}>contact_page</Symbol>}
+                    onClick={copyId}
+                  >
+                    <Trans>Copy user ID</Trans>
+                  </ContextMenuButton>
+                </Show>
+              </ContextMenu>
+            </Motion>
+          </Show>
+        </Presence>
+      </HookScope>
     </Portal>
   );
 }

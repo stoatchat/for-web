@@ -8,6 +8,7 @@ import { css } from "styled-system/css";
 
 import { scrollableStyles } from "../../../directives/scrollable";
 import { AutoCompleteSearchSpace } from "../../utils/autoComplete";
+import { usePart } from "../../utils/selectorHooks";
 
 import { useDevice } from "@revolt/common";
 import { useState } from "@revolt/state";
@@ -80,8 +81,9 @@ export function TextEditor2(props: Props) {
   const codeMirror = document.createElement("div");
   codeMirror.className = editor;
 
-  //Custom CSS
-  codeMirror.style.minWidth = "0";
+  // the editor's own element is created by hand, so set its hooks here
+  for (const [name, value] of Object.entries(usePart()("input")))
+    if (value) codeMirror.setAttribute(name, value);
 
   /**
    * Handle 'Enter' key presses
@@ -272,6 +274,7 @@ export function TextEditor2(props: Props) {
 
 const editor = css({
   display: "inline-flex",
+  minWidth: 0,
   height: "100%",
   width: "100%",
   flexGrow: 1,
@@ -287,10 +290,6 @@ const editor = css({
     width: "100%",
     alignSelf: "center",
     maxHeight: "100%",
-  },
-
-  "& .cm-editor.cm-focused": {
-    outline: "none !important",
   },
 
   // copied from elements.ts
@@ -357,9 +356,9 @@ const editor = css({
 
     padding: "0.5px 4px",
 
-    color: "#c9d1d9",
-    caretColor: "currentColor",
-    background: "#0d1117",
+    color: "var(--code-foreground, #c9d1d9)",
+    caretColor: "var(--composer-caret-color, currentColor)",
+    background: "var(--code-background, #0d1117)",
   },
 
   // adapted from elements.ts
@@ -369,16 +368,21 @@ const editor = css({
 
   "& .md-quote": {
     '&, &[class*="md-quote md-quote md-quote"]': {
-      color: "var(--md-sys-color-on-secondary-container)",
-      background: "var(--md-sys-color-secondary-container)",
-      "--border": "var(--md-sys-color-secondary)",
+      color:
+        "var(--blockquote-foreground, var(--md-sys-color-on-secondary-container))",
+      background:
+        "var(--blockquote-background, var(--md-sys-color-secondary-container))",
+      "--border": "var(--blockquote-border, var(--md-sys-color-secondary))",
     },
 
     '&[class="md-quote md-quote"], &[class="md-quote md-quote md-meta"], &[class="md-quote md-quote md-text"], &[class*="md-quote md-quote md-quote md-quote"]':
       {
-        color: "var(--md-sys-color-on-tertiary-container)",
-        background: "var(--md-sys-color-tertiary-container)",
-        "--border": "var(--md-sys-color-tertiary)",
+        color:
+          "var(--blockquote-alt-foreground, var(--md-sys-color-on-tertiary-container))",
+        background:
+          "var(--blockquote-alt-background, var(--md-sys-color-tertiary-container))",
+        "--border":
+          "var(--blockquote-alt-border, var(--md-sys-color-tertiary))",
       },
   },
 

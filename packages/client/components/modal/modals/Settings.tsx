@@ -54,6 +54,8 @@ export function SettingsModal(
             <Motion.div
               ref={rootRef}
               class={settingsOverlay}
+              data-component="settings"
+              data-part="root"
               initial={{ opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.1 }}
@@ -87,6 +89,7 @@ const settingsOverlay =
     padding:
       "var(--inset-top) var(--inset-right) var(--inset-bottom) var(--inset-left)",
     pointerEvents: "all",
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-highest)",
+    color: "var(--settings-foreground, var(--md-sys-color-on-surface))",
+    background:
+      "var(--settings-background, var(--md-sys-color-surface-container-highest))",
   });

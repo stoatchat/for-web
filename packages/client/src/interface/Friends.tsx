@@ -22,6 +22,7 @@ import {
   Badge,
   Deferred,
   Header,
+  HookScope,
   IconButton,
   List,
   ListItem,
@@ -104,12 +105,14 @@ export function Friends() {
 
   return (
     <Base>
-      <Header placement="primary">
-        <HeaderIcon>
-          <Symbol>group</Symbol>
-        </HeaderIcon>
-        <Trans>Friends</Trans>
-      </Header>
+      <HookScope value="friends-header">
+        <Header placement="primary">
+          <HeaderIcon>
+            <Symbol>group</Symbol>
+          </HeaderIcon>
+          <Trans>Friends</Trans>
+        </Header>
+      </HookScope>
 
       <main class={main()}>
         <div
@@ -243,11 +246,7 @@ function People(props: {
         // width: 100% needs to be removed from listentry below for this to work ^^^
       >
         {(item) => (
-          <ContainerListEntry
-            style={{
-              ...item.style,
-            }}
-          >
+          <ContainerListEntry style={item.style}>
             <Entry
               role="listitem"
               tabIndex={item.tabIndex}

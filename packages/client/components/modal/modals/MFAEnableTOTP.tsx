@@ -99,7 +99,8 @@ export function MFAEnableTOTPModal(
           </Text>
 
           <Column align>
-            <Qr>
+            {/* colours and quiet zone stay fixed so the code always scans */}
+            <Qr data-component="dialog" data-part="qr-code">
               <QRCodeSVG
                 value={uri()}
                 backgroundColor="white"

@@ -23,17 +23,21 @@ const Base = styled("div", {
 
       borderRadius: "var(--borderRadius-md)",
 
-      color: "var(--md-sys-color-outline)",
-      background: "var(--md-sys-color-surface-container-lowest)",
+      color:
+        "var(--message-divider-label-foreground, var(--md-sys-color-outline))",
+      background:
+        "var(--message-divider-label-background, var(--md-sys-color-surface-container-lowest))",
     },
   },
   variants: {
     unread: {
       true: {
-        borderTop: "thin solid var(--md-sys-color-primary)",
+        borderTop:
+          "thin solid var(--message-divider-unread-color, var(--md-sys-color-primary))",
       },
       false: {
-        borderTop: "thin solid var(--md-sys-color-outline-variant)",
+        borderTop:
+          "thin solid var(--message-divider-color, var(--md-sys-color-outline-variant))",
       },
     },
   },
@@ -49,8 +53,10 @@ const Unread = styled("div", {
   base: {
     fontSize: "0.625rem",
     fontWeight: 600,
-    color: "var(--md-sys-color-on-primary)",
-    background: "var(--md-sys-color-primary)",
+    color:
+      "var(--message-unread-badge-foreground, var(--md-sys-color-on-primary))",
+    background:
+      "var(--message-unread-badge-background, var(--md-sys-color-primary))",
 
     padding: "0 6px",
     marginTop: "-1px",
@@ -75,14 +81,21 @@ interface Props {
  */
 export function MessageDivider(props: Props) {
   return (
-    <Base unread={props.unread}>
+    <Base
+      data-component="message-divider"
+      data-part="root"
+      data-unread={props.unread || undefined}
+      unread={props.unread}
+    >
       <Show when={props.unread}>
-        <Unread>
+        <Unread data-component="message-divider" data-part="badge">
           <Trans>NEW</Trans>
         </Unread>
       </Show>
       <Show when={props.date}>
-        <time>{props.date}</time>
+        <time data-component="message-divider" data-part="label">
+          {props.date}
+        </time>
       </Show>
     </Base>
   );

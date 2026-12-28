@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import { Server } from "@stoat/lib";
 import { css } from "styled-system/css";
 
@@ -13,6 +13,7 @@ import { ColouredText, Column, Symbol, Text } from "@revolt/ui";
 
 import pkg from "../../../../../../package.json";
 
+import { ChannelPermissionsEditor } from "@revolt/app/interface/settings/channel/permissions/ChannelPermissionsEditor";
 import { SettingsConfiguration } from ".";
 import { AccountCard, BackCard, UpdateCard } from "./user/_AccountCard";
 import Accessibility from "./user/Accessibility";
@@ -21,6 +22,7 @@ import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
 import { MyBots, ViewBot } from "./user/bots";
 import { Feedback } from "./user/Feedback";
+import { KeybindSettings } from "./user/keybinds/Keybinds";
 import { LanguageSettings } from "./user/Language";
 import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
@@ -35,6 +37,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
    * @param key
    */
   title(ctx, key) {
+    const { t } = useLingui();
+
+    if (key.startsWith("bots/") && key.endsWith("/permissions")) {
+      return t`Permissions`;
+    }
+
     if (key.startsWith("bots/")) {
       const user = useUser(key.substring(5));
       return user()!.username;
@@ -54,6 +62,15 @@ const Config: SettingsConfiguration<{ server: Server }> = {
   render(props) {
     const id = props.page();
     const client = useClient();
+
+    if (id?.startsWith("bots/") && id.endsWith("/permissions")) {
+      const botId = id.slice("bots/".length, -"/permissions".length);
+      return (
+        <Show when={client().bots.get(botId)} keyed>
+          {(bot) => <ChannelPermissionsEditor type="bot" context={bot} />}
+        </Show>
+      );
+    }
 
     if (id?.startsWith("bots/")) {
       const bot = client().bots.get(id.substring("bots/".length))!;
@@ -87,6 +104,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <VoiceSettings />;
       case "notifications":
         return <Notifications isDesktop={!!window.native} />;
+      case "keybinds":
+        return <KeybindSettings />;
       default:
         return null;
     }
@@ -276,11 +295,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <Symbol size={20}>notifications</Symbol>,
               title: <Trans>Notifications</Trans>,
             },
-            // {
-            //   id: "keybinds",
-            //   icon: <Symbol size={20}>keyboard</Symbol>,
-            //   title: t("app.settings.pages.keybinds.title"),
-            // },
+            {
+              id: "keybinds",
+              icon: <Symbol size={20}>keyboard</Symbol>,
+              title: <Trans>Keybinds</Trans>,
+            },
             {
               id: "language",
               icon: <Symbol size={20}>language</Symbol>,

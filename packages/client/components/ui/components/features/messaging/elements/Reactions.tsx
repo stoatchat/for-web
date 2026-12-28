@@ -91,7 +91,7 @@ export function Reactions(props: Props) {
 
   return (
     <Show when={hasReactions()}>
-      <List>
+      <List data-component="message" data-part="reactions">
         <For each={lists().required}>
           {(entry) => (
             <Reaction
@@ -119,6 +119,8 @@ export function Reactions(props: Props) {
         </For>
         <div
           ref={reactRef}
+          data-component="message"
+          data-part="add-reaction"
           onClick={(e) => reactPicker!()?.onClickEmoji(e, reactRef)}
         >
           <AddReaction class="add">
@@ -198,7 +200,13 @@ function Reaction(props: {
       )}
       aria={peopleList()}
     >
-      <ReactionBase active={props.active} onClick={onClick}>
+      <ReactionBase
+        data-component="message"
+        data-part="reaction"
+        data-selected={props.active || undefined}
+        active={props.active}
+        onClick={onClick}
+      >
         <Ripple />
         <Emoji emoji={props.reaction} /> {props.users?.size || 0}
       </ReactionBase>
@@ -237,12 +245,15 @@ const ReactionBase = styled("div", {
   variants: {
     active: {
       true: {
-        color: "var(--md-sys-color-on-secondary-container)",
-        background: "var(--md-sys-color-secondary-container)",
+        color:
+          "var(--reaction-active-foreground, var(--md-sys-color-on-secondary-container))",
+        background:
+          "var(--reaction-active-background, var(--md-sys-color-secondary-container))",
       },
       false: {
-        color: "var(--md-sys-color-on-surface)",
-        background: "var(--md-sys-color-surface-container-low)",
+        color: "var(--reaction-foreground, var(--md-sys-color-on-surface))",
+        background:
+          "var(--reaction-background, var(--md-sys-color-surface-container-low))",
       },
     },
   },
@@ -262,7 +273,8 @@ const AddReaction = styled(ReactionBase, {
     opacity: 0,
     justifyContent: "center",
     fontSize: "var(--emoji-size)",
-    background: "var(--md-sys-color-surface-bright)",
+    background:
+      "var(--reaction-add-background, var(--md-sys-color-surface-bright))",
     height: "33px",
     aspectRatio: "1/1",
     padding: "var(--gap-sm)",

@@ -5,15 +5,27 @@ import { API } from "@stoat/lib";
 
 import { AuthError } from "@revolt/state/stores/Auth";
 
+import { useDurationFormat } from "./durations";
+
 const RE_BREAK = /\s*\n\s*/g;
 
-function cleanError(error: unknown) {
-  // Attempt to parse the incoming error as JSON if it is a string,
-  // as some errors (e.g on login) are sent to this function as a string,
-  // which then causes the error message to be unlocalised and unhelpful.
-  if (typeof error === "string") {
+/**
+ * Parse JSON API errors from raw strings or Error messages
+ */
+export function cleanError(error: unknown) {
+  const raw =
+    typeof error === "string"
+      ? error
+      : error instanceof Error
+        ? error.message
+        : undefined;
+
+  if (raw) {
     try {
-      return JSON.parse(error);
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        return parsed;
+      }
     } catch {
       // Ignore JSON parse errors
     }
@@ -33,12 +45,28 @@ type KnownError =
  */
 export function useError() {
   const { t } = useLingui();
+  const duration = useDurationFormat();
 
   return (error: unknown, context?: string) => {
     error = cleanError(error);
     console.error(error);
 
     // TODO: HTTP errors
+
+    // handle rate limit errors
+    if (
+      error &&
+      typeof error === "object" &&
+      !("type" in error) &&
+      typeof (error as { retry_after?: unknown }).retry_after === "number"
+    ) {
+      const retryAfter = (error as { retry_after: number }).retry_after;
+      if (Number.isFinite(retryAfter) && retryAfter > 0) {
+        const time = duration({ seconds: Math.ceil(retryAfter / 1000) });
+        return t`You are being rate limited. Please try again in ${time}.`;
+      }
+      return t`You are being rate limited. Please try again later.`;
+    }
 
     // handle Revolt API errors
     if (typeof (error as { type: never })?.type === "string") {

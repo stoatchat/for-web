@@ -70,7 +70,12 @@ export function ProfileMutuals(props: { user: User; member?: ServerMember }) {
   return (
     <>
       <Show when={query.data?.users.length}>
-        <ProfileCard isLink onClick={openFriends}>
+        <ProfileCard
+          data-component="profile"
+          data-part="mutuals"
+          isLink
+          onClick={openFriends}
+        >
           <Ripple />
 
           <Text class="title" size="large">

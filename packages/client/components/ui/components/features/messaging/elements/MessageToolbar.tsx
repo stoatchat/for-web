@@ -35,10 +35,13 @@ export function MessageToolbar() {
   }
 
   return (
-    <Base class="Toolbar">
+    <Base class="Toolbar" data-component="message" data-part="toolbar">
       <Show when={message?.channel?.havePermission("SendMessage")}>
         <div
           class={tool()}
+          data-component="message"
+          data-part="action"
+          data-action="reply"
           onClick={() => state.draft.addReply(message!, user()!.id)}
         >
           <Ripple />
@@ -49,6 +52,9 @@ export function MessageToolbar() {
         <div
           ref={reactRef}
           class={tool()}
+          data-component="message"
+          data-part="action"
+          data-action="react"
           onClick={(e) => reactPicker!()?.onClickEmoji(e, reactRef)}
         >
           <Ripple />
@@ -58,6 +64,9 @@ export function MessageToolbar() {
       <Show when={message?.author?.self}>
         <div
           class={tool()}
+          data-component="message"
+          data-part="action"
+          data-action="edit"
           onClick={() => state.draft.setEditingMessage(message)}
         >
           <Ripple />
@@ -70,13 +79,22 @@ export function MessageToolbar() {
           message?.channel?.havePermission("ManageMessages")
         }
       >
-        <div class={tool()} onClick={deleteMessage}>
+        <div
+          class={tool()}
+          data-component="message"
+          data-part="action"
+          data-action="delete"
+          onClick={deleteMessage}
+        >
           <Ripple />
           <Symbol size={20}>delete</Symbol>
         </div>
       </Show>
       <div
         class={tool()}
+        data-component="message"
+        data-part="action"
+        data-action="more"
         use:floating={{
           contextMenu: () => (
             <MessageContextMenu message={message!} reactPicker={reactPicker} />
@@ -101,11 +119,13 @@ const Base = styled("div", {
 
     display: "none",
     overflow: "hidden",
-    borderRadius: "var(--borderRadius-xs)",
+    borderRadius: "var(--message-toolbar-radius, var(--borderRadius-xs))",
     boxShadow: "var(--md-sys-elevation-2)",
 
-    color: "var(--md-sys-color-on-secondary-container)",
-    background: "var(--md-sys-color-secondary-container)",
+    color:
+      "var(--message-toolbar-foreground, var(--md-sys-color-on-secondary-container))",
+    background:
+      "var(--message-toolbar-background, var(--md-sys-color-secondary-container))",
   },
 });
 

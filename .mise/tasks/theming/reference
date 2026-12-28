@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Generate the theming reference"
+set -e
+
+pnpm --filter client run theming:reference
