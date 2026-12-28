@@ -1,6 +1,7 @@
 import { createFormControl, createFormGroup } from "solid-forms";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { css } from "styled-system/css";
 
 import { useNavigate } from "@revolt/routing";
 import { Column, Dialog, DialogProps, Form2, Text } from "@revolt/ui";
@@ -64,9 +65,10 @@ export function CreateServerModal(
                 href="https://stoat.chat/legal/community-guidelines"
                 target="_blank"
                 rel="noreferrer"
-                style={{
-                  color: "var(--md-sys-color-primary)",
-                }}
+                class={css({
+                  color:
+                    "var(--markdown-link-color, var(--md-sys-color-primary))",
+                })}
               >
                 <Trans>Community Guidelines</Trans>
               </a>

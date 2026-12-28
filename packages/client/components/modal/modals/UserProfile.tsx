@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { useQuery } from "@tanstack/solid-query";
 import { styled } from "styled-system/jsx";
 
-import { Dialog, DialogProps, Profile } from "@revolt/ui";
+import { Dialog, DialogProps, HookScope, Profile } from "@revolt/ui";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -25,47 +25,52 @@ export function UserProfileModal(
       minWidth={560}
       padding={8}
     >
-      <Grid>
-        <Profile.Banner
-          width={3}
-          user={props.user}
-          member={props.member}
-          bannerUrl={query.data?.animatedBannerURL}
-          onClick={
-            query.data?.banner
-              ? () =>
-                  openModal({ type: "image_viewer", file: query.data!.banner! })
-              : undefined
-          }
-          onClickAvatar={(e) => {
-            e.stopPropagation();
-
-            if (props.user.avatar) {
-              openModal({ type: "image_viewer", file: props.user.avatar });
+      <HookScope value="profile">
+        <Grid>
+          <Profile.Banner
+            width={3}
+            user={props.user}
+            member={props.member}
+            bannerUrl={query.data?.animatedBannerURL}
+            onClick={
+              query.data?.banner
+                ? () =>
+                    openModal({
+                      type: "image_viewer",
+                      file: query.data!.banner!,
+                    })
+                : undefined
             }
-          }}
-        />
+            onClickAvatar={(e) => {
+              e.stopPropagation();
 
-        <Profile.Actions
-          user={props.user}
-          member={props.member}
-          onClose={props.onClose}
-          width={3}
-        />
-        <Profile.Roles member={props.member} />
-        <Profile.Status user={props.user} />
-        <Profile.Badges user={props.user} />
-        <Profile.Joined user={props.user} member={props.member} />
-        <Profile.Mutuals user={props.user} member={props.member} />
-        <Profile.Bio
-          content={
-            props.user.isSystem
-              ? t`Automated messages from the platform.`
-              : query.data?.content
-          }
-          full
-        />
-      </Grid>
+              if (props.user.avatar) {
+                openModal({ type: "image_viewer", file: props.user.avatar });
+              }
+            }}
+          />
+
+          <Profile.Actions
+            user={props.user}
+            member={props.member}
+            onClose={props.onClose}
+            width={3}
+          />
+          <Profile.Roles member={props.member} />
+          <Profile.Status user={props.user} />
+          <Profile.Badges user={props.user} />
+          <Profile.Joined user={props.user} member={props.member} />
+          <Profile.Mutuals user={props.user} member={props.member} />
+          <Profile.Bio
+            content={
+              props.user.isSystem
+                ? t`Automated messages from the platform.`
+                : query.data?.content
+            }
+            full
+          />
+        </Grid>
+      </HookScope>
     </Dialog>
   );
 }

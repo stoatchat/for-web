@@ -1,24 +1,25 @@
-import { JSX } from "solid-js";
+import { JSX, createSignal, onMount } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
 const Codeblock = styled("pre", {
   base: {
-    color: "#c9d1d9",
-    background: "#0d1117",
+    color: "var(--code-foreground, #c9d1d9)",
+    background: "var(--code-background, #0d1117)",
 
     width: "fit-content",
 
     padding: "var(--gap-md)",
     marginY: "var(--gap-sm)",
-    borderRadius: "var(--borderRadius-md)",
+    borderRadius: "var(--code-radius, var(--borderRadius-md))",
 
     wordWrap: "break-word",
     whiteSpace: "pre-wrap",
 
+    // the highlight theme is in the base layer, so this wins without !important
     "&> code": {
-      color: "inherit !important",
-      background: "transparent !important",
+      color: "inherit",
+      background: "transparent",
     },
   },
 });
@@ -30,5 +31,24 @@ export function RenderCodeblock(props: {
   children: JSX.Element;
   class?: string;
 }) {
-  return <Codeblock>{props.children}</Codeblock>;
+  let ref!: HTMLPreElement;
+  const [language, setLanguage] = createSignal<string>();
+
+  // the highlighter only marks the language on the inner <code>
+  onMount(() =>
+    setLanguage(
+      ref.querySelector("code")?.className.match(/language-([\w-]+)/)?.[1],
+    ),
+  );
+
+  return (
+    <Codeblock
+      ref={ref}
+      data-component="markdown"
+      data-part="codeblock"
+      data-language={language()}
+    >
+      {props.children}
+    </Codeblock>
+  );
 }

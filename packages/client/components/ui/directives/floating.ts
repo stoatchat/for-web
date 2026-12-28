@@ -6,6 +6,7 @@ import {
   createSignal,
   on,
   onCleanup,
+  untrack,
 } from "solid-js";
 
 import { addLongPressListener } from "./longPress";
@@ -27,10 +28,19 @@ export { floatingElements };
 
 /**
  * Register a new floating element
+ * Must be called inside a reactive owner, it is tracked until disposed
  * @param element element
  */
 export function registerFloatingElement(element: FloatingElement) {
-  setFloatingElements((elements) => [...elements, element]);
+  createEffect(() => {
+    if (!element.show()) return;
+
+    untrack(() => {
+      if (!floatingElements().includes(element)) {
+        setFloatingElements((elements) => [...elements, element]);
+      }
+    });
+  });
 }
 
 /**
@@ -38,6 +48,10 @@ export function registerFloatingElement(element: FloatingElement) {
  * @param element DOM Element
  */
 export function unregisterFloatingElement(element: HTMLElement) {
+  if (!untrack(floatingElements).some((entry) => entry.element === element)) {
+    return;
+  }
+
   const removed: FloatingElement[] = [];
   setFloatingElements((elements) =>
     elements.filter((entry) => {

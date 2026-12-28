@@ -158,3 +158,29 @@ export const DEFAULT_PERMISSION_SERVER =
   Permission.ChangeNickname +
   Permission.ChangeAvatar +
   Permission.UseExternalEmojis;
+
+/**
+ * Permission keys that grant enough control over a server
+ * that they deserve a warning when handed out
+ */
+export const DANGEROUS_PERMISSIONS: ReadonlySet<keyof typeof Permission> =
+  new Set<keyof typeof Permission>([
+    "ManageServer",
+    "ManageRole",
+    "ManagePermissions",
+    "ManageChannel",
+    "ManageWebhooks",
+    "ManageMessages",
+    "KickMembers",
+    "BanMembers",
+    "TimeoutMembers",
+    "AssignRoles",
+    "MentionEveryone",
+  ]);
+
+/**
+ * Whether a permission key should be flagged as dangerous
+ * @param key Permission key
+ */
+export const isDangerousPermission = (key: string) =>
+  DANGEROUS_PERMISSIONS.has(key as keyof typeof Permission);

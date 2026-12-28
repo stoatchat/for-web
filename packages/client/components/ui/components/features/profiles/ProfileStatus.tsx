@@ -13,7 +13,7 @@ export function ProfileStatus(props: { user: User }) {
 
   return (
     <Show when={props.user.status?.text}>
-      <ProfileCard>
+      <ProfileCard data-component="profile" data-part="status">
         <Text class="title" size="large">
           <Trans>Status</Trans>
         </Text>

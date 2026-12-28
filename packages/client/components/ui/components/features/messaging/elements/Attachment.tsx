@@ -19,10 +19,12 @@ export const AttachmentContainer = styled(Column, {
   base: {
     padding: "var(--gap-md)",
     borderRadius: "var(--borderRadius-md)",
-    color: "var(--md-sys-color-on-secondary-container)",
-    background: "var(--md-sys-color-secondary-container)",
+    color:
+      "var(--attachment-foreground, var(--md-sys-color-on-secondary-container))",
+    background:
+      "var(--attachment-background, var(--md-sys-color-secondary-container))",
     alignSelf: "start",
-    width: "420px",
+    width: "var(--attachment-width, 420px)",
     maxWidth: "100%",
     overflow: "hidden",
 
@@ -109,7 +111,7 @@ export function Attachment(props: { file: File; message?: Message }) {
         </SizedContent>
       </Match>
       <Match when={props.file.metadata.type === "Audio"}>
-        <AttachmentContainer>
+        <AttachmentContainer data-component="message" data-part="attachment">
           <FileInfo file={props.file} />
           <audio
             controls
@@ -127,12 +129,20 @@ export function Attachment(props: { file: File; message?: Message }) {
         </AttachmentContainer>
       </Match>
       <Match when={props.file.metadata.type === "File"}>
-        <AttachmentContainer dynamic="shrink">
+        <AttachmentContainer
+          data-component="message"
+          data-part="attachment"
+          dynamic="shrink"
+        >
           <FileInfo file={props.file} />
         </AttachmentContainer>
       </Match>
       <Match when={props.file.metadata.type === "Text"}>
-        <AttachmentContainer dynamic="grow">
+        <AttachmentContainer
+          data-component="message"
+          data-part="attachment"
+          dynamic="grow"
+        >
           <FileInfo file={props.file} />
           <TextFile file={props.file} />
         </AttachmentContainer>

@@ -17,6 +17,26 @@ import userLeaveVoiceSound from "../../public/assets/sounds/user_leave_voice.ogg
 import userMovedSound from "../../public/assets/sounds/user_moved.ogg";
 
 /**
+ * The sound file urls in a map for easy access.
+ */
+const SOUND_FILES: Record<keyof TypeSounds, string> = {
+  deafen: deafenSound,
+  message: messageSound,
+  mute: muteSound,
+  ringtoneIncoming: ringtoneIncomingSound,
+  ringtoneOutgoing: ringtoneOutgoingSound,
+  streamEnd: streamEndSound,
+  streamStart: streamStartSound,
+  streamViewerJoin: streamViewerJoinSound,
+  streamViewerLeave: streamViewerLeaveSound,
+  undeafen: undeafenSound,
+  unmute: unmuteSound,
+  userJoinVoice: userJoinVoiceSound,
+  userLeaveVoice: userLeaveVoiceSound,
+  userMoved: userMovedSound,
+};
+
+/**
  * A controller class for making sure sounds are managed in one place and to prevent undesirable sound overlaps
  */
 export class SoundController {
@@ -40,7 +60,7 @@ export class SoundController {
    * @returns Whether a sound is currently playing
    */
   isPlaying(): boolean {
-    return this.node?.paused ?? false;
+    return !!this.node && !this.node.paused;
   }
 
   /**
@@ -70,70 +90,13 @@ export class SoundController {
    *
    * @param sound The sound to play
    * @param force Bypass canPlay check
-   * @returns Whether the sound played
+   * @returns Whether the audio node was created and play was attempted
    */
   playSound(sound: keyof TypeSounds, force?: boolean): boolean {
     if (!force && !this.canPlay(sound)) {
       return false;
     }
-    switch (sound) {
-      case "deafen": {
-        this.node = new Audio(deafenSound);
-        break;
-      }
-      case "message": {
-        this.node = new Audio(messageSound);
-        break;
-      }
-      case "mute": {
-        this.node = new Audio(muteSound);
-        break;
-      }
-      case "ringtoneIncoming": {
-        this.node = new Audio(ringtoneIncomingSound);
-        break;
-      }
-      case "ringtoneOutgoing": {
-        this.node = new Audio(ringtoneOutgoingSound);
-        break;
-      }
-      case "streamEnd": {
-        this.node = new Audio(streamEndSound);
-        break;
-      }
-      case "streamStart": {
-        this.node = new Audio(streamStartSound);
-        break;
-      }
-      case "streamViewerJoin": {
-        this.node = new Audio(streamViewerJoinSound);
-        break;
-      }
-      case "streamViewerLeave": {
-        this.node = new Audio(streamViewerLeaveSound);
-        break;
-      }
-      case "undeafen": {
-        this.node = new Audio(undeafenSound);
-        break;
-      }
-      case "unmute": {
-        this.node = new Audio(unmuteSound);
-        break;
-      }
-      case "userJoinVoice": {
-        this.node = new Audio(userJoinVoiceSound);
-        break;
-      }
-      case "userLeaveVoice": {
-        this.node = new Audio(userLeaveVoiceSound);
-        break;
-      }
-      case "userMoved": {
-        this.node = new Audio(userMovedSound);
-        break;
-      }
-    }
+    this.node = new Audio(SOUND_FILES[sound]);
     this.lastPlayedSound = sound;
     this.node.play();
     return true;

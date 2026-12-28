@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
-import { cva } from "styled-system/css";
+import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 import { decodeTime, ulid } from "ulid";
 
@@ -22,6 +22,7 @@ import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import {
   BelowFloatingHeader,
   Header,
+  HookScope,
   NewMessages,
   Text,
   main,
@@ -208,15 +209,17 @@ export function TextChannel(props: ChannelPageProps) {
 
   return (
     <>
-      <Header placement="primary">
-        <ChannelHeader
-          channel={props.channel}
-          sidebarState={sidebarState}
-          setSidebarState={setSidebarState}
-        />
-      </Header>
+      <HookScope value="channel-header">
+        <Header placement="primary">
+          <ChannelHeader
+            channel={props.channel}
+            sidebarState={sidebarState}
+            setSidebarState={setSidebarState}
+          />
+        </Header>
+      </HookScope>
       <Content>
-        <main class={main()}>
+        <main class={main()} data-component="channel" data-part="main">
           <Show
             when={canConnect()}
             fallback={
@@ -269,13 +272,21 @@ export function TextChannel(props: ChannelPageProps) {
         >
           <div
             ref={sidebarScrollTargetElement}
+            data-component="channel"
+            data-part="sidebar"
+            data-variant={
+              sidebarState().state === "default"
+                ? "members"
+                : sidebarState().state
+            }
             use:scrollable={{
               direction: "y",
               showOnHover: true,
               class: sidebar(),
             }}
-            style={{
-              width: sidebarState().state !== "default" ? "360px" : "",
+            classList={{
+              [membersSidebar]: sidebarState().state === "default",
+              [wideSidebar]: sidebarState().state !== "default",
             }}
           >
             <Switch
@@ -348,15 +359,19 @@ const HistoryHidden = styled("div", {
 /**
  * Main content row layout
  */
-const Content = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "row",
-    flexGrow: 1,
-    minWidth: 0,
-    minHeight: 0,
+const Content = styled(
+  "div",
+  {
+    base: {
+      display: "flex",
+      flexDirection: "row",
+      flexGrow: 1,
+      minWidth: 0,
+      minHeight: 0,
+    },
   },
-});
+  { defaultProps: { "data-component": "channel", "data-part": "body" } },
+);
 
 /**
  * Base styles
@@ -364,7 +379,6 @@ const Content = styled("div", {
 const sidebar = cva({
   base: {
     flexShrink: 0,
-    width: "var(--layout-width-channel-sidebar)",
     // margin: "var(--gap-md)",
     borderRadius: "var(--borderRadius-lg)",
     // color: "var(--colours-sidebar-channels-foreground)",
@@ -373,12 +387,26 @@ const sidebar = cva({
 });
 
 /**
+ * Width of the sidebar when showing the member list, which fills it
+ */
+const membersSidebar = css({
+  width: "var(--member-list-width, var(--layout-width-channel-sidebar))",
+});
+
+/**
+ * Width of the sidebar when showing search results or pins
+ */
+const wideSidebar = css({
+  width: "var(--layout-width-wide-sidebar, 360px)",
+});
+
+/**
  * Container styles
  */
 const WideSidebarContainer = styled("div", {
   base: {
     paddingRight: "var(--gap-md)",
-    width: "360px",
+    width: "var(--layout-width-wide-sidebar, 360px)",
   },
 });
 

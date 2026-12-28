@@ -41,9 +41,9 @@ export function ProfileBanner(props: {
 
   return (
     <Banner
-      style={{
-        "background-image": `linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.7)), url('${props.bannerUrl}')`,
-      }}
+      data-component="profile"
+      data-part="banner"
+      style={{ "--_profile-banner-image": `url('${props.bannerUrl}')` }}
       isLink={typeof props.onClick !== "undefined"}
       onClick={props.onClick}
       width={props.width}
@@ -110,12 +110,15 @@ const Banner = styled("div", {
     flexDirection: "column",
     justifyContent: "end",
 
+    // the banner is passed in as --_profile-banner-image
+    backgroundImage:
+      "var(--profile-banner-scrim, linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.7))), var(--_profile-banner-image)",
     backgroundSize: "cover",
     backgroundPosition: "center",
 
-    borderRadius: "var(--borderRadius-xl)",
+    borderRadius: "var(--profile-banner-radius, var(--borderRadius-xl))",
 
-    color: "white",
+    color: "var(--profile-banner-foreground, white)",
   },
   variants: {
     width: {

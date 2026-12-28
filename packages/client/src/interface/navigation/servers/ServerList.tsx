@@ -26,6 +26,7 @@ import { ResolvedEntry, useState } from "@revolt/state";
 import {
   Avatar,
   Column,
+  HookScope,
   Symbol,
   Text,
   Time,
@@ -269,221 +270,269 @@ export const ServerList = (props: Props) => {
   };
 
   return (
-    <ServerListBase>
-      <div use:invisibleScrollable={{ direction: "y", class: listBase() }}>
-        <a
-          class={entryContainer({
-            indicator: !props.selectedServer() ? "selected" : undefined,
-          })}
-          href="/app"
-          use:floating={{
-            tooltip: {
-              content:
-                homeNotifications() > 0
-                  ? t`You have ${homeNotifications()} pending friend requests.`
-                  : t`Home`,
-              placement: "right",
-            },
-          }}
+    <HookScope value="server-list">
+      <ServerListBase data-component="server-list" data-part="root">
+        <div
+          data-component="server-list"
+          data-part="list"
+          use:invisibleScrollable={{ direction: "y", class: listBase() }}
         >
-          <Avatar
-            shape="circle"
-            size={42}
-            fallback={<Symbol fill>home</Symbol>}
-            holepunch={homeNotifications() ? "top-right" : undefined}
-            overlay={
-              <Show when={homeNotifications()}>
-                <Unreads.Graphic
-                  unread={homeNotifications() !== 0}
-                  count={homeNotifications()}
-                />
-              </Show>
-            }
-          />
-        </a>
-        <Tooltip
-          placement="right"
-          content={() => (
-            <Column>
-              <span>{props.user.username}</span>
-              <Text class="label" size="small">
-                {props.user.presence}
-              </Text>
-            </Column>
-          )}
-          aria={props.user.username}
-        >
-          <a ref={setMenuButton} class={entryContainer()}>
+          <a
+            class={entryContainer()}
+            data-component="server-list"
+            data-part="item"
+            data-kind="home"
+            data-selected={!props.selectedServer() || undefined}
+            data-unread={homeNotifications() > 0 || undefined}
+            href="/app"
+            use:floating={{
+              tooltip: {
+                content:
+                  homeNotifications() > 0
+                    ? t`You have ${homeNotifications()} pending friend requests.`
+                    : t`Home`,
+                placement: "right",
+              },
+            }}
+          >
             <Avatar
+              shape="circle"
               size={42}
-              src={props.user.avatarURL}
-              holepunch={"bottom-right"}
-              overlay={<UserStatus.Graphic status={props.user.presence} />}
-              interactive
+              fallback={<Symbol fill>home</Symbol>}
+              holepunch={homeNotifications() ? "top-right" : undefined}
+              overlay={
+                <Show when={homeNotifications()}>
+                  <Unreads.Graphic
+                    unread={homeNotifications() !== 0}
+                    count={homeNotifications()}
+                  />
+                </Show>
+              }
             />
           </a>
-          <UserMenu anchor={menuButton} />
-        </Tooltip>
-        <Show when={showUnreadConversations()}>
-          <For each={props.unreadConversations.slice(0, 9)}>
-            {(conversation) => (
-              <Tooltip placement="right" content={conversation.displayName}>
-                <a
-                  class={entryContainer()}
-                  use:floating={props.menuGenerator(conversation)}
-                  href={`/channel/${conversation.id}`}
-                >
-                  <Avatar
-                    size={42}
-                    // TODO: fix this
-                    src={conversation.iconURL}
-                    holepunch={conversation.unread ? "top-right" : "none"}
-                    overlay={
-                      <>
-                        <Show when={conversation.unread}>
-                          <Unreads.Graphic
-                            count={conversation.mentions?.size ?? 0}
-                            unread
-                          />
-                        </Show>
-                      </>
-                    }
-                    fallback={
-                      conversation.name ?? conversation.recipient?.username
-                    }
-                    interactive
-                  />
-                </a>
-              </Tooltip>
+          <Tooltip
+            placement="right"
+            content={() => (
+              <Column>
+                <span>{props.user.username}</span>
+                <Text class="label" size="small">
+                  {props.user.presence}
+                </Text>
+              </Column>
             )}
-          </For>
-          <Show when={props.unreadConversations.length > 9}>
-            <a class={entryContainer()} href={`/`}>
+            aria={props.user.username}
+          >
+            <a
+              ref={setMenuButton}
+              class={entryContainer()}
+              data-component="server-list"
+              data-part="item"
+              data-kind="user"
+            >
               <Avatar
                 size={42}
-                fallback={<>+{props.unreadConversations.length - 9}</>}
+                src={props.user.avatarURL}
+                holepunch={"bottom-right"}
+                overlay={<UserStatus.Graphic status={props.user.presence} />}
+                interactive
               />
             </a>
-          </Show>
-        </Show>
-        <LineDivider />
-        <div ref={rail}>
-          <For each={props.orderedEntries}>
-            {(entry) => (
-              <Switch>
-                <Match when={entry?.type === "server" && entry}>
-                  {(item) => (
-                    <ServerEntry
-                      server={item().server}
-                      selectedServer={props.selectedServer}
-                      menuGenerator={props.menuGenerator}
-                      drag={drag}
+            <UserMenu anchor={menuButton} />
+          </Tooltip>
+          <Show when={showUnreadConversations()}>
+            <For each={props.unreadConversations.slice(0, 9)}>
+              {(conversation) => (
+                <Tooltip placement="right" content={conversation.displayName}>
+                  <a
+                    class={entryContainer()}
+                    data-component="server-list"
+                    data-part="item"
+                    data-kind="conversation"
+                    data-unread={conversation.unread || undefined}
+                    data-mentioned={!!conversation.mentions?.size || undefined}
+                    use:floating={props.menuGenerator(conversation)}
+                    href={`/channel/${conversation.id}`}
+                  >
+                    <Avatar
+                      size={42}
+                      // TODO: fix this
+                      src={conversation.iconURL}
+                      holepunch={conversation.unread ? "top-right" : "none"}
+                      overlay={
+                        <>
+                          <Show when={conversation.unread}>
+                            <Unreads.Graphic
+                              count={conversation.mentions?.size ?? 0}
+                              unread
+                            />
+                          </Show>
+                        </>
+                      }
+                      fallback={
+                        conversation.name ?? conversation.recipient?.username
+                      }
+                      interactive
                     />
-                  )}
-                </Match>
-                <Match when={entry?.type === "folder" && entry}>
-                  {(item) => (
-                    <FolderEntry
-                      entry={item()}
-                      selectedServer={props.selectedServer}
-                      menuGenerator={props.menuGenerator}
-                      drag={drag}
-                    />
-                  )}
-                </Match>
-              </Switch>
-            )}
-          </For>
-          <Show when={insertionAtEnd()}>
-            <div class={railInsertion} style={{ position: "relative" }} />
-          </Show>
-        </div>
-        <div aria-live="polite" class={srOnly}>
-          {drag.status()}
-        </div>
-        <Show when={heldEntry()}>
-          {(held) => (
-            <Portal mount={document.getElementById("floating")!}>
-              <div
-                class={railGhost}
-                style={{
-                  left: `${(drag.pointer()?.x ?? 0) - 21}px`,
-                  top: `${(drag.pointer()?.y ?? 0) - 21}px`,
-                }}
+                  </a>
+                </Tooltip>
+              )}
+            </For>
+            <Show when={props.unreadConversations.length > 9}>
+              <a
+                class={entryContainer()}
+                data-component="server-list"
+                data-part="item"
+                data-kind="overflow"
+                href={`/`}
               >
+                <Avatar
+                  size={42}
+                  fallback={<>+{props.unreadConversations.length - 9}</>}
+                />
+              </a>
+            </Show>
+          </Show>
+          <LineDivider data-component="server-list" data-part="divider" />
+          <div ref={rail}>
+            <For each={props.orderedEntries}>
+              {(entry) => (
                 <Switch>
-                  <Match when={held().type === "server" && held()}>
+                  <Match when={entry?.type === "server" && entry}>
                     {(item) => (
-                      <Avatar
-                        size={42}
-                        src={(item() as { server: Server }).server.iconURL}
-                        fallback={(item() as { server: Server }).server.name}
-                        shape="circle"
+                      <ServerEntry
+                        server={item().server}
+                        selectedServer={props.selectedServer}
+                        menuGenerator={props.menuGenerator}
+                        drag={drag}
                       />
                     )}
                   </Match>
-                  <Match when={held().type === "folder" && held()}>
+                  <Match when={entry?.type === "folder" && entry}>
                     {(item) => (
-                      <Avatar
-                        size={42}
-                        shape="circle"
-                        fallback={
-                          <FolderPreview
-                            servers={(item() as { servers: Server[] }).servers}
-                            colour={
-                              (item() as { folder: { colour?: string } }).folder
-                                .colour
-                            }
-                          />
-                        }
+                      <FolderEntry
+                        entry={item()}
+                        selectedServer={props.selectedServer}
+                        menuGenerator={props.menuGenerator}
+                        drag={drag}
                       />
                     )}
                   </Match>
                 </Switch>
-              </div>
-            </Portal>
-          )}
-        </Show>
-        <Tooltip placement="right" content={"Create or join a server"}>
-          <a
-            class={entryContainer()}
-            onClick={() => props.onCreateOrJoinServer()}
-          >
-            <Avatar size={42} fallback={<Symbol>add</Symbol>} shape="circle" />
-          </a>
-        </Tooltip>
-        <Show when={instance.isStoat}>
-          <Tooltip placement="right" content={"Find new servers to join"}>
+              )}
+            </For>
+            <Show when={insertionAtEnd()}>
+              <div
+                class={railInsertion}
+                data-component="server-list"
+                data-part="drop-indicator"
+                style={{ position: "relative" }}
+              />
+            </Show>
+          </div>
+          <div aria-live="polite" class={srOnly}>
+            {drag.status()}
+          </div>
+          <Show when={heldEntry()}>
+            {(held) => (
+              <Portal mount={document.getElementById("floating")!}>
+                <div
+                  class={railGhost}
+                  data-component="server-list"
+                  data-part="drag-ghost"
+                  style={{
+                    left: `${(drag.pointer()?.x ?? 0) - 21}px`,
+                    top: `${(drag.pointer()?.y ?? 0) - 21}px`,
+                  }}
+                >
+                  <Switch>
+                    <Match when={held().type === "server" && held()}>
+                      {(item) => (
+                        <Avatar
+                          size={42}
+                          src={(item() as { server: Server }).server.iconURL}
+                          fallback={(item() as { server: Server }).server.name}
+                          shape="circle"
+                        />
+                      )}
+                    </Match>
+                    <Match when={held().type === "folder" && held()}>
+                      {(item) => (
+                        <Avatar
+                          size={42}
+                          shape="circle"
+                          fallback={
+                            <FolderPreview
+                              servers={
+                                (item() as { servers: Server[] }).servers
+                              }
+                              colour={
+                                (item() as { folder: { colour?: string } })
+                                  .folder.colour
+                              }
+                            />
+                          }
+                        />
+                      )}
+                    </Match>
+                  </Switch>
+                </div>
+              </Portal>
+            )}
+          </Show>
+          <Tooltip placement="right" content={"Create or join a server"}>
             <a
-              href={state.layout.getLastActiveDiscoverPath()}
               class={entryContainer()}
+              data-component="server-list"
+              data-part="item"
+              data-kind="create"
+              onClick={() => props.onCreateOrJoinServer()}
             >
               <Avatar
                 size={42}
-                fallback={<Symbol fill>explore</Symbol>}
+                fallback={<Symbol>add</Symbol>}
                 shape="circle"
               />
             </a>
           </Tooltip>
-        </Show>
-      </div>
-      <Shadow>
-        <div />
-      </Shadow>
-      <Tooltip placement="right" content="Settings">
-        <a
-          class={entryContainer()}
-          onClick={() => openModal({ type: "settings", config: "user" })}
-        >
-          <Avatar
-            size={42}
-            fallback={<Symbol fill>settings</Symbol>}
-            shape="circle"
-            interactive
-          />
-        </a>
-      </Tooltip>
-    </ServerListBase>
+          <Show when={instance.isStoat}>
+            <Tooltip placement="right" content={"Find new servers to join"}>
+              <a
+                href={state.layout.getLastActiveDiscoverPath()}
+                class={entryContainer()}
+                data-component="server-list"
+                data-part="item"
+                data-kind="discover"
+              >
+                <Avatar
+                  size={42}
+                  fallback={<Symbol fill>explore</Symbol>}
+                  shape="circle"
+                />
+              </a>
+            </Tooltip>
+          </Show>
+        </div>
+        <Shadow data-component="server-list" data-part="shadow">
+          <div />
+        </Shadow>
+        <Tooltip placement="right" content="Settings">
+          <a
+            class={entryContainer()}
+            data-component="server-list"
+            data-part="item"
+            data-kind="settings"
+            onClick={() => openModal({ type: "settings", config: "user" })}
+          >
+            <Avatar
+              size={42}
+              fallback={<Symbol fill>settings</Symbol>}
+              shape="circle"
+              interactive
+            />
+          </a>
+        </Tooltip>
+      </ServerListBase>
+    </HookScope>
   );
 };
 
@@ -545,13 +594,21 @@ function ServerEntry(props: {
         onKeyDown={(e) => props.drag.keys(props.server.id, e)}
         class={entryContainer({
           indicator:
-            props.selectedServer() === props.server.id
-              ? "selected"
-              : props.server.unread &&
-                  !state.notifications.isMuted(props.server)
-                ? "alert"
-                : undefined,
+            props.server.unread && !state.notifications.isMuted(props.server)
+              ? "alert"
+              : undefined,
         })}
+        data-component="server-list"
+        data-part="item"
+        data-kind="server"
+        data-selected={props.selectedServer() === props.server.id || undefined}
+        data-unread={
+          (props.server.unread && !state.notifications.isMuted(props.server)) ||
+          undefined
+        }
+        data-mentioned={mentions() > 0 || undefined}
+        data-muted={state.notifications.isMuted(props.server) || undefined}
+        data-voice={props.server.voiceStatus !== "none" || undefined}
         classList={{
           [railFolding]: isFoldTarget(props.drag, props.server.id),
           [railHeld]:
@@ -561,7 +618,11 @@ function ServerEntry(props: {
         use:floating={props.menuGenerator(props.server)}
       >
         <Show when={isInsertionBefore(props.drag, props.server.id)}>
-          <div class={railInsertion} />
+          <div
+            class={railInsertion}
+            data-component="server-list"
+            data-part="drop-indicator"
+          />
         </Show>
         <a
           draggable="false"
@@ -642,27 +703,27 @@ function FolderEntry(props: {
 
   return (
     <FolderGroup
+      data-component="server-list"
+      data-part="folder"
+      data-state={collapsed() ? "closed" : "open"}
       expanded={!collapsed()}
-      style={{
-        background:
-          !collapsed() && props.entry.folder.colour
-            ? folderTint(props.entry.folder.colour, 18)
-            : undefined,
-      }}
+      tinted={!!props.entry.folder.colour}
+      style={{ "--folder-color": props.entry.folder.colour ?? undefined }}
     >
       <Tooltip placement="right" content={folderName()} aria={folderName()}>
         <div
           ref={(el) => props.drag.register(props.entry.id, el)}
           onPointerDown={(e) => props.drag.press(props.entry.id, e)}
           onKeyDown={(e) => props.drag.keys(props.entry.id, e)}
-          class={entryContainer({
-            indicator:
-              collapsed() && holdsSelected()
-                ? "selected"
-                : collapsed() && unread()
-                  ? "alert"
-                  : undefined,
-          })}
+          class={`${entryContainer({
+            indicator: collapsed() && unread() ? "alert" : undefined,
+          })} ${folderColour}`}
+          data-component="server-list"
+          data-part="item"
+          data-kind="folder"
+          data-selected={(collapsed() && holdsSelected()) || undefined}
+          data-unread={unread() || undefined}
+          data-mentioned={mentions() > 0 || undefined}
           classList={{
             [railFolding]: isFoldTarget(props.drag, props.entry.id),
             [railHeld]:
@@ -677,10 +738,13 @@ function FolderEntry(props: {
               />
             ),
           }}
-          style={{ color: props.entry.folder.colour ?? undefined }}
         >
           <Show when={isInsertionBefore(props.drag, props.entry.id)}>
-            <div class={railInsertion} />
+            <div
+              class={railInsertion}
+              data-component="server-list"
+              data-part="drop-indicator"
+            />
           </Show>
           <a
             role="button"
@@ -785,7 +849,8 @@ const railFolding = css({
     width: "50px",
     height: "50px",
     borderRadius: "var(--borderRadius-circle)",
-    outline: "2px solid var(--md-sys-color-primary)",
+    outline:
+      "2px solid var(--server-list-fold-ring-color, var(--md-sys-color-primary))",
   },
 });
 
@@ -806,7 +871,8 @@ const railInsertion = css({
   right: "6px",
   height: "4px",
   borderRadius: "2px",
-  background: "var(--md-sys-color-primary)",
+  background:
+    "var(--server-list-drop-indicator-color, var(--md-sys-color-primary))",
 });
 
 /**
@@ -827,13 +893,13 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
 
   return (
     <FolderPreviewBase
-      style={{
-        background: props.colour ? folderTint(props.colour, 30) : undefined,
-      }}
+      tinted={!!props.colour}
+      style={{ "--folder-color": props.colour }}
     >
       <For each={props.servers.slice(0, 4)}>
         {(server) => (
           <Avatar
+            hookPart="folder-preview-avatar"
             shape="circle"
             size={size()}
             src={server.iconURL}
@@ -845,9 +911,12 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
   );
 }
 
-function folderTint(colour: string, amount: number) {
-  return `color-mix(in srgb, ${colour} ${amount}%, transparent)`;
-}
+/**
+ * Folder icon takes the folder's colour, if it has one
+ */
+const folderColour = css({
+  color: "var(--folder-color)",
+});
 
 const FolderPreviewBase = styled("div", {
   base: {
@@ -860,6 +929,13 @@ const FolderPreviewBase = styled("div", {
     alignContent: "center",
     justifyContent: "center",
   },
+  variants: {
+    tinted: {
+      true: {
+        background: "color-mix(in srgb, var(--folder-color) 30%, transparent)",
+      },
+    },
+  },
 });
 
 const ServerListBase = styled("div", {
@@ -867,7 +943,7 @@ const ServerListBase = styled("div", {
     display: "flex",
     flexDirection: "column",
 
-    fill: "var(--md-sys-color-on-surface)",
+    fill: "var(--server-list-foreground, var(--md-sys-color-on-surface))",
   },
 });
 
@@ -885,8 +961,8 @@ const listBase = cva({
  */
 const entryContainer = cva({
   base: {
-    width: "56px",
-    height: "56px",
+    width: "var(--server-list-item-size, 56px)",
+    height: "var(--server-list-item-size, 56px)",
     position: "relative",
     display: "grid",
     flexShrink: 0,
@@ -899,24 +975,31 @@ const entryContainer = cva({
       height: "0px",
       transition: "var(--transitions-fast) all",
       left: "-8px",
-      borderRadius: "4px",
-      background: "var(--md-sys-color-on-surface)",
+      borderRadius: "var(--server-list-indicator-radius, 4px)",
+      background:
+        "var(--server-list-indicator-color, var(--md-sys-color-on-surface))",
     },
 
     "&:hover:before": {
-      height: "16px",
+      height: "var(--server-list-indicator-height-hover, 16px)",
+    },
+
+    _selected: {
+      "&:before": {
+        height: "var(--server-list-indicator-height-selected, 32px)",
+      },
+      // :hover:before is as specific as the rule above, so hovering (or a
+      // lingering tap on touch) would otherwise shrink the selected indicator
+      "&:hover:before": {
+        height: "var(--server-list-indicator-height-selected, 32px)",
+      },
     },
   },
   variants: {
     indicator: {
-      selected: {
-        "&:before": {
-          height: "32px !important",
-        },
-      },
       alert: {
         "&:before": {
-          height: "8px",
+          height: "var(--server-list-indicator-height-unread, 8px)",
         },
       },
     },
@@ -937,14 +1020,28 @@ const FolderGroup = styled("div", {
     expanded: {
       true: {
         paddingBlock: "6px",
-        borderRadius: "var(--borderRadius-lg)",
+        borderRadius:
+          "var(--server-list-folder-radius, var(--borderRadius-lg))",
         background:
-          "color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent)",
+          "var(--server-list-folder-background, color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent))",
       },
       false: {},
     },
+    tinted: {
+      true: {},
+      false: {},
+    },
   },
-  defaultVariants: { expanded: false },
+  compoundVariants: [
+    {
+      expanded: true,
+      tinted: true,
+      css: {
+        background: "color-mix(in srgb, var(--folder-color) 18%, transparent)",
+      },
+    },
+  ],
+  defaultVariants: { expanded: false, tinted: false },
 });
 
 /**
@@ -956,7 +1053,8 @@ const LineDivider = styled("div", {
     flexShrink: 0,
     margin: "6px auto",
     width: "calc(100% - 24px)",
-    background: "var(--md-sys-color-outline-variant)",
+    background:
+      "var(--server-list-divider-color, var(--md-sys-color-outline-variant))",
   },
 });
 
@@ -974,7 +1072,7 @@ const Shadow = styled("div", {
       marginTop: "-12px",
       position: "absolute",
       background:
-        "linear-gradient(to bottom, transparent, var(--md-sys-color-surface-container-highest))",
+        "linear-gradient(to bottom, transparent, var(--server-list-shadow-color, var(--md-sys-color-surface-container-highest)))",
     },
   },
 });

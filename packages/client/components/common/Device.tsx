@@ -60,6 +60,9 @@ export class Device {
     typeof window !== "undefined" &&
     ("ontouchstart" in window || navigator.maxTouchPoints > 0);
 
+  /** Whether this is a Mac, for key labels and default keybinds */
+  readonly isMac = navigator.platform.startsWith("Mac");
+
   /** Whether the primary input is a touchscreen (includes tablets) */
   readonly hasCoarsePointer =
     typeof window !== "undefined" && matchMedia("(pointer: coarse)").matches;

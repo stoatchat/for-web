@@ -36,12 +36,7 @@ export function UserProfileRolesModal(
             {(role) => (
               <Row align>
                 <RoleName>{role.name}</RoleName>
-                <RoleIcon
-                  style={{
-                    background:
-                      role.colour ?? "var(--md-sys-color-outline-variant)",
-                  }}
-                />
+                <RoleIcon style={{ "--role-color": role.colour }} />
               </Row>
             )}
           </For>
@@ -54,12 +49,14 @@ export function UserProfileRolesModal(
                 <Checkbox
                   checked={props.member.roles.includes(role.id)}
                   disabled={
+                    // bot-managed roles can't be assigned or removed manually
+                    !!role.owner ||
                     // this needs a better API
                     // not sure if this actually works
-                    !props.member.server?.owner?.self &&
-                    (role.rank ?? 0) <
-                      (props.member.server?.member?.orderedRoles.toReversed()[0]
-                        ?.rank ?? 0)
+                    (!props.member.server?.owner?.self &&
+                      (role.rank ?? 0) <
+                        (props.member.server?.member?.orderedRoles.toReversed()[0]
+                          ?.rank ?? 0))
                   }
                   onChange={() =>
                     props.member.edit({
@@ -80,12 +77,7 @@ export function UserProfileRolesModal(
                 >
                   <Row align grow>
                     <RoleName>{role.name}</RoleName>
-                    <RoleIcon
-                      style={{
-                        background:
-                          role.colour ?? "var(--md-sys-color-outline-variant)",
-                      }}
-                    />
+                    <RoleIcon style={{ "--role-color": role.colour }} />
                   </Row>
                 </Checkbox>
               )}
@@ -112,5 +104,6 @@ const RoleIcon = styled("div", {
     height: "16px",
     aspectRatio: "1/1",
     borderRadius: "100%",
+    background: "var(--role-color, var(--md-sys-color-outline-variant))",
   },
 });

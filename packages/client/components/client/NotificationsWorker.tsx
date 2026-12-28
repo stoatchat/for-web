@@ -202,6 +202,10 @@ export function NotificationsWorker() {
 
     sound.playSound("message");
 
+    // Capture the path now: the message may be trimmed before the
+    // notification is clicked
+    const path = message.path;
+
     const notification = new Notification(title!, {
       icon,
       // @ts-expect-error this does exist on some platforms
@@ -215,7 +219,7 @@ export function NotificationsWorker() {
 
     notification.addEventListener("click", () => {
       window.focus();
-      navigate(message.path);
+      navigate(path);
     });
   }
 

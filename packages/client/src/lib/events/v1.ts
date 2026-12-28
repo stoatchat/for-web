@@ -396,6 +396,7 @@ export async function handleEvent(
           delete event.user;
 
           client.messages.getOrCreate(event._id, event, true);
+          client.messageController.trimOnReceive(event.channel);
 
           const channel = client.channels.get(event.channel);
           if (!channel) return;
@@ -453,6 +454,7 @@ export async function handleEvent(
           ),
           editedAt: new Date(),
         });
+        client.messages.indexMessage(event.id);
 
         client.emit("messageUpdate", message, previousMessage);
       }
@@ -478,6 +480,7 @@ export async function handleEvent(
           "channelId",
           event.channel,
         );
+        client.messages.indexMessage(event.id);
 
         client.emit("messageUpdate", message, previousMessage);
       }

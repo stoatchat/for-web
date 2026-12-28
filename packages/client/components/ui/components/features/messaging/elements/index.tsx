@@ -1,4 +1,5 @@
 export { Attachment } from "./Attachment";
+export { messageAuthorColour } from "./authorColour";
 export { BlockedMessage } from "./BlockedMessage";
 export { MessageContainer } from "./Container";
 export { ConversationStart } from "./ConversationStart";
