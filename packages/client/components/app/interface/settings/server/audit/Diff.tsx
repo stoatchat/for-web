@@ -342,6 +342,39 @@ function ToggleChange(props: { key: string; enabled: boolean }) {
 }
 
 /**
+ * Describe a change to a channel's voice settings
+ */
+function VoiceChange(props: {
+  before?: API.VoiceInformation | null;
+  after?: API.VoiceInformation | null;
+}) {
+  return (
+    <Switch fallback={<Trans>Turned on voice</Trans>}>
+      <Match when={!props.after}>
+        <Trans>Turned off voice</Trans>
+      </Match>
+      <Match when={props.after?.max_users}>
+        <Trans>Changed the voice user limit to {props.after!.max_users}</Trans>
+      </Match>
+      <Match when={props.before?.max_users}>
+        <Trans>Removed the voice user limit</Trans>
+      </Match>
+    </Switch>
+  );
+}
+
+/**
+ * Split seconds up so they read as "1 hour" instead of "3,600 seconds"
+ */
+function splitSeconds(total: number) {
+  return {
+    hours: Math.floor(total / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+}
+
+/**
  * Display the value of a diff
  */
 function DiffField<T>(props: FormatValueProps<T>) {
@@ -395,7 +428,7 @@ function DiffField<T>(props: FormatValueProps<T>) {
         </span>
       </Match>
       <Match when={computedContext() === "duration"}>
-        {duration({ seconds: props.value as number })}
+        {duration(splitSeconds(props.value as number))}
       </Match>
       <Match when={computedContext() === "datetime"}>
         <Time format="datetime" value={props.value as string} />
@@ -435,7 +468,13 @@ function DiffField<T>(props: FormatValueProps<T>) {
         >
           <ToggleChange key={props.key} enabled={!!props.after} />
         </Match>
-        <Match when={props.before && !props.after}>
+        <Match when={props.key === "voice"}>
+          <VoiceChange
+            before={props.before as API.VoiceInformation}
+            after={props.after as API.VoiceInformation}
+          />
+        </Match>
+        <Match when={!props.after}>
           <Show
             when={computedContext() === "datetime" && props.key === "timeout"}
             fallback={
