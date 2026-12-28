@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { useDurationFormat } from "@revolt/i18n/durations";
 import { useInstance } from "@revolt/instance";
 import { useUser } from "@revolt/markdown/users";
-import { Avatar, Time, typography } from "@revolt/ui";
+import { Avatar, HookScope, Time, typography } from "@revolt/ui";
 import { API, Permission, Server } from "@stoat/lib";
 import isEqual from "lodash.isequal";
 import {
@@ -446,7 +446,10 @@ function DiffField<T>(props: FormatValueProps<T>) {
             transform: "translateY(25%)",
           })}
         >
-          <Avatar size={24} src={fileUrl(props.value as API.File)} />
+          {/* Without a scope, so this isn't themed as the entry's avatar */}
+          <HookScope value={undefined}>
+            <Avatar size={24} src={fileUrl(props.value as API.File)} />
+          </HookScope>
         </span>
       </Match>
       <Match when={computedContext() === "duration"}>

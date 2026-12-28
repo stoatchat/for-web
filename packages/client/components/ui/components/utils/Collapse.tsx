@@ -11,6 +11,8 @@ import {
   splitProps,
 } from "solid-js";
 
+import { customElementHooks, splitDataProps } from "./selectorHooks";
+
 type Props = {
   children: JSX.Element;
 
@@ -49,7 +51,8 @@ type ItemProps = {
 };
 
 function CollapseItem(props: ItemProps) {
-  const [local, remote] = splitProps(props, ["children", "onOpen", "onClose"]);
+  const [hooks, others] = splitDataProps(props);
+  const [local, remote] = splitProps(others, ["children", "onOpen", "onClose"]);
   const [ref, setRef] = createSignal<MduiCollapseItem>();
 
   createEffect(
@@ -73,7 +76,7 @@ function CollapseItem(props: ItemProps) {
   });
 
   return (
-    <mdui-collapse-item ref={setRef} {...remote}>
+    <mdui-collapse-item ref={setRef} {...customElementHooks(hooks)} {...remote}>
       {local.children}
     </mdui-collapse-item>
   );

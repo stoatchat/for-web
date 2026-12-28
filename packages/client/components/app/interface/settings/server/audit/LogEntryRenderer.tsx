@@ -14,7 +14,7 @@ import {
   typography,
 } from "@revolt/ui";
 import { API, Channel, Server, ServerRole, User } from "@stoat/lib";
-import { Match, Show, Suspense, Switch } from "solid-js";
+import { createSignal, Match, Show, Suspense, Switch } from "solid-js";
 import { css } from "styled-system/css";
 import { decodeTime } from "ulid";
 import { EditViewer } from "./Diff";
@@ -24,11 +24,43 @@ type EntryProps = {
   server: Server;
 };
 
+/**
+ * Colours of an expanded entry, also set on the header as mdui paints its own
+ */
+const openEntry = css({
+  backgroundColor:
+    "var(--audit-log-item-open-background, var(--md-sys-color-secondary-container))",
+  color:
+    "var(--audit-log-item-open-foreground, var(--md-sys-color-on-secondary-container))",
+
+  "& > mdui-list-item": {
+    backgroundColor: "transparent",
+  },
+  "& > mdui-list-item > *": {
+    color:
+      "var(--audit-log-item-open-foreground, var(--md-sys-color-on-secondary-container))",
+  },
+});
+
+/**
+ * Action type as exposed to custom CSS, e.g. "message-bulk-delete"
+ */
+const actionKind = (type: API.AuditLogEntryAction["type"]) =>
+  type.replace(/\B[A-Z]/g, "-$&").toLowerCase();
+
 export function EntryRenderer(props: EntryProps) {
+  const [open, setOpen] = createSignal(false);
+
   return (
     <Show
       fallback={
-        <List.Item id={props.entry._id} nonclickable>
+        <List.Item
+          data-component="audit-log"
+          data-part="item"
+          data-kind={actionKind(props.entry.action.type)}
+          id={props.entry._id}
+          nonclickable
+        >
           <Icon slot="icon" type={props.entry.action.type} />
           <Title entry={props.entry} />
         </List.Item>
@@ -44,7 +76,13 @@ export function EntryRenderer(props: EntryProps) {
       ).includes(props.entry.action.type)}
     >
       <List.Collapse
+        data-component="audit-log"
+        data-part="item"
+        data-kind={actionKind(props.entry.action.type)}
+        data-state={open() ? "open" : "closed"}
         id={props.entry._id}
+        onOpenChange={setOpen}
+        openClass={openEntry}
         header={
           <>
             <Icon slot="icon" type={props.entry.action.type} />
@@ -52,7 +90,11 @@ export function EntryRenderer(props: EntryProps) {
           </>
         }
       >
-        <div class={css({ paddingInline: "3rem", paddingBlock: "0.625rem" })}>
+        <div
+          data-component="audit-log"
+          data-part="details"
+          class={css({ paddingInline: "3rem", paddingBlock: "0.625rem" })}
+        >
           <EditViewer action={props.entry.action} server={props.server} />
         </div>
       </List.Collapse>
@@ -78,18 +120,24 @@ function Title(props: { entry: API.AuditLogEntry }) {
         />
       </Suspense>
       <Column gap="none">
-        <span class={typography({ class: "title", size: "small" })}>
+        <span
+          data-component="audit-log"
+          data-part="title"
+          class={typography({ class: "title", size: "small" })}
+        >
           {title(props.entry)}
         </span>
         <span class={typography({ class: "label" })}>
           <Show when={props.entry.reason}>
             <span>{props.entry.reason} - </span>
           </Show>
-          <Time
-            format="relative"
-            value={decodeTime(props.entry._id)}
-            referenceTime={datePerSecond()}
-          />
+          <span data-component="audit-log" data-part="timestamp">
+            <Time
+              format="relative"
+              value={decodeTime(props.entry._id)}
+              referenceTime={datePerSecond()}
+            />
+          </span>
         </span>
       </Column>
     </Row>

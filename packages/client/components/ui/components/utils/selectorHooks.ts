@@ -1,4 +1,4 @@
-import { createContext, useContext } from "solid-js";
+import { createContext, splitProps, useContext } from "solid-js";
 
 /**
  * Stable attributes for targeting elements from custom CSS
@@ -43,4 +43,33 @@ export function usePart() {
 
   return (part: string): SelectorHookProps =>
     scope ? { "data-component": scope, "data-part": part } : {};
+}
+
+/**
+ * Split the data-* props a caller passed from the rest, so a shared component
+ * can put them on an element of its choosing
+ * @returns [data-* props, everything else]
+ */
+export function splitDataProps<T extends object>(
+  props: T,
+): [data: object, others: T] {
+  const keys = Object.keys(props).filter((key) => key.startsWith("data-"));
+  const [data, others] = splitProps(props, keys as (keyof T)[]);
+  return [data, others as T];
+}
+
+/**
+ * Prefix data-* props with `attr:`, as Solid would otherwise set them on custom
+ * elements (such as mdui-list-item) as properties, which CSS can't see
+ */
+export function customElementHooks(data: object) {
+  const attributes: Record<`attr:${string}`, string | undefined> = {};
+  for (const key of Object.keys(data)) {
+    // Getters keep the values reactive
+    Object.defineProperty(attributes, `attr:${key}`, {
+      enumerable: true,
+      get: () => data[key as keyof typeof data],
+    });
+  }
+  return attributes;
 }

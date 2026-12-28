@@ -4,6 +4,7 @@ import {
   Collapse,
   Deferred,
   FloatingSelect,
+  HookScope,
   List,
   MenuItem,
   Row,
@@ -354,90 +355,100 @@ export function ListAuditLogs(props: Props) {
   );
 
   return (
-    <div
-      class={css({
-        display: "flex",
-        flexDirection: "column",
-        flex: 1,
-        minHeight: 0,
-      })}
-    >
-      <div class={css({ pb: "8px", flexShrink: 0 })}>
-        <Text class="title" size="large">
-          <Trans>Audit Log</Trans>
-        </Text>
-      </div>
-      <Row gap="md" wrap class={css({ flexShrink: 0, pb: "8px" })}>
-        <div class={css({ flex: 1, minWidth: "140px" })}>
-          <FloatingSelect
-            label={t`Action`}
-            value={actionFilter() ?? "all"}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              setActionFilter(
-                value === "all"
-                  ? undefined
-                  : (value as API.AuditLogEntryAction["type"]),
-              );
-            }}
-          >
-            <MenuItem value="all">
-              <Trans>All actions</Trans>
-            </MenuItem>
-            <For each={ACTION_TYPES}>
-              {(type) => (
-                <MenuItem value={type}>
-                  <Icon slot="icon" type={type} />
-                  {actionLabel(type)}
-                </MenuItem>
-              )}
-            </For>
-          </FloatingSelect>
+    <HookScope value="audit-log">
+      <div
+        data-component="audit-log"
+        data-part="root"
+        class={css({
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          minHeight: 0,
+        })}
+      >
+        <div class={css({ pb: "8px", flexShrink: 0 })}>
+          <Text class="title" size="large">
+            <Trans>Audit Log</Trans>
+          </Text>
         </div>
-        <div class={css({ flex: 1, minWidth: "140px" })}>
-          <UserFilter
-            server={props.server}
-            label={t`Done by`}
-            users={userOptions()}
-            value={userFilter()}
-            onChange={setUserFilter}
-          />
-        </div>
-        <div class={css({ flex: 1, minWidth: "140px" })}>
-          <UserFilter
-            server={props.server}
-            label={t`Done to`}
-            users={userOptions()}
-            value={targetFilter()}
-            onChange={setTargetFilter}
-          />
-        </div>
-      </Row>
-      <div class={css({ flex: 1, minHeight: 0 })}>
-        <ListView2
-          fetchTop={caseFetchTop}
-          fetchBottom={caseFetchBottom}
-          atStart={atStart}
-          atEnd={atEnd}
-          permitFetching={() => typeof fetching() !== "string"}
-          alignTop
+        <Row
+          data-component="audit-log"
+          data-part="filters"
+          gap="md"
+          wrap
+          class={css({ flexShrink: 0, pb: "8px" })}
         >
-          <Deferred>
-            <div ref={setListRef} class={css({ pb: "32px" })}>
-              <List>
-                <Collapse accordion>
-                  <For each={logs()}>
-                    {(entry) => (
-                      <EntryRenderer server={props.server} entry={entry} />
-                    )}
-                  </For>
-                </Collapse>
-              </List>
-            </div>
-          </Deferred>
-        </ListView2>
+          <div class={css({ flex: 1, minWidth: "140px" })}>
+            <FloatingSelect
+              label={t`Action`}
+              value={actionFilter() ?? "all"}
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                setActionFilter(
+                  value === "all"
+                    ? undefined
+                    : (value as API.AuditLogEntryAction["type"]),
+                );
+              }}
+            >
+              <MenuItem value="all">
+                <Trans>All actions</Trans>
+              </MenuItem>
+              <For each={ACTION_TYPES}>
+                {(type) => (
+                  <MenuItem value={type}>
+                    <Icon slot="icon" type={type} />
+                    {actionLabel(type)}
+                  </MenuItem>
+                )}
+              </For>
+            </FloatingSelect>
+          </div>
+          <div class={css({ flex: 1, minWidth: "140px" })}>
+            <UserFilter
+              server={props.server}
+              label={t`Done by`}
+              users={userOptions()}
+              value={userFilter()}
+              onChange={setUserFilter}
+            />
+          </div>
+          <div class={css({ flex: 1, minWidth: "140px" })}>
+            <UserFilter
+              server={props.server}
+              label={t`Done to`}
+              users={userOptions()}
+              value={targetFilter()}
+              onChange={setTargetFilter}
+            />
+          </div>
+        </Row>
+        <div class={css({ flex: 1, minHeight: 0 })}>
+          <ListView2
+            fetchTop={caseFetchTop}
+            fetchBottom={caseFetchBottom}
+            atStart={atStart}
+            atEnd={atEnd}
+            permitFetching={() => typeof fetching() !== "string"}
+            alignTop
+          >
+            <Deferred>
+              <div ref={setListRef} class={css({ pb: "32px" })}>
+                <List>
+                  <Collapse accordion>
+                    <For each={logs()}>
+                      {(entry) => (
+                        <EntryRenderer server={props.server} entry={entry} />
+                      )}
+                    </For>
+                  </Collapse>
+                </List>
+              </div>
+            </Deferred>
+          </ListView2>
+        </div>
       </div>
-    </div>
+    </HookScope>
   );
 }
 

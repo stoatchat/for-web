@@ -6,6 +6,8 @@ import "mdui/components/list-subheader.js";
 import "mdui/components/list.js";
 import { css, cva } from "styled-system/css";
 
+import { customElementHooks, splitDataProps } from "../utils/selectorHooks";
+
 /**
  * Lists are continuous, vertical indexes of text and images
  *
@@ -46,7 +48,15 @@ function ListItem(props: {
   nonclickable?: boolean;
   onClick?: () => void;
 }) {
-  return <mdui-list-item class={listitem()} {...props} />;
+  const [hooks, others] = splitDataProps(props);
+
+  return (
+    <mdui-list-item
+      class={listitem()}
+      {...customElementHooks(hooks)}
+      {...others}
+    />
+  );
 }
 
 List.Item = ListItem;
@@ -75,25 +85,46 @@ function CollapseListItem(props: {
   rounded?: boolean;
   disabled?: boolean;
   onClick?: () => void;
+
+  /**
+   * Called when the item expands or collapses
+   */
+  onOpenChange?: (open: boolean) => void;
+
+  /**
+   * Class for the whole item while open, replacing the default colours
+   */
+  openClass?: string;
 }) {
-  const [local, remote] = splitProps(props, ["children", "header"]);
+  // data-* props describe the whole item, not only its header
+  const [hooks, others] = splitDataProps(props);
+  const [local, remote] = splitProps(others, [
+    "children",
+    "header",
+    "onOpenChange",
+    "openClass",
+  ]);
   const [open, setOpen] = createSignal(false, { name: "open" });
 
   return (
     <Collapse.Item
+      {...hooks}
       value={props.id}
       onOpen={() => {
         setOpen(true);
+        local.onOpenChange?.(true);
       }}
       onClose={() => {
         setOpen(false);
+        local.onOpenChange?.(false);
       }}
       class={
         open()
-          ? css({
+          ? (local.openClass ??
+            css({
               backgroundColor: "var(--md-sys-color-secondary-container)",
               color: "var(--md-sys-color-on-secondary-container)",
-            })
+            }))
           : ""
       }
     >

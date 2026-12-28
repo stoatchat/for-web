@@ -106,7 +106,13 @@ export function UserFilter(props: Props) {
       <For each={matchingUsers()}>
         {(user) => (
           <MenuItem value={user.id}>
-            <Avatar slot="icon" size={24} src={userAvatar(user.id)} lazy />
+            <Avatar
+              slot="icon"
+              size={24}
+              src={userAvatar(user.id)}
+              lazy
+              hookPart="filter-avatar"
+            />
             {user.name}
           </MenuItem>
         )}
