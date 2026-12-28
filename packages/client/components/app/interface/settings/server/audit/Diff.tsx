@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { useDurationFormat } from "@revolt/i18n/durations";
 import { useInstance } from "@revolt/instance";
+import { useUser } from "@revolt/markdown/users";
 import { Avatar, Time, typography } from "@revolt/ui";
 import { API, Permission, Server } from "@stoat/lib";
 import isEqual from "lodash.isequal";
@@ -337,6 +338,14 @@ function ToggleChange(props: { key: string; enabled: boolean }) {
           <Trans>Undeafened in voice</Trans>
         </Show>
       </Match>
+      <Match when={props.key === "analytics"}>
+        <Show
+          when={props.enabled}
+          fallback={<Trans>Turned off server analytics</Trans>}
+        >
+          <Trans>Turned on server analytics</Trans>
+        </Show>
+      </Match>
     </Switch>
   );
 }
@@ -361,6 +370,19 @@ function VoiceChange(props: {
       </Match>
     </Switch>
   );
+}
+
+/**
+ * Describe a server being handed over to another user
+ */
+function OwnerChange(props: { owner: string }) {
+  const user = useUser(() => props.owner);
+  const name = () => {
+    const username = user().user?.username;
+    return username ? `@${username}` : props.owner;
+  };
+
+  return <Trans>Transferred ownership to {name()}</Trans>;
 }
 
 /**
@@ -473,6 +495,20 @@ function DiffField<T>(props: FormatValueProps<T>) {
             before={props.before as API.VoiceInformation}
             after={props.after as API.VoiceInformation}
           />
+        </Match>
+        <Match
+          when={
+            props.context === "server" && props.key === "owner" && props.after
+          }
+        >
+          <OwnerChange owner={props.after as string} />
+        </Match>
+        {/* Rank and flags can be 0, so they must come before "Cleared" */}
+        <Match when={props.context === "role" && props.key === "rank"}>
+          <Trans>Moved this role in the role order</Trans>
+        </Match>
+        <Match when={props.context === "server" && props.key === "flags"}>
+          <Trans>Changed server flags</Trans>
         </Match>
         <Match when={!props.after}>
           <Show
@@ -690,26 +726,7 @@ function OverrideDiff(props: {
   before?: API.OverrideField | null;
   after?: API.OverrideField | null;
 }) {
-  const permsDiff = createMemo(() => {
-    const a = diffPerms(
-      BigInt(props.before?.a ?? 0),
-      BigInt(props.after?.a ?? 0),
-    );
-    const d = diffPerms(
-      BigInt(props.before?.d ?? 0),
-      BigInt(props.after?.d ?? 0),
-    );
-    return {
-      allow: {
-        added: a.after,
-        removed: a.before,
-      },
-      deny: {
-        added: d.after,
-        removed: d.before,
-      },
-    };
-  });
+  const permsDiff = createMemo(() => diffOverrides(props.before, props.after));
 
   return (
     <>
@@ -739,8 +756,26 @@ function RoleEditDiff<
     return diffObjects(before, after);
   });
 
+  const hasChanges = createMemo(() => {
+    const { allow, deny } = diffOverrides(
+      props.action.before.permissions,
+      props.action.after.permissions,
+    );
+    return (
+      Object.keys(metaDiff()).length > 0 ||
+      [allow.added, allow.removed, deny.added, deny.removed].some(
+        (permissions) => permissions.size > 0,
+      )
+    );
+  });
+
   return (
     <DiffList>
+      <Show when={!hasChanges()}>
+        <li>
+          <Trans>No changes recorded</Trans>
+        </li>
+      </Show>
       <For each={Object.entries(metaDiff())}>
         {([name, perm]) => {
           return (
@@ -776,12 +811,31 @@ function diffObjects<T extends object>(
     const previousValue = before[key];
     const newValue = after[key];
 
-    if (!isEqual(previousValue, newValue)) {
+    // The API may send unset fields as null or leave them out
+    if (!isEqual(previousValue ?? undefined, newValue ?? undefined)) {
       acc[key] = { before: previousValue, after: newValue };
     }
   }
 
   return acc;
+}
+
+function diffOverrides(
+  before?: API.OverrideField | null,
+  after?: API.OverrideField | null,
+) {
+  const a = diffPerms(BigInt(before?.a ?? 0), BigInt(after?.a ?? 0));
+  const d = diffPerms(BigInt(before?.d ?? 0), BigInt(after?.d ?? 0));
+  return {
+    allow: {
+      added: a.after,
+      removed: a.before,
+    },
+    deny: {
+      added: d.after,
+      removed: d.before,
+    },
+  };
 }
 
 function diffPerms(

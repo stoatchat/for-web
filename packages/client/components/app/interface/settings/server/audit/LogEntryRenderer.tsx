@@ -159,7 +159,7 @@ function useActionTranslation() {
         return t`${friendlyUsername(user)} edited permissions for "${friendlyRoleName(role)}" in ${friendlyChannelName(channel)}`;
       }
       case "EmojiCreate":
-        return t`${friendlyUsername(user)} created a new emoji`;
+        return t`${friendlyUsername(user)} created the :${action.name}: emoji`;
       case "EmojiDelete":
         return t`${friendlyUsername(user)} removed the :${action.name}: emoji`;
       case "EmojiUpdate":
@@ -198,17 +198,21 @@ function useActionTranslation() {
       }
       case "RolesReorder":
         return t`${friendlyUsername(user)} reorganized roles`;
-      case "InviteCreate":
-        return t`${friendlyUsername(user)} created an invite`;
-      case "InviteDelete":
-        return t`${friendlyUsername(user)} revoked an invite`;
+      case "InviteCreate": {
+        const channel = client().channels.get(action.channel);
+        return t`${friendlyUsername(user)} created an invite to ${friendlyChannelName(channel)}`;
+      }
+      case "InviteDelete": {
+        const channel = client().channels.get(action.channel);
+        return t`${friendlyUsername(user)} revoked an invite to ${friendlyChannelName(channel)}`;
+      }
       case "WebhookCreate": {
         const channel = client().channels.get(action.channel);
-        return t`${friendlyUsername(user)} created a webhook in ${friendlyChannelName(channel)}`;
+        return t`${friendlyUsername(user)} created the "${action.name}" webhook in ${friendlyChannelName(channel)}`;
       }
       case "WebhookDelete": {
         const channel = client().channels.get(action.channel);
-        return t`${friendlyUsername(user)} deleted a webhook in ${friendlyChannelName(channel)}`;
+        return t`${friendlyUsername(user)} deleted the "${action.name}" webhook in ${friendlyChannelName(channel)}`;
       }
     }
   };
