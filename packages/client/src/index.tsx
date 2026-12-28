@@ -3,12 +3,12 @@
  */
 import "./sentry";
 
-import { JSX, createEffect, on, onMount } from "solid-js";
+import { JSX, createEffect, on, onCleanup, onMount } from "solid-js";
 import { render } from "solid-js/web";
 
 import { attachDevtoolsOverlay } from "@solid-devtools/overlay";
 import { Navigate, Route, Router, useParams } from "@solidjs/router";
-import { PublicBot, PublicChannelInvite } from "@stoat/lib";
+import { PublicBot, PublicChannelInvite, User } from "@stoat/lib";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
 import "material-symbols";
 import "mdui/mdui.css";
@@ -125,6 +125,26 @@ function QueryCacheReset(props: { client: QueryClient }) {
   return null;
 }
 
+/**
+ * Refetch a profile when it changes, so one that's already open stays up to date
+ */
+function ProfileRefresh(props: { client: QueryClient }) {
+  const client = useClient();
+
+  createEffect(() => {
+    const c = client();
+    if (!c) return;
+
+    const onProfileUpdate = (user: User) =>
+      void props.client.invalidateQueries({ queryKey: ["profile", user.id] });
+
+    c.addListener("userProfileUpdate", onProfileUpdate);
+    onCleanup(() => c.removeListener("userProfileUpdate", onProfileUpdate));
+  });
+
+  return null;
+}
+
 function MountContext(props: { children?: JSX.Element }) {
   const client = new QueryClient();
 
@@ -137,6 +157,7 @@ function MountContext(props: { children?: JSX.Element }) {
               <VoiceContext>
                 <QueryClientProvider client={client}>
                   <QueryCacheReset client={client} />
+                  <ProfileRefresh client={client} />
                   {props.children}
                   <ModalRenderer />
                   <FloatingManager />

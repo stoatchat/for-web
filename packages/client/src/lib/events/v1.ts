@@ -971,6 +971,11 @@ export async function handleEvent(
 
         client.users.updateUnderlyingObject(event.id, changes);
         client.emit("userUpdate", user, previousUser);
+
+        // Badges are on the profile, so when they change the update comes through empty
+        if (!Object.keys(event.data).length && !event.clear?.length) {
+          client.emit("userProfileUpdate", user);
+        }
       }
       break;
     }
