@@ -3,6 +3,7 @@ export * from "./classes/index.js";
 export { Client } from "./Client.js";
 export type { ClientOptions, Session as PrivateSession } from "./Client.js";
 export * from "./collections/index.js";
+export { MessageController } from "./controllers/MessageController.js";
 export { ConnectionState, EventClient } from "./events/EventClient.js";
 export type { ProtocolV1 } from "./events/v1.js";
 export { BotFlags } from "./hydration/bot.js";

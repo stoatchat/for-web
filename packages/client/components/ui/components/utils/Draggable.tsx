@@ -196,10 +196,12 @@ export function Draggable<T>(props: Props<T>) {
 const dropIndicatorStyles = css({
   "& > [data-is-dnd-shadow-item-internal]": {
     visibility: "visible !important",
-    outline: "2px solid var(--md-sys-color-primary)",
+    outline:
+      "2px solid var(--drop-indicator-color, var(--md-sys-color-primary))",
     outlineOffset: "-2px",
     borderRadius: "var(--borderRadius-md)",
-    background: "var(--md-sys-color-surface-container-high)",
+    background:
+      "var(--drop-indicator-background, var(--md-sys-color-surface-container-high))",
   },
 
   "& > [data-is-dnd-shadow-item-internal] > *": {

@@ -80,6 +80,22 @@ export function updateTimeLocaleOptions(
       ...useLocale.formats,
       L: options.dateFormat ?? useLocale.formats.L,
       LT: options.timeFormat ?? useLocale.formats.LT,
+      LTS:
+        options.timeFormat?.replace(":mm", ":mm:ss") ?? useLocale.formats.LTS,
+      LLL:
+        options.timeFormat && useLocale.formats.LT
+          ? useLocale.formats.LLL?.replace(
+              useLocale.formats.LT,
+              options.timeFormat,
+            )
+          : useLocale.formats.LLL,
+      LLLL:
+        options.timeFormat && useLocale.formats.LT
+          ? useLocale.formats.LLLL?.replace(
+              useLocale.formats.LT,
+              options.timeFormat,
+            )
+          : useLocale.formats.LLLL,
     },
   };
 

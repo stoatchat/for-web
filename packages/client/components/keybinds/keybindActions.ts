@@ -63,6 +63,49 @@ export enum KeybindAction {
    * Quick Switch
    */
   QUICK_SWITCH = "quick_switch",
+
+  /**
+   * Toggle microphone mute while in a call
+   */
+  VOICE_TOGGLE_MUTE = "voice_toggle_mute",
+
+  /**
+   * Toggle deafen while in a call
+   */
+  VOICE_TOGGLE_DEAFEN = "voice_toggle_deafen",
+
+  /**
+   * Hold to transmit while push to talk is on
+   */
+  VOICE_PUSH_TO_TALK = "voice_push_to_talk",
+
+  /**
+   * Hold to mute while using voice activity
+   */
+  VOICE_PUSH_TO_MUTE = "voice_push_to_mute",
+}
+
+/**
+ * Actions that are held down rather than pressed, these fire on both key down and key up
+ */
+export const HOLD_ACTIONS: KeybindAction[] = [
+  KeybindAction.VOICE_PUSH_TO_TALK,
+  KeybindAction.VOICE_PUSH_TO_MUTE,
+];
+
+/**
+ * Pairs that are never active at the same time, so they can share keys.
+ * Push to talk only works in push to talk mode and push to mute only in voice activity.
+ */
+const EXCLUSIVE_PAIRS: [KeybindAction, KeybindAction][] = [
+  [KeybindAction.VOICE_PUSH_TO_TALK, KeybindAction.VOICE_PUSH_TO_MUTE],
+];
+
+/** Whether two actions are never active together */
+function exclusive(a: KeybindAction, b: KeybindAction) {
+  return EXCLUSIVE_PAIRS.some(
+    ([x, y]) => (x === a && y === b) || (x === b && y === a),
+  );
 }
 
 /**
@@ -85,6 +128,8 @@ export const ACTION_PRIORITY: KeybindAction[] = [
   KeybindAction.NAVIGATION_CHANNEL_DOWN,
 
   // ... all others
+  KeybindAction.VOICE_TOGGLE_MUTE,
+  KeybindAction.VOICE_TOGGLE_DEAFEN,
   KeybindAction.QUICK_SWITCH,
   KeybindAction.CHAT_FOCUS_COMPOSITION,
 ];
@@ -105,6 +150,9 @@ export function matchesSequence(
     "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"
   >,
 ) {
+  // an empty sequence means the action is unbound
+  if (!sequence.length) return false;
+
   const key = normalizeKey(event.key);
   return sequence.every((part) => {
     if (part instanceof RegExp) return part.test(key);
@@ -195,6 +243,103 @@ export function resolveKeybind(
 
     return matchesSequence(sequences[keybind], event);
   });
+}
+
+/**
+ * Whether this key is one of the keys in a sequence
+ */
+export function sequenceHasKey(sequence: (string | RegExp)[], key: string) {
+  const normalized = normalizeKey(key);
+  return sequence.some((part) =>
+    part instanceof RegExp ? part.test(normalized) : part === normalized,
+  );
+}
+
+/**
+ * Whether two sequences need the same keys, order doesn't matter
+ */
+export function sameSequence(a: (string | RegExp)[], b: (string | RegExp)[]) {
+  if (!a.length || a.length !== b.length) return false;
+  const keys = new Set(a.map(String));
+  return b.every((part) => keys.has(String(part)));
+}
+
+/**
+ * Other actions out of `actions` that use the same keys as `action`
+ */
+export function findConflicts(
+  action: KeybindAction,
+  actions: KeybindAction[],
+  sequence: (action: KeybindAction) => (string | RegExp)[],
+) {
+  return actions.filter(
+    (other) =>
+      other !== action &&
+      !exclusive(action, other) &&
+      sameSequence(sequence(action), sequence(other)),
+  );
+}
+
+// Apple lists modifiers in this order, e.g. ⌃⌥⇧⌘
+const MAC_MODIFIER_ORDER = ["Control", "Alt", "Shift", "Meta"];
+
+/**
+ * Human readable label for each key in a sequence, e.g. ["Ctrl", "Shift", "M"].
+ * Option on Mac types other characters, so there the recorded code names the key
+ */
+export function formatKeys(
+  sequence: (string | RegExp)[],
+  mac: boolean,
+  codes?: string[],
+) {
+  // only for Option on Mac, other layouts already type the key's own letter
+  const physical = mac && sequence.includes("Alt");
+  const pairs = sequence.map((part, i) => ({
+    part,
+    code: physical && codes?.length === sequence.length ? codes[i] : undefined,
+  }));
+  if (mac) pairs.sort((a, b) => macOrder(a.part) - macOrder(b.part));
+
+  return pairs.map(({ part, code }) => {
+    if (part instanceof RegExp) return "…";
+    const key = code?.match(/^(?:Key([A-Z])|Digit([0-9]))$/);
+    if (key && part.length === 1) return key[1] ?? key[2];
+    switch (part) {
+      case "Control":
+        return mac ? "⌃" : "Ctrl";
+      case "Meta":
+        return mac ? "⌘" : "Meta";
+      case "Alt":
+        return mac ? "⌥" : "Alt";
+      case "Shift":
+        return mac ? "⇧" : "Shift";
+      case " ":
+        return "Space";
+      case "ArrowUp":
+        return "↑";
+      case "ArrowDown":
+        return "↓";
+      case "ArrowLeft":
+        return "←";
+      case "ArrowRight":
+        return "→";
+      default:
+        return part.length === 1 ? part.toUpperCase() : part;
+    }
+  });
+}
+
+/** Position of a modifier in Apple's order, other keys go last */
+function macOrder(part: string | RegExp) {
+  const i = typeof part === "string" ? MAC_MODIFIER_ORDER.indexOf(part) : -1;
+  return i === -1 ? MAC_MODIFIER_ORDER.length : i;
+}
+
+/**
+ * Human readable form of a sequence, "Ctrl + Shift + M" or "⌃⇧M" on Mac
+ */
+export function formatSequence(sequence: (string | RegExp)[], mac: boolean) {
+  return formatKeys(sequence, mac).join(mac ? "" : " + ");
 }
 
 export function isTypingContext(target: EventTarget | null): boolean {

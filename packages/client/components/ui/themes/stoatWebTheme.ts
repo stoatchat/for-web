@@ -15,6 +15,9 @@ export function createStoatWebVariables(theme: SelectedTheme) {
     "--message-size": `${theme.messageSize}px`,
     "--message-group-spacing": `${theme.messageGroupSpacing}px`,
 
+    // avatar shape (percentage, 50% is a circle)
+    "--avatar-radius": `${theme.avatarRadius}%`,
+
     // emoji size
     "--emoji-size": "1.4em",
     "--emoji-size-medium": "48px",

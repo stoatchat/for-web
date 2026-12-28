@@ -11,6 +11,7 @@ import { Motion, Presence } from "solid-motionone";
 import { cva } from "styled-system/css";
 
 import { typography } from "../../design";
+import { usePart } from "../../utils/selectorHooks";
 import { Symbol } from "../../utils/Symbol";
 
 type Side = "above" | "onScreen" | "below";
@@ -170,12 +171,16 @@ export function UnreadCallout(props: {
   list: Accessor<HTMLElement | undefined>;
 }) {
   const { callout, scrollToUnread } = useUnreadCallout(() => props.list());
+  const part = usePart();
 
   return (
     <Presence>
       <Show when={callout()}>
         {(current) => (
           <Motion.button
+            {...part("unread-callout")}
+            data-direction={current().direction}
+            data-mentioned={current().mentions > 0 || undefined}
             class={calloutStyles({
               placement: current().direction === "above" ? "top" : "bottom",
               mentions: current().mentions > 0,
@@ -241,14 +246,18 @@ const calloutStyles = cva({
     },
     mentions: {
       true: {
-        fill: "var(--md-sys-color-on-error)",
-        color: "var(--md-sys-color-on-error)",
-        background: "var(--md-sys-color-error)",
+        fill: "var(--unread-callout-mention-foreground, var(--md-sys-color-on-error))",
+        color:
+          "var(--unread-callout-mention-foreground, var(--md-sys-color-on-error))",
+        background:
+          "var(--unread-callout-mention-background, var(--md-sys-color-error))",
       },
       false: {
-        fill: "var(--md-sys-color-on-primary)",
-        color: "var(--md-sys-color-on-primary)",
-        background: "var(--md-sys-color-primary)",
+        fill: "var(--unread-callout-foreground, var(--md-sys-color-on-primary))",
+        color:
+          "var(--unread-callout-foreground, var(--md-sys-color-on-primary))",
+        background:
+          "var(--unread-callout-background, var(--md-sys-color-primary))",
       },
     },
   },

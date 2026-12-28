@@ -46,7 +46,13 @@ export function NewMessages(props: Props) {
 
   return (
     <Show when={props.lastId()}>
-      <FloatingIndicator position="top" onClick={props.jumpBack}>
+      <FloatingIndicator
+        data-component="message-bar"
+        data-part="root"
+        data-kind="new-messages"
+        position="top"
+        onClick={props.jumpBack}
+      >
         <Ripple />
         <span class={css({ flexGrow: 1 })}>
           <Trans>

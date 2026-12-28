@@ -24,10 +24,10 @@ export const FloatingIndicator = styled("div", {
 
     ...typography.raw({ size: "small" }),
 
-    fill: "var(--md-sys-color-on-primary)",
-    color: "var(--md-sys-color-on-primary)",
+    fill: "var(--message-bar-foreground, var(--md-sys-color-on-primary))",
+    color: "var(--message-bar-foreground, var(--md-sys-color-on-primary))",
     backgroundColor:
-      "color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent)",
+      "var(--message-bar-background, color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent))",
 
     animation: "slideIn 340ms cubic-bezier(0.2, 0.9, 0.5, 1.16) forwards",
   },

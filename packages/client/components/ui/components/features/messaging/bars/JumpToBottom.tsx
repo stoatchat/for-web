@@ -21,12 +21,15 @@ const indStyle = css({ marginBottom: "var(--gap-md)" });
 export function JumpToBottom(props: Props) {
   return (
     <FloatingIndicator
+      data-component="message-bar"
+      data-part="root"
+      data-kind="jump-to-bottom"
       position="bottom"
       class={indStyle}
       onClick={props.onClick}
     >
       <Ripple />
-      <span style={{ "flex-grow": 1 }}>
+      <span class={css({ flexGrow: 1 })}>
         <Trans>Viewing older messages</Trans>
       </span>
       <span>

@@ -108,19 +108,21 @@ const Base = styled("div", {
     minWidth: 0,
 
     padding: "var(--gap-sm) var(--gap-md)",
-    borderStartRadius: "var(--borderRadius-xl)",
+    borderStartRadius: "var(--composer-radius, var(--borderRadius-xl))",
 
     display: "flex",
-    background: "var(--md-sys-color-surface-container-high)",
-    color: "var(--md-sys-color-on-surface)",
+    background:
+      "var(--composer-background, var(--md-sys-color-surface-container-high))",
+    color: "var(--composer-foreground, var(--md-sys-color-on-surface))",
   },
   variants: {
     hasActionsAppend: {
       true: {
-        borderEndRadius: "var(--borderRadius-md)",
+        // squarer end where the send button sits next to it
+        borderEndRadius: "var(--composer-radius-end, var(--borderRadius-md))",
       },
       false: {
-        borderEndRadius: "var(--borderRadius-xl)",
+        borderEndRadius: "var(--composer-radius, var(--borderRadius-xl))",
       },
     },
   },
@@ -199,7 +201,7 @@ const FloatingAction = styled("div", {
     },
     error: {
       true: {
-        color: "var(--md-sys-color-error)",
+        color: "var(--composer-error-color, var(--md-sys-color-error))",
       },
     },
   },
@@ -237,8 +239,18 @@ export function MessageBox(props: Props) {
   );
 
   return (
-    <Parent>
-      <Base hasActionsAppend={props.hasActionsAppend}>
+    <Parent
+      data-component="composer"
+      data-part="root"
+      data-blocked={!props.sendingAllowed || undefined}
+      data-timed-out={props.timeoutActive || undefined}
+      data-preview={props.previewActive || undefined}
+    >
+      <Base
+        data-component="composer"
+        data-part="box"
+        hasActionsAppend={props.hasActionsAppend}
+      >
         <Switch fallback={props.actionsStart}>
           <Match when={props.timeoutActive || !props.sendingAllowed}>
             <InlineIcon>

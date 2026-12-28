@@ -28,6 +28,16 @@ export interface ChannelPageProps {
   channel: Channel;
 }
 
+/**
+ * Channel type names exposed to custom CSS as data-channel-type
+ */
+const CHANNEL_TYPE_NAMES: Record<Channel["type"], string> = {
+  TextChannel: "text",
+  DirectMessage: "dm",
+  Group: "group",
+  SavedMessages: "saved",
+};
+
 const TEXT_CHANNEL_TYPES: Channel["type"][] = [
   "TextChannel",
   "DirectMessage",
@@ -45,7 +55,13 @@ export const ChannelPage: Component = () => {
   const channel = createMemo(() => client()!.channels.get(params.channel)!);
 
   return (
-    <Base>
+    <Base
+      data-component="channel"
+      data-part="root"
+      data-channel-type={
+        channel() ? CHANNEL_TYPE_NAMES[channel().type] : undefined
+      }
+    >
       <Show when={device.layout() === "phone" && channel()?.server}>
         <ViewAsBanner server={channel().server!} compact />
       </Show>

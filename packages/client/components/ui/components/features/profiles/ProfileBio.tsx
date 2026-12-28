@@ -21,6 +21,8 @@ export function ProfileBio(props: Props) {
   return (
     <Show when={props.content}>
       <ProfileCard
+        data-component="profile"
+        data-part="bio"
         onClick={props.onClick}
         isLink={typeof props.onClick !== "undefined"}
         width={props.full ? 3 : 2}

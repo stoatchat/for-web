@@ -10,8 +10,9 @@ export const ProfileCard = styled("div", {
     width: "100%",
     userSelect: "none",
 
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-low)",
+    color: "var(--profile-card-foreground, var(--md-sys-color-on-surface))",
+    background:
+      "var(--profile-card-background, var(--md-sys-color-surface-container-low))",
 
     padding: "var(--gap-lg)",
     borderRadius: "var(--borderRadius-lg)",

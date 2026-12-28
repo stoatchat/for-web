@@ -7,6 +7,7 @@ import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 
 import { Profile } from "../features";
+import { HookScope } from "../utils/selectorHooks";
 
 /**
  * Base element for the card
@@ -15,14 +16,15 @@ const base = cva({
   base: {
     // padding: "var(--gap-md)",
 
-    color: "var(--md-sys-color-on-surface)",
-    background: "var(--md-sys-color-surface-container-high)",
+    color: "var(--user-card-foreground, var(--md-sys-color-on-surface))",
+    background:
+      "var(--user-card-background, var(--md-sys-color-surface-container-high))",
     boxShadow: "var(--md-sys-elevation-2)",
 
-    width: "340px",
-    height: "400px",
+    width: "var(--user-card-width, 340px)",
+    height: "var(--user-card-height, 400px)",
 
-    borderRadius: "var(--borderRadius-xl)",
+    borderRadius: "var(--user-card-radius, var(--borderRadius-xl))",
   },
 });
 
@@ -52,34 +54,38 @@ export function UserCard(
   return (
     <Show when={!isMobile}>
       <div
+        data-component="user-card"
+        data-part="root"
         use:invisibleScrollable={{ class: base() }}
         on:pointerdown={(e) => {
           e.preventDefault();
         }}
       >
-        <Grid>
-          <Profile.Banner
-            width={2}
-            user={props.user}
-            member={props.member}
-            bannerUrl={query.data?.animatedBannerURL}
-            onClick={openFull}
-          />
-          <Profile.Actions
-            user={props.user}
-            member={props.member}
-            onClose={props.onClose}
-            width={2}
-          />
-          <Profile.Roles member={props.member} />
-          <Profile.Badges user={props.user} />
-          <Profile.Status user={props.user} />
-          <Profile.Joined user={props.user} member={props.member} />{" "}
-          <Show when={props.bot}>
-            <Profile.Owner bot={props.bot!} />
-          </Show>
-          <Profile.Bio content={query.data?.content} onClick={openFull} />
-        </Grid>
+        <HookScope value="profile">
+          <Grid>
+            <Profile.Banner
+              width={2}
+              user={props.user}
+              member={props.member}
+              bannerUrl={query.data?.animatedBannerURL}
+              onClick={openFull}
+            />
+            <Profile.Actions
+              user={props.user}
+              member={props.member}
+              onClose={props.onClose}
+              width={2}
+            />
+            <Profile.Roles member={props.member} />
+            <Profile.Badges user={props.user} />
+            <Profile.Status user={props.user} />
+            <Profile.Joined user={props.user} member={props.member} />{" "}
+            <Show when={props.bot}>
+              <Profile.Owner bot={props.bot!} />
+            </Show>
+            <Profile.Bio content={query.data?.content} onClick={openFull} />
+          </Grid>
+        </HookScope>
       </div>
     </Show>
   );
