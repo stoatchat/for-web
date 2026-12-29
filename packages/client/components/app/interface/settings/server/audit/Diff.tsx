@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { useDurationFormat } from "@revolt/i18n/durations";
 import { useInstance } from "@revolt/instance";
 import { useUser } from "@revolt/markdown/users";
-import { Avatar, HookScope, Time, typography } from "@revolt/ui";
+import { Avatar, Time, typography } from "@revolt/ui";
 import { API, Permission, Server } from "@stoat/lib";
 import isEqual from "lodash.isequal";
 import {
@@ -77,12 +77,12 @@ const listItem = cva({
     variant: {
       allow: {
         "&::marker": {
-          color: "var(--md-sys-color-primary)",
+          color: "var(--audit-log-allow-color, var(--md-sys-color-primary))",
         },
       },
       deny: {
         "&::marker": {
-          color: "var(--md-sys-color-error)",
+          color: "var(--audit-log-deny-color, var(--md-sys-color-error))",
         },
       },
     },
@@ -130,7 +130,7 @@ function ObjectDiff(props: { action: ObjectEditAction }) {
               />
             }
           >
-            <li>
+            <li data-component="audit-log" data-part="change">
               <Trans>Changed default permissions</Trans>
               <ul class={css({ listStyleType: "disc", paddingLeft: "1em" })}>
                 <OverrideDiff
@@ -452,10 +452,11 @@ function DiffField<T>(props: FormatValueProps<T>) {
             transform: "translateY(25%)",
           })}
         >
-          {/* Without a scope, so this isn't themed as the entry's avatar */}
-          <HookScope value={undefined}>
-            <Avatar size={24} src={fileUrl(props.value as API.File)} />
-          </HookScope>
+          <Avatar
+            size={24}
+            src={fileUrl(props.value as API.File)}
+            hookPart="change-img"
+          />
         </span>
       </Match>
       <Match when={computedContext() === "duration"}>
