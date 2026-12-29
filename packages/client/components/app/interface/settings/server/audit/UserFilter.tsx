@@ -85,13 +85,16 @@ export function UserFilter(props: Props) {
       onOpened={() => setSearch("")}
     >
       <div
+        data-component="audit-log"
+        data-part="filter-search"
         class={css({
           position: "sticky",
           top: 0,
           zIndex: 1,
           flexShrink: 0,
           paddingInline: "8px",
-          background: "var(--md-sys-color-surface-container)",
+          background:
+            "var(--audit-log-filter-search-background, var(--md-sys-color-surface-container))",
         })}
       >
         <Searchbar

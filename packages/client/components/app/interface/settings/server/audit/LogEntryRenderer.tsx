@@ -9,12 +9,20 @@ import {
   Column,
   List,
   Row,
+  SelectorHookProps,
   Symbol,
   Time,
   typography,
 } from "@revolt/ui";
 import { API, Channel, Server, ServerRole, User } from "@stoat/lib";
-import { createSignal, Match, Show, Suspense, Switch } from "solid-js";
+import {
+  createSignal,
+  Match,
+  Show,
+  splitProps,
+  Suspense,
+  Switch,
+} from "solid-js";
 import { css } from "styled-system/css";
 import { decodeTime } from "ulid";
 import { EditViewer } from "./Diff";
@@ -61,7 +69,12 @@ export function EntryRenderer(props: EntryProps) {
           id={props.entry._id}
           nonclickable
         >
-          <Icon slot="icon" type={props.entry.action.type} />
+          <Icon
+            data-component="audit-log"
+            data-part="item-icon"
+            slot="icon"
+            type={props.entry.action.type}
+          />
           <Title entry={props.entry} />
         </List.Item>
       }
@@ -85,7 +98,12 @@ export function EntryRenderer(props: EntryProps) {
         openClass={openEntry}
         header={
           <>
-            <Icon slot="icon" type={props.entry.action.type} />
+            <Icon
+              data-component="audit-log"
+              data-part="item-icon"
+              slot="icon"
+              type={props.entry.action.type}
+            />
             <Title entry={props.entry} />
           </>
         }
@@ -129,7 +147,9 @@ function Title(props: { entry: API.AuditLogEntry }) {
         </span>
         <span class={typography({ class: "label" })}>
           <Show when={props.entry.reason}>
-            <span>{props.entry.reason} - </span>
+            <span data-component="audit-log" data-part="reason">
+              {props.entry.reason} -{" "}
+            </span>
           </Show>
           <span data-component="audit-log" data-part="timestamp">
             <Time
@@ -274,9 +294,11 @@ type ActionIconProps = {
 /**
  * Show the proper icon for the passed action
  */
-export function Icon(props: ActionIconProps) {
+export function Icon(props: ActionIconProps & SelectorHookProps) {
+  const [, others] = splitProps(props, ["type"]);
+
   return (
-    <div slot={props.slot}>
+    <div {...others}>
       <Switch fallback={<Symbol>question_mark</Symbol>}>
         <Match
           when={

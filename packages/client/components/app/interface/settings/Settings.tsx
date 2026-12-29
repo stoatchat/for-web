@@ -11,6 +11,7 @@ import {
 import { Motion, Presence } from "solid-motionone";
 
 import { Rerun } from "@solid-primitives/keyed";
+import { css } from "styled-system/css";
 
 import { SettingsConfiguration, SettingsEntry, SettingsList } from ".";
 import { SettingsContent } from "./_layout/Content";
@@ -126,25 +127,20 @@ export function Settings(props: SettingsProps & SettingsConfiguration<never>) {
               <Presence exitBeforeEnter>
                 <Rerun on={page}>
                   <Motion.div
+                    class={
+                      page() === "audit"
+                        ? css({
+                            display: "flex",
+                            flexDirection: "column",
+                            flex: 1,
+                            minHeight: 0,
+                          })
+                        : undefined
+                    }
                     style={
                       untrack(transition) === "normal"
-                        ? page() === "audit"
-                          ? {
-                              display: "flex",
-                              "flex-direction": "column",
-                              flex: 1,
-                              "min-height": 0,
-                            }
-                          : {}
-                        : page() === "audit"
-                          ? {
-                              visibility: "hidden",
-                              display: "flex",
-                              "flex-direction": "column",
-                              flex: 1,
-                              "min-height": 0,
-                            }
-                          : { visibility: "hidden" }
+                        ? {}
+                        : { visibility: "hidden" }
                     }
                     ref={(el) =>
                       untrack(transition) !== "normal" &&

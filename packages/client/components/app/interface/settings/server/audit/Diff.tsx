@@ -253,7 +253,12 @@ function RoleChangeList(props: {
   roles: string[];
 }) {
   return (
-    <li class={listItem({ variant: props.variant })}>
+    <li
+      data-component="audit-log"
+      data-part="change"
+      data-kind={props.variant}
+      class={listItem({ variant: props.variant })}
+    >
       {props.title}
       <ul class={css({ listStyleType: "disc", paddingLeft: "1em" })}>
         <For each={props.roles}>
@@ -425,15 +430,16 @@ function DiffField<T>(props: FormatValueProps<T>) {
     <Switch fallback={<span>{JSON.stringify(props.value)}</span>}>
       <Match when={computedContext() === "colour"}>
         <span
+          data-component="audit-log"
+          data-part="role-color"
           class={css({
             display: "inline-block",
             borderRadius: "var(--borderRadius-xs)",
             paddingInline: ".5ch",
+            background: "var(--role-color)",
+            color: "contrast-color(oklch(from var(--role-color) l 0 0))",
           })}
-          style={{
-            background: props.value as string,
-            color: `contrast-color(oklch(from ${props.value} l 0 0))`,
-          }}
+          style={{ "--role-color": props.value as string }}
         >
           {props.value as string}
         </span>
@@ -462,7 +468,7 @@ function DiffField<T>(props: FormatValueProps<T>) {
   );
 
   return (
-    <li class={listItem()}>
+    <li data-component="audit-log" data-part="change" class={listItem()}>
       <Switch
         fallback={
           <Show
@@ -700,7 +706,12 @@ function PermissionDiff(props: {
 }) {
   return (
     <Show when={props.permissions.size !== 0}>
-      <li class={listItem({ variant: props.variant })}>
+      <li
+        data-component="audit-log"
+        data-part="change"
+        data-kind={props.variant}
+        class={listItem({ variant: props.variant })}
+      >
         {props.children}
         <ul class={css({ listStyleType: "disc", paddingLeft: "1em" })}>
           <For each={[...props.permissions]}>

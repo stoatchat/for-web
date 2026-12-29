@@ -366,7 +366,11 @@ export function ListAuditLogs(props: Props) {
           minHeight: 0,
         })}
       >
-        <div class={css({ pb: "8px", flexShrink: 0 })}>
+        <div
+          data-component="audit-log"
+          data-part="heading"
+          class={css({ pb: "8px", flexShrink: 0 })}
+        >
           <Text class="title" size="large">
             <Trans>Audit Log</Trans>
           </Text>

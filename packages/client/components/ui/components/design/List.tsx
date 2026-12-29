@@ -6,7 +6,11 @@ import "mdui/components/list-subheader.js";
 import "mdui/components/list.js";
 import { css, cva } from "styled-system/css";
 
-import { customElementHooks, splitDataProps } from "../utils/selectorHooks";
+import {
+  customElementHooks,
+  splitDataProps,
+  usePart,
+} from "../utils/selectorHooks";
 
 /**
  * Lists are continuous, vertical indexes of text and images
@@ -105,6 +109,7 @@ function CollapseListItem(props: {
     "openClass",
   ]);
   const [open, setOpen] = createSignal(false, { name: "open" });
+  const part = usePart();
 
   return (
     <Collapse.Item
@@ -136,7 +141,12 @@ function CollapseListItem(props: {
           {...remote}
         >
           {local.header}
-          <div class={open() ? "open" : ""} slot="end-icon">
+          <div
+            {...part("item-arrow")}
+            data-state={open() ? "open" : "closed"}
+            class={open() ? "open" : ""}
+            slot="end-icon"
+          >
             <Symbol>arrow_drop_down</Symbol>
           </div>
         </mdui-list-item>

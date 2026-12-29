@@ -29,20 +29,8 @@ export function SettingsContent(props: {
   return (
     <div ref={props.ref} use:scrollable={{ class: base }}>
       <Show when={props.page()}>
-        <InnerContent
-          class="settings_cont"
-          style={
-            // The audit log scrolls by itself, so let it reach the bottom edge
-            props.page() === "audit" ? { "padding-block-end": 0 } : undefined
-          }
-        >
-          <InnerColumn
-            style={
-              props.page() === "audit"
-                ? { flex: 1, "margin-block-end": 0, "min-height": 0 }
-                : undefined
-            }
-          >
+        <InnerContent class="settings_cont" fill={props.page() === "audit"}>
+          <InnerColumn fill={props.page() === "audit"}>
             <Show when={props.page() !== "account" && props.page() !== "audit"}>
               <Text class="title" size="large">
                 <Breadcrumbs
@@ -143,6 +131,12 @@ const InnerContent = styled("div", {
     _tablet: { padding: "12px" },
     _phone: { height: "100%" },
   },
+  variants: {
+    // The page scrolls by itself, so let it reach the bottom edge
+    fill: {
+      true: { paddingBlockEnd: 0, _tablet: { paddingBlockEnd: 0 } },
+    },
+  },
 });
 
 /**
@@ -155,6 +149,11 @@ const InnerColumn = styled("div", {
     display: "flex",
     flexDirection: "column",
     marginBlockEnd: "80px",
+  },
+  variants: {
+    fill: {
+      true: { flex: 1, marginBlockEnd: 0, minHeight: 0 },
+    },
   },
 });
 
