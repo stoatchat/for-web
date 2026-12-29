@@ -2,10 +2,12 @@ import { Trans } from "@lingui/solid/macro";
 import { useClient } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useSmartParams } from "@revolt/routing";
+import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { Slider, Symbol, Text } from "@revolt/ui";
 import { useNavigate } from "@solidjs/router";
 import type { Channel, Message, ServerMember, User } from "@stoat/lib";
+import { Track } from "livekit-client";
 import { type JSX, Match, Show, Switch } from "solid-js";
 import { styled } from "styled-system/jsx";
 
@@ -31,6 +33,7 @@ export function UserContextMenu(props: {
   // TODO: if we take serverId instead, we could dynamically fetch server member here
   // same for the floating menu I guess?
   const state = useState();
+  const voice = useVoice();
   const client = useClient();
   const navigate = useNavigate();
   const { openModal, modals } = useModals();
@@ -83,6 +86,19 @@ export function UserContextMenu(props: {
       type: "user_profile",
       user: props.user,
     });
+  }
+
+  /**
+   * This user's screen share, if they have one in our call
+   */
+  function screenShare() {
+    return voice
+      .vidTracks()
+      .find(
+        (track) =>
+          track.source === Track.Source.ScreenShare &&
+          track.participant.identity === props.user.id,
+      );
   }
 
   /**
@@ -445,6 +461,36 @@ export function UserContextMenu(props: {
         >
           <Trans>Mute Screen Share</Trans>
         </ContextMenuButton>
+        <Show when={screenShare()}>
+          {(track) => (
+            <Show
+              when={voice.isStreamStopped(track())}
+              fallback={
+                <ContextMenuButton
+                  icon={
+                    <IconSlot>
+                      <Symbol size={16}>visibility_off</Symbol>
+                    </IconSlot>
+                  }
+                  onClick={() => voice.stopStream(track())}
+                >
+                  <Trans>Stop watching</Trans>
+                </ContextMenuButton>
+              }
+            >
+              <ContextMenuButton
+                icon={
+                  <IconSlot>
+                    <Symbol size={16}>visibility</Symbol>
+                  </IconSlot>
+                }
+                onClick={() => voice.resumeStream(track())}
+              >
+                <Trans>Watch stream</Trans>
+              </ContextMenuButton>
+            </Show>
+          )}
+        </Show>
 
         <ContextMenuDivider />
       </Show>

@@ -15,9 +15,11 @@ import {
   useTracks,
 } from "solid-livekit-components";
 
+import { ReactiveSet } from "@solid-primitives/set";
 import { Channel } from "@stoat/lib";
 import {
   LocalTrackPublication,
+  RemoteTrackPublication,
   Room,
   ScreenShareCaptureOptions,
   ScreenSharePresets,
@@ -107,6 +109,11 @@ export class Voice {
    */
   pushToMuteActive: Accessor<boolean>;
   #setPushToMuteActive: Setter<boolean>;
+
+  /**
+   * Screen share tracks we stopped watching, by SID so a new share still plays
+   */
+  #stoppedStreams = new ReactiveSet<string>();
 
   // queue mic changes so a quick press and release can't overlap
   #micSync: Promise<void> = Promise.resolve();
@@ -323,7 +330,19 @@ export class Voice {
       this.sound.playSound("userLeaveVoice");
     });
 
-    room.addListener("trackPublished", (pub) => {
+    room.addListener("trackPublished", (pub, participant) => {
+      // audio can show up late and outlive its video, so remember it too
+      if (
+        pub.source === Track.Source.ScreenShareAudio &&
+        this.isStreamStopped({
+          participant,
+          publication: pub,
+          source: pub.source,
+        })
+      ) {
+        this.#stoppedStreams.add(pub.trackSid);
+      }
+
       if (pub.source === Track.Source.ScreenShare) {
         pub.once("subscribed", (track) => {
           // Play the sound once playback starts, which might be quite a bit after subscription
@@ -393,6 +412,7 @@ export class Voice {
         this.#setChannel();
         this.#setLayout();
         this.vidTracks = () => [];
+        this.#stoppedStreams.clear();
       });
 
       this.screenShareTracks = new Set();
@@ -772,6 +792,69 @@ export class Voice {
     return id
       ? this.vidTracks().find((t) => this.trackId(t) === id)
       : undefined;
+  }
+
+  /**
+   * Whether we stopped watching the screen share this track is from
+   */
+  isStreamStopped(t: TrackReferenceOrPlaceholder) {
+    const isStopped = (sid?: string) => !!sid && this.#stoppedStreams.has(sid);
+
+    return (
+      isStopped(t.publication?.trackSid) ||
+      // audio that showed up after we stopped the video
+      (t.source === Track.Source.ScreenShareAudio &&
+        isStopped(
+          t.participant.getTrackPublication(Track.Source.ScreenShare)?.trackSid,
+        ))
+    );
+  }
+
+  /**
+   * Stop watching someone's screen share, so we don't download it either
+   */
+  stopStream(t: TrackReferenceOrPlaceholder) {
+    const { video, audio } = this.getStream(t);
+
+    // mark it first, or the tile and audio manager would subscribe again
+    batch(() => {
+      if (video) this.#stoppedStreams.add(video.trackSid);
+      if (audio) this.#stoppedStreams.add(audio.trackSid);
+    });
+    video?.setSubscribed(false);
+    audio?.setSubscribed(false);
+  }
+
+  /**
+   * Start watching a stopped screen share again
+   */
+  resumeStream(t: TrackReferenceOrPlaceholder) {
+    const { video, audio } = this.getStream(t);
+
+    video?.setSubscribed(true);
+    audio?.setSubscribed(true);
+    // LiveKit ignores setEnabled if nothing changed, so reset it here or a
+    // muted stream could come back with sound
+    audio?.setEnabled(true);
+    batch(() => {
+      if (video) this.#stoppedStreams.delete(video.trackSid);
+      if (audio) this.#stoppedStreams.delete(audio.trackSid);
+    });
+  }
+
+  /**
+   * Video and audio of someone's screen share
+   */
+  private getStream(t: TrackReferenceOrPlaceholder) {
+    const get = (source: Track.Source) =>
+      t.participant.getTrackPublication(source) as
+        | RemoteTrackPublication
+        | undefined;
+
+    return {
+      video: get(Track.Source.ScreenShare),
+      audio: get(Track.Source.ScreenShareAudio),
+    };
   }
 
   toggleShowBar() {
