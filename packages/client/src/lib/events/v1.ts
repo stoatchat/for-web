@@ -382,8 +382,9 @@ export async function handleEvent(
       break;
     }
     case "Message": {
-      if (!client.messages.has(event._id)) {
-        batch(() => {
+      const isNewMessage = !client.messages.has(event._id);
+      batch(() => {
+        if (isNewMessage) {
           if (event.member) {
             client.serverMembers.getOrCreate(event.member._id, event.member);
           }
@@ -397,17 +398,23 @@ export async function handleEvent(
 
           client.messages.getOrCreate(event._id, event, true);
           client.messageController.trimOnReceive(event.channel);
+        }
 
-          const channel = client.channels.get(event.channel);
-          if (!channel) return;
+        const channel = client.channels.get(event.channel);
+        if (!channel) return;
 
-          const isOwn = event.author && event.author === client.user?.id;
+        const isOwn = event.author && event.author === client.user?.id;
 
-          // Capture the ack position and last message before they are updated
-          const previousLastId = channel.lastMessageId;
-          const previousAckId =
-            client.channelUnreads.for(channel).lastMessageId;
+        // Capture the ack position and last message before they are updated
+        const previousLastId = channel.lastMessageId;
+        const previousAckId = client.channelUnreads.for(channel).lastMessageId;
 
+        // Advance the channel if this message is after the current last
+        // message. Needed for a race on sendMessage.
+        const isNewerThanLast =
+          (previousLastId ?? "0").localeCompare(event._id) === -1;
+
+        if (isNewerThanLast) {
           client.channels.updateUnderlyingObject(
             channel.id,
             "lastMessageId",
@@ -425,16 +432,21 @@ export async function handleEvent(
             ) {
               void channel.ack(event._id, false, true);
             }
-          } else if (
-            client.user &&
-            event.mentions?.includes(client.user?.id) &&
-            client.options.syncUnreads
-          ) {
-            const unread = client.channelUnreads.for(channel);
-            unread.messageMentionIds.add(event._id);
           }
-        });
-      }
+        }
+
+        // Mention tracking
+        if (
+          !isOwn &&
+          client.user &&
+          event.mentions?.includes(client.user?.id) &&
+          client.options.syncUnreads &&
+          (isNewMessage || isNewerThanLast)
+        ) {
+          const unread = client.channelUnreads.for(channel);
+          unread.messageMentionIds.add(event._id);
+        }
+      });
       break;
     }
     case "MessageUpdate": {
