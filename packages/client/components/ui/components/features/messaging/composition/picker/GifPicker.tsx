@@ -120,6 +120,14 @@ type PickerGif = {
     width: number;
     height: number;
   };
+  /**
+   * Preview URL saved when favourited, playable on every device
+   */
+  favouritePreview?: string;
+  /**
+   * WebM preview saved with the favourite
+   */
+  favouriteWebm?: string;
 };
 
 /**
@@ -198,7 +206,7 @@ function useGifboxApi() {
 }
 
 export function GifPicker() {
-  const { isMobile } = useDevice();
+  const { isMobile, canPlayVp9 } = useDevice();
   const { favourites } = useState();
   const { t } = useLingui();
   const [filter, setFilter] = createSignal("");
@@ -281,10 +289,12 @@ export function GifPicker() {
                   id: gifboxIdFromUrl(gif.url),
                   preview: {
                     type: gif.image ? "image" : "video",
-                    url: gif.preview,
+                    url: (canPlayVp9 && gif.webm) || gif.preview,
                     width: 0,
                     height: 0,
                   },
+                  favouritePreview: gif.preview,
+                  favouriteWebm: gif.webm,
                 }),
               )}
               showingFavourites={showFavourites()}
@@ -527,6 +537,7 @@ function Categories(props: {
 }) {
   const gifbox = useGifboxApi();
   const { favourites } = useState();
+  const { canPlayVp9 } = useDevice();
 
   const categoryList = useQuery<GifboxCategoryList>(() => ({
     queryKey: ["gifboxCategories"],
@@ -571,7 +582,7 @@ function Categories(props: {
                       return (
                         gif && {
                           type: gif.image ? "image" : "video",
-                          url: gif.preview,
+                          url: (canPlayVp9 && gif.webm) || gif.preview,
                         }
                       );
                     }
@@ -580,7 +591,7 @@ function Categories(props: {
                       item.t === 0
                         ? item.category.preview
                         : categoryList.data?.featured?.preview;
-                    const best = gifboxPreviewMedia(media);
+                    const best = gifboxPreviewMedia(media, canPlayVp9);
                     return (
                       best && {
                         type: best.type,
@@ -761,6 +772,7 @@ const Label = styled("span", {
 
 function GifSearch(props: { query: string }) {
   const gifbox = useGifboxApi();
+  const { canPlayVp9 } = useDevice();
 
   const search = useInfiniteQuery(() => ({
     queryKey: ["gifboxGifs", props.query],
@@ -791,8 +803,11 @@ function GifSearch(props: { query: string }) {
           const cached = cache.get(gif.id);
           if (cached) return [cached];
 
-          const preview = gifboxPreviewMedia(gif.media);
+          const preview = gifboxPreviewMedia(gif.media, canPlayVp9);
           if (!preview) return [];
+
+          // favourites sync to other devices, so keep the MP4 and save the WebM too
+          const favourite = gifboxPreviewMedia(gif.media, false);
 
           const entry: PickerGif = {
             url: gif.url,
@@ -805,6 +820,8 @@ function GifSearch(props: { query: string }) {
               width: preview.media.width,
               height: preview.media.height,
             },
+            favouritePreview: favourite?.media.url,
+            favouriteWebm: gif.media.webm?.url,
           };
 
           cache.set(gif.id, entry);
@@ -872,6 +889,28 @@ function GifLayout(props: {
   const client = useClient();
   const gifbox = useGifboxApi();
 
+  function toEmbed(gif: PickerGif, url = gif.preview.url) {
+    return new WebsiteEmbed(client(), {
+      original_url: gif.url,
+      ...(gif.preview.type === "image"
+        ? {
+            image: new ImageEmbed(client(), {
+              url,
+              width: gif.preview.width,
+              height: gif.preview.height,
+              size: "Preview",
+            }),
+          }
+        : {
+            video: new VideoEmbed(client(), {
+              url,
+              width: gif.preview.width,
+              height: gif.preview.height,
+            }),
+          }),
+    });
+  }
+
   /**
    * Send a GIF and report the share to Gifbox for popularity ranking
    */
@@ -925,25 +964,12 @@ function GifLayout(props: {
                             gif.preview.width && gif.preview.height
                           );
 
-                          const embed = new WebsiteEmbed(client(), {
-                            original_url: gif.url,
-                            ...(gif.preview.type === "image"
-                              ? {
-                                  image: new ImageEmbed(client(), {
-                                    url: gif.preview.url,
-                                    width: gif.preview.width,
-                                    height: gif.preview.height,
-                                    size: "Preview",
-                                  }),
-                                }
-                              : {
-                                  video: new VideoEmbed(client(), {
-                                    url: gif.preview.url,
-                                    width: gif.preview.width,
-                                    height: gif.preview.height,
-                                  }),
-                                }),
-                          });
+                          const embed = toEmbed(gif);
+                          const favourite =
+                            gif.favouritePreview &&
+                            gif.favouritePreview !== gif.preview.url
+                              ? toEmbed(gif, gif.favouritePreview)
+                              : undefined;
 
                           return (
                             <GifTile
@@ -988,7 +1014,13 @@ function GifLayout(props: {
                                   </Show>
                                 }
                               >
-                                <Gif gif={embed} picker poster={gif.poster} />
+                                <Gif
+                                  gif={embed}
+                                  favourite={favourite}
+                                  favouriteWebm={gif.favouriteWebm}
+                                  picker
+                                  poster={gif.poster}
+                                />
                               </Show>
                             </GifTile>
                           );
