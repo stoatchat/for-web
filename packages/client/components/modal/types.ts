@@ -168,6 +168,9 @@ export type Modals =
   | {
       type: "image_viewer";
       embed?: ImageEmbed;
+      /** Gallery mode: every image of a post, and which one to open first */
+      images?: ImageEmbed[];
+      index?: number;
       gif?: WebsiteEmbed;
       file?: StoatFile;
       originalUrl?: string;
