@@ -885,7 +885,7 @@ function GifLayout(props: {
   onEndReached?: () => void;
   loadingMore?: boolean;
 }) {
-  const { onMessage } = useContext(CompositionMediaPickerContext);
+  const { onMessage, channel } = useContext(CompositionMediaPickerContext);
   const client = useClient();
   const gifbox = useGifboxApi();
 
@@ -916,7 +916,11 @@ function GifLayout(props: {
    */
   function sendGif(gif: PickerGif) {
     onMessage(gif.url);
-    if (gif.id) gifbox.share(gif.id).catch(() => {});
+
+    // Nothing gets sent while previewing a role, so don't count the share
+    if (gif.id && !channel?.server?.readOnly) {
+      gifbox.share(gif.id).catch(() => {});
+    }
   }
 
   const [scroller, setScroller] = createSignal<HTMLDivElement>();

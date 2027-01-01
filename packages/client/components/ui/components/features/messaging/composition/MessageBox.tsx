@@ -277,13 +277,6 @@ export function MessageBox(props: Props) {
             </>
           }
         >
-          <Match when={props.previewActive}>
-            <Blocked align noPad>
-              <Trans>
-                You're viewing as a role, so messages can't be sent.
-              </Trans>
-            </Blocked>
-          </Match>
           <Match when={props.timeoutActive}>
             <Blocked align noPad>
               <Trans>

@@ -87,13 +87,17 @@ export function MessageComposition(props: Props) {
     });
   });
 
-  const messageLength = () => draft().content?.length ?? 0;
+  const messageLength = () => currentValue().length;
   const maxMessageLength = () => limits().message_length;
   const isAlmostTooLong = () => messageLength() > maxMessageLength() - 200;
   const wayTooLong = () => messageLength() > maxMessageLength() + 9999;
 
   // Sending is blocked while previewing the server as a role
   const readOnly = () => !!props.channel.server?.readOnly;
+
+  // Text typed during a preview, kept out of the real draft
+  const [previewContent, setPreviewContent] = createSignal("");
+
   const forceEnableSendButton = () => layout() === "phone";
 
   const sendButtonEnabled = () =>
@@ -122,13 +126,14 @@ export function MessageComposition(props: Props) {
       !tooLong &&
       (draftContent.trim().length > 0 || draftFiles.length > 0) &&
       !isSlowmode &&
-      !isTimedOut()
+      !isTimedOut() &&
+      !readOnly()
     );
   });
 
   // TEMP
   function currentValue() {
-    return draft()?.content ?? "";
+    return readOnly() ? previewContent() : (draft()?.content ?? "");
   }
 
   const [initialValue, setInitialValue] = createSignal([
@@ -145,16 +150,24 @@ export function MessageComposition(props: Props) {
   createEffect(
     on(
       () => props.channel,
-      () => setInitialValue([currentValue()]),
+      () => {
+        setPreviewContent("");
+        setInitialValue([currentValue()]);
+      },
       { defer: true },
     ),
   );
 
-  // The editor is recreated when a preview or timeout ends, so start it from the draft
+  // Previews start empty, and the draft comes back when a preview or timeout ends
   createEffect(
-    on([readOnly, isTimedOut], () => setInitialValue([currentValue()]), {
-      defer: true,
-    }),
+    on(
+      [readOnly, isTimedOut],
+      () => {
+        setPreviewContent("");
+        setInitialValue([currentValue()]);
+      },
+      { defer: true },
+    ),
   );
 
   createEffect(
@@ -219,7 +232,7 @@ export function MessageComposition(props: Props) {
   async function sendMessage(useContent?: unknown) {
     if (!canSend() && typeof useContent !== "string") {
       return;
-    } else if (props.channel.userSlowmode()) {
+    } else if (readOnly() || props.channel.userSlowmode()) {
       return;
     }
     stopTyping();
@@ -248,6 +261,15 @@ export function MessageComposition(props: Props) {
    * Shorthand for updating the draft
    */
   function setContent(content: string) {
+    // No typing indicator or saved draft while previewing
+    if (readOnly()) {
+      setPreviewContent(content);
+      return;
+    }
+
+    // Putting the draft back after a preview isn't typing
+    if (content === (draft()?.content ?? "")) return;
+
     state.draft.setDraft(props.channel.id, { content });
     startTyping();
   }
@@ -401,7 +423,9 @@ export function MessageComposition(props: Props) {
         nodeReplacement={nodeReplacement()}
         onSendMessage={() => sendMessage()}
         onTyping={delayedStopTyping}
-        onEditLastMessage={() => state.draft.setEditingMessage(true)}
+        onEditLastMessage={() =>
+          !readOnly() && state.draft.setEditingMessage(true)
+        }
         content={draft()?.content ?? ""}
         setContent={setContent}
         actionsStart={
@@ -415,6 +439,7 @@ export function MessageComposition(props: Props) {
                 data-part="action"
                 data-action="upload"
                 onPress={addFile}
+                isDisabled={readOnly()}
               >
                 <Symbol>add</Symbol>
               </IconButton>
@@ -480,16 +505,16 @@ export function MessageComposition(props: Props) {
           </MessageBox.ActionContainer>
         }
         placeholder={
-          props.channel.type === "SavedMessages"
-            ? t`Save to your notes`
-            : props.channel.type === "DirectMessage"
-              ? t`Message ${props.channel.recipient?.username}`
-              : t`Message ${props.channel.name}`
+          readOnly()
+            ? t`This role can send messages here (preview only)`
+            : props.channel.type === "SavedMessages"
+              ? t`Save to your notes`
+              : props.channel.type === "DirectMessage"
+                ? t`Message ${props.channel.recipient?.username}`
+                : t`Message ${props.channel.name}`
         }
         sendingAllowed={
-          props.channel.havePermission("SendMessage") &&
-          !isTimedOut() &&
-          !readOnly()
+          props.channel.havePermission("SendMessage") && !isTimedOut()
         }
         timeoutActive={isTimedOut()}
         previewActive={
