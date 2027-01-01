@@ -464,7 +464,7 @@ export function UserContextMenu(props: {
         <Show when={screenShare()}>
           {(track) => (
             <Show
-              when={voice.isStreamStopped(track())}
+              when={!voice.isWatchingStream(track())}
               fallback={
                 <ContextMenuButton
                   icon={
@@ -484,7 +484,7 @@ export function UserContextMenu(props: {
                     <Symbol size={16}>visibility</Symbol>
                   </IconSlot>
                 }
-                onClick={() => voice.resumeStream(track())}
+                onClick={() => voice.watchStream(track())}
               >
                 <Trans>Watch stream</Trans>
               </ContextMenuButton>

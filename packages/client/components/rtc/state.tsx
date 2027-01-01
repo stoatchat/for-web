@@ -63,6 +63,11 @@ type ScreenShareQuality = Required<
 };
 
 /**
+ * How long a screen share has to be live before its sound plays, in ms
+ */
+const STREAM_START_DELAY = 500;
+
+/**
  * Voice call state and controls
  */
 export class Voice {
@@ -111,9 +116,9 @@ export class Voice {
   #setPushToMuteActive: Setter<boolean>;
 
   /**
-   * Screen share tracks we stopped watching, by SID so a new share still plays
+   * Screen shares we're watching, by video SID so a new share doesn't play
    */
-  #stoppedStreams = new ReactiveSet<string>();
+  #watchedStreams = new ReactiveSet<string>();
 
   // queue mic changes so a quick press and release can't overlap
   #micSync: Promise<void> = Promise.resolve();
@@ -331,33 +336,30 @@ export class Voice {
     });
 
     room.addListener("trackPublished", (pub, participant) => {
-      // audio can show up late and outlive its video, so remember it too
-      if (
-        pub.source === Track.Source.ScreenShareAudio &&
-        this.isStreamStopped({
-          participant,
-          publication: pub,
-          source: pub.source,
-        })
-      ) {
-        this.#stoppedStreams.add(pub.trackSid);
-      }
+      if (pub.source !== Track.Source.ScreenShare) return;
 
-      if (pub.source === Track.Source.ScreenShare) {
-        pub.once("subscribed", (track) => {
-          // Play the sound once playback starts, which might be quite a bit after subscription
-          // as it starts paused for the screen share settings modal.
-          track.once("videoPlaybackStarted", () => {
-            this.sound.playSound("streamStart");
-            if (track.sid) {
-              this.screenShareTracks.add(track.sid);
-            }
-          });
-        });
-      }
+      // wait a bit, it gets muted right after publishing if they're still
+      // picking their screen share settings
+      const announce = () =>
+        setTimeout(() => {
+          if (
+            this.room() !== room ||
+            pub.isMuted ||
+            participant.getTrackPublication(pub.source) !== pub ||
+            this.screenShareTracks.has(pub.trackSid)
+          )
+            return;
+
+          this.screenShareTracks.add(pub.trackSid);
+          this.sound.playSound("streamStart");
+        }, STREAM_START_DELAY);
+
+      pub.on("unmuted", announce);
+      announce();
     });
 
     room.addListener("trackUnpublished", (unpub) => {
+      this.#watchedStreams.delete(unpub.trackSid);
       if (this.screenShareTracks.has(unpub.trackSid)) {
         this.sound.playSound("streamEnd");
         this.screenShareTracks.delete(unpub.trackSid);
@@ -412,7 +414,7 @@ export class Voice {
         this.#setChannel();
         this.#setLayout();
         this.vidTracks = () => [];
-        this.#stoppedStreams.clear();
+        this.#watchedStreams.clear();
       });
 
       this.screenShareTracks = new Set();
@@ -795,19 +797,29 @@ export class Voice {
   }
 
   /**
-   * Whether we stopped watching the screen share this track is from
+   * Whether we're watching the screen share this track is from, always true for
+   * our own
    */
-  isStreamStopped(t: TrackReferenceOrPlaceholder) {
-    const isStopped = (sid?: string) => !!sid && this.#stoppedStreams.has(sid);
+  isWatchingStream(t: TrackReferenceOrPlaceholder) {
+    if (t.participant.isLocal) return true;
 
-    return (
-      isStopped(t.publication?.trackSid) ||
-      // audio that showed up after we stopped the video
-      (t.source === Track.Source.ScreenShareAudio &&
-        isStopped(
-          t.participant.getTrackPublication(Track.Source.ScreenShare)?.trackSid,
-        ))
-    );
+    const { video } = this.getStream(t);
+    return !!video && this.#watchedStreams.has(video.trackSid);
+  }
+
+  /**
+   * Start watching someone's screen share
+   */
+  watchStream(t: TrackReferenceOrPlaceholder) {
+    const { video, audio } = this.getStream(t);
+    if (!video) return;
+
+    video.setSubscribed(true);
+    audio?.setSubscribed(true);
+    // LiveKit ignores setEnabled if nothing changed, so reset it here or a
+    // muted stream could come back with sound
+    audio?.setEnabled(true);
+    this.#watchedStreams.add(video.trackSid);
   }
 
   /**
@@ -816,30 +828,10 @@ export class Voice {
   stopStream(t: TrackReferenceOrPlaceholder) {
     const { video, audio } = this.getStream(t);
 
-    // mark it first, or the tile and audio manager would subscribe again
-    batch(() => {
-      if (video) this.#stoppedStreams.add(video.trackSid);
-      if (audio) this.#stoppedStreams.add(audio.trackSid);
-    });
+    // forget it first, or the tile and audio manager would subscribe again
+    if (video) this.#watchedStreams.delete(video.trackSid);
     video?.setSubscribed(false);
     audio?.setSubscribed(false);
-  }
-
-  /**
-   * Start watching a stopped screen share again
-   */
-  resumeStream(t: TrackReferenceOrPlaceholder) {
-    const { video, audio } = this.getStream(t);
-
-    video?.setSubscribed(true);
-    audio?.setSubscribed(true);
-    // LiveKit ignores setEnabled if nothing changed, so reset it here or a
-    // muted stream could come back with sound
-    audio?.setEnabled(true);
-    batch(() => {
-      if (video) this.#stoppedStreams.delete(video.trackSid);
-      if (audio) this.#stoppedStreams.delete(audio.trackSid);
-    });
   }
 
   /**

@@ -187,24 +187,28 @@ const joinWithShare = async () => {
 };
 
 /**
- * Stop watching for a bit, then start again
+ * Watch, stop watching for a bit, then start again
  */
 const stopAndResume = async ({
   voice,
   audio,
   share,
 }: Awaited<ReturnType<typeof joinWithShare>>) => {
+  voice.watchStream(share);
+  await settle();
+  expect(audio().track).toBeDefined();
+
   voice.stopStream(share);
   await settle();
   expect(audio().isDesired).toBe(false);
   expect(audio().track).toBeUndefined();
 
-  voice.resumeStream(share);
+  voice.watchStream(share);
   await settle();
   expect(audio().isDesired).toBe(true);
 };
 
-describe("RoomAudioManager: resuming a screen share", () => {
+describe("RoomAudioManager: watching a screen share", () => {
   beforeEach(() => {
     vi.stubGlobal("MediaStream", FakeMediaStream);
     vi.stubGlobal(
@@ -223,10 +227,22 @@ describe("RoomAudioManager: resuming a screen share", () => {
     vi.restoreAllMocks();
   });
 
+  test("a share has no sound until we watch it", async () => {
+    setSettings({ screenShareMuted: false, screenShareVolume: 1 });
+    const call = await joinWithShare();
+    expect(call.audio().track).toBeUndefined();
+    expect(document.querySelectorAll("audio")).toHaveLength(0);
+
+    call.voice.watchStream(call.share);
+    await settle();
+
+    expect(call.audio().track).toBeDefined();
+    expect(document.querySelectorAll("audio")).toHaveLength(1);
+  });
+
   test("a muted share stays muted and keeps its volume", async () => {
     setSettings({ screenShareMuted: true, screenShareVolume: 0.5 });
     const call = await joinWithShare();
-    expect(call.server.disabled).toBe(true);
 
     await stopAndResume(call);
 
@@ -248,9 +264,11 @@ describe("RoomAudioManager: resuming a screen share", () => {
     setSettings({ screenShareMuted: false, screenShareVolume: 1 });
     const call = await joinWithShare();
 
+    call.voice.watchStream(call.share);
+    await settle();
     call.voice.stopStream(call.share);
     setSettings({ screenShareMuted: true, screenShareVolume: 0.2 });
-    call.voice.resumeStream(call.share);
+    call.voice.watchStream(call.share);
     await settle();
 
     expect(call.server.disabled).toBe(true);

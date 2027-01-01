@@ -70,8 +70,8 @@ export function ParticipantTile(props: TileProps) {
 
   const isVideo = () => !isVideoMuted();
   const isScreenShare = () => track().source === Track.Source.ScreenShare;
-  const isStopped = () => isScreenShare() && voice.isStreamStopped(track());
-  const showVideo = () => (isScreenShare() ? !isStopped() : isVideo());
+  const isUnwatched = () => isScreenShare() && !voice.isWatchingStream(track());
+  const showVideo = () => (isScreenShare() ? !isUnwatched() : isVideo());
   const isSpeaking = useIsSpeaking(participant);
 
   const getHeight = () => {
@@ -117,7 +117,7 @@ export function ParticipantTile(props: TileProps) {
           when={showVideo()}
           fallback={
             <Show
-              when={isStopped()}
+              when={isUnwatched()}
               fallback={
                 <AvatarOnly>
                   <Avatar
@@ -129,11 +129,11 @@ export function ParticipantTile(props: TileProps) {
                 </AvatarOnly>
               }
             >
-              <StoppedStream>
-                <Button size="sm" onPress={() => voice.resumeStream(track())}>
+              <UnwatchedStream>
+                <Button size="sm" onPress={() => voice.watchStream(track())}>
                   <Trans>Watch stream</Trans>
                 </Button>
-              </StoppedStream>
+              </UnwatchedStream>
             </Show>
           }
         >
@@ -156,7 +156,7 @@ export function ParticipantTile(props: TileProps) {
             }}
           />
         </Show>
-        <Overlay showOnHover={isScreenShare() && !isStopped()}>
+        <Overlay showOnHover={isScreenShare() && !isUnwatched()}>
           <OverlayInner>
             <OverflowingText>{user().username}</OverflowingText>
             <Row gap="md" align>
@@ -174,7 +174,7 @@ export function ParticipantTile(props: TileProps) {
                       no_sound
                     </Symbol>
                   </Show>
-                  <Show when={!participant().isLocal && !isStopped()}>
+                  <Show when={!participant().isLocal && !isUnwatched()}>
                     <IconButton
                       size="xs"
                       variant="tonal"
@@ -281,7 +281,7 @@ const AvatarOnly = styled("div", {
   },
 });
 
-const StoppedStream = styled("div", {
+const UnwatchedStream = styled("div", {
   base: {
     gridArea: "1/1",
     display: "grid",

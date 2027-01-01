@@ -30,7 +30,8 @@ export function RoomAudioManager() {
       (track) =>
         !isLocal(track.participant) &&
         track.publication.kind === Track.Kind.Audio &&
-        !voice.isStreamStopped(track),
+        (track.source !== Track.Source.ScreenShareAudio ||
+          voice.isWatchingStream(track)),
     ),
   );
 
