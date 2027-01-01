@@ -32,14 +32,13 @@ export function VoiceCallCardPiP() {
   const hasFocusVideo = () => {
     const track = voice.focusTrack();
     if (!track) return false;
+    if (track.source === Track.Source.ScreenShare)
+      return voice.isWatchingStream(track);
 
-    return (
-      track.source === Track.Source.ScreenShare ||
-      !useIsMuted(() => ({
-        participant: track.participant,
-        source: Track.Source.Camera,
-      }))()
-    );
+    return !useIsMuted(() => ({
+      participant: track.participant,
+      source: Track.Source.Camera,
+    }))();
   };
 
   return (

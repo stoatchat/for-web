@@ -8,6 +8,7 @@ import {
   VideoTrack,
 } from "solid-livekit-components";
 
+import { Trans, useLingui } from "@lingui/solid/macro";
 import { Track } from "livekit-client";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
@@ -16,7 +17,7 @@ import { UserContextMenu } from "@revolt/app";
 import { useUser } from "@revolt/markdown/users";
 import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
-import { Avatar } from "@revolt/ui/components/design";
+import { Avatar, Button, IconButton } from "@revolt/ui/components/design";
 import { Row } from "@revolt/ui/components/layout";
 import { OverflowingText } from "@revolt/ui/components/utils";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
@@ -36,6 +37,7 @@ export function ParticipantTile(props: TileProps) {
   const participant = useEnsureParticipant();
   const track = useTrackRefContext();
   const user = useUser(participant().identity);
+  const { t } = useLingui();
 
   let videoRef: HTMLVideoElement | undefined;
 
@@ -68,10 +70,12 @@ export function ParticipantTile(props: TileProps) {
 
   const isVideo = () => !isVideoMuted();
   const isScreenShare = () => track().source === Track.Source.ScreenShare;
+  const isUnwatched = () => isScreenShare() && !voice.isWatchingStream(track());
+  const showVideo = () => (isScreenShare() ? !isUnwatched() : isVideo());
   const isSpeaking = useIsSpeaking(participant);
 
   const getHeight = () => {
-    if (!props.focus || videoDims().height == 0) return {};
+    if (!props.focus || !showVideo() || videoDims().height == 0) return {};
     // Calculate the aspect ratio
     const ratio = videoDims().width / videoDims().height;
 
@@ -86,7 +90,7 @@ export function ParticipantTile(props: TileProps) {
         class={
           tile({
             speaking: !isScreenShare() && isSpeaking(),
-            video: isVideo() || isScreenShare(),
+            video: showVideo(),
             fullscreen: voice.layout() === "fullscreen",
             ...props,
           }) + (isScreenShare() ? " vc_tile group" : " vc_tile")
@@ -110,16 +114,27 @@ export function ParticipantTile(props: TileProps) {
         style={{ ...getHeight() }}
       >
         <Show
-          when={isVideo() || isScreenShare()}
+          when={showVideo()}
           fallback={
-            <AvatarOnly>
-              <Avatar
-                src={user().avatar}
-                fallback={user().username}
-                size={48}
-                interactive={false}
-              />
-            </AvatarOnly>
+            <Show
+              when={isUnwatched()}
+              fallback={
+                <AvatarOnly>
+                  <Avatar
+                    src={user().avatar}
+                    fallback={user().username}
+                    size={48}
+                    interactive={false}
+                  />
+                </AvatarOnly>
+              }
+            >
+              <UnwatchedStream>
+                <Button size="sm" onPress={() => voice.watchStream(track())}>
+                  <Trans>Watch stream</Trans>
+                </Button>
+              </UnwatchedStream>
+            </Show>
           }
         >
           <VideoTrack
@@ -141,23 +156,40 @@ export function ParticipantTile(props: TileProps) {
             }}
           />
         </Show>
-        <Overlay showOnHover={isScreenShare()}>
+        <Overlay showOnHover={isScreenShare() && !isUnwatched()}>
           <OverlayInner>
             <OverflowingText>{user().username}</OverflowingText>
-            <Row gap="md">
+            <Row gap="md" align>
               {isScreenShare() ? (
-                <Show when={isScreenShareAudioUserMuted()}>
-                  <Symbol
-                    size={18}
-                    color={
-                      isScreenShareAudioUserMuted() === "by-user"
-                        ? "var(--md-sys-color-error)"
-                        : undefined
-                    }
-                  >
-                    no_sound
-                  </Symbol>
-                </Show>
+                <>
+                  <Show when={isScreenShareAudioUserMuted()}>
+                    <Symbol
+                      size={18}
+                      color={
+                        isScreenShareAudioUserMuted() === "by-user"
+                          ? "var(--md-sys-color-error)"
+                          : undefined
+                      }
+                    >
+                      no_sound
+                    </Symbol>
+                  </Show>
+                  <Show when={!participant().isLocal && !isUnwatched()}>
+                    <IconButton
+                      size="xs"
+                      variant="tonal"
+                      onPress={() => voice.stopStream(track())}
+                      use:floating={{
+                        tooltip: {
+                          placement: "top",
+                          content: t`Stop watching`,
+                        },
+                      }}
+                    >
+                      <Symbol>visibility_off</Symbol>
+                    </IconButton>
+                  </Show>
+                </>
               ) : (
                 <VoiceStatefulUserIcons
                   userId={participant().identity}
@@ -249,6 +281,16 @@ const AvatarOnly = styled("div", {
   },
 });
 
+const UnwatchedStream = styled("div", {
+  base: {
+    gridArea: "1/1",
+    display: "grid",
+    placeItems: "center",
+    // the overlay covers the whole tile, so keep the button above it
+    zIndex: 1,
+  },
+});
+
 const Overlay = styled("div", {
   base: {
     minWidth: 0,
@@ -270,6 +312,9 @@ const Overlay = styled("div", {
         opacity: 0,
 
         _groupHover: {
+          opacity: 1,
+        },
+        _focusWithin: {
           opacity: 1,
         },
       },

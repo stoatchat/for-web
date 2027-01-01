@@ -29,7 +29,9 @@ export function RoomAudioManager() {
     tracks().filter(
       (track) =>
         !isLocal(track.participant) &&
-        track.publication.kind === Track.Kind.Audio,
+        track.publication.kind === Track.Kind.Audio &&
+        (track.source !== Track.Source.ScreenShareAudio ||
+          voice.isWatchingStream(track)),
     ),
   );
 

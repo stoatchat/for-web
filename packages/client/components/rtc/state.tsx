@@ -15,9 +15,11 @@ import {
   useTracks,
 } from "solid-livekit-components";
 
+import { ReactiveSet } from "@solid-primitives/set";
 import { Channel } from "@stoat/lib";
 import {
   LocalTrackPublication,
+  RemoteTrackPublication,
   Room,
   ScreenShareCaptureOptions,
   ScreenSharePresets,
@@ -59,6 +61,11 @@ type ScreenShareQuality = Required<
   fullName: string;
   encoding: VideoEncoding;
 };
+
+/**
+ * How long a screen share has to be live before its sound plays, in ms
+ */
+const STREAM_START_DELAY = 500;
 
 /**
  * Voice call state and controls
@@ -107,6 +114,11 @@ export class Voice {
    */
   pushToMuteActive: Accessor<boolean>;
   #setPushToMuteActive: Setter<boolean>;
+
+  /**
+   * Screen shares we're watching, by video SID so a new share doesn't play
+   */
+  #watchedStreams = new ReactiveSet<string>();
 
   // queue mic changes so a quick press and release can't overlap
   #micSync: Promise<void> = Promise.resolve();
@@ -323,22 +335,31 @@ export class Voice {
       this.sound.playSound("userLeaveVoice");
     });
 
-    room.addListener("trackPublished", (pub) => {
-      if (pub.source === Track.Source.ScreenShare) {
-        pub.once("subscribed", (track) => {
-          // Play the sound once playback starts, which might be quite a bit after subscription
-          // as it starts paused for the screen share settings modal.
-          track.once("videoPlaybackStarted", () => {
-            this.sound.playSound("streamStart");
-            if (track.sid) {
-              this.screenShareTracks.add(track.sid);
-            }
-          });
-        });
-      }
+    room.addListener("trackPublished", (pub, participant) => {
+      if (pub.source !== Track.Source.ScreenShare) return;
+
+      // wait a bit, it gets muted right after publishing if they're still
+      // picking their screen share settings
+      const announce = () =>
+        setTimeout(() => {
+          if (
+            this.room() !== room ||
+            pub.isMuted ||
+            participant.getTrackPublication(pub.source) !== pub ||
+            this.screenShareTracks.has(pub.trackSid)
+          )
+            return;
+
+          this.screenShareTracks.add(pub.trackSid);
+          this.sound.playSound("streamStart");
+        }, STREAM_START_DELAY);
+
+      pub.on("unmuted", announce);
+      announce();
     });
 
     room.addListener("trackUnpublished", (unpub) => {
+      this.#watchedStreams.delete(unpub.trackSid);
       if (this.screenShareTracks.has(unpub.trackSid)) {
         this.sound.playSound("streamEnd");
         this.screenShareTracks.delete(unpub.trackSid);
@@ -393,6 +414,7 @@ export class Voice {
         this.#setChannel();
         this.#setLayout();
         this.vidTracks = () => [];
+        this.#watchedStreams.clear();
       });
 
       this.screenShareTracks = new Set();
@@ -772,6 +794,59 @@ export class Voice {
     return id
       ? this.vidTracks().find((t) => this.trackId(t) === id)
       : undefined;
+  }
+
+  /**
+   * Whether we're watching the screen share this track is from, always true for
+   * our own
+   */
+  isWatchingStream(t: TrackReferenceOrPlaceholder) {
+    if (t.participant.isLocal) return true;
+
+    const { video } = this.getStream(t);
+    return !!video && this.#watchedStreams.has(video.trackSid);
+  }
+
+  /**
+   * Start watching someone's screen share
+   */
+  watchStream(t: TrackReferenceOrPlaceholder) {
+    const { video, audio } = this.getStream(t);
+    if (!video) return;
+
+    video.setSubscribed(true);
+    audio?.setSubscribed(true);
+    // LiveKit ignores setEnabled if nothing changed, so reset it here or a
+    // muted stream could come back with sound
+    audio?.setEnabled(true);
+    this.#watchedStreams.add(video.trackSid);
+  }
+
+  /**
+   * Stop watching someone's screen share, so we don't download it either
+   */
+  stopStream(t: TrackReferenceOrPlaceholder) {
+    const { video, audio } = this.getStream(t);
+
+    // forget it first, or the tile and audio manager would subscribe again
+    if (video) this.#watchedStreams.delete(video.trackSid);
+    video?.setSubscribed(false);
+    audio?.setSubscribed(false);
+  }
+
+  /**
+   * Video and audio of someone's screen share
+   */
+  private getStream(t: TrackReferenceOrPlaceholder) {
+    const get = (source: Track.Source) =>
+      t.participant.getTrackPublication(source) as
+        | RemoteTrackPublication
+        | undefined;
+
+    return {
+      video: get(Track.Source.ScreenShare),
+      audio: get(Track.Source.ScreenShareAudio),
+    };
   }
 
   toggleShowBar() {

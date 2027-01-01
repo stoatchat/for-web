@@ -22,7 +22,7 @@ class FakeRoom {
   remoteParticipants = new Map();
 
   private finishConnect?: () => void;
-  private listeners = new Map<string, () => void>();
+  private listeners = new Map<string, (...args: unknown[]) => void>();
 
   /**
    * Construct a room and remember it for the assertions
@@ -61,11 +61,18 @@ class FakeRoom {
   }
 
   /**
-   * Register a listener, only "connected" is ever called
+   * Register a listener, called on "connected" or through `emit()`
    */
-  addListener(event: string, listener: () => void) {
+  addListener(event: string, listener: (...args: unknown[]) => void) {
     this.listeners.set(event, listener);
     return this;
+  }
+
+  /**
+   * Fire an event by hand
+   */
+  emit(event: string, ...args: unknown[]) {
+    this.listeners.get(event)?.(...args);
   }
 
   /**
@@ -544,5 +551,239 @@ describe("Voice: push to mute", () => {
     const voice = createVoice({ inputMode: "push_to_talk" });
     voice.setPushToMute(true);
     expect(voice.pushToMuteActive()).toBe(false);
+  });
+});
+
+describe("Voice: watching a screen share", () => {
+  beforeEach(() => {
+    FakeRoom.instances = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response())),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  /**
+   * Someone else in the call who can start and stop sharing
+   */
+  const createSharer = (room: FakeRoom) => {
+    const publications = new Map<string, ReturnType<typeof publish>>();
+
+    const publish = (source: string, trackSid: string) => {
+      const publication = {
+        source,
+        trackSid,
+        setSubscribed: vi.fn(),
+        setEnabled: vi.fn(),
+        isMuted: false,
+        on: (_event: "unmuted", listener: () => void) => {
+          publication.unmute = () => {
+            publication.isMuted = false;
+            listener();
+          };
+        },
+        unmute: () => {},
+      };
+      publications.set(source, publication);
+      room.emit("trackPublished", publication, participant);
+      return publication;
+    };
+
+    const participant = {
+      getTrackPublication: (source: string) => publications.get(source),
+    };
+
+    return {
+      publish,
+      unpublish: (source: string) => {
+        const publication = publications.get(source);
+        publications.delete(source);
+        room.emit("trackUnpublished", publication, participant);
+      },
+      /**
+       * Same shape as what `useTracks()` gives us
+       */
+      ref: (publication: ReturnType<typeof publish>) =>
+        ({ participant, publication, source: publication.source }) as never,
+    };
+  };
+
+  /**
+   * Join a call where someone is sharing their screen with audio
+   */
+  const joinWithShare = async () => {
+    const voice = createVoice();
+    const a = channel("a");
+    const joining = join(voice, a);
+    a.finishJoin();
+    await settle();
+    const room = FakeRoom.instances[0];
+    room.completeConnect();
+    await joining;
+
+    const sharer = createSharer(room);
+    const mic = sharer.publish("microphone", "mic");
+    const video = sharer.publish("screen_share", "video1");
+    const audio = sharer.publish("screen_share_audio", "audio1");
+    return { voice, sharer, mic, video, audio };
+  };
+
+  test("streams don't play until we choose to watch them", async () => {
+    const { voice, sharer, video, audio } = await joinWithShare();
+
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(false);
+    expect(voice.isWatchingStream(sharer.ref(audio))).toBe(false);
+    expect(video.setSubscribed).not.toHaveBeenCalled();
+    expect(audio.setSubscribed).not.toHaveBeenCalled();
+  });
+
+  test("our own stream always shows", async () => {
+    const { voice } = await joinWithShare();
+
+    expect(
+      voice.isWatchingStream({
+        participant: { isLocal: true },
+        source: "screen_share",
+      } as never),
+    ).toBe(true);
+  });
+
+  test("watching subscribes to video and audio but leaves the mic alone", async () => {
+    const { voice, sharer, mic, video, audio } = await joinWithShare();
+
+    voice.watchStream(sharer.ref(video));
+
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(true);
+    expect(voice.isWatchingStream(sharer.ref(audio))).toBe(true);
+    expect(video.setSubscribed.mock.calls).toEqual([[true]]);
+    expect(audio.setSubscribed.mock.calls).toEqual([[true]]);
+    // reset, so a muted stream doesn't come back with sound
+    expect(audio.setEnabled).toHaveBeenLastCalledWith(true);
+    expect(mic.setSubscribed).not.toHaveBeenCalled();
+  });
+
+  test("stopping unsubscribes from video and audio but not the mic", async () => {
+    const { voice, sharer, mic, video, audio } = await joinWithShare();
+
+    voice.watchStream(sharer.ref(video));
+    voice.stopStream(sharer.ref(video));
+
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(false);
+    expect(voice.isWatchingStream(sharer.ref(audio))).toBe(false);
+    expect(video.setSubscribed).toHaveBeenLastCalledWith(false);
+    expect(audio.setSubscribed).toHaveBeenLastCalledWith(false);
+    expect(mic.setSubscribed).not.toHaveBeenCalled();
+  });
+
+  test("a stream without audio can be watched and stopped", async () => {
+    const { voice, sharer, video } = await joinWithShare();
+    sharer.unpublish("screen_share_audio");
+
+    voice.watchStream(sharer.ref(video));
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(true);
+
+    voice.stopStream(sharer.ref(video));
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(false);
+  });
+
+  test("audio published later follows its video", async () => {
+    const { voice, sharer, video } = await joinWithShare();
+    sharer.unpublish("screen_share_audio");
+
+    const late = sharer.publish("screen_share_audio", "audio2");
+    expect(voice.isWatchingStream(sharer.ref(late))).toBe(false);
+
+    voice.watchStream(sharer.ref(video));
+    expect(voice.isWatchingStream(sharer.ref(late))).toBe(true);
+
+    sharer.unpublish("screen_share");
+    expect(voice.isWatchingStream(sharer.ref(late))).toBe(false);
+  });
+
+  test("a new share from the same person has to be watched again", async () => {
+    const { voice, sharer, video } = await joinWithShare();
+    voice.watchStream(sharer.ref(video));
+    sharer.unpublish("screen_share");
+    sharer.unpublish("screen_share_audio");
+
+    const newVideo = sharer.publish("screen_share", "video2");
+    const newAudio = sharer.publish("screen_share_audio", "audio2");
+
+    expect(voice.isWatchingStream(sharer.ref(newVideo))).toBe(false);
+    expect(voice.isWatchingStream(sharer.ref(newAudio))).toBe(false);
+  });
+
+  test("leaving the call forgets watched streams", async () => {
+    const { voice, sharer, video, audio } = await joinWithShare();
+    voice.watchStream(sharer.ref(video));
+
+    voice.disconnect();
+
+    expect(voice.isWatchingStream(sharer.ref(video))).toBe(false);
+    expect(voice.isWatchingStream(sharer.ref(audio))).toBe(false);
+  });
+
+  describe("sounds", () => {
+    /**
+     * Join, then count how often a sound played from here on
+     */
+    const joinAndListen = async () => {
+      const call = await joinWithShare();
+      vi.useFakeTimers();
+      const playSound = vi.spyOn(call.voice["sound"], "playSound");
+      const played = (name: string) =>
+        playSound.mock.calls.filter(([sound]) => sound === name).length;
+      call.sharer.unpublish("screen_share");
+      return { ...call, played };
+    };
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    test("a share starting and ending is heard without watching it", async () => {
+      const { voice, sharer, played } = await joinAndListen();
+
+      const video = sharer.publish("screen_share", "video2");
+      vi.runAllTimers();
+      expect(played("streamStart")).toBe(1);
+
+      voice.watchStream(sharer.ref(video));
+      vi.runAllTimers();
+      expect(played("streamStart")).toBe(1);
+
+      sharer.unpublish("screen_share");
+      expect(played("streamEnd")).toBe(1);
+    });
+
+    test("a share isn't heard until its settings are confirmed", async () => {
+      const { sharer, played } = await joinAndListen();
+
+      const video = sharer.publish("screen_share", "video2");
+      video.isMuted = true;
+      vi.runAllTimers();
+      expect(played("streamStart")).toBe(0);
+
+      video.unmute();
+      vi.runAllTimers();
+      expect(played("streamStart")).toBe(1);
+    });
+
+    test("a share cancelled in its settings isn't heard", async () => {
+      const { sharer, played } = await joinAndListen();
+
+      const video = sharer.publish("screen_share", "video2");
+      video.isMuted = true;
+      vi.runAllTimers();
+      sharer.unpublish("screen_share");
+      vi.runAllTimers();
+
+      expect(played("streamStart")).toBe(0);
+      expect(played("streamEnd")).toBe(0);
+    });
   });
 });
