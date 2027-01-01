@@ -23,7 +23,7 @@ recurseSource(source);
 
 // 2. read STRINGs we need from source gettext
 const source_gettext = await Deno.readTextFile(
-  "/home/insert/Projects/stoat-frontend/packages/client/components/i18n/catalogs/en/messages.po",
+  "/home/insert/Projects/stoat-frontend/packages/client/components/i18n/catalogs/messages.pot",
 );
 
 const RE_GETTEXT = /msgid "([^"]+)"/g;
