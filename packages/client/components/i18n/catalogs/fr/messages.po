@@ -358,6 +358,10 @@ msgstr "24 heures"
 #~ msgid "7 days"
 #~ msgstr "7 jours"
 
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "a bot"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to access channels on this server"
 msgstr "Peut accéder aux salons de ce serveur"
@@ -393,6 +397,12 @@ msgstr "Accuser réception"
 #: components/modal/modals/AddMembersToGroup.tsx
 msgid "Add"
 msgstr "Ajouter"
+
+#. placeholder {0}: props.bot.username
+#. placeholder {1}: props.server.name
+#: components/modal/modals/AddBot.tsx
+msgid "Add {0} to {1}"
+msgstr ""
 
 #: components/modal/modals/AddFriend.tsx
 #: src/interface/Friends.tsx
@@ -543,6 +553,10 @@ msgstr ""
 msgid "Appearance"
 msgstr "Apparence"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Apply custom CSS"
+msgstr ""
+
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Are you sure you want to clear your sessions?"
 msgstr "Êtes-vous sûr de vouloir effacer vos sessions ?"
@@ -602,6 +616,7 @@ msgstr "Avatar"
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/auth/src/flows/FlowCheck.tsx
 #: components/auth/src/flows/FlowCreate.tsx
+#: components/modal/modals/AddBot.tsx
 #: components/modal/modals/MFAFlow.tsx
 #: src/interface/channels/AgeGate.tsx
 msgid "Back"
@@ -668,6 +683,10 @@ msgstr "Utilisateur bloqué"
 #: components/app/interface/channels/text/Message.tsx
 msgid "Bot"
 msgstr "Bot"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Bots are not endorsed by Stoat."
+msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Browser"
@@ -1336,6 +1355,18 @@ msgstr ""
 msgid "Custom colour"
 msgstr "Couleur personnalisée"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom CSS"
+msgstr ""
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Custom CSS was turned off because it was hiding the app"
+msgstr ""
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Custom CSS was turned off because the app was restarted several times in a row"
+msgstr ""
+
 #: components/modal/modals/CustomStatus.tsx
 msgid "Custom status"
 msgstr "Statut personnalisé"
@@ -1347,6 +1378,10 @@ msgstr "Cadre de fenêtre personnalisé"
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Customisation"
 msgstr "Personnalisation"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Dangerous permission"
+msgstr ""
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
@@ -1766,6 +1801,14 @@ msgstr "Entrez votre nom d'utilisateur préféré."
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Everyone"
 msgstr "Tout le monde"
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Exit"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Exit safe mode"
+msgstr ""
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Expire After"
@@ -2650,6 +2693,10 @@ msgstr "Nouveau sur le serveur"
 msgid "New unreads"
 msgstr "Nouveaux messages non lus"
 
+#: components/modal/modals/AddBot.tsx
+msgid "Next"
+msgstr ""
+
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next channel"
 msgstr ""
@@ -2790,6 +2837,10 @@ msgstr "Seules les mentions vous seront notifiées"
 msgid "Only send audio while you hold a key down"
 msgstr ""
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Only use CSS you trust. Custom CSS can load content from other websites, which can reveal your IP address and details about what is on screen, and it can hide or change parts of the app. If something breaks, reload or restart the app three times within a minute to turn it off."
+msgstr ""
+
 #~ msgid "Oops, something went wrong! {e}"
 #~ msgstr "Oups, quelque chose s'est mal passé ! {e}"
 
@@ -2866,6 +2917,8 @@ msgid "Pending"
 msgstr "En attente"
 
 #: components/app/interface/settings/ChannelSettings.tsx
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+#: components/app/interface/settings/UserSettings.tsx
 msgid "Permissions"
 msgstr "Permissions"
 
@@ -2876,6 +2929,14 @@ msgstr "Permissions disponibles lorsqu’aucune autorisation spécifique de rôl
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Permissions available without any role"
 msgstr "Permissions disponibles sans aucun rôle"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Permissions can only be granted when adding to a server."
+msgstr ""
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Permissions this bot is added to servers with"
+msgstr ""
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Pick a Screen to Share"
@@ -3325,6 +3386,14 @@ msgstr "Rôles sans permissions"
 msgid "Rounded"
 msgstr ""
 
+#: components/ui/themes/CustomCss.tsx
+msgid "Safe mode is on, custom CSS is disabled"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Safe mode is on, so your custom CSS is not applied. You can still edit it below."
+msgstr ""
+
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/channel/webhooks/ViewWebhook.tsx
 #: components/app/interface/settings/server/Overview.tsx
@@ -3621,6 +3690,10 @@ msgstr "Mode lent activé."
 msgid "Slowmode off"
 msgstr "Mode lent désactivé"
 
+#: components/modal/modals/AddBot.tsx
+msgid "Some requested permissions can't be granted because you don't have them."
+msgstr ""
+
 #: components/modal/modals/EditEmail.tsx
 msgid "someone@example.com"
 msgstr "someone@example.com"
@@ -3845,6 +3918,18 @@ msgstr "Le bot a été supprimé de la section Découvrir par les modérateurs, 
 msgid "The bot is already on discover, the user must contact support to have it removed"
 msgstr "Le bot est figure déjà dans la section Découvrir, l'utilisateur doit contacter le support pour le faire supprimer"
 
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will ask for permissions."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will be granted the selected permissions."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will not be granted any permissions."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The Discover request is approved or the item has been removed from discover. In either case, the user must contact support."
 msgstr "La demande pour la section Découvrir a été approuvée ou l'élément a été supprimé de la section Découvrir. Dans les deux cas, l'utilisateur doit contacter le support."
@@ -3902,6 +3987,14 @@ msgstr "Ce compte n'est pas activé ! Veuillez vérifier la boîte de réception
 #: components/i18n/errors.tsx
 msgid "This bot is private and can only be added by the creator."
 msgstr "Ce bot est privé et ne peut être ajouté que par son créateur."
+
+#: components/modal/modals/AddBot.tsx
+msgid "This bot is requesting powerful permissions. Only grant them if you trust it."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "This bot is requesting the following permissions"
+msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "This channel is about..."
@@ -3966,6 +4059,11 @@ msgstr ""
 
 #: src/interface/ServerHome.tsx
 msgid "This role can't see any channels."
+msgstr ""
+
+#. placeholder {0}: managedBy()?.displayName ?? t`a bot`
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "This role is managed by {0} and can't be deleted. It goes away when the bot is kicked or deleted."
 msgstr ""
 
 #: components/app/interface/settings/server/Overview.tsx
@@ -4064,6 +4162,10 @@ msgstr "Dépannage"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Try again"
 msgstr "Réessayez"
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Turn back on"
+msgstr ""
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Unblock user"
@@ -4289,6 +4391,10 @@ msgid "View"
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "View Audit Logs"
+msgstr ""
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "View Channel"
 msgstr "Voir le salon"
 
@@ -4323,6 +4429,10 @@ msgstr ""
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "View status page"
 msgstr "Voir la page d'état"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "View the server's audit log"
+msgstr ""
 
 #. placeholder {0}: names()
 #: src/interface/navigation/channels/ViewAsBanner.tsx
@@ -4603,6 +4713,10 @@ msgstr "Vous ne pouvez pas soumettre cet élément dans la section Découvrir."
 #: components/ui/components/features/voice/VoiceStatefulUserIcons.tsx
 msgid "You muted this user."
 msgstr "Vous avez rendu muet cet utilisateur."
+
+#: components/modal/modals/AddBot.tsx
+msgid "You need Manage Roles on this server to grant permissions. The bot will be added without any."
+msgstr ""
 
 #~ msgid "You were logged out!"
 #~ msgstr "Vous avez été déconnecté !"

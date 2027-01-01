@@ -307,6 +307,10 @@ msgstr ""
 msgid "24 hours"
 msgstr "24小时"
 
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "a bot"
+msgstr ""
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Able to access channels on this server"
 msgstr "能够访问此服务器上的频道"
@@ -342,6 +346,12 @@ msgstr "确认"
 #: components/modal/modals/AddMembersToGroup.tsx
 msgid "Add"
 msgstr "添加"
+
+#. placeholder {0}: props.bot.username
+#. placeholder {1}: props.server.name
+#: components/modal/modals/AddBot.tsx
+msgid "Add {0} to {1}"
+msgstr ""
 
 #: components/modal/modals/AddFriend.tsx
 #: src/interface/Friends.tsx
@@ -489,6 +499,10 @@ msgstr ""
 msgid "Appearance"
 msgstr "外观"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Apply custom CSS"
+msgstr ""
+
 #: components/modal/modals/SignOutSessions.tsx
 msgid "Are you sure you want to clear your sessions?"
 msgstr "您确定要清理你所有的会话吗？"
@@ -548,6 +562,7 @@ msgstr "头像"
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/auth/src/flows/FlowCheck.tsx
 #: components/auth/src/flows/FlowCreate.tsx
+#: components/modal/modals/AddBot.tsx
 #: components/modal/modals/MFAFlow.tsx
 #: src/interface/channels/AgeGate.tsx
 msgid "Back"
@@ -614,6 +629,10 @@ msgstr "已屏蔽用户"
 #: components/app/interface/channels/text/Message.tsx
 msgid "Bot"
 msgstr "机器人"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Bots are not endorsed by Stoat."
+msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Browser"
@@ -1279,6 +1298,18 @@ msgstr "自定义"
 msgid "Custom colour"
 msgstr "自定义颜色"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Custom CSS"
+msgstr ""
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Custom CSS was turned off because it was hiding the app"
+msgstr ""
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Custom CSS was turned off because the app was restarted several times in a row"
+msgstr ""
+
 #: components/modal/modals/CustomStatus.tsx
 msgid "Custom status"
 msgstr "自定义状态"
@@ -1290,6 +1321,10 @@ msgstr "自定义窗框"
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Customisation"
 msgstr "自定义"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Dangerous permission"
+msgstr ""
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
@@ -1706,6 +1741,14 @@ msgstr "输入您希望的用户名。"
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Everyone"
 msgstr "所有人"
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Exit"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Exit safe mode"
+msgstr ""
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Expire After"
@@ -2584,6 +2627,10 @@ msgstr "刚加入服务器"
 msgid "New unreads"
 msgstr "新的未读"
 
+#: components/modal/modals/AddBot.tsx
+msgid "Next"
+msgstr ""
+
 #: components/app/interface/settings/user/keybinds/labels.tsx
 msgid "Next channel"
 msgstr ""
@@ -2724,6 +2771,10 @@ msgstr "仅在有提及时通知您"
 msgid "Only send audio while you hold a key down"
 msgstr ""
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Only use CSS you trust. Custom CSS can load content from other websites, which can reveal your IP address and details about what is on screen, and it can hide or change parts of the app. If something breaks, reload or restart the app three times within a minute to turn it off."
+msgstr ""
+
 #~ msgid "Oops, something went wrong! {e}"
 #~ msgstr "啊哦，出现了一点问题！{e}"
 
@@ -2800,6 +2851,8 @@ msgid "Pending"
 msgstr "待办"
 
 #: components/app/interface/settings/ChannelSettings.tsx
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+#: components/app/interface/settings/UserSettings.tsx
 msgid "Permissions"
 msgstr "权限"
 
@@ -2810,6 +2863,14 @@ msgstr "在没有身份组覆盖生效时可用的权限"
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "Permissions available without any role"
 msgstr "无身份组时可用的权限"
+
+#: components/modal/modals/AddBot.tsx
+msgid "Permissions can only be granted when adding to a server."
+msgstr ""
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Permissions this bot is added to servers with"
+msgstr ""
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Pick a Screen to Share"
@@ -3259,6 +3320,14 @@ msgstr "无覆盖的身份"
 msgid "Rounded"
 msgstr "圆的"
 
+#: components/ui/themes/CustomCss.tsx
+msgid "Safe mode is on, custom CSS is disabled"
+msgstr ""
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Safe mode is on, so your custom CSS is not applied. You can still edit it below."
+msgstr ""
+
 #: components/app/interface/settings/channel/Overview.tsx
 #: components/app/interface/settings/channel/webhooks/ViewWebhook.tsx
 #: components/app/interface/settings/server/Overview.tsx
@@ -3549,6 +3618,10 @@ msgstr "慢速模式已启用。"
 msgid "Slowmode off"
 msgstr "慢速模式关闭"
 
+#: components/modal/modals/AddBot.tsx
+msgid "Some requested permissions can't be granted because you don't have them."
+msgstr ""
+
 #: components/modal/modals/EditEmail.tsx
 msgid "someone@example.com"
 msgstr ""
@@ -3770,6 +3843,18 @@ msgstr "机器人已被管理员从探索中移除，用户须联系支持人员
 msgid "The bot is already on discover, the user must contact support to have it removed"
 msgstr "机器人已在探索中，用户须联系支持人员将其移除"
 
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will ask for permissions."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will be granted the selected permissions."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "The bot will not be granted any permissions."
+msgstr ""
+
 #: components/i18n/errors.tsx
 msgid "The Discover request is approved or the item has been removed from discover. In either case, the user must contact support."
 msgstr "探索请求已获批准，或者相关内容已从探索中移除。无论是哪种情况，用户都必须联系支持人员。"
@@ -3827,6 +3912,14 @@ msgstr "此账户尚未激活！请检查您账户的收件箱，然后重试。
 #: components/i18n/errors.tsx
 msgid "This bot is private and can only be added by the creator."
 msgstr "此机器人为私有，仅可由创建者添加。"
+
+#: components/modal/modals/AddBot.tsx
+msgid "This bot is requesting powerful permissions. Only grant them if you trust it."
+msgstr ""
+
+#: components/modal/modals/AddBot.tsx
+msgid "This bot is requesting the following permissions"
+msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "This channel is about..."
@@ -3891,6 +3984,11 @@ msgstr ""
 
 #: src/interface/ServerHome.tsx
 msgid "This role can't see any channels."
+msgstr ""
+
+#. placeholder {0}: managedBy()?.displayName ?? t`a bot`
+#: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+msgid "This role is managed by {0} and can't be deleted. It goes away when the bot is kicked or deleted."
 msgstr ""
 
 #: components/app/interface/settings/server/Overview.tsx
@@ -3989,6 +4087,10 @@ msgstr "故障排除"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Try again"
 msgstr "再试一次"
+
+#: components/ui/themes/CustomCss.tsx
+msgid "Turn back on"
+msgstr ""
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Unblock user"
@@ -4214,6 +4316,10 @@ msgid "View"
 msgstr ""
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "View Audit Logs"
+msgstr ""
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "View Channel"
 msgstr "查看频道"
 
@@ -4248,6 +4354,10 @@ msgstr ""
 #: components/ui/components/design/LoadingScreen.tsx
 msgid "View status page"
 msgstr "查看状态页面"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "View the server's audit log"
+msgstr ""
 
 #. placeholder {0}: names()
 #: src/interface/navigation/channels/ViewAsBanner.tsx
@@ -4522,6 +4632,10 @@ msgstr "您不得将此项目提交至“发现”板块。"
 #: components/ui/components/features/voice/VoiceStatefulUserIcons.tsx
 msgid "You muted this user."
 msgstr "您静音了此用户。"
+
+#: components/modal/modals/AddBot.tsx
+msgid "You need Manage Roles on this server to grant permissions. The bot will be added without any."
+msgstr ""
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "You will not receive any notifications"
