@@ -109,6 +109,7 @@ export const ServerSidebar = (props: Props) => {
       "ManageCustomisation",
       "ManageRole",
       "ManagePermissions",
+      "ViewAuditLogs",
     );
 
   const categories = createMemo<CategoryData[]>(() => {

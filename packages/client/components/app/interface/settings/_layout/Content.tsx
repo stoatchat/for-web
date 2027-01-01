@@ -29,9 +29,9 @@ export function SettingsContent(props: {
   return (
     <div ref={props.ref} use:scrollable={{ class: base }}>
       <Show when={props.page()}>
-        <InnerContent class="settings_cont">
-          <InnerColumn>
-            <Show when={props.page() !== "account"}>
+        <InnerContent class="settings_cont" fill={props.page() === "audit"}>
+          <InnerColumn fill={props.page() === "audit"}>
+            <Show when={props.page() !== "account" && props.page() !== "audit"}>
               <Text class="title" size="large">
                 <Breadcrumbs
                   elements={props.page()!.split("/")}
@@ -43,7 +43,9 @@ export function SettingsContent(props: {
               </Text>
             </Show>
             {props.children}
-            <div class={css({ minHeight: "80px" })} />
+            <Show when={props.page() !== "audit"}>
+              <div class={css({ minHeight: "80px" })} />
+            </Show>
           </InnerColumn>
         </InnerContent>
       </Show>
@@ -129,6 +131,12 @@ const InnerContent = styled("div", {
     _tablet: { padding: "12px" },
     _phone: { height: "100%" },
   },
+  variants: {
+    // The page scrolls by itself, so let it reach the bottom edge
+    fill: {
+      true: { paddingBlockEnd: 0, _tablet: { paddingBlockEnd: 0 } },
+    },
+  },
 });
 
 /**
@@ -141,6 +149,11 @@ const InnerColumn = styled("div", {
     display: "flex",
     flexDirection: "column",
     marginBlockEnd: "80px",
+  },
+  variants: {
+    fill: {
+      true: { flex: 1, marginBlockEnd: 0, minHeight: 0 },
+    },
   },
 });
 
