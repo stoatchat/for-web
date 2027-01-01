@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="Reset i18n catalogs and extract"
-git checkout main -- packages/client/components/i18n/catalogs
+#MISE description="Reset i18n template and compile catalogs"
+set -e
+
+git checkout main -- packages/client/components/i18n/catalogs/messages.pot
 mise lingui:extract-template
-mise lingui:extract
+mise lingui:compile

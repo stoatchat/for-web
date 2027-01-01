@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="Extract and compile i18n catalogs"
+#MISE description="Extract the i18n template and compile catalogs"
+set -e
+
+# Locale catalogs (.po) are owned and maintained by Weblate; the repo only
+# owns the source template (messages.pot) and compiled TypeScript bundles.
 mise lingui:extract-template
-mise lingui:extract
 mise lingui:compile

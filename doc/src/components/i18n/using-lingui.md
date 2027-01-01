@@ -42,13 +42,15 @@ Learn more in the [Lingui documentation](https://lingui.dev/guides/plurals).
 
 ## Updating catalogs
 
-To update the catalogs, one must run:
+The source template lives at `packages/client/components/i18n/catalogs/messages.pot` and is tracked. Translated message catalogs (`catalogs/{locale}/messages.po`) are owned by Weblate and must not be edited or regenerated in this repo. `lingui extract-template` only updates the template, and `lingui compile` generates the ignored `messages.ts` files used by the app.
+
+To update the template and compiled bundles locally, run:
 
 ```bash
 mise lingui
 ```
 
-This runs `mise lingui:extract-template`, then `mise lingui:extract` followed by `mise lingui:compile`. The source template lives at `packages/client/components/i18n/catalogs/messages.pot` and is tracked; `lingui extract` adds new message ids to every locale's `.po` file, so the template and catalogs are kept in sync after merge.
+This runs `mise lingui:extract-template` followed by `mise lingui:compile`. After merge to `main`, Weblate updates the locale `.po` files from the template using its msgmerge add-on.
 
 **NB. don't run this yourself!** \
 A maintainer will do this regularly & after merge down to `main`!
