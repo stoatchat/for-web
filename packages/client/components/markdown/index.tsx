@@ -263,7 +263,7 @@ const htmlPipeline = HTML_UNIFIED_PLUGINS.reduce(
   .use(remarkInsertBreaks)
   .use(rehypeKatex, {
     maxSize: 10,
-    maxExpand: 2,
+    maxExpand: 100,
     trust: false,
     strict: false,
     output: "html",
