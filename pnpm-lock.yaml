@@ -178,7 +178,7 @@ importers:
         version: 0.30.1(solid-js@1.9.20)
       '@solid-primitives/date':
         specifier: ^2.1.6
-        version: 2.1.6(solid-js@1.9.20)
+        version: 2.1.13(solid-js@1.9.20)
       '@solid-primitives/i18n':
         specifier: ^2.2.1
         version: 2.2.1(solid-js@1.9.20)
@@ -3233,8 +3233,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/date@2.1.6':
-    resolution: {integrity: sha512-lKNdQHr4B6q1a1iw3F1o3Sx2eyj6TAZ2S8fp+LQ/Lt/tSg7QQiLCM9WO32X9AxEZ6ZWmGjlGnWDq1AVKfbsJPA==}
+  '@solid-primitives/date@2.1.13':
+    resolution: {integrity: sha512-dNXUU9DvnAzgAdmtTt/hPx1OwfMZU0MaifAF9StZ68bZWCcXqDX+txNPPnO8xkpkBAdtXJdr3dh0v+rgsGmc5w==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3298,8 +3298,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/memo@1.4.5':
-    resolution: {integrity: sha512-dMfFShNsyX5virETyDv/Uoy2HP+PL4k8cUTTLb2r4TfoqJb010KIaOuURqp/Qbdznp4ZkDuP57b28d45kaOueQ==}
+  '@solid-primitives/memo@1.5.4':
+    resolution: {integrity: sha512-zfhlY5PWtd6EFpLB64wTR5fARBxxHtYs2KDfAWmzetTmamStbskxiBfO/ZmeSxVz+x/orhdURb2LC3VhT32f7w==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3393,13 +3393,8 @@ packages:
     peerDependencies:
       solid-js: 1.9.20
 
-  '@solid-primitives/timer@1.4.1':
-    resolution: {integrity: sha512-M7xrZ/rIq2qEas3fZHLoKQjvseRgNH5IGOl7ZkDxlSJDa5RxAcnzdNPmJiMZH/9+PWrViCrnO0RxLs8w/YIOpg==}
-    peerDependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/timer@1.4.4':
-    resolution: {integrity: sha512-Ayjyb3+v1hyU92vuLUN0tVHq2mmTCPGxSDLGJMsDydRqx9ZfJIc9xj6cxK4XvdY3pif3ps2mIv52pjgToybEpQ==}
+  '@solid-primitives/timer@1.5.1':
+    resolution: {integrity: sha512-rUr2bBNHm35qeEUKvvj7uVzGHHk5nRCTVXamN7SuVYSNZ9cG8Vi4K87OSfbMSntxSup8/5nyiREPKdMFENI5Ew==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3440,11 +3435,6 @@ packages:
 
   '@solid-primitives/utils@6.3.2':
     resolution: {integrity: sha512-hZ/M/qr25QOCcwDPOHtGjxTD8w2mNyVAYvcfgwzBHq2RwNqHNdDNsMZYap20+ruRwW4A3Cdkczyoz0TSxLCAPQ==}
-    peerDependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/utils@6.4.0':
-    resolution: {integrity: sha512-AeGTBg8Wtkh/0s+evyLtP8piQoS4wyqqQaAFs2HJcFMMjYAtUgo+ZPduRXLjPlqKVc2ejeR544oeqpbn8Egn8A==}
     peerDependencies:
       solid-js: 1.9.20
 
@@ -3742,6 +3732,9 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
+  ajv@8.21.0:
+    resolution: {integrity: sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA==}
+
   ansi-colors@4.1.3:
     resolution: {integrity: sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==}
     engines: {node: '>=6'}
@@ -3806,6 +3799,10 @@ packages:
 
   async-function@1.0.0:
     resolution: {integrity: sha512-hsU18Ae8CDTR6Kgu9DYf0EbCr/a5iGL0rytQDobUcdpYOKokk8LEjVphnXkDkgpi0wYVsqrXuP0bZxJaTqdgoA==}
+    engines: {node: '>= 0.4'}
+
+  async-generator-function@1.0.0:
+    resolution: {integrity: sha512-+NAXNqgCrB95ya4Sr66i1CL2hqLVckAk7xwRYWdcm39/ELQ6YNn1aw5r0bdQtqNZgQpEWzc5yc/igXc7aL5SLA==}
     engines: {node: '>= 0.4'}
 
   async@3.2.6:
@@ -4528,6 +4525,9 @@ packages:
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
+  fast-deep-equal@3.1.5:
+    resolution: {integrity: sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ==}
+
   fast-diff@1.3.0:
     resolution: {integrity: sha512-VxPP4NqbUjj6MaAOafWeUn2cXWLcCtljklUtZf0Ind4XQ+QPtmA0b18zZy0jIQx+ExRVCR/ZQpBmik5lXshNsw==}
 
@@ -4647,6 +4647,10 @@ packages:
 
   get-intrinsic@1.3.0:
     resolution: {integrity: sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==}
+    engines: {node: '>= 0.4'}
+
+  get-intrinsic@1.3.2:
+    resolution: {integrity: sha512-o5Gl5nl0wVPUgfrwuy7ALBD75jqN3BmAYUmd0+nn5OiRaJByHKuJJBh2VTqny43STuxj3UPsjXnXPzBklwpLYQ==}
     engines: {node: '>= 0.4'}
 
   get-own-enumerable-property-symbols@3.0.2:
@@ -5099,6 +5103,9 @@ packages:
 
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+
+  json-schema-traverse@1.1.0:
+    resolution: {integrity: sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==}
 
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
@@ -7164,9 +7171,9 @@ snapshots:
 
   '@antfu/utils@0.7.10': {}
 
-  '@apideck/better-ajv-errors@0.3.7(ajv@8.20.0)':
+  '@apideck/better-ajv-errors@0.3.7(ajv@8.21.0)':
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
       jsonpointer: 5.0.1
       leven: 3.1.0
 
@@ -10205,7 +10212,7 @@ snapshots:
       '@solid-devtools/theme': 0.0.1
       '@solid-primitives/context': 0.2.3(solid-js@1.9.20)
       '@solid-primitives/cursor': 0.0.112(solid-js@1.9.20)
-      '@solid-primitives/date': 2.1.6(solid-js@1.9.20)
+      '@solid-primitives/date': 2.1.13(solid-js@1.9.20)
       '@solid-primitives/event-bus': 1.1.1(solid-js@1.9.20)
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/jsx-tokenizer': 1.1.1(solid-js@1.9.20)
@@ -10219,8 +10226,8 @@ snapshots:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.20)
-      '@solid-primitives/timer': 1.4.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/timer': 1.5.1(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       clsx: 2.1.1
       solid-headless: 0.13.1(solid-js@1.9.20)
       solid-js: 1.9.20
@@ -10260,7 +10267,7 @@ snapshots:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
       '@solid-primitives/styles': 0.0.111(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-devtools/theme@0.0.1':
@@ -10291,7 +10298,7 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/resize-observer': 2.1.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.0.5(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/context@0.2.3(solid-js@1.9.20)':
@@ -10305,14 +10312,14 @@ snapshots:
 
   '@solid-primitives/cursor@0.0.112(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/date@2.1.6(solid-js@1.9.20)':
+  '@solid-primitives/date@2.1.13(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/memo': 1.4.5(solid-js@1.9.20)
-      '@solid-primitives/timer': 1.4.4(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.0(solid-js@1.9.20)
+      '@solid-primitives/memo': 1.5.4(solid-js@1.9.20)
+      '@solid-primitives/timer': 1.5.1(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/event-bus@0.1.6(solid-js@1.9.20)':
@@ -10323,12 +10330,12 @@ snapshots:
 
   '@solid-primitives/event-bus@1.1.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/event-listener@2.4.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/i18n@2.2.1(solid-js@1.9.20)':
@@ -10352,14 +10359,14 @@ snapshots:
 
   '@solid-primitives/jsx-tokenizer@1.1.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/keyboard@1.3.1(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/keyed@1.5.3(solid-js@1.9.20)':
@@ -10376,13 +10383,13 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.1.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/memo@1.4.5(solid-js@1.9.20)':
+  '@solid-primitives/memo@1.5.4(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/scheduled': 1.5.4(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.0(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/mouse@2.1.2(solid-js@1.9.20)':
@@ -10390,7 +10397,7 @@ snapshots:
       '@solid-primitives/event-listener': 2.4.1(solid-js@1.9.20)
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
       '@solid-primitives/static-store': 0.1.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/platform@0.0.100(solid-js@1.9.20)':
@@ -10417,7 +10424,7 @@ snapshots:
 
   '@solid-primitives/range@0.1.18(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/refs@0.3.7(solid-js@1.9.20)':
@@ -10442,7 +10449,7 @@ snapshots:
 
   '@solid-primitives/rootless@1.5.1(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/scheduled@1.5.4(solid-js@1.9.20)':
@@ -10460,7 +10467,7 @@ snapshots:
 
   '@solid-primitives/static-store@0.0.5(solid-js@1.9.20)':
     dependencies:
-      '@solid-primitives/utils': 6.3.2(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
   '@solid-primitives/static-store@0.1.1(solid-js@1.9.20)':
@@ -10476,14 +10483,10 @@ snapshots:
   '@solid-primitives/styles@0.0.111(solid-js@1.9.20)':
     dependencies:
       '@solid-primitives/rootless': 1.5.1(solid-js@1.9.20)
-      '@solid-primitives/utils': 6.4.3(solid-js@1.9.20)
+      '@solid-primitives/utils': 6.3.1(solid-js@1.9.20)
       solid-js: 1.9.20
 
-  '@solid-primitives/timer@1.4.1(solid-js@1.9.20)':
-    dependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/timer@1.4.4(solid-js@1.9.20)':
+  '@solid-primitives/timer@1.5.1(solid-js@1.9.20)':
     dependencies:
       solid-js: 1.9.20
 
@@ -10517,10 +10520,6 @@ snapshots:
       solid-js: 1.9.20
 
   '@solid-primitives/utils@6.3.2(solid-js@1.9.20)':
-    dependencies:
-      solid-js: 1.9.20
-
-  '@solid-primitives/utils@6.4.0(solid-js@1.9.20)':
     dependencies:
       solid-js: 1.9.20
 
@@ -10880,6 +10879,13 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
+  ajv@8.21.0:
+    dependencies:
+      fast-deep-equal: 3.1.5
+      fast-uri: 3.1.9
+      json-schema-traverse: 1.1.0
+      require-from-string: 2.0.2
+
   ansi-colors@4.1.3: {}
 
   ansi-regex@5.0.1: {}
@@ -10919,7 +10925,7 @@ snapshots:
       define-properties: 1.2.1
       es-abstract: 1.24.2
       es-errors: 1.3.0
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       is-array-buffer: 3.0.5
 
   arrify@1.0.1: {}
@@ -10929,6 +10935,8 @@ snapshots:
   astral-regex@2.0.0: {}
 
   async-function@1.0.0: {}
+
+  async-generator-function@1.0.0: {}
 
   async@3.2.6: {}
 
@@ -11125,13 +11133,13 @@ snapshots:
     dependencies:
       call-bind-apply-helpers: 1.0.2
       es-define-property: 1.0.1
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       set-function-length: 1.2.2
 
   call-bound@1.0.4:
     dependencies:
       call-bind-apply-helpers: 1.0.2
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
 
   callsites@3.1.0: {}
 
@@ -11471,7 +11479,7 @@ snapshots:
       es-set-tostringtag: 2.1.0
       es-to-primitive: 1.3.4
       function.prototype.name: 1.2.0
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       get-proto: 1.0.1
       get-symbol-description: 1.1.0
       globalthis: 1.0.4
@@ -11798,6 +11806,8 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
+  fast-deep-equal@3.1.5: {}
+
   fast-diff@1.3.0: {}
 
   fast-glob@3.3.3:
@@ -11937,6 +11947,22 @@ snapshots:
       hasown: 2.0.2
       math-intrinsics: 1.1.0
 
+  get-intrinsic@1.3.2:
+    dependencies:
+      async-function: 1.0.0
+      async-generator-function: 1.0.0
+      call-bind-apply-helpers: 1.0.2
+      es-define-property: 1.0.1
+      es-errors: 1.3.0
+      es-object-atoms: 1.1.2
+      function-bind: 1.1.2
+      generator-function: 2.0.1
+      get-proto: 1.0.1
+      gopd: 1.2.0
+      has-symbols: 1.1.0
+      hasown: 2.0.4
+      math-intrinsics: 1.1.0
+
   get-own-enumerable-property-symbols@3.0.2: {}
 
   get-proto@1.0.1:
@@ -11950,7 +11976,7 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
 
   get-tsconfig@4.14.3:
     dependencies:
@@ -12180,7 +12206,7 @@ snapshots:
     dependencies:
       call-bind: 1.0.9
       call-bound: 1.0.4
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
 
   is-arrayish@0.2.1: {}
 
@@ -12222,7 +12248,7 @@ snapshots:
   is-data-view@1.0.3:
     dependencies:
       call-bound: 1.0.4
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       is-typed-array: 1.1.15
 
   is-date-object@1.1.0:
@@ -12334,7 +12360,7 @@ snapshots:
   is-weakset@2.0.4:
     dependencies:
       call-bound: 1.0.4
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
 
   is-what@4.1.16: {}
 
@@ -12424,6 +12450,8 @@ snapshots:
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
+
+  json-schema-traverse@1.1.0: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
@@ -13173,7 +13201,7 @@ snapshots:
   own-keys@1.0.2:
     dependencies:
       call-bound: 1.0.4
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
@@ -13470,7 +13498,7 @@ snapshots:
       es-abstract: 1.24.2
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       get-proto: 1.0.1
       which-builtin-type: 1.2.1
 
@@ -13720,7 +13748,7 @@ snapshots:
     dependencies:
       call-bind: 1.0.9
       call-bound: 1.0.4
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       has-symbols: 1.1.0
       isarray: 2.0.5
 
@@ -13770,7 +13798,7 @@ snapshots:
       define-data-property: 1.1.4
       es-errors: 1.3.0
       function-bind: 1.1.2
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       gopd: 1.2.0
       has-property-descriptors: 1.0.2
 
@@ -13813,14 +13841,14 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       object-inspect: 1.14.0
 
   side-channel-weakmap@1.0.2:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       object-inspect: 1.14.0
       side-channel-map: 1.0.1
 
@@ -13991,7 +14019,7 @@ snapshots:
       es-abstract: 1.24.2
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
-      get-intrinsic: 1.3.0
+      get-intrinsic: 1.3.2
       gopd: 1.2.0
       has-symbols: 1.1.0
       internal-slot: 1.1.0
@@ -14671,7 +14699,7 @@ snapshots:
 
   workbox-build@7.1.1(@types/babel__core@7.20.5):
     dependencies:
-      '@apideck/better-ajv-errors': 0.3.7(ajv@8.20.0)
+      '@apideck/better-ajv-errors': 0.3.7(ajv@8.21.0)
       '@babel/core': 7.29.21
       '@babel/preset-env': 7.29.20(@babel/core@7.29.21)
       '@babel/runtime': 7.29.20
@@ -14680,7 +14708,7 @@ snapshots:
       '@rollup/plugin-replace': 2.4.2(rollup@2.80.0)
       '@rollup/plugin-terser': 0.4.4(rollup@2.80.0)
       '@surma/rollup-plugin-off-main-thread': 2.2.3
-      ajv: 8.20.0
+      ajv: 8.21.0
       common-tags: 1.8.2
       fast-json-stable-stringify: 2.1.0
       fs-extra: 9.1.0
