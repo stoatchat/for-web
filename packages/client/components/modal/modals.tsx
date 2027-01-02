@@ -6,6 +6,7 @@ import { type ActiveModal } from ".";
 import { AddBotModal } from "./modals/AddBot";
 import { AddFriendModal } from "./modals/AddFriend";
 import { AddMembersToGroupModal } from "./modals/AddMembersToGroup";
+import { AdvancedLoginModal } from "./modals/AdvancedLoginModal";
 import { AvatarRadiusModal } from "./modals/AvatarRadius";
 import { BanMemberModal } from "./modals/BanMember";
 import { BanNonMemberModal } from "./modals/BanNonMember";
@@ -229,6 +230,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <TransferOwnershipModal {...modalProps} />;
     case "view_as_role":
       return <ViewAsRoleModal {...modalProps} />;
+    case "login_advanced":
+      return <AdvancedLoginModal {...modalProps} />;
 
     case "quick_switch":
       return <QuickSwitchModal {...modalProps} />;

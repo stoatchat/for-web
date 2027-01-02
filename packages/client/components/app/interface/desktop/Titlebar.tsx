@@ -6,10 +6,9 @@ import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State, TransitionType } from "@revolt/client/Controller";
-import { IconButton, Ripple, Symbol, typography } from "@revolt/ui";
+import { IconButton, Ripple, Symbol, typography, Wordmark } from "@revolt/ui";
 
 import { useLingui } from "@lingui/solid/macro";
-import Wordmark from "../../../../public/assets/web/wordmark.svg?component-solid";
 import { pendingUpdate } from "../../../../src/serviceWorkerInterface";
 
 const isMacOS = navigator.platform.startsWith("Mac");
