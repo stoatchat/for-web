@@ -43,11 +43,16 @@ export class ChannelCollection extends ClassCollection<
    */
   getOrCreate(id: string, data: APIChannel, isNew = false): Channel {
     if (this.has(id) && !this.isPartial(id)) {
-      return this.get(id)!;
+      const existing = this.get(id)!;
+      if (isNew) existing.server?.channelIds.add(id);
+      return existing;
     } else {
       const instance = new Channel(this, id);
       this.create(id, "channel", instance, this.client, data);
-      if (isNew) this.client.emit("channelCreate", instance);
+      if (isNew) {
+        instance.server?.channelIds.add(id);
+        this.client.emit("channelCreate", instance);
+      }
       return instance;
     }
   }
