@@ -6,6 +6,10 @@ on:
       - main
     tags:
       - "v*"
+  # release-please publishes releases as stoat-for-web-vX.Y.Z, which the "v*" tag filter
+  # above doesn't match, so build and tag the image when a release is published too
+  release:
+    types: [published]
 
 env:
   REGISTRY: ghcr.io
@@ -44,6 +48,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # release-please tags releases as stoat-for-web-vX.Y.Z, which docker/metadata-action
+      # can't parse as semver by itself, so strip the prefix and pass the version explicitly
+      - name: Get release version
+        id: version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "version=${GITHUB_REF_NAME#stoat-for-web-}" >> "$GITHUB_OUTPUT"
+
       - name: Extract metadata
         id: meta
         uses: docker/metadata-action@v5
@@ -51,8 +62,8 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=ref,event=branch
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{version}},value=${{ steps.version.outputs.version }},enable=${{ startsWith(github.ref, 'refs/tags/') }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.version.outputs.version }},enable=${{ startsWith(github.ref, 'refs/tags/') }}
             type=sha,prefix=
 
       # Push by digest only (the manifest job adds the human-readable tags)
@@ -107,6 +118,13 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # release-please tags releases as stoat-for-web-vX.Y.Z, which docker/metadata-action
+      # can't parse as semver by itself, so strip the prefix and pass the version explicitly
+      - name: Get release version
+        id: version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "version=${GITHUB_REF_NAME#stoat-for-web-}" >> "$GITHUB_OUTPUT"
+
       - name: Extract metadata (final tags)
         id: meta
         uses: docker/metadata-action@v5
@@ -114,8 +132,8 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=ref,event=branch
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{version}},value=${{ steps.version.outputs.version }},enable=${{ startsWith(github.ref, 'refs/tags/') }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.version.outputs.version }},enable=${{ startsWith(github.ref, 'refs/tags/') }}
             type=sha,prefix=
 
       - name: Get build timestamp (RFC3339)
