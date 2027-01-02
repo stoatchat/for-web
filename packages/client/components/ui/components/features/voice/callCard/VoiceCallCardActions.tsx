@@ -97,53 +97,41 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           <Symbol>headset_off</Symbol>
         </Show>
       </IconButton>
-      <IconButton
-        size={props.size}
-        selected={limits().video && voice.video()}
-        variant="filled"
-        onPress={() => {
-          if (limits().video) voice.toggleCamera();
-        }}
-        use:floating={{
-          tooltip: {
-            placement: "top",
-            content: limits().video
-              ? voice.video()
-                ? t`Stop camera`
-                : t`Start camera`
-              : t`Coming soon! 👀`,
-          },
-        }}
-        isDisabled={!limits().video}
-      >
-        <Symbol>camera_video</Symbol>
-      </IconButton>
-      <IconButton
-        size={props.size}
-        variant="filled"
-        selected={limits().video && voice.screenshare()}
-        onPress={() => {
-          if (limits().video) voice.toggleScreenshare();
-        }}
-        use:floating={{
-          tooltip: {
-            placement: "top",
-            content: limits().video
-              ? voice.screenshare()
-                ? t`Stop sharing`
-                : t`Share screen`
-              : t`Coming soon! 👀`,
-          },
-        }}
-        isDisabled={!limits().video}
-      >
-        <Show
-          when={!limits().video || voice.screenshare()}
-          fallback={<Symbol>stop_screen_share</Symbol>}
+      <Show when={limits().video}>
+        <IconButton
+          size={props.size}
+          selected={voice.video()}
+          variant="filled"
+          onPress={() => voice.toggleCamera()}
+          use:floating={{
+            tooltip: {
+              placement: "top",
+              content: voice.video() ? t`Stop camera` : t`Start camera`,
+            },
+          }}
         >
-          <Symbol>screen_share</Symbol>
-        </Show>
-      </IconButton>
+          <Symbol>camera_video</Symbol>
+        </IconButton>
+        <IconButton
+          size={props.size}
+          variant="filled"
+          selected={voice.screenshare()}
+          onPress={() => voice.toggleScreenshare()}
+          use:floating={{
+            tooltip: {
+              placement: "top",
+              content: voice.screenshare() ? t`Stop sharing` : t`Share screen`,
+            },
+          }}
+        >
+          <Show
+            when={voice.screenshare()}
+            fallback={<Symbol>stop_screen_share</Symbol>}
+          >
+            <Symbol>screen_share</Symbol>
+          </Show>
+        </IconButton>
+      </Show>
       <Button
         size={props.size}
         variant="_error"
