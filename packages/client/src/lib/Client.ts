@@ -101,6 +101,7 @@ export type Events = {
   userUpdate: [user: User, previousUser: HydratedUser];
   // ^ userRelationshipChanged: [user: User, previousRelationship: RelationshipStatus];
   // ^ userPresenceChanged: [user: User, previousPresence: boolean];
+  userProfileUpdate: [user: User];
   userSettingsUpdate: [id: string, update: Record<string, [number, string]>];
   entitlementsUpdate: [entitlements: ProtocolV1["types"]["entitlement"][]];
 
