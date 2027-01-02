@@ -490,17 +490,19 @@ export function UserContextMenu(props: {
       {/* DM-specific section */}
       <Show when={props.channel?.type === "DirectMessage"}>
         <ContextMenuDivider />
-        <ContextMenuButton
-          icon={
-            <IconSlot>
-              <Symbol size={16}>close</Symbol>
-            </IconSlot>
-          }
-          onClick={closeDm}
-          destructive
-        >
-          <Trans>Close chat</Trans>
-        </ContextMenuButton>
+        <Show when={!props.user.isSystem}>
+          <ContextMenuButton
+            icon={
+              <IconSlot>
+                <Symbol size={16}>close</Symbol>
+              </IconSlot>
+            }
+            onClick={closeDm}
+            destructive
+          >
+            <Trans>Close chat</Trans>
+          </ContextMenuButton>
+        </Show>
         <NotificationContextMenu channel={props.channel!} />
       </Show>
 
@@ -542,6 +544,7 @@ export function UserContextMenu(props: {
         when={
           !props.user.self &&
           !props.user.bot &&
+          !props.user.isSystem &&
           (props.user.relationship === "None" ||
             props.user.relationship === "Incoming" ||
             props.user.relationship === "Outgoing")
@@ -702,7 +705,7 @@ export function UserContextMenu(props: {
       </Show>
 
       {/* Safety: remove friend, block, report */}
-      <Show when={!props.user.self}>
+      <Show when={!props.user.self && !props.user.isSystem}>
         <ContextMenuDivider />
         <Show when={props.user.relationship === "Friend"}>
           <ContextMenuButton
